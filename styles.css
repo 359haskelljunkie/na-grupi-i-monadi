@@ -1,0 +1,227 @@
+@import url('https://fonts.googleapis.com/css2?family=Libertinus+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+
+:root {
+  --font-book: 'Libertinus Serif', 'Liberation Serif', Georgia, 'Times New Roman', serif;
+  --ink: #000000;
+  --paper: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-book);
+  font-size: 18px;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+/* Навигация и оформление на книгата (изцяло черно-бяло) */
+.book-shell {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 32px 24px 72px;
+  background-color: var(--paper);
+  color: var(--ink);
+}
+
+.book-nav {
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  padding: 12px 0;
+  margin-bottom: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  justify-content: center;
+}
+
+.book-nav a {
+  color: var(--ink);
+  text-decoration: none;
+  font-family: var(--font-book);
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.book-nav a:hover,
+.book-nav a:focus {
+  text-decoration: underline;
+}
+
+/* Единствено корицата остава цветна */
+.cover-page {
+  text-align: center;
+  margin: 0 auto 44px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--ink);
+}
+
+.cover-page img {
+  display: block;
+  max-width: 460px;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+  filter: none !important;
+}
+
+/* Заглавия на глави — единствените леко уголемени и удебелени */
+.chapter-label {
+  margin: 44px 0 4px;
+  font-family: var(--font-book);
+  font-size: 18px;
+  font-weight: 400;
+  text-align: left;
+  color: var(--ink);
+}
+
+.chapter-title {
+  margin: 0 0 20px;
+  font-family: var(--font-book);
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: left;
+  color: var(--ink);
+}
+
+/* Всички останали елементи са в същия шрифт и базов размер */
+h2, h3, h4, h5, h6 {
+  margin: 22px 0 8px;
+  font-family: var(--font-book);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+p {
+  margin: 0 0 12px;
+  font-family: var(--font-book);
+  font-size: 18px;
+  line-height: 1.5;
+  font-weight: 400;
+  text-align: justify;
+  color: var(--ink);
+}
+
+ul, ol {
+  margin: 0 0 14px;
+  padding-left: 26px;
+  font-family: var(--font-book);
+  font-size: 18px;
+  color: var(--ink);
+}
+
+li {
+  margin-bottom: 6px;
+  font-family: var(--font-book);
+  font-size: 18px;
+  color: var(--ink);
+}
+
+pre, code {
+  font-family: var(--font-book);
+  font-size: 18px;
+  color: var(--ink);
+  background-color: var(--paper);
+}
+
+pre {
+  margin: 12px 0 16px;
+  padding: 12px 14px;
+  border-left: 2px solid var(--ink);
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.45;
+}
+
+.callout {
+  margin: 16px 0;
+  padding: 12px 16px;
+  border: 1px solid var(--ink);
+  background-color: var(--paper);
+  color: var(--ink);
+}
+
+.callout-title {
+  margin: 0 0 6px;
+  font-family: var(--font-book);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* Вътрешни фигури — черно-бели */
+figure {
+  margin: 20px 0;
+  text-align: center;
+}
+
+figure img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto 8px;
+  filter: grayscale(100%) contrast(115%);
+}
+
+figcaption {
+  font-family: var(--font-book);
+  font-size: 18px;
+  font-style: italic;
+  color: var(--ink);
+  text-align: center;
+}
+
+/* Таблици — черно-бели */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 18px 0;
+  font-family: var(--font-book);
+  font-size: 18px;
+  color: var(--ink);
+  background-color: var(--paper);
+}
+
+th, td {
+  border-bottom: 1px solid var(--ink);
+  padding: 8px 10px;
+  text-align: left;
+  font-family: var(--font-book);
+  font-size: 18px;
+  color: var(--ink);
+}
+
+th {
+  border-top: 1px solid var(--ink);
+  font-weight: 700;
+}
+
+.glossary-item {
+  margin: 0 0 10px;
+  font-family: var(--font-book);
+  font-size: 18px;
+  color: var(--ink);
+}
+
+.book-footer {
+  margin-top: 48px;
+  padding-top: 16px;
+  border-top: 1px solid var(--ink);
+  text-align: center;
+  font-family: var(--font-book);
+  font-size: 18px;
+  color: var(--ink);
+}
+
+.book-footer a {
+  color: var(--ink);
+}
