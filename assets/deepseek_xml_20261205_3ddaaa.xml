@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 240" width="460" height="240" font-family="Libertinus Serif, Linux Libertine, Georgia, serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111"/>
+    </marker>
+  </defs>
+
+  <!-- Горен ред: f ∘ id_a = f -->
+  <circle cx="60" cy="60" r="3" fill="#111"/>
+  <circle cx="220" cy="60" r="3" fill="#111"/>
+  <text x="54" y="85" font-size="16" font-style="italic">a</text>
+  <text x="214" y="85" font-size="16" font-style="italic">b</text>
+
+  <!-- f: a -> b -->
+  <line x1="70" y1="60" x2="210" y2="60" stroke="#111" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <text x="135" y="50" font-size="14" font-style="italic">f</text>
+
+  <!-- id_a примка -->
+  <path d="M 60,55 C 25,10 95,10 60,55" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="3 3" marker-end="url(#arrow)"/>
+  <text x="36" y="15" font-size="13" font-style="italic">id<tspan font-size="10" dy="3">a</tspan></text>
+
+  <!-- Равенство -->
+  <text x="270" y="68" font-size="20" font-style="normal">=</text>
+
+  <!-- Десен обект: b -->
+  <circle cx="340" cy="60" r="3" fill="#111"/>
+  <text x="334" y="85" font-size="16" font-style="italic">b</text>
+
+  <!-- Долен ред: id_b ∘ f = f -->
+  <circle cx="60" cy="180" r="3" fill="#111"/>
+  <circle cx="220" cy="180" r="3" fill="#111"/>
+  <text x="54" y="205" font-size="16" font-style="italic">a</text>
+  <text x="214" y="205" font-size="16" font-style="italic">b</text>
+
+  <line x1="70" y1="180" x2="210" y2="180" stroke="#111" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <text x="135" y="170" font-size="14" font-style="italic">f</text>
+
+  <!-- id_b примка -->
+  <path d="M 220,175 C 185,130 255,130 220,175" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="3 3" marker-end="url(#arrow)"/>
+  <text x="240" y="135" font-size="13" font-style="italic">id<tspan font-size="10" dy="3">b</tspan></text>
+
+  <text x="270" y="188" font-size="20" font-style="normal">=</text>
+
+  <circle cx="340" cy="180" r="3" fill="#111"/>
+  <text x="334" y="205" font-size="16" font-style="italic">a</text>
+</svg>
