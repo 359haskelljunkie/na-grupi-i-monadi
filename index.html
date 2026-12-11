@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>На групи и монади — Haskell и теория на категориите</title>
+<meta name="description" content="На групи и монади — Haskell и теория на категориите. Онлайн издание на книгата на Евгени Стоянов.">
+<meta name="color-scheme" content="light">
+<style>
+:root{
+  --ink:#111;
+  --soft:#444;
+  --mute:#6b6b6b;
+  --rule:#bdbdbd;
+  --tint:#f2f2f2;
+  --paper:#fff;
+  --serif:"Libertinus Serif","Linux Libertine O","Linux Libertine",Georgia,"Times New Roman","Noto Serif","STIX Two Text","Cambria Math","STIX Two Math","DejaVu Serif",serif;
+  --mono:"Libertinus Mono","Cascadia Mono","SF Mono",Consolas,Menlo,"DejaVu Sans Mono","Liberation Mono",monospace;
+  --side:19.5rem;
+}
+*{box-sizing:border-box}
+html{color-scheme:light;-webkit-text-size-adjust:100%;scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:1.2rem;line-height:1.62;
+  font-kerning:normal;text-rendering:optimizeLegibility;hanging-punctuation:first}
+::selection{background:#000;color:#fff}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.15em}
+a:focus-visible,button:focus-visible{outline:2px solid #000;outline-offset:2px}
+img{filter:grayscale(1)}
+
+/* ---------- layout ---------- */
+.side{position:fixed;inset:0 auto 0 0;width:var(--side);overflow-y:auto;padding:2rem 1.2rem 3rem 1.6rem;
+  border-right:1px solid var(--rule);background:var(--paper);font-size:.92rem;line-height:1.35;z-index:30}
+.side .book{display:block;font-weight:700;font-size:1.05rem;line-height:1.25;margin:0 0 .15rem;text-decoration:none}
+.side .by{display:block;color:var(--mute);margin:0 0 1.4rem;font-size:.85rem}
+.toc,.toc ul{list-style:none;margin:0;padding:0}
+.toc>li{margin:0 0 .15rem}
+.toc a{display:block;padding:.28rem .5rem .28rem .7rem;text-decoration:none;border-left:2px solid transparent;color:var(--soft)}
+.toc a:hover{color:var(--ink);background:var(--tint)}
+.toc .n{display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.toc li.c>a{font-weight:700;color:var(--ink)}
+.toc li.c>ul{margin:.1rem 0 .5rem .7rem}
+.toc li.c>ul a{font-size:.86rem;padding-top:.2rem;padding-bottom:.2rem}
+.js .toc li.c>ul{display:none}
+.js .toc li.c.open>ul{display:block}
+.toc a.on{border-left-color:#000;color:var(--ink);background:var(--tint)}
+.toc li.c>a.on{background:none}
+.top{display:none}
+.main{margin-left:var(--side);padding:0 2rem 6rem}
+.page{max-width:40rem;margin:0 auto}
+
+/* ---------- title page ---------- */
+.titlepage{min-height:88vh;display:flex;flex-direction:column;justify-content:center;max-width:40rem;margin:0 auto;padding:4rem 0 3rem;text-align:center}
+.titlepage .author{font-size:1.05rem;letter-spacing:.28em;text-transform:uppercase;margin:0 0 3.2rem}
+.titlepage h1{font-size:3.1rem;line-height:1.08;margin:0 0 1rem;font-weight:700;letter-spacing:-.01em}
+.titlepage .sub{font-size:1.15rem;letter-spacing:.14em;text-transform:uppercase;margin:0;color:var(--soft)}
+.titlepage hr{width:4rem;border:0;border-top:1px solid #000;margin:2.4rem auto}
+.titlepage .start{margin-top:3rem;font-size:.95rem}
+
+/* ---------- chapters ---------- */
+section.chapter{max-width:40rem;margin:0 auto;padding-top:3.5rem;margin-top:3.5rem;border-top:1px solid #000}
+section.chapter:first-of-type{margin-top:0}
+.chead{margin:0 0 2.2rem}
+.clabel{font-size:.9rem;letter-spacing:.24em;text-transform:uppercase;color:var(--mute);margin:0 0 .5rem}
+.chead h1{font-size:2.35rem;line-height:1.15;margin:0;font-weight:700;letter-spacing:-.005em}
+h2{font-size:1.6rem;line-height:1.25;margin:2.6rem 0 .8rem;font-weight:700}
+h3{font-size:1.2rem;line-height:1.3;margin:1.9rem 0 .5rem;font-weight:700}
+h2,h3,.chead,section{scroll-margin-top:1.5rem}
+p{margin:0 0 .95rem}
+.page p,section.chapter p{text-wrap:pretty}
+@media (min-width:700px){
+  section.chapter>p,section.chapter>ul li{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+}
+strong{font-weight:700}
+sub,sup{line-height:0}
+p.strong{font-weight:700}
+p.ansn{font-weight:700;margin:1.2rem 0 .25rem}
+p.ansn+p{margin-top:0}
+
+/* ---------- code ---------- */
+code{font-family:var(--mono);font-size:.84em;background:var(--tint);padding:.05em .3em;border-radius:2px;hyphens:none;word-break:normal}
+pre.code{background:var(--tint);margin:1.1rem 0 1.3rem;padding:.85rem 1.1rem;overflow-x:auto;tab-size:4;
+  font-family:var(--mono);font-size:.86rem;line-height:1.5;text-align:left;border-radius:2px}
+pre.code code{background:none;padding:0;font-size:inherit;border-radius:0}
+p.codecap{font-size:.88rem;color:var(--soft);margin:1.3rem 0 -.5rem;font-style:italic}
+p.codecap+pre.code{margin-top:.5rem}
+
+/* ---------- formulas ---------- */
+p.eq{text-align:center;margin:1.1rem 0;font-size:1.08rem;overflow-x:auto}
+p.eqimg{text-align:center;margin:1.1rem 0}
+img.inl{vertical-align:middle;max-height:2em;width:auto;height:auto}
+p.eqimg img{max-width:100%;height:auto}
+
+/* ---------- figures ---------- */
+figure{margin:1.8rem 0;text-align:center}
+figure img{max-width:100%;height:auto;display:inline-block;vertical-align:top}
+figure img+img{margin-left:1rem}
+figcaption{font-size:.9rem;line-height:1.4;color:var(--soft);margin:.6rem auto 0;max-width:34rem;font-style:italic}
+figcaption em{font-style:normal}
+
+/* ---------- the only two "boxes" left ---------- */
+aside.box{background:var(--tint);padding:.9rem 1.2rem .55rem;margin:1.6rem 0}
+aside.sum{border-top:1px solid #000;border-bottom:1px solid #000;padding:.8rem 0 .4rem;margin:1.8rem 0}
+aside .label{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin:0 0 .35rem}
+aside p{margin:0 0 .55rem;text-align:left}
+
+/* ---------- exercises (no frames) ---------- */
+.ex,p.ex{margin:0 0 1rem}
+.ex p{margin:0 0 .35rem}
+.ex p+p:not(.hint){margin-left:1.2rem}
+.hint{font-style:italic;color:var(--soft);margin-left:1.2rem}
+
+/* ---------- lists & tables ---------- */
+ul{margin:.2rem 0 1.1rem;padding-left:1.4rem}
+li{margin:.25rem 0}
+.tablewrap{overflow-x:auto;margin:1.4rem 0}
+table{border-collapse:collapse;margin:0 auto;font-size:1rem;border-top:2px solid #000;border-bottom:2px solid #000}
+th,td{padding:.35rem 1rem;text-align:center;border:0}
+th{border-bottom:1px solid #000;font-weight:700}
+td:first-child,th:first-child{text-align:left}
+tr:nth-child(even) td{background:transparent}
+
+/* ---------- small screens ---------- */
+@media (max-width:1000px){
+  .top{display:flex;position:fixed;inset:0 0 auto 0;height:3.2rem;align-items:center;justify-content:space-between;
+    padding:0 1rem;background:var(--paper);border-bottom:1px solid var(--rule);z-index:40;font-size:.95rem}
+  .top b{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60%}
+  .top button{font:inherit;background:none;border:1px solid #000;color:#000;padding:.25rem .7rem;border-radius:0;cursor:pointer}
+  .side{width:min(22rem,88vw);transform:translateX(-102%);transition:transform .2s ease;padding-top:4.2rem;border-right:1px solid #000}
+  body.nav-open .side{transform:none}
+  .veil{display:none}
+  body.nav-open .veil{display:block;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:20}
+  .main{margin-left:0;padding:3.2rem 1.15rem 5rem}
+  h2,h3,.chead,section{scroll-margin-top:4rem}
+  body{font-size:1.12rem}
+  .titlepage h1{font-size:2.4rem}
+  .chead h1{font-size:1.9rem}
+  h2{font-size:1.4rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.side{transition:none}}
+
+/* ---------- print ---------- */
+@media print{
+  :root{--tint:#eee}
+  .side,.top,.veil{display:none!important}
+  .main{margin:0;padding:0}
+  body{font-size:11.5pt;line-height:1.5}
+  .titlepage{min-height:auto;padding:30vh 0 0;page-break-after:always}
+  section.chapter{border-top:0;margin-top:0;padding-top:0;page-break-before:always}
+  h2,h3,figure,pre.code,aside,.ex,table{page-break-inside:avoid}
+  h2,h3{page-break-after:avoid}
+  a{text-decoration:none}
+}
+</style>
+</head>
+<body>
+<div class="top"><b>На групи и монади</b><button id="menu" type="button" aria-expanded="false" aria-controls="side">Съдържание</button></div>
+<div class="veil" id="veil"></div>
+<nav class="side" id="side" aria-label="Съдържание">
+<a class="book" href="#top">На групи и монади</a>
+<span class="by">Евгени Стоянов</span>
+<ul class="toc"><li class="c"><a href="#predgovor">Предговор</a></li><li class="c"><a href="#ch1"><span class="n">Глава 1</span>Стрелки навсякъде</a><ul><li><a href="#ch1-1">Обекти и стрелки</a></li><li><a href="#ch1-2">Примери за обекти и стрелки</a></li><li><a href="#ch1-3">Какво е категория</a></li><li><a href="#ch1-4">Упражнения</a></li></ul></li><li class="c"><a href="#ch2"><span class="n">Глава 2</span>Haskell за нашите цели</a><ul><li><a href="#ch2-1">Типове и стойности</a></li><li><a href="#ch2-2">Функции</a></li><li><a href="#ch2-3">Събиране на функции</a></li><li><a href="#ch2-4">Два особени типа</a></li><li><a href="#ch2-5">Как да изпробвате примерите</a></li><li><a href="#ch2-6">Упражнения</a></li></ul></li><li class="c"><a href="#ch3"><span class="n">Глава 3</span>Композиция</a><ul><li><a href="#ch3-1">Асоциативност</a></li><li><a href="#ch3-2">Посткомпозиция и предкомпозиция</a></li><li><a href="#ch3-3">Упражнения</a></li></ul></li><li class="c"><a href="#ch4"><span class="n">Глава 4</span>Идентичност</a><ul><li><a href="#ch4-1">Стрелка, която не прави нищо</a></li><li><a href="#ch4-2">Идентичността в Haskell</a></li><li><a href="#ch4-3">Идентичност и логика</a></li><li><a href="#ch4-4">Изоморфизъм … съвсем накратко засега</a></li><li><a href="#ch4-5">Идентичността е уникална</a></li><li><a href="#ch4-6">Упражнения</a></li></ul></li><li class="c"><a href="#ch5"><span class="n">Глава 5</span>Какво е обект?</a><ul><li><a href="#ch5-1">Началният обект</a></li><li><a href="#ch5-2">Терминалният обект</a></li><li><a href="#ch5-3">Haskell: теория и практика</a></li><li><a href="#ch5-4">Упражнения</a></li></ul></li><li class="c"><a href="#ch6"><span class="n">Глава 6</span>Какво всъщност е x :: A</a><ul><li><a href="#ch6-1">Упражнения</a></li><li><a href="#ch6-2">Откъде започва математиката?</a></li><li><a href="#ch6-3">Void и () в теорията на типовете</a></li></ul></li><li class="c"><a href="#ch7"><span class="n">Глава 7</span>Моноиди</a><ul><li><a href="#ch7-1">Какво е моноид (неформално)</a></li><li><a href="#ch7-2">Примери от ежедневието</a></li><li><a href="#ch7-3">Какво не е моноид</a></li><li><a href="#ch7-4">Формална дефиниция</a></li><li><a href="#ch7-5">Моноидът като категория</a></li><li><a href="#ch7-6">Защо това е важно</a></li><li><a href="#ch7-7">Моноиди в Haskell</a></li><li><a href="#ch7-8">Моноид и група</a></li><li><a href="#ch7-9">Свободен моноид</a></li><li><a href="#ch7-10">Упражнения</a></li></ul></li><li class="c"><a href="#ch8"><span class="n">Глава 8</span>Инективни функции</a><ul><li><a href="#ch8-1">Загуба и запазване на информация</a></li><li><a href="#ch8-2">Примери за инекции</a></li><li><a href="#ch8-3">Примери за функции, които не са инекции</a></li><li><a href="#ch8-4">Защо са важни инекциите?</a></li><li><a href="#ch8-5">Как да проверим дали функция е инекция</a></li><li><a href="#ch8-6">Инекции и изоморфизми</a></li><li><a href="#ch8-7">Инекциите в езика на стрелките</a></li><li><a href="#ch8-8">Упражнения</a></li></ul></li><li class="c"><a href="#ch9"><span class="n">Глава 9</span>Сюрекции и епиморфизми</a><ul><li><a href="#ch9-1">Определение</a></li><li><a href="#ch9-2">Примери</a></li><li><a href="#ch9-3">Още примери за практика</a></li><li><a href="#ch9-4">Всичко накуп</a></li><li><a href="#ch9-5">Биекции</a></li><li><a href="#ch9-6">Защо са важни сюрекциите?</a></li><li><a href="#ch9-7">Сюрекции и дясна обратна</a></li><li><a href="#ch9-8">Епиморфизми: сюрекцията без елементи</a></li><li><a href="#ch9-9">Композиция на епиморфизми</a></li><li><a href="#ch9-10">Моно + епи не винаги е изоморфизъм</a></li><li><a href="#ch9-11">Примери в Haskell</a></li><li><a href="#ch9-12">Резюме и ключови точки</a></li><li><a href="#ch9-13">Упражнения</a></li></ul></li><li class="c"><a href="#otgovori">Отговори на упражненията</a></li><li class="c"><a href="#ch10"><span class="n">Глава 10</span>Изоморфизми</a><ul><li><a href="#ch10-1">Изоморфни обекти</a></li><li><a href="#ch10-2">Изоморфизъм и биекции</a></li><li><a href="#ch10-3">Упражнения</a></li><li><a href="#ch10-4">Естественост</a></li><li><a href="#ch10-5">Разсъждения със стрелки</a></li><li><a href="#ch10-6">Упражнения</a></li></ul></li><li class="c"><a href="#ch11"><span class="n">Глава 11</span>Sum Types и Coproducts</a><ul><li><a href="#ch11-1">Съответствието на Къри-Хауърд-Ламбек</a></li><li><a href="#ch11-2">Кокартезиански категории и Алгебра на сумите</a></li><li><a href="#ch11-3">Функториалност на сумата (Bifunctor)</a></li><li><a href="#ch11-4">По-висша абстракция: Колимити, Спрегнатост, Призми и Σ-типове</a></li><li><a href="#ch11-5">Решения на ключови упражнения от Глава 4 и 6</a></li></ul></li><li class="c"><a href="#ch12"><span class="n">Глава 12</span>Типове произведения (Product Types)</a><ul><li><a href="#ch12-1">5.1 Декартова категория (Cartesian Category)</a></li><li><a href="#ch12-2">Дуалност (Duality)</a></li><li><a href="#ch12-3">5.3 Моноидална категория (Monoidal Category)</a></li></ul></li></ul>
+</nav>
+<main class="main" id="top">
+<header class="titlepage">
+<p class="author">Евгени Стоянов</p>
+<h1>На групи и монади</h1>
+<p class="sub">Haskell и теория на категориите</p>
+<hr>
+<p class="start"><a href="#predgovor">Към предговора</a></p>
+</header>
+<section class="chapter preface" id="predgovor">
+<header class="chead"><h1>ПРЕДГОВОР</h1></header>
+<p>Абстракция! Думата, която ще ни съпътства в цялата книга занапред.</p>
+<p>Срещал съм какви ли не определения на тема „Що е абстракция?“. Ще се опитам да дам обяснение, без да се налага да я дефинирам чрез друга абстракция: „Процес по премахване на несъществените детайли, за да открием общата структура на нещата“.Във физическия свят често работим на „ниско ниво на абстракция“, например когато броим две ябълки. Когато разгледаме ябълките просто като плодове, вече използваме по-високо ниво на абстракция. Отказваме се от детайла, че това са именно ябълки, в името на по-общия поглед над нещата.</p>
+<p>Числата са следващата важна стъпка. Те ни позволяват да приложим броенето не само към ябълките, а към произволни обекти, независимо от тяхната природа. Още в този наглед наивен пример се вижда колко мощен инструмент е абстракцията.</p>
+<p>Смятам, че с настоящото четиво ще ви заведа високо в абстракцията и ще ви помогна да опознаете един наистина мощен инструмент за мислене, дори и да не се занимавате с програмиране.</p>
+<p>Теорията на категориите е дял от математиката, известен със своята висока степен на абстракция и за нея не е прието да се мисли като за лесна дисциплина.Започнах да се занимавам с програмиране късно и първият ми досег до език за програмиране беше C++. Като всеки начинаещ младеж нямах търпение да видя „най-сложната концепция“. Тогава ми се стори, че това е шаблонното метапрограмиране. Бях учуден какъв когнитивен ресурс е бил необходим на някого, за да създаде нещо, което аз не успявах дори да разбера.Отговорът дойде, след като започнах да изучавам Haskell. Разпознах концепции от функционалното програмиране, които сякаш се бяха просмукали „надолу“ в езиците от по-ниско ниво.</p>
+<p>Продължавам да изучавам Haskell с усещането, че това е доживотен процес и че никой не е достигнал пределите на езика. След известно време ми се случи същото, както при шаблонното метапрограмиране. Видях как някой е притежавал когнитивния потенциал да създаде уникални библиотеки на Haskell. Това пося у мен съмнението, че съществува нещо още по-абстрактно.</p>
+<p>Оказа се, че това е теорията на категориите - <strong>най-абстрактният език за програмиране</strong>, който познавам. Да, смятам, че тя е именно такъв език, макар и да няма конкретен синтаксис, предназначен за нуждите на изчислителните машини.<br><br>Опитал съм се поне в пурвите девет глави,съдържанието да е изцяло достъпно за нематематици, след което, ако го усвоите, ще е възможно да четете и други източници на информация за категорийната теория.</p>
+<p>Не пропускайте упражненията. В теорията на категориите разбирането идва от нарисуването на малки схеми и разписване на задачите и най-вече на програмния код. Упражненията са кратки и имат упътвания. Примерите за програмиране са представени на езика Haskell. Макар това да не е ръководство за Haskell, езиковите конструкции се въвеждат постепенно, което помага на читателя да се ориентира в кода. Допълнително предимство е фактът, че синтаксисът на Haskell често се основава на математическите означения.</p>
+<p>Фрагментите от програмен код са представени в следния формат:</p>
+<pre class="code"><code>apply :: (a -&gt; b, a) -&gt; b
+        apply (f, x) = f x</code></pre>
+<p>Реших да използвам малки букви като a или b за обекти в категория и главни букви като S за множества (въпреки че множествата са обекти в категорията на множествата и функциите). Общите категории имат имена като C или D, докато специфичните категории имат имена като Set или Cat.</p>
+</section>
+<section class="chapter" id="ch1">
+<header class="chead"><p class="clabel">ГЛАВА 1</p><h1>Стрелки навсякъде</h1></header>
+<p>Да разгледаме картата на метрото в град София. Имаме станции и линии, които свързват тези станции. Не ни интересува нито как изглеждат станциите вътре, нито колко е дълъг перонът. Интересува ни само как те са свързани и докъде можем да стигнем.</p>
+<p>Ако можем да отидем от станция A до станция B и от станция B до станция C, можем да стигнем и от станция A до станция C, като свържем двата пътя един след друг. Това е почти цялата идея на тази глава, това е и цялото изкуство на програмирането. Теорията на категориите е науката за такива карти: обекти и пътища между тях и това как пътищата се свързват помежду си.</p>
+<h2 id="ch1-1">Обекти и стрелки</h2>
+<p>В теорията на категориите „нещата“ се наричат обекти, а пътищата между тях - стрелки. Стрелките се наричат още морфизми.</p>
+<p>Обектът не е „нещо“ само по себе си, той е това, което взаимодейства със стрелките. Започваме малко странно, но обещавам, че накрая всичко ще се подреди. Стрелката е доказателство, свидетелство за факта, че два обекта са свързани. Понякога няма доказателство и обектите не са свързани; понякога има много доказателства; а понякога има само едно - уникална стрелка между два обекта.</p>
+<p>Когато искаме да кажем, че стрелката f започва от a и свършва в b, пишем:</p>
+<p class="eq">f : a → b</p>
+<p>Четем го „f е стрелка от a към b“. Обектът a е източникът на стрелката (на английски domain), а b е нейната цел (codomain).</p>
+<h2 id="ch1-2">Примери за обекти и стрелки</h2>
+<h3>Градове и еднопосочни пътища</h3>
+<p>Обектите са градове, а стрелките - преки еднопосочни пътища. От София до Пловдив има стрелка, от Пловдив до Бургас - друга. Между две места може да няма стрелка или да има една или няколко (магистрала и второкласен път са две различни стрелки).</p>
+<h3>Числа и „по-малко или равно“</h3>
+<p>Обектите са числата 1, 2, 3, 4. Слагаме стрелка от x към y, когато x ≤ y. Тук между две числа има най-много една стрелка: или x е по-малко или равно на y, или не е. Ако 2 ≤ 5 и 5 ≤ 9, то 2 ≤ 9, ето че стрелките отново се „слепват“.</p>
+<p>Има и едно особено интересно свойство: между две числа има най-много една стрелка. Ако x ≤ y, стрелката е единствена; ако не е изпълнено, няма стрелка.</p>
+<p>Такава категория се нарича предредена категория (preorder category). Понеже отношението ≤ е и антисиметрично, в конкретния случай тя е още по-специалната категория, породена от частична наредба (poset category).</p>
+<h3>Типове и функции</h3>
+<p>Обектите са типовете в програмния език, а стрелките - функциите между тях. Функцията, която брои буквите на дума, е стрелка от String към Int. Функцията, която проверява дали число е четно, е стрелка от Int към Bool. Това е примерът, който ще ни води през цялата книга.</p>
+<h2 id="ch1-3">Какво е категория</h2>
+<p>Всеки от тези три примера има едно и също устройство. Нека го назовем.</p>
+<aside class="box"><p class="label">Определение</p>
+<p>Категория се състои от:</p>
+<p>1. обекти;</p>
+<p>2. стрелки между обектите - всяка има източник и цел;</p>
+<p>3. композиция - ако f : a → b и g : b → c, има стрелка g ∘ f : a → c;</p>
+<p>4. за всеки обект a има идентична стрелка от a към самия него, която „не прави нищо“.</p>
+<p>Композицията трябва да е асоциативна, а идентичните стрелки – неутрални. Какво значи това, ще видим в Глави 3 и 4.</p>
+</aside>
+<p>Забележете, че никъде не казахме какво има „вътре“ в един обект. Станциите, градовете, числата и типовете са различни неща, но категорията гледа само на връзките. Това е нейната сила: можем да мислим за съвсем различни области по един и същи начин.</p>
+<aside class="sum"><p class="label">Накратко</p>
+<p>Категорията е карта: обекти, стрелки между тях, начин да слепваме стрелки и по една стрелка, която не прави нищо.</p>
+</aside>
+<h2 id="ch1-4">Упражнения</h2>
+<div class="ex">
+<p><strong>Упражнение 1.</strong> Нарисувайте три обекта a, b, c и две стрелки: от a към b и от b към c. Колко стрелки трябва да добавите, за да получите категория?</p>
+<p class="hint">Упътване: Не забравяйте композицията и идентичните стрелки.</p>
+</div>
+<div class="ex">
+<p><strong>Упражнение 2.</strong> Разгледайте числата 1, 2, 3, 4 със стрелка от x към y, когато x ≤ y. Колко стрелки има общо? Колко от тях са идентични?</p>
+<p class="hint">Упътване: Идентична е стрелката от число към самото него.</p>
+</div>
+<div class="ex">
+<p><strong>Упражнение 3.</strong> Измислете собствен пример за категория от ежедневието (маршрути, задачи и зависимости, роднински връзки…). Кои са обектите, кои са стрелките и кога две стрелки могат да се композират?</p>
+</div>
+</section>
+<section class="chapter" id="ch2">
+<header class="chead"><p class="clabel">ГЛАВА 2</p><h1>Haskell за нашите цели</h1></header>
+<p>Тази книга няма да е поредният „Hello world” курс по Haskell или друг език за програмиране. По-скоро ще го усвоим, в качеството му на инструмент за онагледяване на категорийната теория. Без него, да изучаваме силно абстрактна дисциплина би било трудно и лишено от смисъл. Все едно да изучаваме английска граматика, без да използваме книжовния език.</p>
+<h2 id="ch2-1">Типове и стойности</h2>
+<p>Всяка стойност в Haskell има тип. Записваме го с два знака двоеточие и четем като „е от тип“:</p>
+<pre class="code"><code>42        :: Int
+True    :: Bool
+"hello" :: String</code></pre>
+<p>Тоест 42 е число (Int), True е логическа стойност (Bool), а "hello" е низ от знаци (String).</p>
+<h2 id="ch2-2">Функции</h2>
+<p>Функцията е правило, което от една стойност създава друга. Типът ѝ показва откъде-докъде се случва тя:</p>
+<pre class="code"><code>isEven :: Int -&gt; Bool
+isEven n = n `mod` 2 == 0</code></pre>
+<p>Първият ред е „декларация на функцията“. Той ни казва: isEven е функция от Int към Bool. Вторият ред описва как работи тази функция: остатъкът от деление на 2 е нула. Функция се прилага към стойност, като я напишем след нея, без скоби:</p>
+<pre class="code"><code>isEven 4    -- True
+isEven 7    -- False</code></pre>
+<p>Стрелката -&gt; в типа е същата стрелка, за която говорихме в Глава 1. Типовете са обектите, а функциите са стрелките между тях.</p>
+<aside class="box"><p class="label">Забележка</p>
+<p>Типът length :: String -&gt; Int е опростен. В истинския Haskell length работи върху повече видове колекции. Ние ще го ползваме само за низове, затова за нашите цели този запис е точен.</p>
+</aside>
+<h2 id="ch2-3">Събиране на функции</h2>
+<p>Две функции се слепват с точка. Ако имаме length :: String -&gt; Int и isEven :: Int -&gt; Bool, можем да напишем:</p>
+<pre class="code"><code>hasEvenLength :: String -&gt; Bool
+hasEvenLength = isEven . length</code></pre>
+<p>Четем отдясно наляво: първо length, после isEven. Подробно ще говорим за това в Глава 3.</p>
+<h2 id="ch2-4">Два особени типа</h2>
+<p>В тази книга ще срещаме два типа, които на пръв поглед ще ви се сторят безполезни:</p>
+<ul><li><strong>()</strong> - произнася се unit. Има точно една стойност, която също се пише ().</li><li><strong>Void</strong> - няма нито една стойност.</li></ul>
+<p>Защо са важни, ще разберем в Глави 5 и 6. Засега запомнете: единият има „единица“ стойност, а другият - „нула“.</p>
+<aside class="box"><p class="label">Кога haskell не е точно категория</p>
+<p>В Haskell можете да напишете функция, която никога не завършва, или да ползвате undefined. Такава „стойност“ принадлежи на всеки тип, дори на Void. Затова Haskell е само приблизително категория в строгия смисъл.</p>
+<p>В тази книга ще се ограничим до функции, които винаги завършват с резултат. При това условие всичко, което казваме, е вярно.</p>
+</aside>
+<h2 id="ch2-5">Как да изпробвате примерите</h2>
+<p>Примерите можете да изпробвате в интерактивната среда на Haskell, която се стартира с ghci. Командата <strong>:t</strong> показва типа на израз:</p>
+<pre class="code"><code>ghci&gt; :t isEven
+isEven :: Int -&gt; Bool
+ghci&gt; isEven 10
+True</code></pre>
+<aside class="sum"><p class="label">Накратко</p>
+<p>Типовете са обектите, функциите са стрелките, а точката слепва две функции в една.</p>
+</aside>
+<h2 id="ch2-6">Упражнения</h2>
+<div class="ex">
+<p><strong>Упражнение 1.</strong> Напишете функция isPositive :: Int -&gt; Bool, която връща True за положителни числа. После напишете double :: Int -&gt; Int, която удвоява число.</p>
+</div>
+<div class="ex">
+<p><strong>Упражнение 2.</strong> Какъв е типът на isPositive . double? Опитайте и в GHCi.</p>
+</div>
+<div class="ex">
+<p><strong>Упражнение 3.</strong> Защо length . double не е допустимо?</p>
+<p class="hint">Упътване: Какво взима length и какво връща double? Кое трябва да съвпада, за да можем да слепим две функции?</p>
+</div>
+</section>
+<section class="chapter" id="ch3">
+<header class="chead"><p class="clabel">ГЛАВА 3</p><h1>Композиция</h1></header>
+<p>Както казах, програмирането е изкуството на композицията. Не в метафоричен смисъл, а буквално: всяка програма е съединяване на по-малки части в по-голяма идея.</p>
+<p>Нека за целта да вземем функция f от a до b и функция g, съответно от b до c. Тяхната композиция е нова функция, която води директно от a до c. Когато краят на едната съвпада с началото на другата, можем да ги сглобим.<br><br>                                                    <img class="inl" src="img/fig02.png" width="198" height="74" alt="" loading="lazy"></p>
+<p>В математиката отбелязваме композицията с малко кръгче:</p>
+<p class="eqimg"><img src="img/fig03.png" width="79" height="28" alt="" loading="lazy"></p>
+<p>В Haskell пишем:</p>
+<pre class="code"><code>h = g . f</code></pre>
+<p>В математиката същото се записва g ∘ f. Четем го както функциите от математиката в девети клас: „h <strong>е</strong> g <strong>след</strong> f“. Редът изглежда обърнат, но той просто следва начина, по който прилагаме функции: отдясно-наляво. Това е програмирането! За да постигнем h, го разлагаме на по-прости задачи - f и g. Те от своя страна могат да бъдат допълнително разложени и така нататък.</p>
+<p>Конкретен пример, за да онагледим това: имаме функция length, която взима String и връща Int. Имаме още една функция: isEven, която взима Int и връща булева стойност (Bool). Композицията им взима String и директно връща Bool. Средното (Int) изчезва от разписването.</p>
+<aside class="box"><p class="label">Композиция</p>
+<p>Ако f : a → b и g : b → c, то g ∘ f : a → c. Композиция е възможна само когато целта на първата стрелка е източникът на втората.</p>
+</aside>
+<h2 id="ch3-1">Асоциативност</h2>
+<p>Когато композираме повече от две функции, възниква въпросът как да ги групираме. Хубавата новина е, че няма значение: композицията е асоциативна. Но внимавайте с едно често недоразумение:</p>
+<aside class="box"><p class="label">Важно</p>
+<p>Асоциативността не означава, че редът няма значение. Означава, че скобите нямат значение.</p>
+</aside>
+<pre class="code"><code>(j . k) . f   и   j . (k . f)   са едно и също.
+j . k . f   и   k . j . f   не са.</code></pre>
+<p>Редът на функциите е фиксиран. Само групирането е свободно. Това ни позволява да пишем дълги вериги, без да мислим за скоби.</p>
+<h2 id="ch3-2">Посткомпозиция и предкомпозиция</h2>
+<p>Сега по-интересното. Имаме функция f от a до b. Можем да я гледаме не само като връзка между a и b, но и като нещо, което действа върху всички останали функции в системата.</p>
+<h3>Първи начин: посткомпозиция</h3>
+<p>Взимаме всяка функция h, която води към a, и я „удължаваме“ с f. Резултатът вече води към b. Това се казва посткомпозиция.</p>
+<pre class="code"><code>h     : x -&gt; a
+f . h : x -&gt; b</code></pre>
+<figure><img src="img/fig04.png" width="210" height="130" alt="" loading="lazy"></figure>
+<h3>Втори начин: предкомпозиция</h3>
+<p>Вземаме всяка функция h, която излиза от b, и добавяме f преди нея. Резултатът излиза от a. Посоката се обръща. Това се казва предкомпозиция.</p>
+<figure><img src="img/fig05.png" width="241" height="122" alt="" loading="lazy"></figure>
+<pre class="code"><code>h     : b -&gt; x
+h . f : a -&gt; x</code></pre>
+<p>f върви от a към b. Но предкомпозицията с f трансформира функциите в обратна посока: от „функции от b“ към „функции от a“.</p>
+<figure><img src="img/fig06.jpg" width="600" height="420" alt="Схема на посткомпозицията (f . -) и предкомпозицията (- . f) с примерни типове String, Int и Bool." loading="lazy"><figcaption>Фигура 3.1. Посткомпозицията удължава функции към a до функции към b; предкомпозицията превръща функции от b във функции от a.</figcaption></figure>
+<p>В Haskell:</p>
+<pre class="code"><code>postCompWith :: (a -&gt; b) -&gt; (x -&gt; a) -&gt; (x -&gt; b)
+postCompWith f h = f . h
+preCompWith :: (a -&gt; b) -&gt; (b -&gt; x) -&gt; (a -&gt; x)
+preCompWith f h = h . f</code></pre>
+<aside class="box"><p class="label">Последно наблюдение</p>
+<p>Функция навън от a описва как извличаме информация от a. Функция навътре към a описва как конструираме a.</p>
+<p>Изходящите функции са интерфейси. Входящите са конструктори.</p>
+</aside>
+<p class="eq">Композицията не е просто операция.</p>
+<p class="eq">Тя е причината изобщо да има програми.</p>
+<aside class="box"><p class="label">Най-лесно за помнене на този етап</p>
+<p>Посткомпозицията променя целта (codomain).</p>
+<p>Предкомпозицията променя източника (domain).</p>
+</aside>
+<h2 id="ch3-3">Упражнения</h2>
+<div class="ex">
+<p><strong>Упражнение 1.</strong> Напишете hasEvenLength = isEven . length. Какво връща за "haskell" и какво за "category"?</p>
+<p class="hint">Упътване: Първо пребройте буквите, после преценете четни ли са.</p>
+</div>
+<div class="ex">
+<p><strong>Упражнение 2.</strong> Нека имаме две стрелки f: a → b и g: b → c. Тяхната композиция g∘f индуцира изображение на стрелки ((g∘f)∘-). Покажете, че резултатът е същият, ако първо приложите (f∘-), а след това (g∘-). Символично:</p>
+<p>((g∘f)∘-) = (g∘-)∘(f∘-)</p>
+<p class="hint">Упътване: Изберете произволен обект x и стрелка h: x → a и проверете дали получавате същия резултат.</p>
+</div>
+<div class="ex">
+<p><strong>Упражнение 3.</strong> Убедете се, че композицията от предишното упражнение е асоциативна.</p>
+<p class="hint">Упътване: Започнете с три композируеми стрелки.</p>
+</div>
+<div class="ex">
+<p><strong>Упражнение 4.</strong> Покажете, че предкомпозицията (-∘f) е композируема, но редът на композиране е обърнат:</p>
+<p>(-∘(g∘f)) = (-∘f)∘(-∘g)</p>
+<p class="hint">Упътване: Изберете произволна стрелка h: c → x и приложете двете страни върху нея.</p>
+</div>
+</section>
+<section class="chapter" id="ch4">
+<header class="chead"><p class="clabel">ГЛАВА 4</p><h1>Идентичност</h1></header>
+<p>Когато мислим за стрелките в една категория, ние често ги възприемаме като промени. Имаме обекта <strong>a</strong>, който чрез стрелката <strong>f</strong> се превръща в обект <strong>b</strong>. Това е движение, процес, трансформация. Но всяка идея за промяна има своята противоположност. Освен действие съществува и бездействие. Освен движение съществува и покой. В категорията този покой се улавя чрез специална стрелка, наречена <strong>идентичност</strong>.</p>
+<figure><img src="img/fig07.png" width="412" height="188" alt="Обектите a и b със стрелка f между тях и идентични стрелки id_a и id_b, които започват и свършват в същия обект." loading="lazy"><figcaption>Фигура 4.1. Всеки обект има стрелка към самия себе си.</figcaption></figure>
+<h2 id="ch4-1">Стрелка, която не прави нищо</h2>
+<p>За всеки обект <strong>a</strong> съществува стрелка <strong>id</strong><strong><sub>a</sub></strong> от <strong>a</strong> към самия него. Тя не променя нищо. Ако я разглеждаме като действие, тя е действие, което не оставя следа. Ако я приложим, резултатът е същият обект, без никаква разлика.</p>
+<p>Съществено свойство на идентичността се проявява чрез композицията. Когато композираме произволна стрелка с идентичността, резултатът остава същата стрелка. Ако имаме f : a → b, тогава важат равенствата:</p>
+<p class="eq">id<sub>b</sub> ∘ f = f</p>
+<p class="eq">f ∘ id<sub>a</sub> = f</p>
+<p>Тези равенства ни казват, че идентичността е неутрален елемент по отношение на композицията. Отляво или отдясно, тя не променя резултата.</p>
+<p>Можем да разберем това още по-конкретно, ако погледнем какво се случва с елементите. В категориен смисъл елемент на обект <strong>a</strong> е стрелка <br><strong>x</strong> <strong>: 1 → a</strong> от терминалния обект <strong>1</strong>. Ако композираме такъв елемент с <strong>id</strong><strong><sub>a</sub></strong>, получаваме:</p>
+<p class="eq">id<sub>a</sub> ∘ x = x</p>
+<p>Това показва, че идентичността не променя дори най-фините представители на обекта. Тя оставя всичко точно такова, каквото е.</p>
+<p>Интересен аспект се появява, когато разгледаме композицията като операция върху самите стрелки. Ако фиксираме обект a и разгледаме всички стрелки, които завършват в a, тоест всички f : x → a, можем да дефинираме операция, която композира отляво с id<sub>a</sub>. Тази операция взема всяка стрелка f и я преобразува в id<sub>a</sub> ∘ f. Но понеже това винаги е равно на f, получаваме функция, която не променя нищо. С други думи, композицията с идентичност отляво е тъждествено преобразуване върху множеството от стрелки към a.</p>
+<p>Аналогично, ако разгледаме всички стрелки, които започват от a, тоест всички g : a → y, и композираме отдясно с id<sub>a</sub>, получаваме g ∘ id<sub>a</sub>. Отново резултатът е g. Значи и тази операция е тъждествено преобразуване, но този път върху стрелките, които излизат от a.</p>
+<figure><img src="img/fig08.png" width="271" height="109" alt="" loading="lazy"></figure>
+<p>Така виждаме, че идентичността действа не само върху обекти, но и върху самата структура от стрелки. Тя е неутрална на всяко ниво.</p>
+<h2 id="ch4-2">Идентичността в Haskell</h2>
+<p>В езика Haskell тази идея се реализира чрез функцията <strong>id</strong>. Тя има проста дефиниция:</p>
+<pre class="code"><code>id :: a -&gt; a
+id x = x</code></pre>
+<p>Буквата a в типа е произволен тип: id работи върху всеки. Типовата система сама определя върху кой тип действа конкретната употреба на id. Всяка такава употреба играе ролята на съответната категорийна идентичност.</p>
+<h2 id="ch4-3">Идентичност и логика</h2>
+<p>В логиката идентичността съответства на тавтологията. Твърдението „ако a е вярно, тогава a е вярно“ не добавя нова информация, но е фундаментално. То е основа, върху която стъпват всички по-сложни доказателства. По същия начин идентичността в категориите изглежда тривиална, но е неизбежна част от структурата.</p>
+<p>Можем да си представим и по-интуитивна картина. Ако тръгнем от даден обект, преминем по някакъв път от стрелки и се върнем обратно, възниква въпросът дали сме променили нещо. Единственият начин да отговорим е да сравним този път с идентичността. Ако композицията на всички тези стрелки е равна на id<sub>a</sub>, значи ефектът е нулев. Ако не е, значи сме извършили реална трансформация, въпреки че сме се върнали в началната точка.</p>
+<h2 id="ch4-4">Изоморфизъм … съвсем накратко засега</h2>
+<p>Тази идея става особено важна, когато дефинираме изоморфизми. Две стрелки f : a → b и g : b → a образуват изоморфизъм, ако композициите им дават съответните идентичности:</p>
+<aside class="box"><p class="label">Изоморфизъм</p>
+<p>g ∘ f = id<sub>a</sub></p>
+<p>f ∘ g = id<sub>b</sub></p>
+</aside>
+<p>Тук идентичността служи като еталон за това какво означава да няма остатъчна промяна.</p>
+<h2 id="ch4-5">Идентичността е уникална</h2>
+<p>Накрая стигаме до още едно важно свойство. В една категория идентичността за даден обект е уникална. Ако съществуват две стрелки от a към a, които се държат като идентичност спрямо композицията, те задължително съвпадат. Това означава, че структурата не допуска двусмислие. Не можем да имаме два различни начина да не правим нищо.</p>
+<p>Идентичността изглежда като най-простия възможен обект в теориятана категориите. Но без нея композицията не би имала стабилна основа. Тя играе ролята на нулево действие, мерило за промяна и ключов компонент в дефиницията на еквивалентност между обекти. В този смисъл тя не е просто удобство, а необходимост.</p>
+<aside class="sum"><p class="label">Накратко</p>
+<p>Идентичността е стрелка, която не прави нищо: композицията с нея оставя всяка стрелка същата. За всеки обект има точно една такава стрелка.</p>
+</aside>
+<h2 id="ch4-6">Упражнения</h2>
+<div class="ex">
+<p><strong>Упражнение 1.</strong> Покажете, че id . length и length . id дават един и същ резултат за "abc". Защо това е точно законът за идентичността?</p>
+</div>
+<div class="ex">
+<p><strong>Упражнение 2.</strong> Нека f x = x + 1 и g x = x - 1, и двете от Int към Int. Покажете, че g . f = id и f . g = id, тоест че f и g са изоморфизъм.</p>
+<p>После опитайте същото с функцията isEven :: Int -&gt; Bool. Можете ли да намерите стрелка в обратната посока, която я „връща“ точно? Защо не?</p>
+</div>
+<div class="ex">
+<p><strong>Упражнение 3.</strong> Нека i и j са две идентични стрелки за обекта a, тоест и двете са неутрални спрямо композицията. Докажете, че i = j.</p>
+<p class="hint">Упътване: Разгледайте композицията i ∘ j и я пресметнете по два начина.</p>
+</div>
+</section>
+<section class="chapter" id="ch5">
+<header class="chead"><p class="clabel">ГЛАВА 5</p><h1>Какво е обект?</h1></header>
+<p>Вече знаем, че обектът в една категория се познава по стрелките, които влизат и излизат от него. Сега ще потърсим два особени обекта - такива, които имат едно и също свойство спрямо всички други.</p>
+<h3>Какво означава да си уникален?</h3>
+<p>Това означава, че ако можете да намерите две такива стрелки, тогава те трябва да са еднакви. Това е железният закон на категориите:</p>
+<p>Ако две неща вършат абсолютно същата работа по уникален начин, те са идентични.</p>
+<h2 id="ch5-1">Началният обект</h2>
+<aside class="box"><p class="label">Определение</p>
+<p>Обект, който има уникална изходяща стрелка към всеки обект, се нарича начален обект.</p>
+<p>Неговият „огледален образ“, неговата „дуалност“ е обект, който има уникална входяща стрелка от всеки обект. Той се нарича терминален обект.</p>
+</aside>
+<p>В математиката началният обект често се обозначава с 0, а терминалният обект с 1. Стрелката от 0 до произволен обект a се обозначава с ¡a (често съкратено до ¡). Стрелката от всеки обект a до 1 се обозначава с !a (често съкратено до !).</p>
+<p>Началният обект е източникът на всичко. Той символизира хаоса, от който възниква всичко, но хаос, от който не може да използвате нищо конкретно. Няма как да стигнете до него, няма как да конструирате нещо от него. И въпреки това, или може би точно заради това, от него тръгват стрелки навсякъде.</p>
+<p>Началният обект е ⊥ (разглеждайте го като обърнато ⊤) - логическа невярност, противоречие. Фактът, че има стрелка от него към всеки обект, означава, че от невярното предположение може да се докаже всичко. Логиците го наричат ex falso quodlibet - от лъжата следва всичко.</p>
+<p>В английския език има специални контрафактуални конструкции. Когато казваме „Ако желанията бяха коне, просяците щяха да яздят“, работим с предположение, което знаем, че е невярно, но от което следва последствие. Точно така работи и началният обект – от невъзможното предположение следва всичко.</p>
+<h2 id="ch5-2">Терминалният обект</h2>
+<p>Терминалният обект обединява всичко. Той символизира завършеността. Единственото нещо, което можем да твърдим за него, е че съществува. От всеки обект има точно една стрелка към него, която поглъща всяка информация и връща само едно нещо: „пристигнахме“.</p>
+<p>Но терминалният обект не само получава. Ако тръгнем в обратната посока, тоест от терминалния обект към даден обект a, става по-интересно. Всяка такава стрелка посочва точно една конкретна стойност в a. Тъй като терминалният обект е „точка“, всяка стрелка от него „избира“ точка в обекта a. Колкото стрелки има от () към a, толкова „неща“ (елементи) има в a. Това е категорийният начин да броим съдържанието на един обект, без да го отваряме.</p>
+<p>Него бележим с ⊤ - логическата истина. Фактът, че има уникална стрелка от всеки обект към него, означава, че от всяко твърдение можем да достигнем до истина. Това не е изненада: истината не изисква доказателство, тя е винаги достижима, от всяка отправна точка.</p>
+<h2 id="ch5-3">Haskell: теория и практика</h2>
+<p>Езиците за програмиране ни позволяват да говорим с компютрите, но също така и да формализираме идеи. Haskell е добър компромис между интуиция и формална структура. Също така е мощен инструмент, чрез който да „визуализираме“ категорийната теория. Без него усещането щеше да е като да учим граматически правила, без да изучим и използваме самия книжовен език. Нонсенс.</p>
+<p>В Haskell началният обект е типът <strong>Void</strong>. Това е тип без нито един конструктор. По-късно ще разгледаме конструкторите. От него не можем да създадем стойност (той е празен). Функцията, която въплъщава стрелката от него към всеки друг тип, е:</p>
+<pre class="code"><code>absurd :: Void -&gt; a</code></pre>
+<p>Тя е напълно валиден код. Компилаторът я приема, защото никой никога не може да я извика - няма как да му подадете Void, тъй като такава стойност не съществува. Това е програмен израз на принципа, че от невъзможното предположение следва всичко, включително коректен код.</p>
+<p>Терминалният обект е <strong>()</strong>, произнася се unit. Той съдържа точно една стойност. Стрелката от произволен тип a към него е:</p>
+<pre class="code"><code>const () :: a -&gt; ()</code></pre>
+<p>Тя поглъща всяка стойност и връща единствения възможен резултат. Стрелките в обратната посока от () към даден тип a, са елементите на a. Всяка такава функция просто връща конкретна стойност (наричаме я „глобален елемент“):</p>
+<pre class="code"><code>x :: () -&gt; Int
+x () = 42</code></pre>
+<p>Това е категорийният начин да кажем „имаме стойността 42“. Вместо да казваме „в кутията Int има число 42“, ние казваме „имаме стрелка от терминалния обект, която сочи към 42 в Int“.</p>
+<figure><img src="img/fig09.jpg" width="562" height="396" alt="Схема: Void като начален обект с уникална стрелка absurd към всеки тип; () като терминален обект с уникална стрелка от всеки тип." loading="lazy"><figcaption>Фигура 5.1. Началният обект (Void) изпраща уникална стрелка към всеки обект; терминалният обект (()) получава уникална стрелка от всеки обект.</figcaption></figure>
+<aside class="sum"><p class="label">Накратко</p>
+<p>Началният обект има точно една стрелка към всеки обект. Терминалният обект има точно една стрелка от всеки обект. В Haskell това са Void и ().</p>
+</aside>
+<h2 id="ch5-4">Упражнения</h2>
+<div class="ex">
+<p><strong>Упражнение 1.</strong> Колко различни функции има от Bool към ()? Колко има от () към Bool? Колко има от Void към Bool?</p>
+<p class="hint">Упътване: Bool има две стойности: True и False.</p>
+</div>
+<div class="ex">
+<p><strong>Упражнение 2.</strong> Напишете на Haskell стрелката ! за типа Int, тоест функция bang :: Int -&gt; (). Колко различни такива функции има?</p>
+</div>
+<div class="ex">
+<p><strong>Упражнение 3.</strong> По-трудно. Нека t<sub>1</sub> и t<sub>2</sub> са два терминални обекта. Покажете, че между тях има стрелки в двете посоки и че композицията им дава идентичността. С други думи, терминалният обект е уникален с точност до изоморфизъм.</p>
+<p class="hint">Упътване: Колко стрелки има от t<sub>1</sub> към самия него? Използвайте уникалността.</p>
+</div>
+</section>
+<section class="chapter" id="ch6">
+<header class="chead"><p class="clabel">ГЛАВА 6</p><h1>Какво всъщност е x :: A</h1></header>
+<p>Когато напишем в Haskell x :: A, обикновено казваме: „x е стойност от тип A“. Това е вярно… но има и по-интересен и дълбок начин да видим това.</p>
+<p>Може да мислим за x :: A като за функция, която не приема нищо и връща стойност от A. Тоест нещо като () -&gt; A. Понеже () (Unit) има точно една стойност, такава функция няма как да зависи от вход, тя просто избира конкретен елемент от A.</p>
+<p>Интуитивно: () е като празна точка. Няма информация в нея. Така че функция от () към A означава „посочи ми нещо в A“. И това е точно какво прави x :: A - посочва конкретен елемент.</p>
+<p>В теорията на категориите това се обозначава по следния начин: има специален обект 1 (в Haskell това е ()), и всяка стрелка от него към A се нарича елемент на A.</p>
+<aside class="box"><p class="label">Определение</p>
+<p>x :: A е същото като стрелка 1 → A.</p>
+</aside>
+<h3>Пример</h3>
+<ul><li>x :: Bool със стойност True е една такава стрелка.</li><li>y :: Bool със стойност False е друга.</li></ul>
+<p>Фактът, че има повече от една такава стрелка, означава, че Bool има структура, има повече от един елемент.</p>
+<p>Вижте контраста с Void. Няма как да имаме () -&gt; Void, защото няма стойност, която да върнем. Тоест Void няма елементи.</p>
+<h3>Логическият прочит</h3>
+<p>Ако го погледнем логически:</p>
+<ul><li>() е „истина“ (⊤)</li><li>Void е „лъжа“ (⊥)</li></ul>
+<p>Тогава x :: A означава: имаме доказателство за A, защото това е стрелка от истината към A.</p>
+<aside class="sum"><p class="label">Накратко</p>
+<p>x :: A не е просто „стойност от тип“, това е начин да посочим елемент, стрелка от () към A, и дори доказателство за A.</p>
+</aside>
+<p><strong>*</strong>Системата от типове в Haskell прави разлика между x :: A и x :: () -&gt; A, но в категориалната семантика те означават едно и също, а именно „стрелка от 1 към A“.</p>
+<h2 id="ch6-1">Упражнения</h2>
+<div class="ex">
+<p><strong>Упражнение 6.</strong> Колко елемента има типът Bool? А типът ()? А Void? Колко стрелки има от () към всеки от тях?</p>
+</div>
+<div class="ex">
+<p><strong>Упражнение 6.</strong> Напишете три различни елемента на String като функции от (), например hello :: () -&gt; String.</p>
+</div>
+<div class="ex">
+<p><strong>Упражнение 6.</strong> Защо има функция от Void към (), но няма функция от () към Void?</p>
+</div>
+<h2 id="ch6-2">Откъде започва математиката?</h2>
+<aside class="box"><p class="label">Пропуснете, ако се затруднявате.</p>
+<p>Следващите две части са по-абстрактни. Те показват как същите идеи изглеждат в теорията на множествата и в теорията на типовете. Ако това ви се струва натоварващо, пропуснете ги,всичко нататък в книгата може да се чете и без тях. Върнете се към тях, когато имате нужда от по-дълбока картина.</p>
+</aside>
+<p>Програмирането е инженерна наука и като такова задължително включва математика. Но откъде започва математиката?</p>
+<p>Няма консенсус сред математиците относно това какво представляват основите на математиката за нуждите на функционалното програмиране, но интерпретацията на програмите като математически обекти зависи от този избор.</p>
+<p>Традиционният подход е да се започне с теория на множествата. Типовете се интерпретират като множества от елементи. Декларацията x :: A може да се интерпретира на езика на теорията на множествата като „x е елемент от множеството A“:</p>
+<p class="eq">x ∈ A</p>
+<p>Проблемът с тази интерпретация е, че въвежда фалшиви степени на свобода. В теорията на множествата x ∈ A е предикат, който може да бъде истина или неистина. В програмирането това би ни позволило да пишем безсмислен код, като например:</p>
+<pre class="code"><code>ако x :: A тогава ...</code></pre>
+<p>Алтернативната основа на математиката се основава на теорията на типовете на Мартин-Льоф. В нея x ∶ A е съждение, тоест твърдение за даден факт. Не можете да дефинирате стойност, без да посочите нейния тип, а типът е трайно прикрепен към нея.</p>
+<p>Има правила за изграждане на нови типове и правила за изграждане на стойности на тези типове.</p>
+<h2 id="ch6-3">Void и () в теорията на типовете</h2>
+<p>Нека видим как работят за двата типа, които представихме.</p>
+<p>Теоретично-множествената интерпретация на Void е празно множество, обозначено с ∅. Интерпретацията на единичния тип () е едноелементно множество 1.</p>
+<p>В теорията на типовете постулираме съществуването на съответните типове 𝟘 и 𝟙.</p>
+<p>За да сме сигурни, че типът 𝟘 не е обитаем, не предоставяме правило за конструиране на стойности от този тип. Той няма конструктор на данни или, както се нарича в теорията на типовете, няма въвеждащо правило.</p>
+<p>Ако това не е достатъчно, ние също така предоставяме и правило за елиминиране, което е невъзможно да се изпълни. Правилото за елиминиране ни казва какво можем да правим с вход от въпросния тип. Тъй като ни е гарантирано, че никой не може да създаде елемент от 𝟘, ние сме свободни да обещаем каквото и да е, ако някой се сети за такъв (но не може!). Дайте ми елемент x ∶ 𝟘 и аз ще ви върна всяка стойност от всякакъв тип. В теорията на категориите това съответства на стрелката ¡, която сме виждали по-нагоре.</p>
+<p>Типът 𝟙 има един конструктор на данни, съответстващ на стойността на Haskell (), която в теорията на типовете често се изобразява като ⋆. Правилото за въвеждане е просто:</p>
+<p class="eq">⋆ ∶ 𝟙</p>
+<p>Конструкцията на ⋆ не изисква никакви предположения. Тя може да бъде създадена чрез фиат, когато възникне нужда.</p>
+<p>Правилото за елиминиране гласи, че всяка функция 𝟙 → A е напълно определена от стойността си в ⋆. В теорията на категориите това е дефиницията на глобалния елемент на A. Има смисъл, ако ⋆ е единственият елемент на 𝟙.</p>
+<aside class="box"><p class="label">Абстрактен нонсенс</p>
+<p>Теорията на типовете и теорията на категориите са продукт на силно прецизирани абстракции. Тъй като всяко по-високо ниво на абстракция лишава от един пласт интуиция, крайният продукт понякога се нарича абстрактен нонсенс. Единственият начин да се ориентирате в такива огромни зали на абстракция е да имате предвид откъде идват тези абстракции или как могат да бъдат моделирани в по-позната среда, било то компютърни програми, логика или теория на множествата.</p>
+</aside>
+</section>
+<section class="chapter" id="ch7">
+<header class="chead"><p class="clabel">ГЛАВА 7</p><h1>Моноиди</h1></header>
+<p>Моноидът е една от най-простите и най-разпространени структури в математиката. Идеята е толкова елементарна, че вероятно вече я използвате всеки ден, без да го осъзнавате.</p>
+<p>Когато слепвате текст, използвате моноид. Когато събирате числа, използвате моноид. Когато добавяте неща в списък едно след друго, използвате моноид. Всеки път, когато „комбинирате неща“, най-вероятно става дума за моноид.</p>
+<p>Щом го разберете, ще започнете да го виждате навсякъде. Като когато си купите кола от определен модел и изведнъж я забелязвате на всяка улица.</p>
+<h2 id="ch7-1">Какво е моноид (неформално)</h2>
+<p>Моноид имаме, когато можем да комбинираме две неща от един и същ вид в трето от същия вид и това комбиниране има две свойства:</p>
+<ul><li>Асоциативност. Не е важно как групирате нещата. Резултатът е един и същ.</li><li>Неутрален елемент. Има специален елемент, който, комбиниран с друг, не го променя.</li></ul>
+<p>Това е цялата дефиниция.</p>
+<aside class="box"><p class="label">Важно</p>
+<p>Асоциативността не казва, че редът няма значение, а че скобите нямат значение. Същото казахме и за композицията на функции в Глава 3. Моноидът не изисква a • b = b • a. Така слепването на текст е моноид, макар "ab" и "ba" да са различни.</p>
+</aside>
+<h2 id="ch7-2">Примери от ежедневието</h2>
+<h3>Слепване на текст</h3>
+<p>Имаме думите „добър“, „ден“, „приятели“. Ако ги слепим, получаваме „добърден“ и „денприятели“. Асоциативността означава, че двата начина да групираме дават един и същ резултат:</p>
+<pre class="code"><code>("добър" + "ден") + "приятели" = "добърденприятели"
+"добър" + ("ден" + "приятели") = "добърденприятели"</code></pre>
+<p>Неутрален елемент е празният текст " ". Слепен с произволен текст, той не го променя: "добър" + "" = "добър" и " " + "добър" = "добър". Значи слепването на текст е моноид.</p>
+<h3>Събиране на числа</h3>
+<p>Асоциативност: (3 + 5) + 7 = 8 + 7 = 15 и 3 + (5 + 7) = 3 + 12 = 15. Неутрален елемент е нулата: 3 + 0 = 3 и 0 + 3 = 3.</p>
+<h3>Умножение на числа</h3>
+<p>Асоциативност: (2 * 3) * 4 = 24 = 2 * (3 * 4). Неутрален елемент е единицата: 5 * 1 = 5 = 1 * 5.</p>
+<p>Забележете: едни и същи числа образуват два различни моноида в зависимост от операцията. Събирането има нула за неутрален елемент, умножението има единица.</p>
+<h3>Слепване на списъци</h3>
+<pre class="code"><code>([1, 2] ++ [3, 4]) ++ [5] = [1, 2, 3, 4, 5]
+[1, 2] ++ ([3, 4] ++ [5]) = [1, 2, 3, 4, 5]
+[1, 2] ++ [] = [1, 2]</code></pre>
+<p>Неутрален елемент е празният списък [].</p>
+<h3>Композиция на функции</h3>
+<p>Функциите от един тип към същия тип (например Int -&gt; Int) могат да се комбинират с композиция. Тя е асоциативна (Глава 3), а неутрален елемент е id (Глава 4). Значи и това е моноид, и вече сме го виждали.</p>
+<h2 id="ch7-3">Какво не е моноид</h2>
+<p>Изваждането не е асоциативно:</p>
+<pre class="code"><code>(5 - 3) - 2 = 0
+5 - (3 - 2) = 4</code></pre>
+<p>Делението също не е асоциативно:</p>
+<pre class="code"><code>(12 / 3) / 2 = 2
+12 / (3 / 2) = 8</code></pre>
+<p>Освен това делението няма истински неутрален елемент. 12 / 1 = 12, но 1 / 12 не е 12. Единицата върши работата само от едната страна, а моноидът изисква неутралният елемент да работи и от двете.</p>
+<h2 id="ch7-4">Формална дефиниция</h2>
+<p>Моноидът се състои от три неща:</p>
+<ul><li>множество от елементи (числа, текстове, списъци…);</li><li>операция, която комбинира два елемента в трети от същото множество;</li><li>неутрален елемент e.</li></ul>
+<p>Трябва да са изпълнени два закона:</p>
+<aside class="box"><p class="label">Моноид</p>
+<p>Асоциативност: за всеки три елемента a, b, c е вярно (a • b) • c = a • (b • c).</p>
+<p>Неутралност: за всеки елемент a е вярно e • a = a и a • e = a.</p>
+</aside>
+<h2 id="ch7-5">Моноидът като категория</h2>
+<p>Тук моноидите се срещат със стрелките от предишните глави.</p>
+<p>Разгледайте категория, която има само един обект. Нека го наречем *. Всички стрелки в нея започват и свършват в *. Такива стрелки могат да се композират една след друга, и то винаги. Композицията играе ролята на операция. Идентичната стрелка на * играе ролята на неутрален елемент. Асоциативността на композицията е точно асоциативността на моноида.</p>
+<aside class="box"><p class="label">Важна идея</p>
+<p>Моноидът е категория с един обект.</p>
+</aside>
+<p>Пример: числата 0, 1, 2, 3, … със събиране. Стрелките са числата. Стрелката 3 води от * към *, стрелката 5 също. Тяхната композиция е стрелка 8. Идентичната стрелка е 0.</p>
+<p>Така обектът няма „вътрешност“, а цялата информация е в стрелките. Това е същото, което казахме още в Глава 1: интересуват ни връзките, не съдържанието.</p>
+<h2 id="ch7-6">Защо това е важно</h2>
+<h3>Можем да изчисляваме паралелно</h3>
+<p>Искаме да съберем 1000 числа. Понеже събирането е асоциативно, можем да ги разделим на части: един процесор сумира числата от 1 до 250, втори от 251 до 500, трети от 501 до 750, четвърти от 751 до 1000, а накрая събираме четирите резултата. Това работи, защото асоциативността ни позволява да групираме както искаме.</p>
+<h3>Имаме естествена празна стойност</h3>
+<p>Неутралният елемент е начинът да кажем „нищо“. За текста това е "", за събирането е 0, за умножението е 1, за списъците е []. Това е много полезно, когато пишем код и трябва да обработим празен случай.</p>
+<h3>Можем да групираме както ни е удобно</h3>
+<p>Имаме 5 файла, които искаме да обединим. Все едно е дали първо обединим 1 и 2, после 3 и 4, а накрая двата резултата с 5, или обединим всички последователно. Но редът на файловете остава същият. Асоциативността позволява да сменяме скобите, не да разместваме файловете.</p>
+<h2 id="ch7-7">Моноиди в Haskell</h2>
+<p>В Haskell идеята за „комбиниране“ се записва с клас на типове (в някои български статии го изписват като „типоклас“, но по-наложен е английският вариант type class). Класът описва поведение, което различни типове могат да имат. Тук ни трябват два класа: единият дава операцията, другият добавя неутралния елемент. Опростено, те изглеждат така:</p>
+<pre class="code"><code>class Semigroup a where
+  (&lt;&gt;) :: a -&gt; a -&gt; a        -- операцията
+class Semigroup a =&gt; Monoid a where
+  mempty :: a                -- неутралният елемент</code></pre>
+<p>Често срещаме и по-стария запис mappend, който е друго име на &lt;&gt;. Класът Semigroup описва операцията и без неутрален елемент, но по-нататък няма да ни трябва.</p>
+<p>Текстовете и списъците вече са моноиди:</p>
+<pre class="code"><code>"Hello" &lt;&gt; " " &lt;&gt; "World"   -- "Hello World"
+mempty &lt;&gt; "Hello"           -- "Hello"
+[1, 2] &lt;&gt; [3, 4]            -- [1, 2, 3, 4]</code></pre>
+<p>Числата са интересен случай. Те не са директно моноид, защото не е ясно коя операция да изберем, събиране или умножение. Haskell решава това с две „обвивки“ от модула Data.Monoid:</p>
+<pre class="code"><code>import Data.Monoid
+getSum (Sum 3 &lt;&gt; Sum 5)              -- 8
+getProduct (Product 3 &lt;&gt; Product 5)  -- 15
+getSum (mempty :: Sum Int)           -- 0</code></pre>
+<p>Така едни и същи числа дават два различни моноида, точно както казахме по-горе. Функцията mconcat комбинира цял списък:</p>
+<pre class="code"><code>mconcat ["a", "b", "c"]                 -- "abc"
+getSum (mconcat [Sum 1, Sum 2, Sum 3])  -- 6</code></pre>
+<aside class="box"><p class="label">Важно</p>
+<p>Haskell <strong>не проверява</strong> законите на моноида. Ако напишете собствена операция, която не е асоциативна, програмата ще работи, но няма да е моноид. Законите са задължение на програмиста.</p>
+</aside>
+<aside class="box"><p class="label">За любознателните: функциите като моноид</p>
+<p>Функциите от a към a също са моноид. В Haskell обвивката се казва Endo, а операцията &lt;&gt; за нея е точно композицията ., като mempty е id. Това са Глава 3 и Глава 4 в една стъпка.</p>
+</aside>
+<h2 id="ch7-8">Моноид и група</h2>
+<p>Групата е като моноид, но с едно допълнително изискване: всеки елемент има обратен елемент, с който комбиниран дава неутралния.</p>
+<ul><li>Числата със събиране са група: обратният на 3 е -3, защото 3 + (-3) = 0.</li><li>Числата с умножение не са група: нулата няма обратен.</li><li>Слепването на текст не е група: не можете да „разлепите“ „добърден“ обратно.</li></ul>
+<p>Моноид: можем да комбинираме. Група: можем и да „разкомбинираме“. Групите ще ги срещнем по-нататък.</p>
+<h2 id="ch7-9">Свободен моноид</h2>
+<aside class="box"><p class="label">За любознателните: свободен моноид</p>
+<p>Свободен моноид означава, че взимаме някакви „градивни елементи“ и ги правим моноид без никакви допълнителни правила, освен законите на моноида.</p>
+<p>Пример: слагаме едно до друго буквите A, B, C и не добавяме правила като „AB = BA“. Получаваме всички възможни редици: [], [A], [B], [A, A], [A, B], [B, A], [A, A, A] и така нататък. Това са списъците. Затова казваме, че списъците са свободният моноид над даден набор от елементи.</p>
+<p>Пример с числата: ако за градивен елемент вземем само 1 и го слепваме със събиране, получаваме 0 (празната сума), 1, 1 + 1 = 2, 1 + 1 + 1 = 3 и т.н. Това са естествените числа със събиране, свободният моноид над един елемент.</p>
+</aside>
+<p>Има известна шеговита фраза: „<strong>Монадата е моноид в категорията на ендофункторите.</strong>“ Засега няма да я обясняваме. Нужно е първо да научим какво е функтор. Важното е, че структурата е същата като в тази глава: операция, която комбинира, и неутрален елемент. Затова моноидът е увертюра към монадата.</p>
+<aside class="sum"><p class="label">Накратко</p>
+<p>Моноидът е множество с асоциативна операция и неутрален елемент. Още: категория с един обект. Срещаме го навсякъде: текст, числа, списъци, функции.</p>
+</aside>
+<h2 id="ch7-10">Упражнения</h2>
+<div class="ex">
+<p><strong>Упражнение 1.</strong> Операцията „по-голямото от две числа“ върху неотрицателните цели числа е ли моноид? Ако да, кой е неутралният елемент?</p>
+<p class="hint">Упътване: Проверете двата закона на няколко примера.</p>
+</div>
+<div class="ex">
+<p><strong>Упражнение 2.</strong> "ab" &lt;&gt; "ba" и "ba" &lt;&gt; "ab" дават различни резултати. Значи ли това, че слепването на текст не е моноид? Защо?</p>
+</div>
+<div class="ex">
+<p><strong>Упражнение 3.</strong> Операцията „средно аритметично на две числа“, a • b = (a + b) / 2, моноид ли е?</p>
+<p class="hint">Упътване: Пресметнете (1 • 2) • 3 и 1 • (2 • 3).</p>
+</div>
+<div class="ex">
+<p><strong>Упражнение 4.</strong> Пресметнете на ръка, после проверете в GHCi: getSum (Sum 3 &lt;&gt; Sum 5 &lt;&gt; mempty) и getProduct (Product 3 &lt;&gt; Product 5 &lt;&gt; mempty).</p>
+</div>
+<div class="ex">
+<p><strong>Упражнение 5.</strong> Разгледайте категория с един обект и две стрелки, id и f, като f ∘ f = id. Съставете таблица на композицията. Проверете, че композицията е асоциативна. Кой познат моноид е това?</p>
+<p class="hint">Упътване: Мислете за „превключвател“, който се включва и изключва.</p>
+</div>
+</section>
+<section class="chapter" id="ch8">
+<header class="chead"><p class="clabel">ГЛАВА 8</p><h1>Инективни функции</h1></header>
+<p>Не всички функции се държат еднакво с информацията. Някои я запазват, други я губят. В тази глава ще видим как да различаваме двата вида и защо това е важно. Ще започнем с два примера, които водят в противоположни посоки.</p>
+<h2 id="ch8-1">Загуба и запазване на информация</h2>
+<h3>Пример 1: загуба на информация</h3>
+<p>Функцията isEven от Глава 2 взима цяло число и връща булева стойност:</p>
+<pre class="code"><code>isEven :: Int -&gt; Bool
+isEven n = n `mod` 2 == 0</code></pre>
+<p>Много различни входове водят до един и същ резултат:</p>
+<pre class="code"><code>isEven 2  -- True
+isEven 4  -- True
+isEven 6  -- True
+isEven 1  -- False
+isEven 3  -- False
+isEven 5  -- False</code></pre>
+<p>Всички четни числа отиват в True, всички нечетни във False. Губим информацията за конкретния вход и остава само едно негово свойство- четността. Ако знаем само, че резултатът е True, не можем да кажем дали входът е бил 2, 4, 6 или друго четно число.</p>
+<h3>Пример 2: запазване на информация</h3>
+<p>Обратно, функцията boolToInt превръща булеви стойности в цели числа:</p>
+<pre class="code"><code>boolToInt :: Bool -&gt; Int
+boolToInt False = 0
+boolToInt True  = 1</code></pre>
+<p>Тук различните входове винаги дават различни изходи. Информацията за входа не се губи и може да се възстанови от резултата. Ако изходът е 0, входът със сигурност е бил False. Ако изходът е 1, входът е бил True.</p>
+<aside class="box"><p class="label">Определение</p>
+<p>Инекция (на английски injection), или инективна функция, е функция, при която различни входове винаги дават различни изходи.</p>
+</aside>
+<p>Формално, функцията f : A → B е инекция, ако за всеки два елемента x и y на A е вярно:</p>
+<p class="eq">f(x) = f(y)  ⟹  x = y</p>
+<p>Или, казано еквивалентно (чрез контрапозиция):</p>
+<p class="eq">x ≠ y  ⟹  f(x) ≠ f(y)</p>
+<p>С думи: ако два входа дават един и същ резултат, значи входовете са били равни.</p>
+<h2 id="ch8-2">Примери за инекции</h2>
+<pre class="code"><code>double :: Integer -&gt; Integer
+double x = 2 * x
+-- double 3 = 6, double 5 = 10
+addFive :: Integer -&gt; Integer
+addFive x = x + 5
+-- addFive 1 = 6, addFive 2 = 7
+reverse [1,2,3]  -- [3,2,1]
+reverse [1,2]    -- [2,1]</code></pre>
+<p>Във всеки случай различните входове дават различни изходи. Функцията reverse обръща списък и е вградена в Haskell.</p>
+<aside class="box"><p class="label">Внимание</p>
+<p>В примерите използваме Integer, а не Int. Типът Int има ограничен размер и при препълване double престава да е инекция: например double 0 и double minBound дават 0. Integer няма такова ограничение. По принцип в книгата пренебрегваме препълването, но тук е добре да знаете за него.</p>
+</aside>
+<h2 id="ch8-3">Примери за функции, които не са инекции</h2>
+<pre class="code"><code>abs (-5)  -- 5
+abs 5     -- 5
+-- различни входове (-5 и 5), еднакъв изход (5)
+square :: Integer -&gt; Integer
+square x = x * x
+-- square (-3) = 9 и square 3 = 9
+length [1,2,3]  -- 3
+length [5,7,9]  -- 3
+-- различни списъци, еднаква дължина
+constFive :: Integer -&gt; Integer
+constFive _ = 5
+-- всички входове дават един изход (5)</code></pre>
+<p>Функциите abs и length също са вградени в Haskell, затова не ги пишем наново.</p>
+<h2 id="ch8-4">Защо са важни инекциите?</h2>
+<ul><li>Обръщаемост. Ако знаем изхода, можем да възстановим входа. Инективните функции могат да имат функция, която ги „връща назад“ (лява обратна, за която ще говорим след малко).</li><li>Уникалност. Няма „сблъскване“: различни входове не се смачкват в един изход.</li></ul>
+<p>Ето къде се срещат на практика:</p>
+<ul><li>Бази данни. Първичният ключ трябва да определя записа еднозначно.</li><li>Код без загуби. Компресията без загуба трябва да е инекция, иначе не бихме могли да върнем оригинала.</li><li>Идентификатори. Номерата, имейл адресите и потребителските имена трябва да са уникални.</li><li>Хеш функции. Те не са инективни: входовете са повече от изходите, затова сблъсъци неизбежно има. Целта е те да са много редки и трудни за намиране.</li></ul>
+<h2 id="ch8-5">Как да проверим дали функция е инекция</h2>
+<h3>Метод 1: доказване</h3>
+<p>Предполагаме, че f(x) = f(y), и се опитваме да докажем, че x = y. Пример: f(x) = 2x + 3.</p>
+<pre class="code"><code>Ако  2x + 3 = 2y + 3
+то    2x = 2y
+значи x = y</code></pre>
+<h3>Метод 2: контрапример</h3>
+<p>Търсим два различни входа с еднакъв изход. Пример: f(x) = x².</p>
+<pre class="code"><code>f(-2) = 4  и  f(2) = 4,  но  -2 ≠ 2</code></pre>
+<p>Един контрапример е достатъчен, за да покажем, че функцията не е инекция.</p>
+<h2 id="ch8-6">Инекции и изоморфизми</h2>
+<p>В Глава 4 видяхме, че изоморфизмът е двойка стрелки f : a → b и g : b → a, за които g ∘ f = id и f ∘ g = id. При инекцията имаме само първата половина: има функция g, която „връща назад“, тоест g ∘ f = id. Тя се нарича лява обратна.</p>
+<p>Вижте го с boolToInt. Лява обратна е функцията:</p>
+<pre class="code"><code>intToBool :: Int -&gt; Bool
+intToBool 0 = False
+intToBool _ = True</code></pre>
+<p>Тя връща назад това, което е направила boolToInt: intToBool . boolToInt = id. Но обратното не е вярно: boolToInt . intToBool не е id, защото intToBool 5 = True, а boolToInt True = 1, не 5. Функцията boolToInt не стига до всички числа, затова не е изоморфизъм, а само инекция.</p>
+<aside class="sum"><p class="label">Накратко</p>
+<p>Инекция: различни входове дават различни изходи. Изоморфизъм: инекция, която стига до всичко. Първото е „половин“ изоморфизъм.<br><br>Най-добре се помни така: <br>Инекцията не губи информация за входа. Изоморфизмът не губи информация нито за входа, нито за изхода.</p>
+</aside>
+<h2 id="ch8-7">Инекциите в езика на стрелките</h2>
+<aside class="box"><p class="label">За любознателните: инекцията като стрелка</p>
+<p>Тази част е по-абстрактна и може да се пропусне при първо четене.</p>
+<p>В Глава 6 видяхме, че елемент на a е стрелка x : 1 → a от терминалния обект 1. Вместо да мислим за елемента като за нещо „вътре“ в a, ние го разглеждаме като начин да изберем нещо от него.</p>
+<p>Това ни позволява да определим инекцията без да говорим за елементи. Функцията f : a → b е инекция, ако за всеки две стрелки x₁ : 1 → a и x₂ : 1 → a от f ∘ x₁ = f ∘ x₂ следва x₁ = x₂. С други думи, ако два избора на елементи от a станат неразличими след прилагане на f, значи те са били един и същ избор.</p>
+</aside>
+<figure><img src="img/fig10.jpg" width="550" height="316" alt="Схема: обектът 1 с две стрелки x1 и x2 към две различни точки на обекта a; функцията f пренася a в обекта b, като точките остават различни." loading="lazy"><figcaption>Фигура 8.1. Две различни стрелки x₁ и x₂ от 1 към a остават различни и след прилагане на f.</figcaption></figure>
+<p>Така теорията описва всичко чрез връзки между обекти и композиции на стрелки, без да говори директно за елементи. Това я прави по-абстрактна, но и по-универсална.</p>
+<aside class="box"><p class="label">Важно уточнение</p>
+<p>Определението с глобални елементи е точно за множества и за типовете в Haskell, където елементите са достатъчни, за да различим две стрелки. В по-общи категории се ползва определение, което не говори за елементи: f е мономорфизъм, ако за всеки обект x и всеки две стрелки g, h : x → a от f ∘ g = f ∘ h следва g = h. Нашето определение е частният случай, когато x е 1.</p>
+<p>В категорията на групите, която ще срещнем по-нататък, от терминалният обект към всяка група има само една стрелка. Проверката с елементи би обявила всеки хомоморфизъм за инекция, а това не е вярно.</p>
+</aside>
+<h2 id="ch8-8">Упражнения</h2>
+<div class="ex">
+<p><strong>Упражнение 1.</strong> Определете дали следните функции върху целите числа са инекции. Докажете или намерете контрапример: f(x) = x + 7, g(x) = x² + 1, h(x) = 3x - 5, k(x) = |x| + x.</p>
+<p class="hint">Упътване: Опитайте двата метода от главата.</p>
+</div>
+<div class="ex">
+<p><strong>Упражнение 2.</strong> Променя ли се отговорът за g(x) = x² + 1, ако входовете са само естествени числа (0, 1, 2, …)? Какво показва това за ролята на областта на функцията?</p>
+</div>
+<div class="ex">
+<p><strong>Упражнение 3.</strong> Инекции ли са successor n = n + 1, negate и show :: Int -&gt; String?</p>
+</div>
+<div class="ex">
+<p><strong>Упражнение 4.</strong> По-трудно. Инекции ли са map (+1) :: [Int] -&gt; [Int], filter isEven :: [Int] -&gt; [Int] и sum :: [Int] -&gt; Int?</p>
+<p class="hint">Упътване: Опитайте със списъци с различна дължина.</p>
+</div>
+<div class="ex">
+<p><strong>Упражнение 5.</strong> Колко функции има от Bool към Bool? Колко от тях са инекции?</p>
+<p class="hint">Упътване: Изпишете всички възможности. Колко стойности може да има изходът за True и за False?</p>
+</div>
+<div class="ex">
+<p><strong>Упражнение 6.</strong> Проверете, че intToBool . boolToInt = id, но boolToInt . intToBool не е id.</p>
+<p class="hint">Упътване: За втората част опитайте с числото 5.</p>
+</div>
+</section>
+<section class="chapter" id="ch9">
+<header class="chead"><p class="clabel">ГЛАВА 9</p><h1>Сюрекции и епиморфизми</h1></header>
+<p>В Глава 8 разгледахме инекциите - функции, при които различните входове винаги водят до различни изходи. Те запазват информацията и не допускат различни елементи да „се слеят“ в един и същ резултат. Сега ще разгледаме обратната страна на медала: функциите, които покриват целия си изходен тип. Те се наричат <strong>сюрекции</strong>, а категорийният им аналог носи името <strong>епиморфизъм</strong>.</p>
+<p>Нека започнем с един прост пример, за да разберем какво означава една функция да „покрива“ целия си изход. Какво означава „покритие“? Да вземем функцията, която вече познаваме от Глава 8:</p>
+<pre class="code"><code>boolToInt :: Bool -&gt; Int
+boolToInt False = 0
+boolToInt True  = 1</code></pre>
+<p>Тази функция е инекция: различните булеви стойности водят до различни цели числа. Но има нещо интересно: функцията използва само две числа от безкрайно много възможни. Тя превръща False в 0 и True в 1, но какво става с 2? С 3? С 1000? С -5? Всички останали цели числа остават „недостижими“ - няма начин да приложим boolToInt върху някакъв булев вход и да получим 42 като резултат.</p>
+<figure><img src="img/fig11.png" width="550" height="324" alt="Схема: boolToInt праща False в 0 и True в 1, а останалите цели числа нямат входяща стрелка." loading="lazy"><figcaption>Фигура 9.1. Функцията boolToInt покрива само две числа от Int. Останалите нямат входяща стрелка.</figcaption></figure>
+<p>Казваме, че boolToInt покрива само малка част от типа Int - точно две числа от безкрайно много. Множеството от всички реално получавани стойности на функцията се нарича неин образ. Образът на boolToInt е само {0, 1}, много малък в сравнение с целия изходен тип.</p>
+<p>Сега разгледайте друга функция, която вече използвахме в примерите за инекции:</p>
+<pre class="code"><code>isEven :: Int -&gt; Bool
+isEven n = n `mod` 2 == 0</code></pre>
+<p>Тази функция взима цяло число и проверява дали е четно. Ако числото е четно (като 2, 4, 6, 8), функцията връща True. Ако е нечетно (като 1, 3, 5, 7), връща False. Какво е интересното тук? Функцията може да произведе и двете булеви стойности: isEven 2 дава True, а isEven 3 дава False. Няма булева стойност, която isEven да не може да произведе. Всяка стойност от Bool е достижима - съществува поне едно цяло число, което, подадено на isEven, дава тази стойност.</p>
+<figure><img src="img/fig12.png" width="550" height="314" alt="Схема: четните числа отиват в True, нечетните във False; и двете стойности имат входяща стрелка." loading="lazy"><figcaption>Фигура 9.2. Функцията isEven покрива целия Bool: към двете му стойности води поне една стрелка.</figcaption></figure>
+<p>Казваме, че isEven покрива целия тип Bool. Образът на функцията е целият изходен тип - няма „недостижими“ елементи. Всяка стойност от Bool може да бъде получена, като приложим isEven върху подходящ вход.</p>
+<h2 id="ch9-1">Определение</h2>
+<aside class="box"><p class="label">Определение</p>
+<p>Функцията f : A → B се нарича сюрекция (на английски surjection), или казваме, че е сюрективна, ако за всеки елемент b на B съществува поне един елемент a на A, за който f(a) = b.</p>
+<p>Казано по друг начин: всеки елемент на изходния тип има поне един прообраз, тоест поне един вход, който води до него.</p>
+</aside>
+<aside class="box"><p class="label">Не ги бъркайте</p>
+<p>Сюрекцията и инекцията са независими свойства. Функцията може да има едното, другото, и двете, или нито едното. Таблицата по-долу ги сравнява.</p>
+</aside>
+<h2 id="ch9-2">Примери</h2>
+<p>Нека разгледаме няколко примера, за да затвърдим разбирането.</p>
+<h3>Пример 1: isEven е сюрекция</h3>
+<p>Ще докажем, че isEven :: Int -&gt; Bool е сюрекция. Трябва да покажем, че за всяка булева стойност съществува цяло число, което води до нея.</p>
+<ul><li>За True: можем да вземем числото 2. Имаме isEven 2 = True, защото 2 е четно.</li><li>За False: можем да вземем числото 1. Имаме isEven 1 = False, защото 1 е нечетно.</li></ul>
+<p>Всъщност има безкрайно много числа, които водят до True (всички четни: 0, 2, 4, 6, 8, …), и безкрайно много, които водят до False (всички нечетни: 1, 3, 5, 7, 9, …). Важното е, че за всяка булева стойност съществува поне един прообраз. Следователно isEven е сюрекция.</p>
+<h3>Пример 2: boolToInt не е сюрекция</h3>
+<p>Да разгледаме отново boolToInt. Ще покажем, че не е сюрекция, като намерим поне един елемент на Int, който няма прообраз. Вземете числото 2. Съществува ли булева стойност b, такава че boolToInt b = 2?</p>
+<ul><li>boolToInt False = 0, не е 2</li><li>boolToInt True = 1, не е 2</li></ul>
+<p>Няма булева стойност, която да даде 2 като резултат. Следователно 2 е недостижим елемент. Същото важи за 3, 4, 5, -1, -2 и безкрайно много други числа. Понеже съществуват елементи на Int, които нямат прообрази, boolToInt не е сюрекция.</p>
+<h3>Пример 3: not е сюрекция</h3>
+<p>Разгледайте логическото отрицание:</p>
+<pre class="code"><code>not :: Bool -&gt; Bool
+not True  = False
+not False = True</code></pre>
+<p>Тази функция обръща булевите стойности. Да проверим дали е сюрекция.</p>
+<ul><li>За True: съществува ли булева стойност b, такава че not b = True? Да – not False = True.</li><li>За False: съществува ли булева стойност b, такава че not b = False? Да, not True = False.</li></ul>
+<p>Всяка булева стойност има точно един прообраз. Функцията not покрива целия тип Bool, следователно е сюрекция. Тя е и инекция, тоест биекция.</p>
+<figure><img src="img/fig13.png" width="500" height="265" alt="Схема: not разменя False и True; всяка стойност има точно един прообраз." loading="lazy"><figcaption>Фигура 9.3. Функцията not разменя двете булеви стойности: всеки вход има различен изход и всеки изход има точно един вход.</figcaption></figure>
+<h3>Пример 4: abs не е сюрекция</h3>
+<p>Функцията за абсолютна стойност (<em>ползваме Integer, за да избегнем препълването на Int</em>):</p>
+<pre class="code"><code>abs :: Integer -&gt; Integer
+abs n = if n &gt;= 0 then n else -n</code></pre>
+<p>Тя превръща отрицателните числа в положителни, а положителните оставя непроменени. Да проверим дали е сюрекция. Трябва всяко цяло число да има прообраз.</p>
+<p>За положителните числа няма проблем. Например за 5 имаме abs 5 = 5 и също така abs (-5) = 5. Но какво става с отрицателните числа? Можем ли да получим -3 като резултат от abs?</p>
+<p>Нека помислим. Ако n &gt;= 0, то abs n = n, което е неотрицателно. Ако n &lt; 0, то abs n = -n, което също е положително (отрицание на отрицателно число дава положително). Във всички случаи abs n &gt;= 0. Следователно няма вход, който да даде -3 (или което и да е отрицателно число) като резултат. Функцията abs не покрива целия тип - тя покрива само неотрицателните числа. Следователно abs не е сюрекция.</p>
+<figure><img src="img/fig14.png" width="550" height="288" alt="Схема: abs праща -5 и 5 в 5, -2 и 2 в 2; отрицателните числа са недостижими." loading="lazy"><figcaption>Фигура 9.4. Функцията abs не е нито инекция (-5 и 5 дават 5), нито сюрекция (отрицателните числа са недостижими).</figcaption></figure>
+<h2 id="ch9-3">Още примери за практика</h2>
+<h3>Пример 5: double</h3>
+<pre class="code"><code>double :: Integer -&gt; Integer
+double n = 2 * n</code></pre>
+<p>Тази функция умножава числото по 2. Можем ли да получим числото 5 като резултат? Трябва да съществува цяло число n, такова че 2 * n = 5. Но 5 / 2 = 2,5, което не е цяло число. Следователно няма цяло число, което умножено по 2 да даде 5. По същия начин всички нечетни числа са недостижими. Функцията double покрива само четните числа. Следователно не е сюрекция.</p>
+<h3>Пример 6: length</h3>
+<p>Вграденият length :: [a] -&gt; Int връща дължината на списък. Можем ли да получим отрицателно число като дължина? Например съществува ли списък с дължина -5? Не: празният списък има дължина 0, а всеки непразен списък има положителна дължина. Следователно всички отрицателни числа са недостижими. Функцията length не е сюрекция.</p>
+<h3>Пример 7: show</h3>
+<pre class="code"><code>show :: Int -&gt; String
+show 5     -- "5"
+show (-3)  -- "-3"
+show 0     -- "0"</code></pre>
+<p>Можем ли да получим произволен текст като резултат? Например текста "hello"? Не: show произвежда само текстови представяния на числа – низове от цифри, евентуално с минус отпред. Следователно повечето текстове са недостижими. Функцията show не е сюрекция от Int към String.</p>
+<h2 id="ch9-4">Всичко накуп</h2>
+<p>Нека класифицираме функциите, които разгледахме (над целите числа):</p>
+<div class="tablewrap"><table><tr><th><strong>Функция</strong></th><th><strong>Инекция?</strong></th><th><strong>Сюрекция?</strong></th><th><strong>Биекция?</strong></th></tr><tr><td>not</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>isEven</td><td>✗</td><td>✓</td><td>✗</td></tr><tr><td>boolToInt</td><td>✓</td><td>✗</td><td>✗</td></tr><tr><td>double</td><td>✓</td><td>✗</td><td>✗</td></tr><tr><td>abs</td><td>✗</td><td>✗</td><td>✗</td></tr><tr><td>length</td><td>✗</td><td>✗</td><td>✗</td></tr><tr><td>id</td><td>✓</td><td>✓</td><td>✓</td></tr></table></div>
+<p>А ето какво казват схемите:</p>
+<ul><li>not (биекция): всеки вход води до различен изход (инекция) и всеки изход има точно един вход (сюрекция). Перфектно съответствие „едно към едно“.</li><li>isEven (само сюрекция): много входове водят до един изход, затова не е инекция, но всеки изход има входове.</li><li>boolToInt (само инекция): всеки вход има уникален изход, но не всички изходи са достижими.</li><li>abs (нито едното, нито другото): различни входове дават еднакви изходи, а отрицателните числа са недостижими.</li></ul>
+<h2 id="ch9-5">Биекции</h2>
+<aside class="box"><p class="label">Определение</p>
+<p>Функция, която е и инекция, и сюрекция, се нарича биекция. Тя създава перфектно съответствие „едно към едно“ между елементите на два типа.</p>
+</aside>
+<p>Пример е not: двете булеви стойности си разменят местата и нищо не се губи, нищо не остава непокрито. Затова not може да се обърне напълно, и обратната ѝ функция е самата тя:</p>
+<pre class="code"><code>not . not = id</code></pre>
+<p>Ако приложим not два пъти, връщаме се към началната стойност. Това работи, защото not е едновременно инекция (различни входове водят до различни изходи) и сюрекция (всички изходи са достижими). Това е точно изоморфизъм от Глава 4: двете композиции дават идентичност. В множествата биекциите и изоморфизмите са едно и също нещо. Това е темата на следващата глава.</p>
+<h2 id="ch9-6">Защо са важни сюрекциите?</h2>
+<h3>Пълнота на изходите</h3>
+<p>Когато една функция е сюрекция, знаем, че всички възможни изходи са достижими. Това е важно, когато искаме да сме сигурни, че не сме пропуснали някакъв случай. Например, разгледайте функция, която преобразува числов код в съобщение за грешка:</p>
+<pre class="code"><code>errorMessage :: Int -&gt; String
+errorMessage 1 = "File not found"
+errorMessage 2 = "Permission denied"
+errorMessage 3 = "Invalid input"
+errorMessage _ = "Unknown error"</code></pre>
+<p>Тази функция не е сюрекция към String, защото повечето текстове не са съобщения за грешки. Но можем да дефинираме специален тип за съобщенията:</p>
+<pre class="code"><code>data ErrorType = FileNotFound | PermissionDenied | InvalidInput
+codeToError :: Int -&gt; Maybe ErrorType
+codeToError 1 = Just FileNotFound
+codeToError 2 = Just PermissionDenied
+codeToError 3 = Just InvalidInput
+codeToError _ = Nothing</code></pre>
+<p>Функцията codeToError е сюрекция към Maybe ErrorType: и трите грешки, и Nothing са достижими. Затова не сме пропуснали нито един случай.</p>
+<h3>Генериране на всички възможности</h3>
+<p>Сюрекциите са полезни, когато искаме да стигнем до всяка стойност на даден тип. Например, да кажем, че имаме тип за посоките на компаса:</p>
+<pre class="code"><code>data Direction = North | South | East | West
+indexToDirection :: Int -&gt; Direction
+indexToDirection n = case n `mod` 4 of
+  0 -&gt; North
+  1 -&gt; South
+  2 -&gt; East
+  _ -&gt; West</code></pre>
+<p>Тази функция е сюрекция върху Direction: всяка посока може да бъде достигната чрез подходящ индекс. Тя не е инекция, защото индексите 0 и 4 дават North.</p>
+<h3>Обръщане на операции</h3>
+<p>Само биекциите могат да се обърнат напълно. Ако функцията не е инекция, няма как да различим входовете. Ако не е сюрекция, обратната функция няма откъде да вземе стойности за недостижимите изходи.</p>
+<h2 id="ch9-7">Сюрекции и дясна обратна</h2>
+<p>В Глава 8 видяхме, че инекцията има лява обратна g с g ∘ f = id. При сюрекцията е обратното: за всеки изход можем да изберем по един прообраз и да построим функция в обратната посока.</p>
+<p>За isEven изберете 0 за True и 1 за False:</p>
+<pre class="code"><code>pickInt :: Bool -&gt; Int
+pickInt True  = 0
+pickInt False = 1</code></pre>
+<p>Тогава isEven . pickInt = id. Функцията pickInt е дясна обратна на isEven. Обратното не е вярно: pickInt . isEven не е id, защото 2 се превръща в True, а после в 0.</p>
+<aside class="box"><p class="label">Огледални идеи</p>
+<p>Инекция: има лява обратна (g ∘ f = id).</p>
+<p>Сюрекция: има дясна обратна (f ∘ g = id) - в нашите примери можем да я построим, като изберем по един прообраз.</p>
+<p>Биекция: и двете, тоест изоморфизъм.</p>
+</aside>
+<h2 id="ch9-8">Епиморфизми: сюрекцията без елементи</h2>
+<aside class="box"><p class="label">Може да пропуснете</p>
+<p>Тази част е по-абстрактна и може да се пропусне при първо четене. Идеята в нея е същата като в Глава 8: да опишем свойство на функция само чрез стрелки, без да говорим за елементи.</p>
+</aside>
+<h3>Интуиция: рисуване с цветове</h3>
+<p>За да разберем епиморфизмите, ще използваме метафората на „рисуването с цветове“. Представете си, че имаме функция f : A → B. Искаме да разберем дали f покрива целия тип B. Как можем да проверим това, без да „надничаме“ в обектите (типовете)? Ще използваме други функции, които „рисуват“ елементите на B с цветове.</p>
+<p>Нека имаме функция g : B → C, където C можем да мислим като множество от цветове. Функцията g оцветява всеки елемент на B с някакъв цвят от C. Сега нека композираме: g ∘ f : A → C. Тази композиция взима елемент на A, прилага f, за да получи елемент на B, и след това прилага g, за да получи цвят от C. С други думи, g ∘ f оцветява елементите на A чрез образа на f в B.</p>
+<p>Ето ключовата идея. Представете си две функции за оцветяване, g и h, и двете от B към C. Ако f е сюрекция, то елементите на A ще бъдат оцветени по един и същ начин чрез g ∘ f и h ∘ f тогава и само тогава, когато g и h оцветяват целия B еднакво. Защо? Защото образът на f е целият B. Ако g и h се различават някъде в B, то този елемент на B има прообраз в A (защото f е сюрекция), и следователно g ∘ f и h ∘ f ще се различават върху този прообраз.</p>
+<h3>Случай 1: сюрекция (епиморфизъм)</h3>
+<p>Вземете функцията isEven :: Int -&gt; Bool. Представете си два „художника“, g и h, които оцветяват булевите стойности:</p>
+<pre class="code"><code>g :: Bool -&gt; String
+g True  = "blue"
+g False = "red"
+h :: Bool -&gt; String
+h True  = "blue"
+h False = "red"</code></pre>
+<p>Двамата художници оцветяват Bool еднакво, затова g . isEven и h . isEven дават еднакви резултати: за четни числа и двете дават "blue", за нечетни  "red". А сега обратното разсъждение: нека знаем само, че g . isEven = h . isEven. Числото 2 води до True, затова g True = (g . isEven) 2 = (h . isEven) 2 = h True. Числото 1 води до False, затова g False = h False. Значи g и h съвпадат върху всички булеви стойности и g = h. Защото isEven стига до всяка стойност на Bool, нищо не може да остане „скрито“.</p>
+<p>Нека видим какво става, ако художниците се различават:</p>
+<pre class="code"><code>h True  = "green"   -- различно от g!
+h False = "red"</code></pre>
+<p>Сега (g . isEven) 2 = "blue", но (h . isEven) 2 = "green". Различието между g и h се вижда в композицията. Това е в съгласие с дефиницията за епиморфизъм: ако g ≠ h, то g . isEven ≠ h . isEven.</p>
+<figure><img src="img/fig15.png" width="588" height="276" alt="Схема: isEven, след това две оцветявания g и h на Bool, които съвпадат." loading="lazy"><figcaption>Фигура 9.5. Функцията isEven стига до цялото Bool. Двете оцветявания g (плътните стрелки) и h (прекъснатите) съвпадат навсякъде, затова са една и съща функция.</figcaption></figure>
+<h3>Случай 2: не-сюрекция (не е епиморфизъм)</h3>
+<p>Сега нека разгледаме boolToInt :: Bool -&gt; Int, която не е сюрекция. Образът на boolToInt е само {0, 1}. Повечето цели числа са недостижими. Вземаме две „оцветяващи“ функции:</p>
+<pre class="code"><code>g :: Int -&gt; String
+g 0 = "red"
+g 1 = "blue"
+g 2 = "green"
+g _ = "yellow"
+h :: Int -&gt; String
+h 0 = "red"
+h 1 = "blue"
+h 2 = "purple"   -- различно от g!
+h _ = "yellow"</code></pre>
+<p>Функциите g и h се различават: g 2 = "green", но h 2 = "purple". Въпреки <br>това нека видим какво става при композиция с boolToInt:</p>
+<pre class="code"><code>(g . boolToInt) False = g 0 = "red"    (h . boolToInt) False = h 0 = "red"
+(g . boolToInt) True  = g 1 = "blue"   (h . boolToInt) True  = h 1 = "blue"</code></pre>
+<p>И двете композиции дават еднакви резултати за всички булеви стойности! Следователно g . boolToInt = h . boolToInt, въпреки че g ≠ h. Това е възможно, защото boolToInt не е сюрекция. Образът ѝ е само {0, 1} и g и h се съгласяват върху тези стойности. Те се различават върху 2, но 2 не е в образа на boolToInt, така че тази разлика не се „вижда“ в композицията. Това показва, че boolToInt не е епиморфизъм: намерихме две различни функции g и h, които стават еднакви при композиция с нея.</p>
+<figure><img src="img/fig16.png" width="588" height="334" alt="Схема: boolToInt, след това две оцветявания g и h на Int, които се различават само при недостижимото 2." loading="lazy"><figcaption>Фигура 9.6. При boolToInt двата художника g и h се различават само при 2, което е недостижимо. След композиция с boolToInt разликата изчезва.</figcaption></figure>
+<p>Същата ситуация е нарисувана с кръгове на Фигура 9.7. Горе са две различни оцветявания g₁ и g₂ на кръга b с двата цвята на c. Долу функцията f от a покрива само вътрешен кръг в b, а извън него g₁ и g₂ се различават. Затова композициите g₁ ∘ f и g₂ ∘ f са едни и същи, макар самите оцветявания да са различни.</p>
+<figure><img src="img/fig17.jpg" width="538" height="439" alt="Ръчна рисунка: две оцветявания g1 и g2 на кръга b, които съвпадат върху образа на f." loading="lazy"><figcaption>Фигура 9.7. Двете оцветявания g₁ и g₂ на b съвпадат върху образа на f, но се различават извън него. Затова g₁ ∘ f = g₂ ∘ f, макар g₁ ≠ g₂: f не покрива целия b.</figcaption></figure>
+<h3>Формална дефиниция на епиморфизъм</h3>
+<aside class="box"><p class="label">Епиморфизъм</p>
+<p>Стрелка f : A → B се нарича епиморфизъм, ако за всеки обект C и всеки две стрелки g, h : B → C от g ∘ f = h ∘ f следва g = h.</p>
+<p>Казано по друг начин: можем да „съкратим“ f отдясно в равенство на композиции. Ако две функции се съгласяват след композиция с f, то те трябва да са еднакви.</p>
+</aside>
+<p>Това е категорийното обобщение на сюрекцията. В множествата и в типовете на Haskell епиморфизмите съвпадат със сюрекциите. В общия случай тази дефиниция е по-подходяща, защото не говори за елементи и работи във всяка категория.</p>
+<aside class="box"><p class="label">За любознателните</p>
+<p>Защо в множествата епиморфизмите са сюрекции? Нека f : A → B не е сюрекция. Вземаме за C двуелементно множество (например Bool). Нека g праща всичко в True, а h праща в True само елементите от образа на f и във False всички останали. Тогава g и h са различни, но g ∘ f = h ∘ f, защото f не стига до елементите, където се различават.</p>
+<p>Точно това е нарисувано на Фигура 9.7: c има две точки, а g₁ и g₂ се различават само извън образа на f.</p>
+</aside>
+<h3>Нотация</h3>
+<p>Епиморфизмите често се чертаят със стрелка с два върха. За сравнение:</p>
+<pre class="code"><code>A -&gt; B     обикновена стрелка
+A &gt;-&gt; B    мономорфизъм (инекция)
+A -&gt;&gt; B    епиморфизъм (сюрекция)
+A ≅ B      изоморфизъм (биекция)</code></pre>
+<h3>Проверка за епиморфизъм</h3>
+<p>Как можем да проверим дали дадена функция е епиморфизъм?</p>
+<p>Метод 1: директна проверка на определението. Понякога можем директно да използваме определението. Нека проверим дали not :: Bool -&gt; Bool е епиморфизъм. Трябва да покажем: за всяка двойка функции g, h :: Bool -&gt; C, ако g . not = h . not, то g = h. Нека предположим, че g . not = h . not. Това означава:</p>
+<pre class="code"><code>(g . not) True  = (h . not) True,   тоест g False = h False
+(g . not) False = (h . not) False,  тоест g True  = h True</code></pre>
+<p>Така g и h се съгласяват и на True, и на False, което означава, че g = h. Следователно not е епиморфизъм.</p>
+<p>Метод 2: проверка дали е сюрекция. В множествата, ако покажем, че функцията е сюрекция, автоматично знаем, че е епиморфизъм. За да покажем, че isEven е епиморфизъм, показваме, че всяка булева стойност има прообраз: True има прообраз 2, а False има прообраз 1. Следователно isEven е сюрекция, следователно е епиморфизъм.</p>
+<p>Метод 3: контрапример. За да покажем, че функция не е епиморфизъм, трябва да намерим обект C и две различни функции g, h : B → C, които стават еднакви при композиция с f. Така показахме, че boolToInt не е епиморфизъм: взехме C = String и две оцветявания, които се различават само при 2.</p>
+<h2 id="ch9-9">Композиция на епиморфизми</h2>
+<p>Един важен факт за епиморфизмите е, че те се запазват при композиция.</p>
+<aside class="box"><p class="label">Теорема</p>
+<p>Ако f : A → B и g : B → C са епиморфизми, то композицията g ∘ f : A → C също е епиморфизъм.</p>
+</aside>
+<p>Доказателство. Трябва да покажем, че ако имаме две функции h₁, h₂ : C → D със свойството h₁ ∘ (g ∘ f) = h₂ ∘ (g ∘ f), то h₁ = h₂. От асоциативността на композицията знаем, че:</p>
+<pre class="code"><code>h₁ ∘ (g ∘ f) = (h₁ ∘ g) ∘ f
+h₂ ∘ (g ∘ f) = (h₂ ∘ g) ∘ f</code></pre>
+<p>Следователно нашето предположение става (h₁ ∘ g) ∘ f = (h₂ ∘ g) ∘ f. Понеже f е епиморфизъм, можем да заключим h₁ ∘ g = h₂ ∘ g. Сега, понеже g е епиморфизъм, от това можем да заключим h₁ = h₂. Следователно g ∘ f е епиморфизъм.</p>
+<h3>Пример</h3>
+<p>Вече знаем, че not :: Bool -&gt; Bool е биекция, следователно и епиморфизъм. Ако композираме not със себе си:</p>
+<pre class="code"><code>notTwice :: Bool -&gt; Bool
+notTwice = not . not</code></pre>
+<p>получаваме функцията, която връща стойността непроменена, тоест идентичността. Композицията на два епиморфизма дава епиморфизъм, и наистина notTwice е епиморфизъм (дори изоморфизъм – идентичността).</p>
+<h2 id="ch9-10">Моно + епи не винаги е изоморфизъм</h2>
+<p>В множествата и в типовете на Haskell е вярно, че ако функция е едновременно мономорфизъм (инекция) и епиморфизъм (сюрекция), то тя е изоморфизъм (биекция). Това означава, че функцията е напълно обратима: има обратна функция, която я „разгръща“. В произволна категория обаче това не е вярно. Съществуват категории, в които има стрелки, които са едновременно моно и епи, но не са изоморфизми.</p>
+<p>Спомнете си категорията от Глава 1: обектите са числата 1, 2, 3, 4, а между x и y има стрелка, когато x ≤ y. Между две числа има най-много една стрелка. Затова стрелката от 1 към 2 е мономорфизъм и епиморфизъм: ако две стрелки трябва да са равни, а има най-много една, равенството е автоматично. Но тя не е изоморфизъм, защото няма стрелка от 2 към 1.</p>
+<aside class="box"><p class="label">Важно</p>
+<p>Мономорфизъм + епиморфизъм е изоморфизъм в множествата, но не във всяка категория. За изоморфизъм ни трябва още нещо: обратна стрелка.</p>
+</aside>
+<h2 id="ch9-11">Примери в Haskell</h2>
+<h3>Пример: списъци и Maybe</h3>
+<pre class="code"><code>headMaybe :: [a] -&gt; Maybe a
+headMaybe []    = Nothing
+headMaybe (x:_) = Just x</code></pre>
+<aside class="box"><p class="label">Бележка за не-хаскелджиите</p>
+<p>Ако не сте се сблъсквали с Maybe в Haskell, мислете за него като за Optional в Java, std::optional в C++ или Nullable в C#. Този тип просто казва: „тук може да има стойност (Just x), но може и да няма нищо (Nothing)“.</p>
+</aside>
+<p>Тази функция взима първия елемент на списък, ако съществува. Да проверим дали е сюрекция. Трябва всяка стойност от типа Maybe a да има прообраз. За Nothing прообраз е празният списък: headMaybe [] = Nothing. За Just x при произволно x прообраз е списъкът [x]: headMaybe [x] = Just x. Следователно всяка стойност от Maybe a е достижима и headMaybe е сюрекция (епиморфизъм).</p>
+<aside class="box"><p class="label">Първата ви монада</p>
+<p>Току-що срещнахте първата си монада (Maybe). Както сами усетихте, това е просто една най-обикновена кутия, която може да е празна (Nothing) или пълна (Just x). По-нататък ще видим каква математическа магия се крие зад това, но за момента сте си спечелили значка за храброст.</p>
+</aside>
+<h3>Пример: concat</h3>
+<pre class="code"><code>concat :: [[a]] -&gt; [a]
+concat [[1,2], [3,4], [5]]  -- [1,2,3,4,5]</code></pre>
+<p>Вграденият concat слепва списък от списъци в един дълъг списък. Да проверим дали е сюрекция. Трябва всеки списък от тип [a] да има прообраз от тип [[a]]. За произволен списък xs можем да вземем списъка от списъци [xs] (списък, съдържащ само xs). Тогава concat [xs] = xs. Следователно всеки списък е достижим и concat е сюрекция.</p>
+<p>Забележете обаче, че concat не е инекция, защото различни входове дават еднакви изходи:</p>
+<pre class="code"><code>concat [[1,2,3]]    -- [1,2,3]
+concat [[1], [2,3]]  -- [1,2,3]</code></pre>
+<h3>Пример: filter isEven</h3>
+<pre class="code"><code>filterEven :: [Int] -&gt; [Int]
+filterEven = filter isEven</code></pre>
+<p>Функцията filterEven оставя само четните числа на списъка. Да проверим дали е сюрекция към целия тип [Int]. Не е: резултатът винаги съдържа само четни числа, затова списъкът [1,3,5] няма прообраз. Няма списък ys, такъв че filterEven ys = [1,3,5].</p>
+<p>Ако обаче ограничим изходния тип до списъците от четни числа, функцията става сюрекция: за всеки списък xs от четни числа самият той е прообраз, защото filterEven xs = xs. Този пример показва нещо важно: дали функцията е сюрекция зависи и от това, кой тип сме посочили за изход.</p>
+<h2 id="ch9-12">Резюме и ключови точки</h2>
+<h3>Основни определения</h3>
+<ul><li>Сюрекция (в множествата): функция f : A → B, при която за всеки елемент b на B съществува поне един елемент a на A, за който f(a) = b. Казано просто: всеки елемент на изхода е достижим.</li><li>Епиморфизъм (в категории): стрелка f : A → B, при която за всеки обект C и всеки две стрелки g, h : B → C от g ∘ f = h ∘ f следва g = h. Казано просто: можем да „съкратим“ f отдясно в композиции.</li></ul>
+<h3>Ключови свойства</h3>
+<ul><li>Покритие: сюрекциите покриват целия изходен тип. Няма „недостижими“ елементи.</li><li>Дясна отменяемост: епиморфизмите могат да се съкращават отдясно в равенства.</li><li>Композиция: композицията на епиморфизми е епиморфизъм.</li><li>Връзка с инекциите: функция, която е и инекция (моно), и сюрекция (епи), е биекция (изоморфизъм) в множествата, но не винаги в общите категории.</li></ul>
+<h3>Как да разпознаваме сюрекции</h3>
+<ul><li>Интуитивно: можем ли да достигнем всяка стойност от изходния тип?</li><li>Алгебрично: за произволен елемент от изхода можем ли да намерим вход, който води до него?</li><li>Контрапример: за да покажем, че функция не е сюрекция, трябва да намерим поне един елемент от изхода, който няма прообраз.</li></ul>
+<h3>Практическо значение</h3>
+<ul><li>Пълнота: сюрекциите гарантират, че всички възможни изходи са достижими – не сме пропуснали случаи.</li><li>Генериране: сюрекциите позволяват да генерираме всички стойности на изходния тип чрез различни входове.</li><li>Обръщаемост: сюрекциите имат дясна обратна функция, макар и не винаги единствена.</li></ul>
+<h3>Заключение</h3>
+<p>В тази глава разгледахме сюрекциите и техния категориен аналог – епиморфизмите. Научихме, че тези функции се характеризират със свойството да покриват целия си изходен тип. Всеки елемент на изхода е достижим – съществува поне един вход, който води до него.</p>
+<p>Видяхме как сюрекциите се различават от инекциите: докато инекциите запазват различимостта на входовете (различни входове водят до различни изходи), сюрекциите гарантират пълнота на покритието (всички изходи са достижими). Функциите, които са едновременно инекции и сюрекции, се наричат биекции и създават перфектно съответствие „едно към едно“ между елементите на два типа.</p>
+<p>Разгледахме и категорийното определение, което използва свойството на дясна отменяемост: епиморфизмите могат да се „съкращават“ отдясно в композиции. Това определение е по-общо и работи във всяка категория, не само в множествата. В следващата глава ще видим как инекциите и сюрекциите се срещат в изоморфизмите.</p>
+<h2 id="ch9-13">Упражнения</h2>
+<div class="ex">
+<p><strong>Упражнение 1.</strong> Определете кои от следните функции са сюрекции:</p>
+<p>successor n = n + 1 върху Integer</p>
+<p>square n = n * n върху Integer</p>
+<p>absolute n = if n &gt;= 0 then n else -n върху Integer</p>
+<p>constant _ = 42 от Integer към Integer</p>
+<p>reverse :: [a] -&gt; [a]</p>
+<p>drop 1 :: [Int] -&gt; [Int]</p>
+<p>replicate 3 :: Int -&gt; [Int]</p>
+</div>
+<div class="ex">
+<p><strong>Упражнение 2.</strong> За функциите от 9.1, които не са сюрекции, намерете конкретен пример за недостижим елемент от изходния тип.</p>
+</div>
+<div class="ex">
+<p><strong>Упражнение 3.</strong> Докажете, че ако f и g са епиморфизми, то g ∘ f е епиморфизъм.</p>
+<p class="hint">Упътване: Следвайте доказателството в главата.</p>
+</div>
+<div class="ex">
+<p><strong>Упражнение 4.</strong> Използвайте определението, за да покажете, че isEven е епиморфизъм: разгледайте две функции g, h : Bool → C с g . isEven = h . isEven.</p>
+<p class="hint">Упътване: Изберете подходящи входове за True и False.</p>
+</div>
+<div class="ex">
+<p><strong>Упражнение 5.</strong> Намерете функция pick :: Bool -&gt; Integer, за която isEven . pick = id. После обяснете защо не съществува функция g, за която g . isEven = id.</p>
+<p class="hint">Упътване: isEven 2 = isEven 4.</p>
+</div>
+<div class="ex">
+<p><strong>Упражнение 6.</strong> В категорията с обекти 1, 2, 3, 4 и стрелки x ≤ y разгледайте стрелката от 1 към 2. Мономорфизъм ли е? Епиморфизъм ли е? Изоморфизъм ли е?</p>
+</div>
+<div class="ex">
+<p><strong>Упражнение 7.</strong> Нека f : A → B е епиморфизъм и g ∘ f е инекция. Какво можете да кажете за f?</p>
+<p class="hint">Упътване: Опитайте с f = isEven и разгледайте g . isEven.</p>
+</div>
+</section>
+<section class="chapter answers" id="otgovori">
+<header class="chead"><h1>Отговори на упражненията</h1></header>
+<p class="ansn">9.1.</p>
+<p>successor - сюрекция (за всяко m взимаме n = m - 1 и тогава successor n = m). square - не (отрицателните числа са недостижими; например няма цяло n, за което n * n = -1).</p>
+<p>absolute - не: винаги връща неотрицателни стойности.</p>
+<p>constant - не: всички числа освен 42 са недостижими.</p>
+<p>reverse - да: за всеки списък ys вземаме xs = reverse ys и reverse xs = reverse (reverse ys) = ys.</p>
+<p>drop 1 :: [Int] -&gt; [Int] - да: за всеки списък ys вземаме 0 : ys и drop 1 (0 : ys) = ys.</p>
+<p>replicate 3 - не: получаваме само списъци от точно три еднакви числа.</p>
+<p class="ansn">9.2.</p>
+<p>За square и absolute - числото -1 (или всяко отрицателно).</p>
+<p>За constant - 0 (или всяко число освен 42).</p>
+<p>За replicate 3 - [] или [1,2]: всеки резултат има дължина 3, и то с три еднакви елемента, така че [1,2,3] също е недостижим.</p>
+<p>9.3. Нека h₁ ∘ (g ∘ f) = h₂ ∘ (g ∘ f). От асоциативността (h₁ ∘ g) ∘ f = (h₂ ∘ g) ∘ f. Понеже f е епи, h₁ ∘ g = h₂ ∘ g. Понеже g е епи, h₁ = h₂. Следователно g ∘ f е епи.</p>
+<p>9.4. Нека g . isEven = h . isEven. Върху 2 получаваме g True = h True, а върху 1 получаваме g False = h False. Значи g и h съвпадат на всички булеви стойности, тоест g = h. Следователно isEven е епиморфизъм.</p>
+<p>9.5. Например pick True = 0, pick False = 1. Тогава isEven (pick True) = isEven 0 = True и isEven (pick False) = isEven 1 = False. Функция g с g . isEven = id би трябвало да връща 2 за True (защото g (isEven 2) = 2 и 4 за True (защото g (isEven 4) = 4), което е невъзможно.</p>
+<p>9.6. Стрелката е мономорфизъм и епиморфизъм, защото между две числа има най-много една стрелка и всяко равенство на стрелки е автоматично. Не е изоморфизъм, защото няма стрелка от 2 към 1.</p>
+<p>9.7. f е и инекция, следователно е биекция. Причината: g ∘ f е инекция, значи f е инекция (ако f x = f y, то g (f x) = g (f y) и значи x = y), а по условие f е и епиморфизъм, тоест сюрекция. С isEven примерът показва защо условието е важно: g . isEven не може да е инекция, защото isEven 2 = isEven 4.</p>
+</section>
+<section class="chapter" id="ch10">
+<header class="chead"><p class="clabel">ГЛАВА 10</p><h1>Изоморфизми</h1></header>
+<p>Когато казваме, че:</p>
+<p class="eqimg"><img src="img/fig18.png" width="266" height="58" alt="" loading="lazy"></p>
+<p>или:</p>
+<p class="eqimg"><img src="img/fig19.png" width="145" height="48" alt="" loading="lazy"></p>
+<p>ние утвърждаваме равенството на стрелки. Стрелката отляво е резултат от една операция, а стрелката отдясно  от друга. Но резултатите са равни. Често илюстрираме такива равенства чрез чертаене на комутативни диаграми, например:</p>
+<figure><img src="img/fig20.png" width="587" height="268" alt="" loading="lazy"><figcaption><em>Фиг. 10.1. Комутативни диаграми за асоциативността на композицията и тъждествената стрелка.</em></figcaption></figure>
+<p>По този начин сравняваме стрелките по отношение на тяхното равенство. <strong>Ние не сравняваме обектите по отношение на равенство.</strong> Ние разглеждаме обектите като пресечни точки на стрелки, така че, ако искаме да сравним два обекта, ние разглеждаме стрелките.</p>
+<h2 id="ch10-1">Изоморфни обекти</h2>
+<p>Най-простото отношение между два обекта е стрелката. Най-простият „кръгов път“ (връщане в изходна точка) представлява композиция от две стрелки, насочени в противоположни посоки.</p>
+<p>Съществуват два възможни кръгови пътя. Единият е g ∘ f, който води от a до a. Другият е f ∘ g, който води от b до b.</p>
+<p>Ако и двата водят до тъждествени изображения (идентичности), тогава казваме, че g е обратната стрелка на f:</p>
+<figure><img src="img/fig21.png" width="165" height="106" alt="" loading="lazy"></figure>
+<p>и записваме това като g = f⁻¹ (чете се „f на минус първа“, “f инверсна“ или „обратна на f“ ). Стрелката f⁻¹ анулира действието на стрелката f. Такава двойка стрелки се нарича <strong>изоморфизъм</strong>, а двата обекта се наричат <strong>изоморфни</strong>.</p>
+<p>В програмирането два изоморфни типа имат едно и също външно поведение. Единият тип може да бъде реализиран чрез другия и обратно. Единият може да бъде заменен с другия, без да се променя поведението на системата (с изключение, евентуално, на производителността).</p>
+<h3>Синоним на тип и newtype в Haskell</h3>
+<p>В езика Haskell често дефинираме типове чрез други типове. Ако става въпрос просто за замяна на едно име с друго, използваме синоним на типа (type synonym). Например:</p>
+<pre class="code"><code>type MyTemperature = Int</code></pre>
+<p>ни позволява да използваме MyTemperature като по-описателно име за цяло число (Int) в програма, която работи с метеорологични данни. В този случай двата типа са еднакви - единият може да бъде заменен с</p>
+<p>другия във всеки контекст, а всички функции, които приемат аргументи от тип Int, могат да бъдат извикани с аргумент от тип MyTemperature.</p>
+<p>Когато искаме да дефинираме нов тип, който е изоморфен на съществуващ тип, но не е идентичен с него, можем да използваме newtype. Например, можем да дефинираме Temperature по следния начин:</p>
+<pre class="code"><code>newtype Temperature = Temp Int</code></pre>
+<p>Тук Temperature е новият тип, а Temp е конструктор на данни (data constructor). Конструкторът на данни е просто функция:</p>
+<pre class="code"><code>Temp :: Int -&gt; Temperature</code></pre>
+<p>Можем да дефинираме и обратната ѝ функция:</p>
+<pre class="code"><code>toInt :: Temperature -&gt; Int
+toInt (Temp i) = i</code></pre>
+<figure><img src="img/fig22.png" width="365" height="159" alt="" loading="lazy"></figure>
+<p>Тъй като това е често срещана конструкция, Haskell предоставя специален синтаксис, който дефинира и двете функции едновременно:</p>
+<pre class="code"><code>newtype Temperature = Temp { toInt :: Int }</code></pre>
+<p>Тъй като Temperature е нов тип, функциите, които работят с цели числа, няма да го приемат като аргумент. По този начин програмистът може да ограничи начините, по които той може да бъде използван. Все пак</p>
+<p>можем да използваме изоморфизма, за да разрешим избирателно някои операции - както е в този пример с прилагането на функцията negate :: Int -&gt; Int. Кодът, който реализира това, е директен превод на следната диаграма:</p>
+<pre class="code"><code>Temperature → Int → Int → Temperature
+
+invert :: Temperature -&gt; Temperature
+invert = Temp . negate . toInt</code></pre>
+<h2 id="ch10-2">Изоморфизъм и биекции</h2>
+<p>Какво ни казва съществуването на изоморфизъм за двата обекта, които той свързва?</p>
+<p>Вече споменахме, че обектите се описват чрез взаимодействията си с други обекти. Нека разгледаме как изглеждат двата изоморфни обекта от гледната точка на един наблюдател x. Да вземем стрелка h, която води от x към a.<br><br> Посткомпозицията с f : a → b я превръща в стрелка f ∘ h : x → b.</p>
+<figure><img src="img/fig23.png" width="334" height="189" alt="" loading="lazy"></figure>
+<figure><img src="img/fig24.png" width="326" height="205" alt="" loading="lazy"></figure>
+<p>По същия начин, за всяка стрелка, насочена към b, съществува съответстваща стрелка, насочена към a. Тя се получава чрез действието на (f⁻¹ ∘ -) върху стрелките.</p>
+<p>Можем да превключваме фокуса между a и b, използвайки изображенията на стрелки (f ∘ -) и (f⁻¹ ∘ -). Можем да комбинираме тези две изображения, за да осъществим „пътуване в две посоки“ (композиция, която ни връща в изходна точка). Резултатът е същият, както ако бяхме приложили композицията ((f⁻¹ ∘ f) ∘ -). Но това е равносилно на (idₐ ∘ -), което оставя стрелките непроменени.</p>
+<p>По същия начин „пътуването в две посоки“, породено от f ∘ f⁻¹, оставя стрелките x → b непроменени.</p>
+<p>Това създава своеобразна „система на съответствие“ (или „система от партньори“) между двете групи стрелки. В математиката такъв тип съответствие се нарича <strong>биекция</strong> или взаимно еднозначно съответствие.</p>
+<p>Следователно, разглеждайки стрелка по стрелка, двата обекта a и b изглеждат напълно еднакво от гледна точка на x. По отношение на стрелките между двата обекта няма никаква разлика. Можем да кажем, че два изоморфни обекта притежават абсолютно еднакви свойства.</p>
+<p>По-конкретно, ако заменим x с терминалния обект 1, ще видим, че двата обекта имат едни и същи елементи. За всеки елемент x : 1 → a съществува съответстващ елемент y : 1 → b (а именно y = f ∘ x) и обратно. Между елементите на изоморфни обекти съществува биекция.</p>
+<p>Такива неразличими обекти се наричат изоморфни, тъй като имат „еднаква форма“. Ако видитеедин, сте видели всичките. Този изоморфизъм записваме така:</p>
+<p><img class="inl" src="img/fig25.png" width="114" height="63" alt="" loading="lazy"><br>Когато работим с обекти, използваме изоморфизма вместо равенството.</p>
+<aside class="box">
+<p class="label"><strong>БЕЛЕЖКА: ЛОГИКА И ХОМОТОПИЧНА ТЕОРИЯ НА ТИПОВЕТЕ (HoTT)</strong></p>
+<p>В класическата логика, ако B следва от A и A следва от B, то A и B са логически еквивалентни. Често казваме, че B е вярно „тогава и само тогава, когато“ A е вярно. За разлика от предишни паралели между логиката и теорията на типовете обаче, този не е толкова еднозначен, ако се отчита значението на самите доказателства. Всъщност това доведе до развитието на нов клон на фундаменталната математика, наречен хомотопична теория на типовете (на английски: homotopy type theory), или съкратено HoTT.</p>
+</aside>
+<h2 id="ch10-3">Упражнения</h2>
+<p class="ex"><strong>Упражнение 1.</strong> Обосновете твърдението, че съществува биекция между стрелките, излизащи от два изоморфни обекта. Начертайте съответните диаграми.</p>
+<p class="ex"><strong>Упражнение 2.</strong> Покажете, че всеки обект е изоморфен на себе си.</p>
+<p class="ex"><strong>Упражнение 3.</strong> Ако съществуват два терминални обекта, покажете, че те са изоморфни.</p>
+<p class="ex"><strong>Упражнение 4.</strong> Покажете, че изоморфизмът от предходното упражнение е единствен.</p>
+<p class="ex"><strong>Упражнение 5.</strong> Покажете, че и двете страни на условието за естественост за f⁻¹, приложени върху стрелка h, се свеждат до композицията g ∘ h ∘ f⁻¹ (за съответните стрелки h : a → x и g : x → y).</p>
+<p class="ex"><strong>Упражнение 6.</strong> Използвайте трика с тъждествения морфизъм, за да възстановите f⁻¹ от семейството изображения β.</p>
+<p class="ex"><strong>Упражнение 7.</strong> Като използвате f⁻¹ от предходното упражнение, пресметнете β<sub>y</sub> g за произволен обект y и произволна стрелка g : a → y.</p>
+<h2 id="ch10-4">Естественост</h2>
+<p>Видяхме, че когато два обекта са изоморфни, можем да превключваме фокуса от единия към другия чрез посткомпозиция: с (f ∘ -) или с (f⁻¹ ∘ -).</p>
+<p>Обратно, за да превключваме между различни наблюдатели, използваме предкомпозиция. Всъщност стрелката h, изследваща обекта a от наблюдателя x, е свързана със стрелката h ∘ g, изследваща същия обект от наблюдателя y:</p>
+<figure><img src="img/fig26.png" width="344" height="248" alt="" loading="lazy"><figcaption><em>Фиг. 10.2. Стрелка h от x към a и съответната ѝ стрелка h .  g от y към a при смяна на наблюдателя чрез g : y → x.</em></figcaption></figure>
+<p>По същия начин стрелката h', изследваща b от x, съответства на стрелката h' ∘ g, изследваща същия обект от y:</p>
+<figure><img src="img/fig27.png" width="346" height="235" alt="" loading="lazy"><figcaption><em>Фиг. 10.3. Стрелка h' от x към b и съответната ѝ стрелка h'. g от y към b.</em></figcaption></figure>
+<p>И в двата случая сменяме гледната точка от x към y, като прилагаме предкомпозиция (- ∘ g). Важното наблюдение е, че смяната на гледната точка запазва „системата от партньори“, установена от изоморфизма. Ако две стрелки са били партньори от гледната точка на x, те остават партньори и от гледната точка на y. Това е все едно да кажем, че няма значение дали първо ще направим предкомпозиция с g (смяна на гледната точка) и след това посткомпозиция с f (смяна на фокуса), или първо посткомпозиция с f и след това предкомпозиция с g. Символично записваме това като:<br><img class="inl" src="img/fig28.png" width="444" height="81" alt="" loading="lazy"></p>
+<p>и наричаме това <strong>условие за естественост</strong> (naturality condition).</p>
+<p>Смисълът на това уравнение проличава, когато го приложим към морфизъм h : x → a. И двете страни дават един и същ резултат – f ∘ h ∘ g:</p>
+<figure><img src="img/fig29.png" width="504" height="252" alt="" loading="lazy"><figcaption><em>Фиг. 10.4. Комутиращ квадрат за условието за естественост, приложен към стрелка h : x → a.</em></figcaption></figure>
+<p>Тук условието за естественост е изпълнено автоматично поради асоциативността на композицията, но съвсем скоро ще го видим обобщено в по-малко тривиални ситуации.</p>
+<p>Стрелките служат за разпространение на информация за даден изоморфизъм. Естествеността ни казва, че всички обекти получават съгласувана представа за него, независимо от пътя.</p>
+<p>Можем също да разменим ролите на наблюдатели и обекти за изследване. Например, използвайки стрелка h : a → x, обектът a може да изследва произволен обект x. Ако съществува стрелка g : x → y, можем да превключим фокуса към y чрез посткомпозиция с g. Превключването на гледната точка към b става чрез предкомпозиция с f⁻¹:</p>
+<figure><img src="img/fig30.png" width="408" height="280" alt="" loading="lazy"><figcaption><em>Фиг. 10.5. Размяна на ролите на наблюдатели и изследвани обекти при стрелки h : a → x и g : x → y.</em></figcaption></figure>
+<p>Отново имаме условие за естественост, този път от гледната точка на изоморфната двойка:</p>
+<p class="eqimg"><img src="img/fig31.png" width="329" height="57" alt="" loading="lazy"></p>
+<p>Тази ситуация, в която трябва да направим две стъпки, за да се придвижим от едно място на друго, е типична за теорията на категориите. Тук операциите предкомпозиция и посткомпозиция могат да се извършат в произволен ред - казваме, че те <strong>комутират</strong>. В общия случай обаче редът, по който правим стъпките, води до различни резултати. Често налагаме условия за комутация и казваме, че една операция е съвместима с друга, ако тези условия са изпълнени.</p>
+<h2 id="ch10-5">Разсъждения със стрелки</h2>
+<p>Ако два обекта са изоморфни, те имат едни и същи множества от входящи стрелки. Ако два обекта са изоморфни, те имат също и едни и същи множества от изходящи стрелки. Ако искате да видите дали два обекта са изоморфни, гледайте в стрелките им!</p>
+<p>Когато два обекта a и b са изоморфни, всеки изоморфизъм f поражда взаимно еднозначно изображение (f ∘ -) между съответните множества от стрелки:</p>
+<figure><img src="img/fig32.png" width="456" height="251" alt="" loading="lazy"><figcaption><em>Фиг. 10.6. Биекция (f </em>∘<em> -) между стрелките от x към a и стрелките от x към b, породена от изоморфизма f.</em></figcaption></figure>
+<p>Функцията (f ∘ -) изобразява всяка стрелка h : x → a в стрелка f ∘ h : x → b. Обратната ѝ функция (f⁻¹ ∘ -) изобразява всяка стрелка h' : x → b в стрелка (f⁻¹ ∘ h').</p>
+<p>Да предположим, че не знаем дали обектите са изоморфни, но знаем, че за всеки обект x съществува обратимо изображение α<sub>x</sub> между множествата от стрелки от x към a и от x към b. С други думи, за всяко x изображението α<sub>x</sub> е биекция на стрелки:</p>
+<figure><img src="img/fig33.png" width="456" height="251" alt="" loading="lazy"><figcaption><em>Фиг. 10.7. Семейство биекции α<sub>x</sub> между множествата от стрелки x → a и x → b.</em></figcaption></figure>
+<p>По-рано видяхме биекции на стрелки, породени от изоморфизъм f. Сега биекцията на стрелки ни е зададена чрез α<sub>x</sub>. Означава ли това, че двата обекта са изоморфни? Можем ли да построим изоморфизма f от семейството изображения α<sub>x</sub>? Отговорът е „да“, стига семейството α<sub>x</sub> да удовлетворява условието за естественост.</p>
+<p>Ето действието на α<sub>x</sub> върху конкретна стрелка h:</p>
+<figure><img src="img/fig34.png" width="348" height="232" alt="" loading="lazy"><figcaption><em>Фиг. 10.8. Действие на α<sub>x</sub> върху стрелката h : x → a, с резултат α<sub>x</sub> h : x → b.</em></figcaption></figure>
+<p>Това изображение, заедно с обратния си вариант α<sub>x</sub>⁻¹, който води от стрелки x → b към стрелки x → a, би играло ролята на (f ∘ -) и (f⁻¹ ∘ -), ако наистина съществува изоморфизъм f. Семейството изображения α описва „изкуствен“ начин за превключване на фокуса от a към b.</p>
+<p>Ето същата ситуация от гледната точка на друг наблюдател y:</p>
+<figure><img src="img/fig35.png" width="348" height="232" alt="" loading="lazy"><figcaption><em>Фиг. 10.9. Действие на α<sub>y</sub> върху стрелка h' : y → a от гледната точка на наблюдателя y.</em></figcaption></figure>
+<p>Забележете, че y използва различно изображение α<sub>y</sub> от същото семейство.</p>
+<p>Тези две изображения - α<sub>x</sub> и α<sub>y</sub> – се „сплитат“, когато съществува морфизъм g : y → x. В този случай предкомпозицията с g ни позволява да сменим гледната точка от x към y (обърнете внимание на посоката):</p>
+<figure><img src="img/fig36.png" width="396" height="256" alt="" loading="lazy"><figcaption><em>Фиг. 10.10. Смяна на гледната точка от x към y чрез предкомпозиция с g : y → x.</em></figcaption></figure>
+<p>Разделихме превключването на фокуса от смяната на гледната точка. Първото се извършва от α, а второто - чрез предкомпозиция. Естествеността налага условие за съвместимост между тези две.</p>
+<p>Наистина, започвайки с някаква стрелка h, можем или първо да приложим (- ∘ g), за да преминем към гледната точка на y, и след това да приложим α<sub>y</sub>, за да превключим фокуса към b:</p>
+<p class="eq">α<sub>y</sub>  (- ∘ g)</p>
+<p>или първо да оставим x да превключи фокуса към b чрез α<sub>x</sub>, и след това да сменим гледната точка чрез (- ∘ g):</p>
+<p class="eq">(- ∘ g) ∘ α<sub>x</sub></p>
+<p>И в двата случая стигаме до стрелка към b, наблюдавана от y. Правили сме това упражнение по-рано, когато имахме изоморфизъм между a и b, и видяхме, че резултатите са еднакви. Нарекохме го условие за естественост.</p>
+<p>Ако искаме изображенията α да ни дадат изоморфизъм, трябва да наложим съответното условие за естественост:</p>
+<p class="eq">α<sub>y</sub> ∘ (- ∘ g) = (- ∘ g) ∘ α<sub>x</sub></p>
+<p>При действие върху някаква стрелка h : x → a искаме следната диаграма да комутира:</p>
+<figure><img src="img/fig37.png" width="600" height="254" alt="" loading="lazy"><figcaption><em>Фиг. 10.11. Комутираща диаграма за естествеността на семейството α при действие върху стрелка h : x → a.</em></figcaption></figure>
+<p>Така знаем, че замяната на всички α с хипотетичното (f ∘ -) ще работи. Но съществува ли такова f? Можем ли да възстановим f от семействата α? Отговорът е „да“ и за целта ще използваме „трика на Йонеда“.</p>
+<p>Тъй като α<sub>x</sub> е дефинирано за всеки обект x, то е дефинирано и за x = a. По дефиниция α<sub>a</sub> превежда морфизъм a → a в морфизъм a → b. Със сигурност знаем, че съществува поне един морфизъм a → a , а именно тъждествената стрелка id<sub>a</sub>. Оказва се, че търсеният изоморфизъм f се задава с:</p>
+<p class="eq">f = α<sub>a</sub> (id<sub>a</sub>)</p>
+<p>или графично:</p>
+<figure><img src="img/fig38.png" width="348" height="232" alt="" loading="lazy"><figcaption><em>Фиг. 10.12. Възстановяване на стрелката f = α<sub>a</sub>(id<sub>a</sub>) от тъждествения морфизъм id<sub>a</sub>.</em></figcaption></figure>
+<p>Нека проверим това. Ако f наистина е нашият изоморфизъм, то за всяко x изображението α<sub>x</sub> трябва да бъде равно на (f ∘ -).</p>
+<p>За да го видим, нека презапишем условието за естественост, като заменим x с a. Получаваме:</p>
+<p class="eqimg"><img src="img/fig39.png" width="252" height="58" alt="" loading="lazy"></p>
+<p>както е илюстрирано на следната диаграма:</p>
+<figure><img src="img/fig40.png" width="408" height="256" alt="" loading="lazy"><figcaption><em>Фиг. 10.13. Проверка на равенството при замяна на x с a.</em></figcaption></figure>
+<p>Тъй като и началото, и краят на h е a, това равенство трябва да е вярно и за h = id<sub>a</sub>:</p>
+<p class="eqimg"><img src="img/fig41.png" width="258" height="56" alt="" loading="lazy"></p>
+<p>Но id<sub>a</sub> ∘ g е равно на g, а α<sub>a</sub> (id<sub>a</sub>) е нашето f, така че получаваме:</p>
+<p class="eqimg"><img src="img/fig42.png" width="229" height="46" alt="" loading="lazy"></p>
+<p>С други думи, α<sub>y</sub> = (f ∘ -) за всеки обект y и всеки морфизъм g : y → a.</p>
+<p>Забележете, че макар α<sub>x</sub> да е дефинирано поотделно за всяко x и всяка стрелка x → a, то се оказва напълно определено от стойността си върху една-единствена тъждествена стрелка. Това е силата на естествеността!</p>
+<h3>Обръщане на стрелките</h3>
+<p>Както би казал някой философ, двойствеността между наблюдателя и наблюдавания не може да бъде пълна, ако на наблюдателя не е позволено да размени ролята си с наблюдавания.</p>
+<p>Отново искаме да покажем, че два обекта a и b са изоморфни, но този път искаме да ги третираме като наблюдатели. Стрелка h : a → x изследва произволен обект x от гледната точка на a. По-рано, когато знаехме, че двата обекта са изоморфни, можехме да сменим гледната точка към b, като използваме изображението на стрелки (- ∘ f⁻¹). Този път на разположение имаме преобразувание β<sub>x</sub>:</p>
+<figure><img src="img/fig43.png" width="348" height="232" alt="" loading="lazy"><figcaption><em>Фиг. 10.14. Преобразувание β<sub>x</sub>, съпоставящо на стрелка h : a → x стрелка β<sub>x</sub> h : b → x.</em></figcaption></figure>
+<p>То установява биекция между множествата от стрелки, насочени към x:</p>
+<figure><img src="img/fig44.png" width="456" height="251" alt="" loading="lazy"><figcaption><em>Фиг. 10.15. Биекция β<sub>x</sub> между множествата от стрелки към x от a и от b.</em></figcaption></figure>
+<p>По същия начин, ако искаме да наблюдаваме друг обект y, ще използваме β<sub>y</sub>, за да превключваме гледните точки между a и b, и така нататък.</p>
+<p>Ако двата обекта x и y са свързани със стрелка g : x → y, тогава имаме и възможността да превключваме фокуса чрез посткомпозиция (g ∘ -). Ако искаме да направим и двете – да сменим гледната точка и да превключим фокуса – има два начина за това. Естествеността изисква резултатите да бъдат равни:</p>
+<p class="eqimg"><img src="img/fig45.png" width="265" height="44" alt="" loading="lazy"></p>
+<p>Наистина, ако заместим β с (- ∘ f⁻¹), възстановяваме условието за естественост за изоморфизъм.</p>
+<p><em>За да покажем изоморфизъм, често е по-лесно да дефинираме естествено преобразувание между десет хиляди стрелки, отколкото да намерим двойка стрелки между два обекта.</em></p>
+<h2 id="ch10-6">Упражнения</h2>
+<p class="ex"><strong>Упражнение 10.1.</strong> Обосновете твърдението, че съществува биекция между стрелките, излизащи от два изоморфни обекта. Начертайте съответните диаграми.</p>
+<p class="ex"><strong>Упражнение 10.2.</strong> Покажете, че всеки обект е изоморфен на себе си.</p>
+<p class="ex"><strong>Упражнение 10.3.</strong> Ако съществуват два терминални обекта, покажете, че те са изоморфни.</p>
+<p class="ex"><strong>Упражнение 10.4.</strong> Покажете, че изоморфизмът от предходното упражнение е единствен.</p>
+</section>
+<section class="chapter" id="ch11">
+<header class="chead"><p class="clabel">ГЛАВА 11</p><h1>Sum Types и Coproducts</h1></header>
+<p><strong>Основна философска идея</strong><br>В теорията на категориите обектите нямат вътрешна структура и не надничаме в техните елементи. Докато произведението (Product) се дефинира чрез входящи стрелки (mapping-in), сумата (Sum Type / Coproduct) се дефинира дуално чрез изходящи стрелки (mapping-out): да дефинираш функция от a + b към c, е напълно еквивалентно на това да дадеш двойка функции (f : a -&gt; c, g : b -&gt; c).</p>
+<h3>1. Строителни тухлички: 0, 1, 2 (Bool) и Изброявания</h3>
+<p><strong>Композиране на обекти: </strong>Преди да съберем произволни два типа a и b, започваме с най-простите обекти в категорията: началния обект 0 (Void) и терминалния обект 1 (Unit). Събирайки терминалния обект със себе си (1 + 1), получаваме обекта 2, който в програмирането познаваме като Bool.</p>
+<p><strong>Oт миналите глави:</strong><br><strong>0 (Void е Начален обект): </strong>Няма входящи стрелки (освен идентичността) и няма глобални елементи (1 -&gt; 0). Притежава единствено изходяща стрелка absurd :: Void -&gt; a, към всеки обект (<em>експлозия от противоречие</em> в логиката).</p>
+<p><strong>1 ( ) е Терминален обект): </strong>Има единствена входяща стрелка (!) :: a -&gt; () от всеки обект и единствен глобален елемент () :: () -&gt; (). В логиката съответства на истината (True ⊤).</p>
+<p><strong>2 = 1 + 1 (Bool): </strong>Дефинира се чрез два конструктора (инжекции) от терминалния обект: True :: () -&gt; Bool и False :: () -&gt; Bool. Всяко изображение h :: Bool -&gt; A се определя еднозначно от двойка елементи (x, y) на A.</p>
+<figure><img src="img/fig46.png" width="336" height="246" alt="" loading="lazy"></figure>
+<p class="codecap"><em>Haskell: Bool и обобщени изброими типове (Enumerations)</em></p>
+<pre class="code"><code>-- GADT дефиниция и елиминация (if-then-else / pattern matching)
+data Bool where
+  True  :: Bool
+  False :: Bool
+
+-- Универсално свойство: двойка елементи (x, y) определя функция Bool -&gt; A
+elimBool :: a -&gt; a -&gt; (Bool -&gt; a)
+elimBool x y b = if b then x else y
+
+-- Изброим тип с три конструктора (1 + 1 + 1)
+data RGB = Red | Green | Blue
+
+elimRGB :: a -&gt; a -&gt; a -&gt; (RGB -&gt; a)
+elimRGB x y z c = case c of
+  Red   -&gt; x
+  Green -&gt; y
+  Blue  -&gt; z</code></pre>
+<h3>Дефиниция на Sum Type (Either a b) и Универсално свойство</h3>
+<p><strong>От 1 + 1 към a + b: </strong>Когато заменим единиците в 1 + 1 с произволни типове a и b, получаваме копроизведението a + b (в Haskell: Either a b). То се задава чрез две правила за въвеждане (инжекциите Left и Right) и универсално правило за елиминация (mapping-out).</p>
+<figure><img src="img/fig47.png" width="351" height="264" alt="" loading="lazy"><figcaption><em>Фиг. 2: Комутативна диаграма на сумата. За всяка двойка стрелки f : a -&gt; c и g : b -&gt; c съществува единствена стрелка h = [f, g] : a + b -&gt; c.</em></figcaption></figure>
+<ul><li><strong>Правила за въвеждане (Introduction): </strong>Left :: a -&gt; Either a b и Right :: b -&gt; Either a b влагат компонентите в сумата.</li><li><strong>Правило за елиминация (Elimination): </strong>Всяка функция h :: Either a b -&gt; c поражда двойка (h . Left, h . Right), и обратно - всяка двойка (f, g) еднозначно определя h = either f g.</li><li><strong>Правило за изчисление (β-редукция): </strong>Прилагането на елиминатора върху конструирана стойност възстановява съответния клон: either f g (Left a) = f a и either f g (Right b) = g b.</li><li><strong>Уникалност (η-конверсия): </strong>Възстановяването на конструкторите дава идентичността: either Left Right = id (η-конверсия).</li></ul>
+<p class="codecap"><em>Haskell: Either a b, универсалният елиминатор either и Maybe a ≅ 1 + a</em></p>
+<pre class="code"><code>data Either a b where
+  Left  :: a -&gt; Either a b
+  Right :: b -&gt; Either a b
+
+-- Каноничен елиминатор (копроизведение на морфизми [f, g])
+either :: (a -&gt; c) -&gt; (b -&gt; c) -&gt; Either a b -&gt; c
+either f g e = case e of
+  Left  a -&gt; f a
+  Right b -&gt; g b
+
+-- Обратна посока на биекцията: разлагане на изходяща стрелка
+unEither :: (Either a b -&gt; c) -&gt; (a -&gt; c, b -&gt; c)
+unEither h = (h . Left, h . Right)
+
+-- Maybe a като сума 1 + a (частични функции)
+data Maybe a = Nothing | Just a</code></pre>
+<h2 id="ch11-1">Съответствието на Къри-Хауърд-Ламбек</h2>
+<p><strong>Единна перспектива: </strong>Сумата в теорията на категориите, типът Either в програмирането и логическата дизюнкция (OR) са три лица на една и съща абстракция:</p>
+<figure><img src="img/fig48.png" width="614" height="186" alt="" loading="lazy"></figure>
+<h2 id="ch11-2">Кокартезиански категории и Алгебра на сумите</h2>
+<p><strong>Аритметика на типовете: </strong>Категория, в която съществуват начален обект 0 и копроизведение a + b за всяка двойка обекти, се нарича <strong>кокартезианска</strong> (<strong>cocartesian category</strong>). В нея сумата образува симетрична моноидална структура с неутрален елемент 0, като всички алгебрични закони важат с точност до изоморфизъм (≅).</p>
+<p><strong>Неутрален елемент (Identity): </strong>a + 0 ≅ a (и 1 + 0 ≅ 1) - прибавянето на Void не добавя нови стойности, защото единствената стрелка от 0 към целевия обект е absurd.</p>
+<p><strong>Комутативност (Symmetry): </strong>a + b ≅ b + a - симетрията между Left и Right се свидетелства от инволюцията swapEither.</p>
+<p><strong>Асоциативност (Associativity): </strong>(a + b) + c ≅ a + (b + c) - вложените суми се прегрупират без загуба на информация чрез асоциатор.</p>
+<p><strong>Дистрибутивност спрямо произведение: </strong>(b + c) × a ≅ (b × a) + (c × a) - в бикартезиански затворени категории (BCC) произведението се разпределя над сумата (тъй като функторът (− × a) е ляво спрегнат на експоненциала (−)^a и следователно запазва колимитите).</p>
+<pre class="code"><code>-- 1. Неутрален елемент: Either a Void ≅ a
+elimZero :: Either a Void -&gt; a
+elimZero (Left a)  = a
+elimZero (Right v) = absurd v
+
+introZero :: a -&gt; Either a Void
+introZero = Left
+
+-- 2. Комутативност: Either a b ≅ Either b a
+swapEither :: Either a b -&gt; Either b a
+swapEither (Left a)  = Right a
+swapEither (Right b) = Left b
+
+-- 3. Асоциативност: Either (Either a b) c ≅ Either a (Either b c)
+assocSum :: Either (Either a b) c -&gt; Either a (Either b c)
+assocSum (Left (Left a))  = Left a
+assocSum (Left (Right b)) = Right (Left b)
+assocSum (Right c)        = Right (Right c)
+
+-- 4. Дистрибутивност: (Either b c, a) ≅ Either (b, a) (c, a)
+undist :: (Either b c, a) -&gt; Either (b, a) (c, a)
+undist (Left b, a)  = Left (b, a)
+undist (Right c, a) = Right (c, a)</code></pre>
+<h2 id="ch11-3">Функториалност на сумата (Bifunctor)</h2>
+<p><strong>Повдигане на двойка стрелки (bimap): </strong>Сумата е ковариантна и по двата си аргумента - тя е бифунктор (+) : C × C -&gt; C. Ако разполагаме с два морфизма f : a -&gt; a' и g : b -&gt; b', композициите (Left' . f) и (Right' . g) образуват коклин (cospan) към a' + b', което по универсалното свойство индуцира единствен морфизъм f + g : a + b -&gt; a' + b'.</p>
+<figure><img src="img/fig49.png" width="576" height="374" alt="" loading="lazy"><figcaption><em>Фиг. 3: Функториалност на сумата. Двойката морфизми (f, g) се повдига до bimap f g = either (Left . f) (Right . g).</em></figcaption></figure>
+<p class="codecap"><em>Haskell: Инстанция на Bifunctor за Either</em></p>
+<pre class="code"><code>class Bifunctor f where
+  bimap :: (a -&gt; a') -&gt; (b -&gt; b') -&gt; f a b -&gt; f a' b'
+
+instance Bifunctor Either where
+  -- Категоричен запис чрез универсалния елиминатор:
+  bimap f g = either (Left . f) (Right . g)
+  -- Еквивалентно чрез pattern matching:
+  -- bimap f _ (Left a)  = Left (f a)
+  -- bimap _ g (Right b) = Right (g b)</code></pre>
+<h2 id="ch11-4">По-висша абстракция: Колимити, Спрегнатост, Призми и Σ-типове</h2>
+<p><strong>Развитие на концепцията в книгата: </strong>В по-късните глави на книгата Бартош Милевски преформулира сумите на три по-високи нива на абстракция, които обединяват алгебричните типове с универсалните конструкции:</p>
+<h3>Копроизведението като колимит и коклин (Cospan)</h3>
+<p><strong>Формула с естествен изоморфизъм: </strong>Нека J е дискретната категория с два обекта {1, 2}. Диаграма D : J -&gt; C избира двойка обекти ⟨a, b⟩, а константният функтор Δc : J -&gt; C избира целевия обект c. Естествена трансформация α : D -&gt; Δc представлява двойка стрелки (коклин / cocone). Копроизведението a + b е представящият обект (колимитът) на тези коклинове:</p>
+<p class="eq">[J, C](D, Δc) ≅ C(a + b, c)   ⟺   [J, C](⟨a, b⟩, Δc) ≅ C(a + b, c)</p>
+<h3>Спрегнатост (+) ⊣ Δ (Sum Adjunction)</h3>
+<p><strong>Единица и коединица на спрегнатостта: </strong>Двойката стрелки (f : a -&gt; c, g : b -&gt; c) е единичен морфизъм в продуктовата категория C × C от ⟨a, b⟩ към Δc = ⟨c, c⟩, където Δ : C -&gt; C × C е диагоналният функтор. Така сумата се оказва ляво спрегнат функтор на Δ (докато произведението е дясно спрегнат: (+) ⊣ Δ ⊣ (×)):</p>
+<figure><img src="img/fig50.png" width="614" height="290" alt="" loading="lazy"><figcaption><em>Фиг. 4: Спрегнатостта (+) ⊣ Δ свързва морфизмите в C × C с морфизмите от a + b в C.</em></figcaption></figure>
+<ul><li><strong>Единица (Unit η): </strong>Замествайки c с a + b, идентичността id<sub>a+b</sub> се пренася в единицата η : ⟨a, b⟩ -&gt; Δ(a + b), чиито компоненти са точно инжекциите ⟨Left, Right⟩.</li><li><strong>Коединица (Counit ε / Codiagonal): </strong>Замествайки ⟨a, b⟩ с Δc, идентичността id<sub>Δc</sub> се пренася в коединицата ε : c + c -&gt; c, известна като codiagonal (either id id) - функцията, която сгъва два еднакви клона в един.</li></ul>
+<h2 id="ch11-5">Решения на ключови упражнения от Глава 4 и 6</h2>
+<p class="codecap"><em>Haskell: Решения на избрани упражнения за копроизведения</em></p>
+<pre class="code"><code>-- Упражнение 4.1.1: Всичките 4 функции от Bool -&gt; Bool (2^2 = 4)
+idBool, notBool, constTrue, constFalse :: Bool -&gt; Bool
+idBool     b = if b then True  else False
+notBool    b = if b then False else True
+constTrue  b = if b then True  else True
+constFalse b = if b then False else False
+
+-- Упражнение 5.1.2 / 5.1.4: Канонична стрелка Either b (a, b) -&gt; (Maybe a, b)
+maybeAB :: Either b (a, b) -&gt; (Maybe a, b)
+maybeAB (Left b)       = (Nothing, b)
+maybeAB (Right (a, b)) = (Just a,  b)
+
+-- Упражнение 6.3.1: Изоморфизъм (Bool, a) ≅ Either a a
+toEither :: (Bool, a) -&gt; Either a a
+toEither (True,  x) = Left x
+toEither (False, x) = Right x
+
+fromEither :: Either a a -&gt; (Bool, a)
+fromEither (Left x)  = (True,  x)
+fromEither (Right x) = (False, x)</code></pre>
+</section>
+<section class="chapter" id="ch12">
+<header class="chead"><p class="clabel">ГЛАВА 12</p><h1>Типове произведения (Product Types)</h1></header>
+<p>Можем да използваме типове суми (<em>sum types</em>), за да изброим възможните стойности на даден тип, но това кодиране може да бъде разточително. Бяха ни нужни десет конструктора само за да кодираме числата от нула до девет:</p>
+<pre class="code"><code>data Digit = Zero | One | Two | Three | ... | Nine</code></pre>
+<p>Но ако комбинираме две цифри в една структура от данни — двуцифрено десетично число — ще можем да кодираме сто числа. Или, както би казал Лао Дзъ, само с четири цифри можете да кодирате десет хиляди числа.</p>
+<p>Тип данни, който комбинира два типа по този начин, се нарича <strong>произведение</strong> (<em>product</em>) или <strong>декартово произведение</strong> (<em>cartesian product</em>, кръстено на Рене Декарт, 1596–1650). Неговото определящо свойство е правилото за елиминиране: от a × b излизат две стрелки; едната, наречена „fst“, отива към <em>a</em>, а другата, наречена „snd“, отива към <em>b</em>. Те се наричат <em>(декартови) проекции</em>. Те ни позволяват да извлечем <em>a</em> и <em>b</em> от произведението a × b.</p>
+<figure><img src="img/fig51.png" width="252" height="117" alt="" loading="lazy"><figcaption><em>Фиг. 5.1. Проекциите fst и snd на декартовото произведение a × b.</em></figcaption></figure>
+<p>Да предположим, че някой ви даде елемент на произведение, тоест стрелка <em>h</em> от терминалния обект 1 към a × b. Лесно можете да извлечете двойка елементи само чрез композиция: елемент на <em>a</em>, даден чрез:</p>
+<p class="eq">x = fst ∘ h</p>
+<p>и елемент на <em>b</em>, даден чрез:</p>
+<p class="eq">y = snd ∘ h</p>
+<figure><img src="img/fig52.png" width="258" height="195" alt="" loading="lazy"><figcaption><em>Фиг. 5.2. Извличане на компонентите x и y от елемент h : 1 → a × b чрез композиция с проекциите.</em></figcaption></figure>
+<p>Всъщност, ако имаме стрелка от произволен обект <em>c</em> към a × b, можем да дефинираме чрез композиция двойка стрелки f : c → a и g : c → b.</p>
+<figure><img src="img/fig53.png" width="258" height="190" alt="" loading="lazy"><figcaption><em>Фиг. 5.3. Универсално свойство на произведението a × b за произволен обект c.</em></figcaption></figure>
+<p>Както направихме и преди с типа сума, можем да обърнем тази идея и да използваме тази диаграма, за да <em>дефинираме</em> типа произведение: налагаме условието двойка функции <em>f</em> и <em>g</em> да бъде във взаимно еднозначно съответствие с <em>изображение навътре</em> (<em>mapping in</em>) от <em>c</em> към a × b. Това е <strong>правилото за въвеждане</strong> (<em>introduction rule</em>) за произведението.</p>
+<p>В частност, изображението от терминалния обект се използва в Haskell за дефиниране на тип произведение. При дадени два елемента, <code>a :: A</code> и <code>b :: B</code>, конструираме произведението:</p>
+<pre class="code"><code>(a, b) :: (A, B)</code></pre>
+<p>Вграденият синтаксис за произведения представлява точно това: чифт скоби и запетая между тях. Той работи както за дефиниране на произведението от два типа <code>(A, B)</code>, така и за конструктора на данни <code>(a, b)</code>, който приема два елемента и ги свързва в двойка.</p>
+<p>Никога не бива да изпускаме от поглед целта на програмирането: да разлагаме сложните задачи на поредица от по-прости. Виждаме това отново в дефиницията на произведението. Всеки път, когато трябва да конструираме изображение <em>към</em> произведението, ние го разлагаме на две по-малки задачи за конструиране на двойка функции, всяка от които изобразява в един от компонентите на произведението. Това е толкова просто, колкото да кажем, че за да реализираме функция, връщаща двойка стойности, е достатъчно да реализираме две функции, всяка от които връща единия елемент от двойката.</p>
+<h3>Логика</h3>
+<p>В логиката типът произведение съответства на <strong>логическата конюнкция</strong>. За да докажете A × B (<em>A</em><strong> и </strong><em>B</em>), трябва да представите доказателства <em>и</em> за <em>A</em>, <em>и</em> за <em>B</em>. Това са стрелките, насочени към <em>A</em> и <em>B</em>. Правилото за елиминиране гласи, че ако имате доказателство за A × B, автоматично получавате доказателство за <em>A</em> (чрез fst) и доказателство за <em>B</em> (чрез snd).</p>
+<h3>Теория на типовете</h3>
+<p>В теорията на типовете постулираме, че при дадена произволна двойка типове <em>A</em> и <em>B</em> можем да конструираме нов тип A × B. Това дефинира <em>конструктора на типа</em> (<em>type constructor</em>) за произведението.</p>
+<p>Правилото за въвеждане приема два терма, x : A и y : B, и конструира терма (x, y) : A × B. Нотацията <code>(,)</code> съответства на <em>конструктора на данни</em> (<em>data constructor</em>) за произведението.</p>
+<p>Има две правила за елиминиране. При даден терм z : A × B можем да извлечем терм от тип <em>A</em> чрез fst и терм от тип <em>B</em> чрез snd (тези проекции често се наричат π₁ и π₂).</p>
+<p>Правилото за изчисление (<em>computation rule</em>) ни казва, че прилагането на елиминатор върху терм, създаден чрез правилото за въвеждане, възпроизвежда съответния аргумент. Тоест fst(x, y) = x и snd(x, y) = y. Правилото за изчисление може да се илюстрира в нашата категорна диаграма чрез двата комутативни триъгълника:</p>
+<figure><img src="img/fig54.png" width="264" height="186" alt="" loading="lazy"><figcaption><em>Фиг. 5.4. Правилото за изчисление (β-редукция) представено като два комутативни триъгълника.</em></figcaption></figure>
+<p>Накрая, свойството за единственост (<em>uniqueness property</em>) ни казва, че въвеждането <em>след</em> елиминиране възпроизвежда оригинала. Тоест при дадено произволно p : A × B имаме (fst p, snd p) = p.</p>
+<h3>Модели в теорията на типовете</h3>
+<p>Теоретико-типовото описание на произведенията следва много общ модел за конструиране на нови типове. Той започва с дефинирането на конструктор на типа. Вече видяхме конструктори на типове, които приемат нула или повече типове като аргументи. По-нататък ще видим, че е възможно да имаме и конструктори на типове, които приемат <em>стойности</em> като аргументи. Те се наричат <em>зависими типове</em> (<em>dependent types</em>).</p>
+<p>Правилата за въвеждане и елиминиране ни казват как да конструираме и елиминираме термове от новия тип:</p>
+<p class="eq">градивни блокове  ──(intro)──▶  терм от тип T</p>
+<p class="eq">терм от тип T  ──(elim)──▶  градивни блокове</p>
+<p>Правилата за изчисление гласят, че елиминирането след въвеждане поражда същите градивни блокове, които са били използвани при конструирането. Всеки терм от тип <em>T</em> помни историята на своето създаване:</p>
+<p class="eq">градивни блокове  ──(intro)──▶  терм от тип T  ──(elim)──▶  градивни блокове</p>
+<p>В програмирането прилагането на правило за изчисление се нарича <em>бета-редукция</em> (<em>beta-reduction</em>, или β-редукция).</p>
+<p>Незадължителните правила за единственост затварят цикъла, като твърдят, че всички термове от новия тип всъщност са резултат от прилагане на правилата за въвеждане върху техните съставни части:</p>
+<p class="eq">терм от тип T  ──(elim)──▶  градивни блокове  ──(intro)──▶  терм от тип T</p>
+<p>В програмирането прилагането на правило за единственост се нарича <em>ета-конверсия</em> (<em>eta-conversion</em>, или η-конверсия).</p>
+<h3>Кортежи и записи</h3>
+<p>Както би казал Лао Дзъ, произведение от десет хиляди обекта е просто обект с десет хиляди проекции.</p>
+<p>Можем да образуваме произволни произведения в Haskell, като използваме нотацията за кортежи (<em>tuples</em>). Например произведение от три типа се записва като <code>(A, B, C)</code>. Терм от този тип може да бъде конструиран от три елемента: <code>(a, b, c)</code>.</p>
+<p>В това, което математиците наричат „злоупотреба с нотацията“ (<em>abuse of notation</em>), произведението от нула типове се записва като <code>()</code> — празен кортеж, който съвпада с терминалния обект, или единичния тип (<em>unit type</em>). Това е така, защото произведението се държи много подобно на умножението на числа, като терминалният обект играе ролята на единицата.</p>
+<p>В Haskell, вместо да дефинираме отделни проекции за всички кортежи, използваме синтаксиса за съпоставяне с образци (<em>pattern matching</em>). Например, за да извлечем третия компонент от тройка, бихме написали:</p>
+<pre class="code"><code>thrd :: (a, b, c) -&gt; c
+thrd (_, _, c) = c</code></pre>
+<p>Използваме заместващи символи (<code>_</code> / <em>wildcards</em>) за компонентите, които искаме да игнорираме.</p>
+<p>Лао Дзъ е казал, че „именуването е началото на всички отделни неща“. В програмирането проследяването на смисъла на компонентите на даден кортеж е трудно, без да им дадем имена. Синтаксисът за записи (<em>record syntax</em>) ни позволява да дадем имена на проекциите. Ето дефиницията на произведение, написана в стил на запис:</p>
+<pre class="code"><code>data Product a b = Pair { fst :: a, snd :: b }</code></pre>
+<p><code>Pair</code> е конструкторът на данни, а <code>fst</code> и <code>snd</code> са проекциите. Ето как може да се използва за деклариране и инициализиране на конкретна двойка:</p>
+<pre class="code"><code>ic :: Product Int Char
+ic = Pair 10 'A'</code></pre>
+<h2 id="ch12-1">5.1 Декартова категория (Cartesian Category)</h2>
+<p>В Haskell можем да дефинираме произведение на всеки два типа. Категория, в която съществуват всички произведения и съществува терминален обект, се нарича <em>декартова</em> (<em>cartesian</em>).</p>
+<h3>Аритметика на кортежите</h3>
+<p>Тъждествата, които произведението удовлетворява, могат да бъдат изведени чрез свойството за изобразяване навътре (<em>mapping-in property</em>). Например, за да покажем, че a × b ≅ b × a, разглеждаме следните две диаграми:</p>
+<figure><img src="img/fig55.png" width="528" height="180" alt="" loading="lazy"><figcaption><em>Фиг. 5.5. Взаимно еднозначно съответствие между стрелките към a × b и стрелките към b × a.</em></figcaption></figure>
+<p>Те показват, че за всеки обект <em>x</em> стрелките към a × b са във взаимно еднозначно съответствие със стрелките към b × a. Това е така, защото всяка от тези стрелки се определя от една и съща двойка <em>f</em> и <em>g</em>.</p>
+<p>Можете да проверите, че условието за естественост (<em>naturality condition</em>) е изпълнено, защото когато промените гледната точка чрез k : x' → x, всички стрелки, започващи в <em>x</em>, се изместват чрез предкомпозиция (− ∘ k).</p>
+<p>В Haskell този изоморфизъм може да бъде реализиран като функция, която е обратна сама на себе си:</p>
+<pre class="code"><code>swap :: (a, b) -&gt; (b, a)
+swap x = (snd x, fst x)</code></pre>
+<p>Ето същата функция, написана чрез съпоставяне с образци:</p>
+<pre class="code"><code>swap (x, y) = (y, x)</code></pre>
+<p>Важно е да помним, че произведението е симетрично само „с точност до изоморфизъм“ (<em>up to isomorphism</em>). Това не означава, че размяната на местата в двойките няма да промени поведението на програмата. Симетрията означава, че информационното съдържание на разменената двойка е същото, но достъпът до него трябва да бъде променен.</p>
+<p>Терминалният обект е единицата на произведението: 1 × a ≅ a. Стрелката, която свидетелства за изоморфизма между 1 × a и <em>a</em>, се нарича <em>ляв унитор</em> (<em>left unitor</em>):</p>
+<p class="eq">λ : 1 × a → a</p>
+<p>Тя може да се реализира като λ = snd. Нейната обратна λ⁻¹ се дефинира като единствената стрелка в следната диаграма:</p>
+<figure><img src="img/fig56.png" width="284" height="189" alt="" loading="lazy"><figcaption><em>Фиг. 5.6. Дефиниране на обратния ляв унитор λ⁻¹ чрез универсалното свойство на 1 × a.</em></figcaption></figure>
+<p>Стрелката от <em>a</em> към 1 се нарича ! (произнася се <em>bang</em>). Това наистина показва, че:</p>
+<p class="eq">snd ∘ λ⁻¹ = id</p>
+<p>Все още трябва да докажем, че λ⁻¹ е лява обратна на snd. Разгледайте следната диаграма:</p>
+<figure><img src="img/fig57.png" width="252" height="189" alt="" loading="lazy"><figcaption><em>Фиг. 5.7. Доказателство за единственост на стрелката h : 1 × a → 1 × a.</em></figcaption></figure>
+<p>Тя очевидно комутира за h = id. Също така комутира и за h = λ⁻¹ ∘ snd, защото имаме:</p>
+<p class="eq">snd ∘ λ⁻¹ ∘ snd = snd</p>
+<p>Тъй като <em>h</em> по условие е единствена, заключаваме, че:</p>
+<p class="eq">λ⁻¹ ∘ snd = id</p>
+<p>Този вид разсъждения с универсални конструкции е напълно стандартен.</p>
+<p>Ето още няколко изоморфизма, написани на Haskell (без доказателства за съществуване на обратни). Това е асоциативността:</p>
+<pre class="code"><code>assoc :: ((a, b), c) -&gt; (a, (b, c))
+assoc ((a, b), c) = (a, (b, c))</code></pre>
+<p>А това е дясната единица:</p>
+<pre class="code"><code>runit :: (a, ()) -&gt; a
+runit (a, _) = a</code></pre>
+<p>Тези две функции съответстват на <em>асоциатора</em> (<em>associator</em>):</p>
+<p class="eq">α : (a × b) × c → a × (b × c)</p>
+<p>и на <em>десния унитор</em> (<em>right unitor</em>):</p>
+<p class="eq">ρ : a × 1 → a</p>
+<p class="ex"><strong>Упражнение 5.1.1.</strong> Покажете, че биекцията в доказателството за лявата единица е естествена. <em>Упътване:</em> сменете фокуса с помощта на стрелка g : a → b.</p>
+<p class="ex"><strong>Упражнение 5.1.2.</strong> Конструирайте стрелка h : b + a × b → (1 + a) × b. Единствена ли е тази стрелка?<br><em>Упътване 1:</em> Това е изображение <em>към</em> произведение, така че се задава чрез двойка стрелки. Тези стрелки от своя страна изобразяват <em>от</em> сума, така че всяка се задава чрез двойка стрелки.<br><em>Упътване 2:</em> Изображението b → 1 + a се задава чрез (Left ∘ !).</p>
+<p class="ex"><strong>Упражнение 3.</strong> Повторете предишното упражнение, но този път разглеждайки h като изображение <em>от</em> сума.</p>
+<p class="ex"><strong>Упражнение 4.</strong> Реализирайте функция в Haskell <code>maybeAB :: Either b (a, b) -&gt; (Maybe a, b)</code>. Дали тази функция е еднозначно определена от своята сигнатура на типа, или има известна свобода?</p>
+<h3>Функториалност</h3>
+<p>Да предположим, че имаме стрелки, които изобразяват <em>a</em> и <em>b</em> в някакви <em>a'</em> и <em>b'</em>:</p>
+<p class="eq">f : a → a'<br>g : b → b'</p>
+<p>Композицията на тези стрелки съответно с проекциите fst и snd може да се използва за дефиниране на изображението <em>h</em> между произведенията:</p>
+<figure><img src="img/fig58.png" width="282" height="188" alt="" loading="lazy"><figcaption><em>Фиг. 5.8. Функториалност на декартовото произведение: индуцирана стрелка h = f × g.</em></figcaption></figure>
+<p>Съкратената нотация за тази диаграма е:</p>
+<p class="eq">a × b  ──(f × g)──▶  a' × b'</p>
+<p>Това свойство на произведението се нарича <em>функториалност</em> (<em>functoriality</em>). Можете да си го представите като възможност да трансформирате двата обекта <em>вътре</em> в произведението, за да получите новото произведение. Казваме също, че функториалността ни позволява да <em>повдигнем</em> (<em>lift</em>) двойка стрелки, за да оперираме върху произведения.</p>
+<h2 id="ch12-2">Дуалност (Duality)</h2>
+<p>Когато едно дете види стрелка, то знае кой край сочи към източника (<em>source</em>) и кой към целта (<em>target</em>):</p>
+<p class="eq">a → b</p>
+<p>Но може би това е просто предразсъдък. Дали Вселената би била много по-различна, ако наречем <em>b</em> източник, а <em>a</em> — цел?</p>
+<p>Пак бихме могли да композираме тази стрелка с ето тази:</p>
+<p class="eq">b → c</p>
+<p>чиято „цел“ <em>b</em> е същата като „източника“ на a → b, и резултатът отново щеше да бъде стрелка:</p>
+<p class="eq">a → c</p>
+<p>само че сега щяхме да казваме, че тя отива от <em>c</em> към <em>a</em>.</p>
+<p>В тази дуална Вселена обектът, който наричаме „начален“ (<em>initial</em>), би се наричал „терминален“ (<em>terminal</em>), защото е „цел“ на единствените стрелки, идващи от всички обекти. Обратно, терминалният обект би се наричал начален.</p>
+<p>Сега разгледайте тази диаграма, която използвахме за дефиниране на обекта сума:</p>
+<figure><img src="img/fig59.png" width="252" height="189" alt="" loading="lazy"><figcaption><em>Фиг. 5.9. Универсалната диаграма на типа сума a + b (дуална на произведението).</em></figcaption></figure>
+<p>При новата интерпретация стрелката <em>h</em> би отивала „от“ произволен обект <em>c</em> „към“ обекта, който наричаме a + b. Тази стрелка е еднозначно определена от двойка стрелки (f, g), чийто „източник“ е <em>c</em>. Ако преименуваме Left на fst и Right на snd, ще получим определящата диаграма за произведение.</p>
+<p class="strong"><strong>Произведението е сума с обърнати стрелки.</strong></p>
+<p class="strong"><strong>Обратно, сумата е произведение с обърнати стрелки.</strong></p>
+<p class="strong"><strong>Всяка конструкция в теорията на категориите има своя дуална.</strong></p>
+<p>Ако посоката на стрелките е само въпрос на интерпретация, тогава какво прави типовете суми толкова различни от типовете произведения в програмирането? Разликата се връща към едно допускане, което направихме в самото начало: няма входящи стрелки към началния обект (освен тъждествената стрелка). Това контрастира с терминалния обект, който има множество изходящи стрелки — стрелки, които използвахме за дефиниране на (глобални) елементи. Всъщност приемаме, че всеки обект от интерес има елементи, а тези, които нямат, са изоморфни на <code>Void</code>.</p>
+<p>Ще видим още по-дълбока разлика, когато говорим за функционални типове.</p>
+<h2 id="ch12-3">5.3 Моноидална категория (Monoidal Category)</h2>
+<p>Видяхме, че произведението удовлетворява тези прости правила:</p>
+<p class="eq">1 × a ≅ a<br>a × b ≅ b × a<br>(a × b) × c ≅ a × (b × c)</p>
+<p>и е функториално.</p>
+<p>Категория, в която е дефинирана операция с тези свойства, се нарича <em>симетрична моноидална</em> (<em>symmetric monoidal</em>). (Строго погледнато, произведението на два обекта е дефинирано с точност до изоморфизъм, докато произведението в моноидална категория трябва да е дефинирано точно — <em>on the nose</em>. Можем да получим моноидална категория, като направим конкретен избор на произведение, приемайки Аксиомата за избора.) Вече видяхме подобна структура, когато работихме със суми и началния обект.</p>
+<p>Една категория може да притежава множество моноидални структури едновременно. Когато не искате да именувате конкретната си моноидална структура, заменяте знака плюс или знака за произведение със знака за <strong>тензор</strong> (⊗), а неутралния елемент — с буквата <em>I</em>. Тогава правилата на симетричната моноидална категория могат да се запишат като:</p>
+<p class="eq">I ⊗ a ≅ a<br>a ⊗ b ≅ b ⊗ a<br>(a ⊗ b) ⊗ c ≅ a ⊗ (b ⊗ c)</p>
+<p>Тези изоморфизми често се записват като фамилии от обратими стрелки, наречени <em>асоциатори</em> и <em>унитори</em>. Ако моноидалната категория не е симетрична, има отделни ляв и десен унитор:</p>
+<p class="eq">α : (a ⊗ b) ⊗ c → a ⊗ (b ⊗ c)<br>λ : I ⊗ a → a<br>ρ : a ⊗ I → a</p>
+<p>Симетрията се удостоверява чрез:</p>
+<p class="eq">γ : a ⊗ b → b ⊗ a</p>
+<p>Функториалността ни позволява да <em>повдигнем</em> (<em>lift</em>) двойка стрелки:</p>
+<p class="eq">f : a → a'<br>g : b → b'</p>
+<p>за да оперираме върху тензорни произведения:</p>
+<p class="eq">a ⊗ b  ──(f ⊗ g)──▶  a' ⊗ b'</p>
+<p>Ако мислим за морфизмите като за действия, тяхното тензорно произведение съответства на извършването на две действия <em>паралелно</em>. Сравнете това с последователната композиция на морфизми, която предполага тяхната подредба във времето.</p>
+<p>Можете да мислите за тензорното произведение като за най-малкото общо кратно на произведението и сумата. То все още има правило за въвеждане, което изисква и двата обекта <em>a</em> и <em>b</em>, но няма правило за елиминиране. Веднъж създадено, тензорното произведение „забравя“ как е било създадено. За разлика от декартовото произведение, то няма проекции.</p>
+<p>Някои интересни примери за тензорни произведения дори не са симетрични.</p>
+<h3>Моноиди (Monoids)</h3>
+<p>Моноидите са много прости структури, снабдени с бинарна операция и единица. Естествените числа със събиране и нула образуват моноид. Същото важи и за естествените числа с умножение и единица.</p>
+<p>Интуицията е, че моноидът ви позволява да комбинирате две неща, за да получите трето нещо. Съществува и едно специално нещо, такова че комбинирането му с каквото и да е друго връща същото нещо — това е <em>единицата</em>. А комбинирането трябва да бъде <em>асоциативно</em>.</p>
+<p>Това, което <em>не</em> се предполага, е че комбинирането е симетрично, нито че съществува обратен елемент.</p>
+<p>Правилата, които дефинират моноид, напомнят на правилата на категория. Разликата е, че в моноида всеки две неща могат да се композират, докато в категория обикновено не е така: можете да композирате две стрелки само ако целта на едната е източник на другата — освен когато категорията съдържа само един обект, в който случай всички стрелки са композируеми.</p>
+<p><strong>Категория с един-единствен обект се нарича моноид.</strong> Операцията за комбиниране е композицията на стрелки, а единицата е тъждествената стрелка.</p>
+<p>Това е напълно валидна дефиниция. На практика обаче често се интересуваме от моноиди, които са вложени в по-големи категории. Наричаме такива моноиди <em>вътрешни</em> (<em>internal</em>). В частност, в програмирането искаме да можем да дефинираме моноиди вътре в категорията на типовете и функциите.</p>
+<p>В една категория обаче, вместо да разглеждаме отделните елементи, предпочитаме да дефинираме операциите „на едро“ (<em>in bulk</em>). Затова започваме с обект <em>m</em>. Бинарната операция е функция на два аргумента. Тъй като елементите на произведение са двойки елементи, можем да характеризираме бинарната операция като стрелка от произведението m × m към <em>m</em>:</p>
+<p class="eq">μ : m × m → m</p>
+<p>Единичният елемент може да се дефинира като стрелка от терминалния обект 1:</p>
+<p class="eq">η : 1 → m</p>
+<p>Бихме могли да преведем това описание директно на Haskell, като дефинираме клас от типове, снабден с два метода, традиционно наричани <code>mappend</code> и <code>mempty</code>:</p>
+<pre class="code"><code>class Monoid m where
+  mappend :: (m, m) -&gt; m
+  mempty  :: () -&gt; m</code></pre>
+<p>Съвсем скоро ще видим истинската дефиниция в стандартната библиотека на Haskell.</p>
+<p>Двете стрелки μ и η трябва да удовлетворяват законите на моноида, но отново трябва да ги формулираме „на едро“, без да прибягваме до елементи.</p>
+<p>За да формулираме закона за лявата единица, първо създаваме произведението 1 × m. След това използваме η, за да „изберем единичния елемент в <em>m</em>“ или, на езика на стрелките, да превърнем 1 в <em>m</em>. Тъй като оперираме върху произведение 1 × m, трябва да повдигнем двойката ⟨η, idₘ⟩, което гарантира, че „не пипаме“ <em>m</em>. Накрая извършваме „умножението“ чрез μ.</p>
+<p>Искаме резултатът да бъде същият като оригиналния елемент на <em>m</em>, но без да споменаваме елементи. Затова просто използваме левия унитор λ, за да отидем от 1 × m към <em>m</em>, без да „разбъркваме нещата“.</p>
+<figure><img src="img/fig60.png" width="270" height="122" alt="" loading="lazy"><figcaption><em>Фиг. 5.10. Комутативна диаграма за закона за лявата единица на моноид.</em></figcaption></figure>
+<p>Ето аналогичния закон за дясната единица:</p>
+<figure><img src="img/fig61.png" width="270" height="124" alt="" loading="lazy"><figcaption><em>Фиг. 5.11. Комутативна диаграма за закона за дясната единица на моноид.</em></figcaption></figure>
+<p>За да формулираме закона за асоциативност, трябва да започнем с тройно произведение и да действаме върху него на едро. Тук α е асоциаторът, който пренарежда произведението, без да „разбърква нещата“:</p>
+<figure><img src="img/fig62.png" width="414" height="182" alt="" loading="lazy"><figcaption><em>Фиг. 5.12. Комутативна диаграма за закона за асоциативност на моноид.</em></figcaption></figure>
+<p>Забележете, че не ни се наложи да предполагаме много за декартовото произведение, което използвахме с обектите <em>m</em> и 1. В частност никога не използвахме проекции. Това подсказва, че горната дефиниция ще работи еднакво добре и за тензорно произведение в произволна моноидална категория. Тя дори не трябва да бъде симетрична. Всичко, което трябва да предположим, е че: съществува единичен обект, произведението е функториално и удовлетворява законите за единица и асоциативност с точност до изоморфизъм.</p>
+<p>Така, ако заменим × с ⊗ и 1 с <em>I</em>, получаваме дефиниция на моноид в произволна моноидална категория. Можем да <em>интернализираме</em> (<em>internalize</em>) моноид вътре в моноидална категория.</p>
+<p><em>Моноид в моноидална категория</em> е обект <em>m</em>, снабден с два морфизма:</p>
+<p class="eq">μ : m ⊗ m → m<br>η : I → m</p>
+<p>удовлетворяващи законите за единица и асоциативност:</p>
+<figure><img src="img/fig63.png" width="456" height="334" alt="" loading="lazy"><figcaption><em>Фиг. 5.13. Закони за единица и асоциативност на вътрешен моноид в моноидална категория.</em></figcaption></figure>
+<p>Използвахме функториалността на ⊗, за да повдигнем двойки стрелки, както в η ⊗ idₘ, μ ⊗ idₘ и т.н.</p>
+<h3>Моноиди в Haskell</h3>
+<p>Независимо от своята простота, моноидът има няколко съставни части. Той има единицата, бинарната операция и трите закона.</p>
+<p>Ако го оголим само до бинарната операция без единица и без асоциативност, получаваме първичната структура, наречена <em>магма</em> (<em>magma</em>). Магма с асоциативност се нарича <em>полугрупа</em> (<em>semigroup</em>). Тъй като в Haskell нямаме начин да изразим законите, не можем да различим магма от полугрупа. Затова дефинираме един клас с бинарен инфиксен оператор <code>&lt;&gt;</code>:</p>
+<pre class="code"><code>class Semigroup a where
+  (&lt;&gt;) :: a -&gt; a -&gt; a</code></pre>
+<p>Сега можем да дефинираме моноид като полугрупа с единица (и закони за единицата). В Haskell изразяваме тази зависимост, като изискваме <code>Semigroup</code> да бъде <em>суперклас</em> (<em>superclass</em>) на <code>Monoid</code>:</p>
+<pre class="code"><code>class Semigroup a =&gt; Monoid a where
+  mempty :: a</code></pre>
+<p>По този начин <code>Monoid</code> наследява бинарната операция <code>&lt;&gt;</code> от <code>Semigroup</code> и добавя към нея единичния елемент <code>mempty</code>.</p>
+<p>Интересен пример за моноид предоставят <em>ендоморфизмите</em>, тоест морфизмите, чийто източник и цел съвпадат:</p>
+<pre class="code"><code>newtype Endo a = Endo (a -&gt; a)</code></pre>
+<p>Бинарната операция се задава чрез композиция:</p>
+<pre class="code"><code>instance Semigroup (Endo a) where
+  (Endo f) &lt;&gt; (Endo g) = Endo (f . g)</code></pre>
+<p>Единицата на композицията е тъждественият морфизъм, така че имаме:</p>
+<pre class="code"><code>instance Monoid (Endo a) where
+  mempty = Endo id</code></pre>
+<p class="ex"><strong>Упражнение 1.</strong> Дефинирайте инстанция на <code>Monoid</code> за булеви стойности, използвайки логическо И (<code>AND</code>) като бинарна операция. За да го отличите от други моноиди над <code>Bool</code>, използвайте трика с <code>newtype</code>:<br><code>newtype All = All Bool</code></p>
+<p class="ex"><strong>Упражнение 2.</strong> Дефинирайте инстанция на <code>Monoid</code> за булеви стойности, използвайки логическо ИЛИ (<code>OR</code>) като бинарна операция. Използвайте различен <code>newtype</code>:<br><code>newtype Any = Any Bool</code></p>
+</section>
+</main>
+<script>
+(function(){
+  var d=document, h=d.documentElement;
+  h.classList.add('js');
+  var side=d.getElementById('side'), btn=d.getElementById('menu');
+  function setNav(o){d.body.classList.toggle('nav-open',o);if(btn)btn.setAttribute('aria-expanded',o?'true':'false');}
+  if(btn)btn.addEventListener('click',function(){setNav(!d.body.classList.contains('nav-open'));});
+  var veil=d.getElementById('veil'); if(veil)veil.addEventListener('click',function(){setNav(false);});
+  d.addEventListener('keydown',function(e){if(e.key==='Escape')setNav(false);});
+  side.addEventListener('click',function(e){if(e.target.closest('a'))setNav(false);});
+
+  var links={};
+  [].forEach.call(side.querySelectorAll('a[href^="#"]'),function(a){links[a.getAttribute('href').slice(1)]=a;});
+  var secs=[].slice.call(d.querySelectorAll('section.chapter'));
+  var heads=[].slice.call(d.querySelectorAll('section.chapter h2[id]'));
+  var curS=null,curH=null,tick=false;
+  function update(){
+    tick=false;
+    var y=(window.innerWidth<=1000?64:24)+8, s=null, hd=null, i;
+    for(i=0;i<secs.length;i++){ if(secs[i].getBoundingClientRect().top<=y+80) s=secs[i]; }
+    for(i=0;i<heads.length;i++){ if(heads[i].getBoundingClientRect().top<=y+40) hd=heads[i]; }
+    if(hd && s && !s.contains(hd)) hd=null;
+    if(s!==curS){
+      if(curS&&links[curS.id]){links[curS.id].classList.remove('on');links[curS.id].parentNode.classList.remove('open');}
+      curS=s;
+      if(s&&links[s.id]){links[s.id].classList.add('on');links[s.id].parentNode.classList.add('open');}
+    }
+    if(hd!==curH){
+      if(curH&&links[curH.id])links[curH.id].classList.remove('on');
+      curH=hd;
+      if(hd&&links[hd.id]){
+        var a=links[hd.id];a.classList.add('on');
+        var r=a.getBoundingClientRect(),sr=side.getBoundingClientRect();
+        if(r.top<sr.top+60||r.bottom>sr.bottom-40) side.scrollTop+=r.top-sr.top-sr.height/3;
+      }
+    }
+  }
+  function onScroll(){if(!tick){tick=true;requestAnimationFrame(update);}}
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll);
+  update();
+})();
+</script>
+</body>
+</html>
