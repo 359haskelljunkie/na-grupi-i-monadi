@@ -155,6 +155,23 @@ tr:nth-child(even) td{background:transparent}
   h2,h3{page-break-after:avoid}
   a{text-decoration:none}
 }
+  .main .cover{
+  max-width:40rem;
+  margin:0 auto 2.5rem;
+  padding:2rem 0 1rem;
+  text-align:center;
+  page-break-after:always;
+}
+.main .cover img{
+  display:block;
+  max-width:100%;
+  max-height:85vh;
+  width:auto;
+  height:auto;
+  margin:0 auto;
+  filter:none !important;
+  -webkit-filter:none !important;
+}
 </style>
 </head>
 <body>
@@ -166,6 +183,9 @@ tr:nth-child(even) td{background:transparent}
 <ul class="toc"><li class="c"><a href="#predgovor">Предговор</a></li><li class="c"><a href="#ch1"><span class="n">Глава 1</span>Стрелки навсякъде</a><ul><li><a href="#ch1-1">Обекти и стрелки</a></li><li><a href="#ch1-2">Примери за обекти и стрелки</a></li><li><a href="#ch1-3">Какво е категория</a></li><li><a href="#ch1-4">Упражнения</a></li></ul></li><li class="c"><a href="#ch2"><span class="n">Глава 2</span>Haskell за нашите цели</a><ul><li><a href="#ch2-1">Типове и стойности</a></li><li><a href="#ch2-2">Функции</a></li><li><a href="#ch2-3">Събиране на функции</a></li><li><a href="#ch2-4">Два особени типа</a></li><li><a href="#ch2-5">Как да изпробвате примерите</a></li><li><a href="#ch2-6">Упражнения</a></li></ul></li><li class="c"><a href="#ch3"><span class="n">Глава 3</span>Композиция</a><ul><li><a href="#ch3-1">Асоциативност</a></li><li><a href="#ch3-2">Посткомпозиция и предкомпозиция</a></li><li><a href="#ch3-3">Упражнения</a></li></ul></li><li class="c"><a href="#ch4"><span class="n">Глава 4</span>Идентичност</a><ul><li><a href="#ch4-1">Стрелка, която не прави нищо</a></li><li><a href="#ch4-2">Идентичността в Haskell</a></li><li><a href="#ch4-3">Идентичност и логика</a></li><li><a href="#ch4-4">Изоморфизъм … съвсем накратко засега</a></li><li><a href="#ch4-5">Идентичността е уникална</a></li><li><a href="#ch4-6">Упражнения</a></li></ul></li><li class="c"><a href="#ch5"><span class="n">Глава 5</span>Какво е обект?</a><ul><li><a href="#ch5-1">Началният обект</a></li><li><a href="#ch5-2">Терминалният обект</a></li><li><a href="#ch5-3">Haskell: теория и практика</a></li><li><a href="#ch5-4">Упражнения</a></li></ul></li><li class="c"><a href="#ch6"><span class="n">Глава 6</span>Какво всъщност е x :: A</a><ul><li><a href="#ch6-1">Упражнения</a></li><li><a href="#ch6-2">Откъде започва математиката?</a></li><li><a href="#ch6-3">Void и () в теорията на типовете</a></li></ul></li><li class="c"><a href="#ch7"><span class="n">Глава 7</span>Моноиди</a><ul><li><a href="#ch7-1">Какво е моноид (неформално)</a></li><li><a href="#ch7-2">Примери от ежедневието</a></li><li><a href="#ch7-3">Какво не е моноид</a></li><li><a href="#ch7-4">Формална дефиниция</a></li><li><a href="#ch7-5">Моноидът като категория</a></li><li><a href="#ch7-6">Защо това е важно</a></li><li><a href="#ch7-7">Моноиди в Haskell</a></li><li><a href="#ch7-8">Моноид и група</a></li><li><a href="#ch7-9">Свободен моноид</a></li><li><a href="#ch7-10">Упражнения</a></li></ul></li><li class="c"><a href="#ch8"><span class="n">Глава 8</span>Инективни функции</a><ul><li><a href="#ch8-1">Загуба и запазване на информация</a></li><li><a href="#ch8-2">Примери за инекции</a></li><li><a href="#ch8-3">Примери за функции, които не са инекции</a></li><li><a href="#ch8-4">Защо са важни инекциите?</a></li><li><a href="#ch8-5">Как да проверим дали функция е инекция</a></li><li><a href="#ch8-6">Инекции и изоморфизми</a></li><li><a href="#ch8-7">Инекциите в езика на стрелките</a></li><li><a href="#ch8-8">Упражнения</a></li></ul></li><li class="c"><a href="#ch9"><span class="n">Глава 9</span>Сюрекции и епиморфизми</a><ul><li><a href="#ch9-1">Определение</a></li><li><a href="#ch9-2">Примери</a></li><li><a href="#ch9-3">Още примери за практика</a></li><li><a href="#ch9-4">Всичко накуп</a></li><li><a href="#ch9-5">Биекции</a></li><li><a href="#ch9-6">Защо са важни сюрекциите?</a></li><li><a href="#ch9-7">Сюрекции и дясна обратна</a></li><li><a href="#ch9-8">Епиморфизми: сюрекцията без елементи</a></li><li><a href="#ch9-9">Композиция на епиморфизми</a></li><li><a href="#ch9-10">Моно + епи не винаги е изоморфизъм</a></li><li><a href="#ch9-11">Примери в Haskell</a></li><li><a href="#ch9-12">Резюме и ключови точки</a></li><li><a href="#ch9-13">Упражнения</a></li></ul></li><li class="c"><a href="#otgovori">Отговори на упражненията</a></li><li class="c"><a href="#ch10"><span class="n">Глава 10</span>Изоморфизми</a><ul><li><a href="#ch10-1">Изоморфни обекти</a></li><li><a href="#ch10-2">Изоморфизъм и биекции</a></li><li><a href="#ch10-3">Упражнения</a></li><li><a href="#ch10-4">Естественост</a></li><li><a href="#ch10-5">Разсъждения със стрелки</a></li><li><a href="#ch10-6">Упражнения</a></li></ul></li><li class="c"><a href="#ch11"><span class="n">Глава 11</span>Sum Types и Coproducts</a><ul><li><a href="#ch11-1">Съответствието на Къри-Хауърд-Ламбек</a></li><li><a href="#ch11-2">Кокартезиански категории и Алгебра на сумите</a></li><li><a href="#ch11-3">Функториалност на сумата (Bifunctor)</a></li><li><a href="#ch11-4">По-висша абстракция: Колимити, Спрегнатост, Призми и Σ-типове</a></li><li><a href="#ch11-5">Решения на ключови упражнения от Глава 4 и 6</a></li></ul></li><li class="c"><a href="#ch12"><span class="n">Глава 12</span>Типове произведения (Product Types)</a><ul><li><a href="#ch12-1">5.1 Декартова категория (Cartesian Category)</a></li><li><a href="#ch12-2">Дуалност (Duality)</a></li><li><a href="#ch12-3">5.3 Моноидална категория (Monoidal Category)</a></li></ul></li></ul>
 </nav>
 <main class="main" id="top">
+<section class="cover" aria-label="Корица на книгата">
+  <img src="img/cover.png" alt="Корица на книгата „На групи и монади“">
+</section>
 <header class="titlepage">
 <p class="author">Евгени Стоянов</p>
 <h1>На групи и монади</h1>
