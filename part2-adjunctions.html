@@ -45,8 +45,10 @@ Hom(c × a, b) ≅ Hom(c, b^a)</code></pre></figure>
 <p>Отляво стои функция, която приема двойка от среда <code>c</code> и аргумент <code>a</code>. Отдясно стои функция, която приема само средата <code>c</code> и връща функция от <code>a</code> към <code>b</code>. Това е точно карирането от Част I, но казано без Haskell синтаксис.</p>
 <p>В Haskell двете посоки вече имат имена: <code>curry</code> и <code>uncurry</code>. Не ги дефинираме наново.</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
+:{
 let totalPair (x, y) = x + y
 let total = curry totalPair
+:}
 total 20 22
 -- 42
 
@@ -74,9 +76,11 @@ totalPairAgain (20, 22)
 Hom_C(a + b, c) ≅ Hom_{C × C}((a, b), Δ c)</code></pre></figure>
 <p>Дясната страна е двойка стрелки <code>a -&gt; c</code> и <code>b -&gt; c</code>, защото <code>Δ c = (c, c)</code>. Лявата страна е една стрелка от сумата. Това е универсалното свойство на сумата, което в Част I видяхме като <code>either</code>: за да излезем от <code>Either a b</code>, трябва да кажем какво правим в левия случай и какво правим в десния случай.</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
+:{
 let fromText = length :: String -&gt; Int
 let fromBools = length :: [Bool] -&gt; Int
-either fromText fromBools (Left "София")
+:}
+either fromText fromBools (Left &quot;София&quot;)
 -- 5
 
 either fromText fromBools (Right [True, False])

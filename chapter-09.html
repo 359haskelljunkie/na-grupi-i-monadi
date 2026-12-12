@@ -18,17 +18,21 @@
 <p>Сега ще разгледаме обратната страна на медала: функциите, които покриват целия си изходен тип. Те се наричат <strong>сюрекции</strong>, а категорийният им аналог носи името <strong>епиморфизъм</strong>.</p>
 <p>Да започнем с функция, която вече познаваме от Глава 8:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
+:{
 boolToInt :: Bool -&gt; Int
 boolToInt False = 0
-boolToInt True  = 1</code></pre></figure>
-<p>Тази функция е инекция: различните булеви стойности водят до различни цели числа. Но има нещо интересно: функцията използва само две числа от безкрайно много възможни. Тя превръща <code>False</code> в <code>0</code> и <code>True</code> в <code>1</code>, но какво става с <code>2</code>? С <code>3</code>? С <code>1000</code>? С <code>-5</code>? Всички останали цели числа остават „недостижими“: няма начин да приложим <code>boolToInt</code> върху някакъв булев вход и да получим <code>42</code> като резултат.</p>
+boolToInt True  = 1
+:}</code></pre></figure>
+<p>Тази функция е инекция: различните булеви стойности водят до различни цели числа. Но има нещо интересно: функцията използва само две числа от огромния брой възможни стойности на Int. Тя превръща <code>False</code> в <code>0</code> и <code>True</code> в <code>1</code>, но какво става с <code>2</code>? С <code>3</code>? С <code>1000</code>? С <code>-5</code>? Всички останали цели числа остават „недостижими“: няма начин да приложим <code>boolToInt</code> върху някакъв булев вход и да получим <code>42</code> като резултат.</p>
 <p></p>
 <figure class="book-figure"><img src="assets/figures/rId55.png" alt="Схема: boolToInt праща False в 0 и True в 1, а останалите цели числа нямат входяща стрелка." loading="lazy"><figcaption>Фигура 9.1. Функцията boolToInt покрива само две числа от Int. Останалите нямат входяща стрелка.</figcaption></figure>
-<p>Казваме, че <code>boolToInt</code> покрива само малка част от типа <code>Int</code>, точно две числа от безкрайно много. Множеството от всички реално получавани стойности на функцията се нарича неин <strong>образ</strong>. Образът на <code>boolToInt</code> е само <code>{0, 1}</code>, много малък в сравнение с целия изходен тип.</p>
+<p>Казваме, че <code>boolToInt</code> покрива само малка част от типа <code>Int</code>, точно две числа от огромния брой стойности на Int. Множеството от всички реално получавани стойности на функцията се нарича неин <strong>образ</strong>. Образът на <code>boolToInt</code> е само <code>{0, 1}</code>, много малък в сравнение с целия изходен тип.</p>
 <p>Сега разгледайте друга функция, която вече използвахме:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
+:{
 isEven :: Int -&gt; Bool
-isEven n = n `mod` 2 == 0</code></pre></figure>
+isEven n = n `mod` 2 == 0
+:}</code></pre></figure>
 <p>Ако числото е четно, функцията връща <code>True</code>. Ако е нечетно, връща <code>False</code>. Интересното тук е, че функцията може да произведе и двете булеви стойности: <code>isEven 2</code> дава <code>True</code>, а <code>isEven 3</code> дава <code>False</code>. Няма булева стойност, която <code>isEven</code> да не може да произведе. Всяка стойност от <code>Bool</code> е достижима: съществува поне едно цяло число, което, подадено на <code>isEven</code>, дава тази стойност.</p>
 <p></p>
 <figure class="book-figure"><img src="assets/figures/rId56.png" alt="Схема: четните числа отиват в True, нечетните във False; и двете стойности имат входяща стрелка." loading="lazy"><figcaption>Фигура 9.2. Функцията isEven покрива целия Bool: към двете му стойности води поне една стрелка.</figcaption></figure>
@@ -41,22 +45,22 @@ isEven n = n `mod` 2 == 0</code></pre></figure>
 <p><strong>Пример 1: </strong><strong><code>isEven</code></strong><strong> е сюрекция.</strong> Трябва да покажем, че за всяка булева стойност съществува цяло число, което води до нея.</p>
 <p>За <code>True</code>: взимаме числото <code>2</code>, защото <code>isEven 2 = True</code>.</p>
 <p>За <code>False</code>: взимаме числото <code>1</code>, защото <code>isEven 1 = False</code>.</p>
-<p>Всъщност има безкрайно много числа, които водят до <code>True</code>, всички четни, и безкрайно много, които водят до <code>False</code>, всички нечетни. Важното е, че за всяка булева стойност съществува поне един прообраз. Следователно <code>isEven</code> е сюрекция.</p>
-<p><strong>Пример 2: </strong><strong><code>boolToInt</code></strong><strong> не е сюрекция.</strong> Ще покажем това, като намерим поне един елемент на <code>Int</code>, който няма прообраз. Вземете числото <code>2</code>. Съществува ли булева стойност <code>b</code>, такава че <code>boolToInt b = 2</code>? Не: <code>boolToInt False = 0</code>, а <code>boolToInt True = 1</code>. Числото <code>2</code> е недостижимо, както и <code>3</code>, <code>4</code>, <code>-1</code> и безкрайно много други. Следователно <code>boolToInt</code> не е сюрекция.</p>
+<p>Всъщност има огромен брой числа, които водят до <code>True</code>, всички четни, и огромен брой, които водят до <code>False</code>, всички нечетни. Int е краен тип, но за тази идея броят му е практически неизчерпаем. Важното е, че за всяка булева стойност съществува поне един прообраз. Следователно <code>isEven</code> е сюрекция.</p>
+<p><strong>Пример 2: </strong><strong><code>boolToInt</code></strong><strong> не е сюрекция.</strong> Ще покажем това, като намерим поне един елемент на <code>Int</code>, който няма прообраз. Вземете числото <code>2</code>. Съществува ли булева стойност <code>b</code>, такава че <code>boolToInt b = 2</code>? Не: <code>boolToInt False = 0</code>, а <code>boolToInt True = 1</code>. Числото <code>2</code> е недостижимо, както и <code>3</code>, <code>4</code>, <code>-1</code> и огромен брой други. Следователно <code>boolToInt</code> не е сюрекция.</p>
 <p><strong>Пример 3: </strong><strong><code>not</code></strong><strong> е сюрекция.</strong> Логическото отрицание вече съществува в Haskell:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi: not вече съществува
 not True   -- False
 not False  -- True</code></pre></figure>
 <p>За <code>True</code> прообраз е <code>False</code>, защото <code>not False = True</code>. За <code>False</code> прообраз е <code>True</code>, защото <code>not True = False</code>. Всяка булева стойност има точно един прообраз. Функцията <code>not</code> покрива целия тип <code>Bool</code>, следователно е сюрекция. Тя е и инекция, тоест биекция.</p>
 <p></p>
-<figure class="book-figure"><img src="assets/figures/rId57.png" alt="Схема: not разменя False и True; всяка стойност има точно един прообраз." loading="lazy"><figcaption>Фигура 9.3: Функцията not разменя двете булеви стойности: всеки вход има различен изход и всеки изход има точно един вход.</figcaption></figure>
+<figure class="book-figure"><img src="assets/figures/rId57.png" alt="Схема: not разменя False и True; всяка стойност има точно един прообраз." loading="lazy"><figcaption>Фигура 9.3. Функцията not разменя двете булеви стойности: всеки вход има различен изход и всеки изход има точно един вход.</figcaption></figure>
 <p><strong>Пример 4: </strong><strong><code>abs</code></strong><strong> не е сюрекция.</strong> Функцията за абсолютна стойност вече съществува. Използваме <code>Integer</code>, за да избегнем препълването на <code>Int</code>:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi: abs вече съществува
 abs (5 :: Integer)    -- 5
 abs (-5 :: Integer)   -- 5</code></pre></figure>
 <p>За положителните числа няма проблем: <code>abs 5 = 5</code> и <code>abs (-5) = 5</code>. Но можем ли да получим <code>-3</code> като резултат? Не. Ако <code>n &gt;= 0</code>, то <code>abs n = n</code>, което е неотрицателно. Ако <code>n &lt; 0</code>, то <code>abs n = -n</code>, което е положително. Във всички случаи <code>abs n &gt;= 0</code>. Следователно отрицателните числа са недостижими и <code>abs</code> не е сюрекция.</p>
 <p></p>
-<figure class="book-figure"><img src="assets/figures/rId58.png" alt="Схема: abs праща -5 и 5 в 5, -2 и 2 в 2; отрицателните числа са недостижими." loading="lazy"><figcaption>Фигура 9.4: Функцията abs не е нито инекция, защото -5 и 5 дават 5, нито сюрекция, защото отрицателните числа са недостижими.</figcaption></figure>
+<figure class="book-figure"><img src="assets/figures/rId58.png" alt="Схема: abs праща -5 и 5 в 5, -2 и 2 в 2; отрицателните числа са недостижими." loading="lazy"><figcaption>Фигура 9.4. Функцията abs не е нито инекция, защото -5 и 5 дават 5, нито сюрекция, защото отрицателните числа са недостижими.</figcaption></figure>
 <p><strong>Пример 5: </strong><strong><code>double</code></strong><strong>.</strong> Функцията, която умножава числото по 2, покрива само четните числа. Числото <code>5</code> е недостижимо, защото няма цяло <code>n</code>, за което <code>2 * n = 5</code>. Следователно <code>double</code> не е сюрекция върху целите числа. Тя обаче е инекция, както видяхме в Глава 8.</p>
 <p><strong>Пример 6: </strong><strong><code>length</code></strong><strong>.</strong> Вградената <code>length</code> връща дължината на списък. Отрицателно число не може да бъде дължина: празният списък има дължина <code>0</code>, а всеки непразен списък има положителна дължина. Следователно <code>length</code> не е сюрекция към <code>Int</code>.</p>
 <p><strong>Пример 7: </strong><strong><code>show</code></strong><strong>.</strong> Функцията <code>show</code> превръща число в текст:</p>
@@ -64,10 +68,8 @@ abs (-5 :: Integer)   -- 5</code></pre></figure>
 show (5 :: Int)    -- "5"
 show (-3 :: Int)   -- "-3"</code></pre></figure>
 <p>Можем ли да получим произволен текст, например <code>"hello"</code>? Не. <code>show</code> произвежда само текстови представяния на числа: низове от цифри, евентуално с минус отпред. Повечето текстове са недостижими, затова <code>show</code> не е сюрекция от <code>Int</code> към <code>String</code>.</p>
-<p>За False: съществува ли булева стойност b, такава че not b = False? Да, not True = False.</p>
-<p>Всяка булева стойност има точно един прообраз. Функцията not покрива целия тип Bool, следователно е сюрекция. Тя е и инекция, тоест биекция.</p>
 <h2>Всичко накуп</h2>
-<p>Нека класифицираме функциите, които разгледахме (над целите числа):</p>
+<p>Нека класифицираме функциите, които разгледахме, всяка върху типа, за който говорихме:</p>
 <div class="table-wrap"><table><tr><th><strong>Функция</strong></th><th><strong>Инекция?</strong></th><th><strong>Сюрекция?</strong></th><th><strong>Биекция?</strong></th></tr><tr><td>not</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>isEven</td><td>✗</td><td>✓</td><td>✗</td></tr><tr><td>boolToInt</td><td>✓</td><td>✗</td><td>✗</td></tr><tr><td>double</td><td>✓</td><td>✗</td><td>✗</td></tr><tr><td>abs</td><td>✗</td><td>✗</td><td>✗</td></tr><tr><td>length</td><td>✗</td><td>✗</td><td>✗</td></tr><tr><td>id</td><td>✓</td><td>✓</td><td>✓</td></tr></table></div>
 <p><strong>Биекции</strong></p>
 <p>Функция, която е едновременно инекция и сюрекция, се нарича <strong>биекция</strong>. Пример е <code>not</code>: двете булеви стойности си разменят местата и нищо не се губи, нищо не остава непокрито. Затова <code>not</code> може да се обърне напълно и обратната ѝ функция е самата тя:</p>
@@ -93,16 +95,18 @@ codeToError _ = Nothing</code></pre></figure>
 <p>В Глава 8 видяхме, че инекцията има лява обратна <code>g</code> с <code>g </code>∘<code> f = id</code>. При сюрекцията е обратното: за всеки изход можем да изберем по един прообраз и да построим функция в обратната посока. Тя се нарича <strong>дясна обратна</strong>.</p>
 <p>За <code>isEven</code> изберете <code>0</code> за <code>True</code> и <code>1</code> за <code>False</code>:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi, след като сте дефинирали isEven
+:{
 pickInt :: Bool -&gt; Int
 pickInt True  = 0
-pickInt False = 1</code></pre></figure>
+pickInt False = 1
+:}</code></pre></figure>
 <p>Тогава <code>isEven . pickInt = id</code>. Функцията <code>pickInt</code> е дясна обратна на <code>isEven</code>. Обратното не е вярно: <code>pickInt . isEven</code> не е <code>id</code>, защото <code>2</code> се превръща в <code>True</code>, а после в <code>0</code>.</p>
-<p>Забележете, че дясната обратна не е единствена. Можехме да изберем <code>2</code> за <code>True</code> и <code>3</code> за <code>False</code>, или всяка друга двойка четно и нечетно число. Изборът е наш. При лявата обратна на инекцията изборът беше принуден от самата функция. Тази разлика ще се върне, когато говорим за аксиомата на избора, но това е за Част II.</p>
+<p>Забележете, че дясната обратна не е единствена. Можехме да изберем <code>2</code> за <code>True</code> и <code>3</code> за <code>False</code>, или всяка друга двойка четно и нечетно число. Изборът е наш. При лявата обратна на инекцията изборът е принуден върху образа на функцията, но извън образа също има свобода: в Глава 8 intToBool 5 можеше да връща и False. Разликата е, че при дясната обратна трябва да избираме прообраз за всеки изход. Тази разлика ще се върне, когато говорим за аксиомата на избора, но това е за Част II.</p>
 <p><strong>Епиморфизми: сюрекцията без елементи</strong></p>
 <p><strong>Дефиниция.</strong> Стрелката <code>f : A → B</code> е <strong>епиморфизъм</strong>, ако може да се съкрати отдясно: за всеки обект <code>C</code> и всеки две стрелки <code>g, h : B → C</code>, ако</p>
 <p><code>g </code>∘<code> f = h </code>∘<code> f</code></p>
 <p>тогава</p>
-<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">g = h</code></pre></figure>
+<figure class="codeblock"><figcaption><span class="code-label">Запис</span><span class="code-lang">Запис</span></figcaption><pre><code>g = h</code></pre></figure>
 <p>Сравнете с мономорфизма от Глава 8. Там <code>f</code> се съкращаваше отляво. Тук <code>f</code> се съкращава отдясно. Двете дефиниции са огледални и това не е случайно: теорията на категориите е пълна с такива двойки.</p>
 <p>В множествата и в типовете на Haskell епиморфизмите съвпадат със сюрекциите. В общия случай дефиницията със съкращаване е по-подходяща, защото не говори за елементи и работи във всяка категория.</p>
 <p><strong>Интуиция: рисуване с цветове.</strong> Представете си, че имаме функция <code>f : A → B</code> и искаме да разберем дали <code>f</code> покрива целия тип <code>B</code>, без да „надничаме“ в обектите. Ще използваме други функции, които „рисуват“ елементите на <code>B</code> с цветове.</p>
@@ -110,16 +114,16 @@ pickInt False = 1</code></pre></figure>
 <p>Ключовата идея: ако <code>f</code> е сюрекция, две оцветявания <code>g</code> и <code>h</code> на <code>B</code> дават еднакви резултати върху <code>A</code> тогава и само тогава, когато оцветяват целия <code>B</code> еднакво. Защото образът на <code>f</code> е целият <code>B</code>. Ако <code>g</code> и <code>h</code> се различават някъде в <code>B</code>, този елемент има прообраз в <code>A</code> и разликата ще се види в композицията.</p>
 <p><strong>Случай 1: сюрекция.</strong> Вземете <code>isEven :: Int -&gt; Bool</code> и двама „художници“, които оцветяват булевите стойности еднакво: <code>True</code> в синьо, <code>False</code> в червено. Композициите им с <code>isEven</code> съвпадат. Обратното разсъждение е важното: ако знаем само, че <code>g . isEven = h . isEven</code>, числото <code>2</code> води до <code>True</code>, затова <code>g True = h True</code>, а числото <code>1</code> води до <code>False</code>, затова <code>g False = h False</code>. Значи <code>g = h</code>. Защото <code>isEven</code> стига до всяка стойност на <code>Bool</code>, нищо не може да остане „скрито“.</p>
 <p></p>
-<figure class="book-figure"><img src="assets/figures/rId59.png" alt="Схема: isEven, след това две оцветявания g и h на Bool, които съвпадат." loading="lazy"><figcaption>Фигура 9.5: Функцията isEven стига до цялото Bool. Двете оцветявания съвпадат навсякъде, затова са една и съща функция.</figcaption></figure>
+<figure class="book-figure"><img src="assets/figures/rId59.png" alt="Схема: isEven, след това две оцветявания g и h на Bool, които съвпадат." loading="lazy"><figcaption>Фигура 9.5. Функцията isEven стига до цялото Bool. Двете оцветявания съвпадат навсякъде, затова са една и съща функция.</figcaption></figure>
 <p><strong>Случай 2: не-сюрекция.</strong> Сега разгледайте <code>boolToInt :: Bool -&gt; Int</code>, чийто образ е само <code>{0, 1}</code>. Вземете две оцветявания на целите числа, които съвпадат при <code>0</code> и <code>1</code>, но се различават при <code>2</code>: едното боядисва <code>2</code> в зелено, другото в лилаво. Композициите им с <code>boolToInt</code> дават еднакви резултати за всички булеви стойности, защото <code>boolToInt</code> никога не стига до <code>2</code>. Разликата не се „вижда“ в композицията. Това показва, че <code>boolToInt</code> не е епиморфизъм: намерихме две различни функции, които стават еднакви при композиция с нея.</p>
 <p></p>
-<figure class="book-figure"><img src="assets/figures/rId60.png" alt="Схема: boolToInt, след това две оцветявания g и h на Int, които се различават само при недостижимото 2." loading="lazy"><figcaption>Фигура 9.6: При boolToInt двата художника се различават само при 2, което е недостижимо. След композиция разликата изчезва.</figcaption></figure>
+<figure class="book-figure"><img src="assets/figures/rId60.png" alt="Схема: boolToInt, след това две оцветявания g и h на Int, които се различават само при недостижимото 2." loading="lazy"><figcaption>Фигура 9.6. При boolToInt двата художника се различават само при 2, което е недостижимо. След композиция разликата изчезва.</figcaption></figure>
 <p><strong>Нотация.</strong> Епиморфизмите често се чертаят със стрелка с два върха. За сравнение:</p>
-<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">A -&gt; B     обикновена стрелка
+<figure class="codeblock"><figcaption><span class="code-label">Запис</span><span class="code-lang">Запис</span></figcaption><pre><code>A -&gt; B     обикновена стрелка
 A &gt;-&gt; B    мономорфизъм, инекция
 A -&gt;&gt; B    епиморфизъм, сюрекция
 A ≅ B      изоморфизъм, биекция</code></pre></figure>
-<p><strong>Проверка за епиморфизъм.</strong> Има три начина. Първият е директна проверка на определението, както направихме за <code>not</code>: от <code>g . not = h . not</code> следва <code>g False = h False</code> и <code>g True = h True</code>, значи <code>g = h</code>. Вторият е проверка дали функцията е сюрекция, което в множествата е достатъчно. Третият е контрапример: за да покажем, че функция не е епиморфизъм, намираме две различни оцветявания, които стават еднакви при композиция с нея, както при <code>boolToInt</code>.</p>
+<p><strong>Проверка за епиморфизъм.</strong> Има три начина. Първият е директна проверка на определението, както при <code>isEven</code> по-горе: от <code>g . not = h . not</code> следва <code>g False = h False</code> и <code>g True = h True</code>, значи <code>g = h</code>. Вторият е проверка дали функцията е сюрекция, което в множествата е достатъчно. Третият е контрапример: за да покажем, че функция не е епиморфизъм, намираме две различни оцветявания, които стават еднакви при композиция с нея, както при <code>boolToInt</code>.</p>
 <p><strong>Композиция на епиморфизми</strong></p>
 <p>Композицията на епиморфизми е епиморфизъм. Ако <code>f : A → B</code> и <code>g : B → C</code> са епиморфизми, то <code>g </code>∘<code> f</code> също е епиморфизъм.</p>
 <p>Доказателството е кратко. Нека <code>h</code>₁<code> </code>∘<code> (g </code>∘<code> f) = h</code>₂<code> </code>∘<code> (g </code>∘<code> f)</code>. От асоциативността това е <code>(h</code>₁<code> </code>∘<code> g) </code>∘<code> f = (h</code>₂<code> </code>∘<code> g) </code>∘<code> f</code>. Понеже <code>f</code> е епиморфизъм, съкращаваме го и получаваме <code>h</code>₁<code> </code>∘<code> g = h</code>₂<code> </code>∘<code> g</code>. Понеже <code>g</code> е епиморфизъм, съкращаваме и него и получаваме <code>h</code>₁<code> = h</code>₂. Следователно <code>g </code>∘<code> f</code> е епиморфизъм.</p>
@@ -131,9 +135,11 @@ A ≅ B      изоморфизъм, биекция</code></pre></figure>
 <p><strong>Примери в Haskell</strong></p>
 <p><strong>Списъци и </strong><strong><code>Maybe</code></strong><strong>.</strong> Следващият пример използва <code>Maybe</code>, който ще въведем подробно в главата за типове суми. Засега го четете като „стойност, която може да липсва“:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
+:{
 headMaybe :: [a] -&gt; Maybe a
 headMaybe []    = Nothing
-headMaybe (x:_) = Just x</code></pre></figure>
+headMaybe (x:_) = Just x
+:}</code></pre></figure>
 <p>Тази функция взима първия елемент на списък, ако съществува. Тя е сюрекция: за <code>Nothing</code> прообраз е празният списък, а за <code>Just x</code> прообраз е списъкът <code>[x]</code>. Всяка стойност от <code>Maybe a</code> е достижима.</p>
 <p><strong><code>concat</code></strong><strong>.</strong> Вградената <code>concat</code> слепва списък от списъци в един дълъг списък:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi: concat вече съществува
@@ -152,11 +158,11 @@ concat [[1], [2, 3]]          -- [1, 2, 3]</code></pre></figure>
 <h2><strong>Упражнения</strong></h2>
 <div class="exercise"><p><strong>Упражнение 9.1.</strong> Определете кои от следните функции са сюрекции: <code>successor n = n + 1</code> върху <code>Integer</code>; <code>square n = n * n</code> върху <code>Integer</code>; <code>absolute n = if n &gt;= 0 then n else -n</code> върху <code>Integer</code>; <code>constant _ = 42</code> от <code>Integer</code> към <code>Integer</code>; <code>reverse :: [a] -&gt; [a]</code>; <code>drop 1 :: [Int] -&gt; [Int]</code>; <code>replicate 3 :: Int -&gt; [Int]</code>.</p></div>
 <div class="exercise"><p><strong>Упражнение 9.2.</strong> За функциите от 9.1, които не са сюрекции, намерете конкретен пример за недостижим елемент от изходния тип.</p></div>
-<div class="exercise"><p><strong>Упражнение 9.3.</strong> Докажете, че ако <code>f</code> и <code>g</code> са епиморфизми, то <code>g </code>∘<code> f</code> е епиморфизъм.</p></div>
+<div class="exercise"><p><strong>Упражнение 9.3.</strong> Докажете обратното твърдение за композицията: ако <code>g </code>∘<code> f</code> е епиморфизъм, то <code>g</code> е епиморфизъм. Вярно ли е същото за <code>f</code>? Дайте пример или доказателство.</p></div>
 <p class="hint">Упътване: следвайте доказателството в главата.</p>
 <div class="exercise"><p><strong>Упражнение 9.4.</strong> Използвайте определението, за да покажете, че <code>isEven</code> е епиморфизъм: разгледайте две функции <code>g, h : Bool → C</code> с <code>g . isEven = h . isEven</code>.</p></div>
 <p class="hint">Упътване: изберете подходящи входове за <code>True</code> и <code>False</code>.</p>
-<div class="exercise"><p><strong>Упражнение 9.5.</strong> Намерете функция <code>pick :: Bool -&gt; Integer</code>, за която <code>isEven . pick = id</code>. После обяснете защо не съществува функция <code>g</code>, за която <code>g . isEven = id</code>.</p></div>
+<div class="exercise"><p><strong>Упражнение 9.5.</strong> Намерете две различни десни обратни на <code>isEven</code> и покажете, че и двете изпълняват <code>isEven . pick = id</code>. После обяснете защо въпреки това не съществува функция <code>g</code>, за която <code>g . isEven = id</code>.</p></div>
 <p class="hint">Упътване: <code>isEven 2 = isEven 4</code>.</p>
 <div class="exercise"><p><strong>Упражнение 9.6.</strong> В категорията с обекти <code>1, 2, 3, 4</code> и стрелки <code>x ≤ y</code> разгледайте стрелката от <code>1</code> към <code>2</code>. Мономорфизъм ли е? Епиморфизъм ли е? Изоморфизъм ли е?</p></div>
 <div class="exercise"><p><strong>Упражнение 9.7.</strong> Нека <code>f : A → B</code> е епиморфизъм и <code>g </code>∘<code> f</code> е инекция. Какво можете да кажете за <code>f</code>?</p></div>
@@ -169,8 +175,7 @@ concat [[1], [2, 3]]          -- [1, 2, 3]</code></pre></figure>
 <p><strong>9.5.</strong> Например <code>pick True = 0</code>, <code>pick False = 1</code>. Функция <code>g</code> с <code>g . isEven = id</code> би трябвало да връща <code>2</code> за <code>True</code>, защото <code>g (isEven 2) = 2</code>, и <code>4</code> за <code>True</code>, защото <code>g (isEven 4) = 4</code>, което е невъзможно.</p>
 <p><strong>9.6.</strong> Стрелката е мономорфизъм и епиморфизъм, защото между две числа има най-много една стрелка и всяко равенство на стрелки е автоматично. Не е изоморфизъм, защото няма стрелка от <code>2</code> към <code>1</code>.</p>
 <p><strong>9.7.</strong> <code>f</code> е и инекция, следователно е биекция. Причината: <code>g </code>∘<code> f</code> е инекция, значи <code>f</code> е инекция, защото ако <code>f x = f y</code>, то <code>g (f x) = g (f y)</code> и значи <code>x = y</code>. А по условие <code>f</code> е епиморфизъм, тоест сюрекция.</p>
-<p>.</p>
-<div class="lesson-link"><span>Haskell пътечка към тази глава:</span><span><a href="h04.html">H4. Условия и съпоставяне с образец</a></span></div>
+<div class="lesson-link"><span>Haskell пътечка към тази глава: </span><span><a href="h04.html">H4. Условия и съпоставяне с образец</a></span></div>
 <nav class="pager" aria-label="Навигация между страници"><a href="chapter-08.html"><small>Предишна</small>Инективни функции</a><a class="next" href="chapter-10.html"><small>Следваща</small>Изоморфизми</a></nav>
 </article></main>
 <footer><div class="wrap">„На групи и монади“ Haskell Junkie.</div></footer>

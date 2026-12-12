@@ -37,10 +37,14 @@ f :: a -&gt; b</code></pre></figure>
 <p>За начинаещия е достатъчно това: a -&gt; b е типът на начините да се мине от a към b.</p>
 <p>И щом е тип, можем да имаме стойности от него. Например:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
+:{
 double :: Int -&gt; Int
 double n = n * 2
+:}
+:{
 applyTwice :: (Int -&gt; Int) -&gt; Int -&gt; Int
 applyTwice f n = f (f n)
+:}
 applyTwice double 3
 -- 12</code></pre></figure>
 <p>Тук double не е извикана. Тя е подадена като нещо. Скобите в (Int -&gt; Int) казват: първият аргумент не е число, а функция от число към число.</p>
@@ -61,21 +65,27 @@ double $ 3 + 4
 <p>Функция на два аргумента може да се запише по два начина.</p>
 <p>Първият начин приема двойка:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
+:{
 addPair :: (Int, Int) -&gt; Int
 addPair (x, y) = x + y
+:}
 addPair (3, 4)
 -- 7</code></pre></figure>
 <p>Вторият начин приема първото число и връща функция, която чака второто:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
+:{
 add :: Int -&gt; Int -&gt; Int
 add x y = x + y
+:}
 add 3 4
 -- 7</code></pre></figure>
 <p>Типът Int -&gt; Int -&gt; Int се чете като Int -&gt; (Int -&gt; Int): дай ми число, ще ти върна функция от число към число. Това се нарича кариране, по името на логика Хаскел Къри, на когото е кръстен и езикът.</p>
 <p>Карирането не е трик за пестене на скоби. То позволява частично прилагане: да дадем част от аргументите сега и да запазим останалата функция за после.</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
+:{
 addTen :: Int -&gt; Int
 addTen = add 10
+:}
 addTen 5
 -- 15</code></pre></figure>
 <p>addTen е нова функция, направена от старата, като сме ѝ дали първия аргумент предварително. Това е като да настроим машина и да я оставим готова за работа.</p>
@@ -88,8 +98,10 @@ uncurry add (3, 4)
 <h2><strong>Функция, която помни: затваряне</strong></h2>
 <p>Понякога функцията носи със себе си стойности от мястото, където е създадена.</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
+:{
 makeAdder :: Int -&gt; (Int -&gt; Int)
 makeAdder n = \x -&gt; x + n
+:}
 addFive = makeAdder 5
 addFive 10
 -- 15</code></pre></figure>
@@ -119,7 +131,7 @@ addFive 10
 <div class="exercise"><p>Упражнение 15.4. Направете функция makeMultiplier, която приема число и връща функция, умножаваща по него. Направете triple от нея и я пробвайте.</p></div>
 <div class="exercise"><p>Упражнение 15.5. Пресметнете на ръка, стъпка по стъпка: (\f x -&gt; f (f x)) (+3) 10. Къде става заместването?</p></div>
 <div class="exercise"><p>Упражнение 15.6. Обяснете с едно изречение разликата между f :: Int -&gt; Int като стрелка и f като стойност от тип Int -&gt; Int, която подаваме на друга функция.</p></div>
-<div class="lesson-link"><span>Haskell пътечка към тази глава:</span><span><a href="h03.html">H3. Композиция и частично прилагане</a></span></div>
+<div class="lesson-link"><span>Haskell пътечка към тази глава: </span><span><a href="h03.html">H3. Композиция и частично прилагане</a></span></div>
 <nav class="pager" aria-label="Навигация между страници"><a href="chapter-14.html"><small>Предишна</small>Естествени трансформации</a><a class="next" href="chapter-16.html"><small>Следваща</small>Групи: когато всяка стъпка може да се върне назад</a></nav>
 </article></main>
 <footer><div class="wrap">„На групи и монади“ Haskell Junkie.</div></footer>

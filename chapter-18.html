@@ -21,8 +21,10 @@
 <h2><strong>Чистата функция сключва договор</strong></h2>
 <p>Една чиста функция прави само това, което обещава типът ѝ. Ако приеме число и върне число, тя не печата нищо, не чете нищо, не променя нищо извън себе си и не зависи от скрито настроение на машината.</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
+:{
 double :: Int -&gt; Int
 double n = n * 2
+:}
 
 double 21
 -- 42</code></pre></figure>
@@ -46,8 +48,10 @@ a -&gt; f b</code></pre></figure>
 <p>Най-простият ефект е провалът. Понякога функцията просто няма какво да върне.</p>
 <p>Делението на нула е добър пример. Ако напишем функция от две цели числа към цяло число, какво трябва да върне тя при деление на нула? Няма честно число за този случай. Затова резултатът трябва да признае, че отговор може да липсва:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
+:{
 safeDiv :: Int -&gt; Int -&gt; Maybe Int
 safeDiv x y = if y == 0 then Nothing else Just (x `div` y)
+:}
 
 safeDiv 20 4
 -- Just 5
@@ -66,22 +70,26 @@ lookup "праскови" [("ябълки", 5), ("круши", 3), ("сливи"
 <h2><strong>Either: провал с обяснение</strong></h2>
 <p>Понякога <code>Nothing</code> не е достатъчно. Искаме да знаем защо нещо не се е получило. Тогава използваме <code>Either</code>. По уговорка в Haskell <code>Left</code> носи грешката, а <code>Right</code> носи успешния резултат. Това е само уговорка, но е толкова разпространена, че е добре да я приемем.</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
+:{
 checkAge :: Int -&gt; Either String Int
-checkAge age = if age &lt; 0 then Left "Възрастта не може да е отрицателна" else Right age
+checkAge age = if age &lt; 0 then Left &quot;Възрастта не може да е отрицателна&quot; else Right age
+:}
 
 checkAge 37
 -- Right 37
 
 checkAge (-3)
--- Left "Възрастта не може да е отрицателна"</code></pre></figure>
+-- Left &quot;Възрастта не може да е отрицателна&quot;</code></pre></figure>
 <p>Типът <code>Either String Int</code> се чете: или текст с обяснение на грешката, или цяло число. Ако грешката трябва да бъде по-подробна, вместо <code>String</code> можем да използваме собствен тип за грешки. Засега текстът е достатъчен.</p>
 <p>Разликата между <code>Maybe</code> и <code>Either</code> е малка, но важна. <code>Maybe</code> казва само „няма“. <code>Either</code> казва „няма, защото...“. И двете са честни, но второто носи повече информация.</p>
 <h2><strong>Списък: много възможни отговори</strong></h2>
 <p>Ефектът не винаги е провал. Понякога изчислението има няколко възможни резултата.</p>
 <p>Представете си, че сте на кръстопът и искате всички съседни спирки, до които можете да отидете с една стъпка. Отговорът не е една спирка, а списък от възможности. Или хвърляте монета в игра и искате да разгледате и двата изхода, без още да избирате един от тях.</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
+:{
 neighbours :: Int -&gt; [Int]
 neighbours n = [n - 1, n + 1]
+:}
 
 neighbours 10
 -- [9, 11]</code></pre></figure>
@@ -99,19 +107,23 @@ Reader r a
 <p>Понякога искаме изчислението да оставя следа: какво е направило, какви предупреждения е срещнало, кои стъпки е изпълнило. Тогава резултатът може да пътува заедно с дневник.</p>
 <p>В най-прост вид това е двойка от резултат и списък със съобщения:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
+:{
 addWithLog :: Int -&gt; Int -&gt; (Int, [String])
-addWithLog x y = (x + y, ["събрах " ++ show x ++ " и " ++ show y])
+addWithLog x y = (x + y, [&quot;събрах &quot; ++ show x ++ &quot; и &quot; ++ show y])
+:}
 
 addWithLog 20 22
--- (42, ["събрах 20 и 22"])</code></pre></figure>
+-- (42, [&quot;събрах 20 и 22&quot;])</code></pre></figure>
 <p>Библиотечният тип <code>Writer</code> опакова тази идея по-удобно, но сърцето ѝ е същото: стойност плюс запис. Дневникът не се печата тайно на екрана. Той се връща като част от резултата и ние решаваме какво да правим с него.</p>
 <p>Това е много полезно при изчисления, които трябва да бъдат обяснени по-късно. Вместо функцията да вика встрани, тя тихо записва какво е станало.</p>
 <h2><strong>State: скрипт, който помни къде е стигнал</strong></h2>
 <p>Някои изчисления имат състояние: брояч, текуща позиция в игра, съдържание на количка за пазаруване. Следващата стъпка зависи от предишната.</p>
 <p>Най-простата форма на такова изчисление е функция, която приема старото състояние и връща резултат заедно с новото състояние:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
+:{
 nextNumber :: Int -&gt; (Int, Int)
 nextNumber n = (n, n + 1)
+:}
 
 nextNumber 41
 -- (41, 42)</code></pre></figure>
@@ -149,7 +161,7 @@ main = putStrLn "Здравейте!"</code></pre></figure>
 <div class="exercise"><p>Упражнение 18.3. Обяснете с едно изречение разликата между <code>[Int]</code> като обикновен списък от числа и <code>[Int]</code> като много възможни резултати на изчисление. Дайте пример за второто.</p></div>
 <div class="exercise"><p>Упражнение 18.4. Напишете функция <code>deposit</code>, която приема сума и текущ баланс и връща двойка от съобщение и нов баланс. Това е опростена форма на изчисление със състояние.</p></div>
 <div class="exercise"><p>Упражнение 18.5. Защо <code>getLine :: IO String</code> не е същото като <code>String</code>? Обяснете с примера за рецептата и супата или с друг свой пример.</p></div>
-<div class="lesson-link"><span>Haskell пътечка към тази глава:</span><span><a href="h11.html">H11. Ефекти като типове</a></span></div>
+<div class="lesson-link"><span>Haskell пътечка към тази глава: </span><span><a href="h11.html">H11. Ефекти като типове</a></span></div>
 <nav class="pager" aria-label="Навигация между страници"><a href="chapter-17.html"><small>Предишна</small>Рекурсия, списъци и сгъване</a><a class="next" href="chapter-19.html"><small>Следваща</small>Апликативни функтори: независими стъпки заедно</a></nav>
 </article></main>
 <footer><div class="wrap">„На групи и монади“ Haskell Junkie.</div></footer>

@@ -18,8 +18,10 @@
 <p><strong>Загуба и запазване на информация</strong></p>
 <p><strong>Пример 1: загуба на информация.</strong> Функцията <code>isEven</code> от Глава 2 взима цяло число и връща булева стойност:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
+:{
 isEven :: Int -&gt; Bool
-isEven n = n `mod` 2 == 0</code></pre></figure>
+isEven n = n `mod` 2 == 0
+:}</code></pre></figure>
 <p>Много различни входове водят до един и същ резултат:</p>
 <figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">isEven 2  -- True
 isEven 4  -- True
@@ -30,22 +32,28 @@ isEven 5  -- False</code></pre></figure>
 <p>Всички четни числа отиват в <code>True</code>, всички нечетни във <code>False</code>. Губим информацията за конкретния вход и остава само едно негово свойство: четността. Ако знаем само, че резултатът е <code>True</code>, не можем да кажем дали входът е бил 2, 4, 6 или друго четно число.</p>
 <p><strong>Пример 2: запазване на информация.</strong> Обратно, функцията <code>boolToInt</code> превръща булеви стойности в цели числа:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
+:{
 boolToInt :: Bool -&gt; Int
 boolToInt False = 0
-boolToInt True  = 1</code></pre></figure>
+boolToInt True  = 1
+:}</code></pre></figure>
 <p>Тук различните входове винаги дават различни изходи. Информацията за входа не се губи и може да се възстанови от резултата. Ако изходът е <code>0</code>, входът със сигурност е бил <code>False</code>. Ако изходът е <code>1</code>, входът е бил <code>True</code>.</p>
 <p>Формално, функцията <code>f : A → B</code> е <strong>инекция</strong>, ако за всеки два елемента <code>x</code> и <code>y</code> на <code>A</code> е вярно:</p>
-<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">f(x) = f(y)  ⟹  x = y</code></pre></figure>
+<figure class="codeblock"><figcaption><span class="code-label">Запис</span><span class="code-lang">Запис</span></figcaption><pre><code>f(x) = f(y)  ⟹  x = y</code></pre></figure>
 <p>Или, казано еквивалентно чрез контрапозиция:</p>
-<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">x ≠ y  ⟹  f(x) ≠ f(y)</code></pre></figure>
+<figure class="codeblock"><figcaption><span class="code-label">Запис</span><span class="code-lang">Запис</span></figcaption><pre><code>x ≠ y  ⟹  f(x) ≠ f(y)</code></pre></figure>
 <p>С думи: ако два входа дават един и същ резултат, значи входовете са били равни. Различните входове никога не се сблъскват в един изход.</p>
 <p><strong>Примери за инекции</strong></p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
+:{
 double :: Integer -&gt; Integer
 double x = 2 * x
+:}
 
+:{
 addFive :: Integer -&gt; Integer
 addFive x = x + 5
+:}
 double 3    -- 6
 double 5    -- 10
 addFive 1   -- 6
@@ -63,11 +71,15 @@ length [1, 2, 3]  -- 3
 length [5, 7, 9]  -- 3</code></pre></figure>
 <p>Различни входове, еднакъв изход. При <code>abs</code> губим знака. При <code>length</code> губим самите елементи и остава само броят им.</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
+:{
 square :: Integer -&gt; Integer
 square x = x * x
+:}
 
+:{
 constFive :: Integer -&gt; Integer
 constFive _ = 5
+:}
 square (-3)  -- 9
 square 3     -- 9
 constFive 1  -- 5
@@ -84,11 +96,11 @@ constFive 100  -- 5</code></pre></figure>
 <p>Последният пример е особено честен: понякога инекция е невъзможна, защото изходите са по-малко от входовете. Тогава въпросът не е как да избегнем сблъсъците, а как да ги направим редки.</p>
 <p><strong>Как да проверим дали функция е инекция</strong></p>
 <p><strong>Метод 1: доказване.</strong> Предполагаме, че <code>f(x) = f(y)</code>, и се опитваме да докажем, че <code>x = y</code>. Пример: <code>f(x) = 2x + 3</code>.</p>
-<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">Ако  2x + 3 = 2y + 3
+<figure class="codeblock"><figcaption><span class="code-label">Запис</span><span class="code-lang">Запис</span></figcaption><pre><code>Ако  2x + 3 = 2y + 3
 то    2x = 2y
 значи x = y</code></pre></figure>
 <p><strong>Метод 2: контрапример.</strong> Търсим два различни входа с еднакъв изход. Пример: <code>f(x) = x²</code>.</p>
-<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">f(-2) = 4  и  f(2) = 4,  но  -2 ≠ 2</code></pre></figure>
+<figure class="codeblock"><figcaption><span class="code-label">Запис</span><span class="code-lang">Запис</span></figcaption><pre><code>f(-2) = 4  и  f(2) = 4,  но  -2 ≠ 2</code></pre></figure>
 <p>Един контрапример е достатъчен, за да покажем, че функцията не е инекция.</p>
 <p>Двата метода не са равностойни по сила. Контрапримерът приключва въпроса веднага. Доказването трябва да покрие всички входове, не само няколко примера. Това, че една функция не се е сблъскала на числата, които сте пробвали, не значи, че е инекция.</p>
 <p><strong>Инекции и изоморфизми</strong></p>
@@ -96,9 +108,11 @@ constFive 100  -- 5</code></pre></figure>
 <p>Една честна бележка: за функции между множества това е вярно, когато областта <code>A</code> не е празна. Ако <code>A</code> е празна, няма откъде да вземем стойност, която лявата обратна да връща за изходите извън образа. За нашите примери областта не е празна и проблем няма.</p>
 <p>Вижте го с <code>boolToInt</code>. Лява обратна е функцията:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi, след като сте дефинирали boolToInt
+:{
 intToBool :: Int -&gt; Bool
 intToBool 0 = False
-intToBool _ = True</code></pre></figure>
+intToBool _ = True
+:}</code></pre></figure>
 <p>Тя връща назад това, което е направила <code>boolToInt</code>:</p>
 <figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">(intToBool . boolToInt) False  -- False
 (intToBool . boolToInt) True   -- True</code></pre></figure>
@@ -109,11 +123,11 @@ intToBool _ = True</code></pre></figure>
 <p><strong>Дефиниция.</strong> Стрелката <code>f : a → b</code> е мономорфизъм, ако може да се съкрати отляво: за всеки обект <code>x</code> и всеки две стрелки <code>g, h : x → a</code>, ако</p>
 <p><code>f </code>∘<code> g = f </code>∘<code> h</code></p>
 <p>тогава</p>
-<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">g = h</code></pre></figure>
+<figure class="codeblock"><figcaption><span class="code-label">Запис</span><span class="code-lang">Запис</span></figcaption><pre><code>g = h</code></pre></figure>
 <p>Прочетете го бавно. Ако след прилагане на <code>f</code> два пътя станат неразличими, значи те са били еднакви още преди <code>f</code>. Функцията <code>f</code> не смачква различни неща в едно. Това е точно инекцията, казана със стрелки вместо с елементи.</p>
 <p></p>
 <figure class="book-figure"><img src="assets/figures/rId50.jpg" alt="Схема: обектът 1 с две стрелки x1 и x2 към две различни точки на обекта a; функцията f пренася a в обекта b, като точките остават различни." loading="lazy"><figcaption>Фигура 8.1. Две различни стрелки x₁ и x₂ от 1 към a остават различни и след прилагане на f.</figcaption></figure>
-<p>Но дефиницията е по-силна от проверката с елементи, защото <code>x</code> може да бъде всеки обект, не само <code>1</code>. Стрелките от произволен <code>x</code> са като сонди, с които пробваме <code>a</code> от различни посоки. Мономорфизмът е стрелка, която нито една сонда не може да излъже.</p>
+<p>Но дефиницията е по-обща от проверката с елементи, защото <code>x</code> може да бъде всеки обект, не само <code>1</code>. Стрелките от произволен <code>x</code> са като сонди, с които пробваме <code>a</code> от различни посоки. Мономорфизмът е стрелка, която нито една сонда не може да излъже.</p>
 <p>Така теорията описва всичко чрез връзки между обекти и композиции на стрелки, без да говори директно за елементи. Това я прави по-абстрактна, но и по-универсална.</p>
 <h2><strong>Упражнения</strong></h2>
 <div class="exercise"><p><strong>Упражнение 8.1.</strong> Определете дали следните функции върху целите числа са инекции. Докажете или намерете контрапример: <code>f(x) = x + 7</code>, <code>g(x) = x² + 1</code>, <code>h(x) = 3x - 5</code>, <code>k(x) = |x| + x</code>.</p></div>
@@ -125,9 +139,9 @@ intToBool _ = True</code></pre></figure>
 <p class="hint">Упътване: опитайте със списъци с различна дължина.</p>
 <div class="exercise"><p><strong>Упражнение 8.5.</strong> Колко функции има от <code>Bool</code> към <code>Bool</code>? Колко от тях са инекции?</p></div>
 <p class="hint">Упътване: изпишете всички възможности. Колко стойности може да има изходът за <code>True</code> и за <code>False</code>?</p>
-<div class="exercise"><p><strong>Упражнение 8.6.</strong> Проверете, че <code>intToBool . boolToInt = id</code>, но <code>boolToInt . intToBool</code> не е <code>id</code>.</p></div>
+<div class="exercise"><p><strong>Упражнение 8.6.</strong> Променете <code>intToBool</code> така, че извън образа на <code>boolToInt</code> да връща <code>False</code> вместо <code>True</code>. Проверете, че новата функция пак е лява обратна на <code>boolToInt</code>. Какво показва това за единствеността на лявата обратна?</p></div>
 <p class="hint">Упътване: за втората част опитайте с числото <code>5</code>.</p>
-<div class="lesson-link"><span>Haskell пътечка към тази глава:</span><span><a href="h04.html">H4. Условия и съпоставяне с образец</a></span></div>
+<div class="lesson-link"><span>Haskell пътечка към тази глава: </span><span><a href="h04.html">H4. Условия и съпоставяне с образец</a></span></div>
 <nav class="pager" aria-label="Навигация между страници"><a href="chapter-07.html"><small>Предишна</small>Моноиди</a><a class="next" href="chapter-09.html"><small>Следваща</small>Сюрекции и епиморфизми</a></nav>
 </article></main>
 <footer><div class="wrap">„На групи и монади“ Haskell Junkie.</div></footer>

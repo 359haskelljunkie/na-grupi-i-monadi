@@ -22,7 +22,7 @@
 <p>Нека си припомним какво имахме в Глава 7. Моноидът се състои от елементи, операция за комбиниране на два елемента и неутрален елемент. Операцията е асоциативна, тоест скобите не променят резултата, а неутралният елемент не променя другия елемент, с който се комбинира.</p>
 <p>Групата запазва всичко това и добавя още един закон: за всеки елемент <code>a</code> трябва да съществува обратен елемент, който ще записваме като <code>a⁻¹</code>. Когато комбинираме <code>a</code> с обратния му елемент, в който и да е ред, трябва да получим неутралния елемент <code>e</code>.</p>
 <p>Ако операцията запишем с <code>•</code>, законите на групата са:</p>
-<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">(a • b) • c = a • (b • c)    асоциативност
+<figure class="codeblock"><figcaption><span class="code-label">Запис</span><span class="code-lang">Запис</span></figcaption><pre><code>(a • b) • c = a • (b • c)    асоциативност
 e • a = a                    неутрален елемент отляво
 a • e = a                    неутрален елемент отдясно
 a • a⁻¹ = e                  обратен елемент отдясно
@@ -51,7 +51,7 @@ a⁻¹ • a = e                  обратен елемент отляво</co
 <h2><strong>Обратният елемент е единствен</strong></h2>
 <p>Когато казваме „обратният елемент“ на <code>a</code>, ние мълчаливо предполагаме, че има само един такъв елемент. Това не е очевидно от дефиницията. Дефиницията казва, че съществува поне един елемент, който отменя <code>a</code>. Може ли да има два различни?</p>
 <p>Не може, и доказателството е кратко. Нека <code>b</code> и <code>c</code> и двата отменят <code>a</code>. Тоест <code>b • a = e</code> и <code>a • c = e</code>. Тогава:</p>
-<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">b = b • e
+<figure class="codeblock"><figcaption><span class="code-label">Запис</span><span class="code-lang">Запис</span></figcaption><pre><code>b = b • e
   = b • (a • c)
   = (b • a) • c
   = e • c
@@ -64,7 +64,7 @@ a⁻¹ • a = e                  обратен елемент отляво</co
 <p>Сега да свържем групата със стрелките, защото тази книга все пак е за стрелки.</p>
 <p>В Глава 7 видяхме, че моноидът е категория с един обект. Всички стрелки започват и свършват в този единствен обект, композицията е операцията, а идентичната стрелка е неутралният елемент.</p>
 <p>Групата е същата картина, но с едно добавено изискване: всяка стрелка трябва да бъде изоморфизъм в смисъла на Глава 10. Тоест за всяка стрелка <code>f</code> трябва да има обратна стрелка <code>f⁻¹</code>, така че двете композиции да дават идентичната стрелка:</p>
-<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Запис</span></figcaption><pre><code class="language-haskell">f⁻¹ ∘ f = id
+<figure class="codeblock"><figcaption><span class="code-label">Запис</span><span class="code-lang">Запис</span></figcaption><pre><code>f⁻¹ ∘ f = id
 f ∘ f⁻¹ = id</code></pre></figure>
 <p>Когато има само един обект, двете идентичности от Глава 10 съвпадат, защото началният и крайният обект са един и същ. Затова групата може да се каже по два начина, които са едно и също:</p>
 <ul><li>групата е моноид, в който всеки елемент има обратен елемент;</li><li>групата е категория с един обект, в която всяка стрелка е изоморфизъм.</li></ul>
@@ -124,7 +124,7 @@ composeRot (inverseRot R270) R270  -- R0</code></pre></figure>
 <p class="hint">Упътване: покажете, че <code>a</code> отменя <code>a⁻¹</code> от двете страни, и използвайте единствеността на обратния елемент от главата.</p>
 <div class="exercise"><p><strong>Упражнение 16.5.</strong> С кода от главата проверете в GHCi <code>inverseRot (inverseRot R90)</code> и <code>composeRot R270 R270</code>. После напишете функция <code>rotateTwice :: Rotation -&gt; Rotation</code>, която композира завъртане със самото себе си, и я пробвайте върху четирите завъртания.</p></div>
 <div class="exercise"><p><strong>Упражнение 16.6.</strong> Избройте всички обратими функции от <code>Bool</code> към <code>Bool</code> и съставете таблицата на композицията им. Защо постоянната функция, която винаги връща <code>True</code>, не е сред тях? Коя група от тази глава прилича на получената?</p></div>
-<div class="lesson-link"><span>Haskell пътечка към тази глава:</span><span><a href="h09.html">H9. Типови класове без магия</a></span></div>
+<div class="lesson-link"><span>Haskell пътечка към тази глава: </span><span><a href="h09.html">H9. Типови класове без магия</a></span></div>
 <nav class="pager" aria-label="Навигация между страници"><a href="chapter-15.html"><small>Предишна</small>Функционални типове: стрелки като неща</a><a class="next" href="chapter-17.html"><small>Следваща</small>Рекурсия, списъци и сгъване</a></nav>
 </article></main>
 <footer><div class="wrap">„На групи и монади“ Haskell Junkie.</div></footer>

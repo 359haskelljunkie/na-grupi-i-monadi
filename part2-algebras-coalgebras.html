@@ -65,14 +65,16 @@ in : F (μF) ≅ μF</code></pre></figure>
 <p>В Haskell началната алгебра обикновено се представя чрез типа <code>Fix</code>:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 newtype Fix f = Fix { unFix :: f (Fix f) }
+:{
 let cata alg = alg . fmap (cata alg) . unFix
 let lit n = Fix (Lit n)
 let add x y = Fix (Add x y)
+:}
 cata evalAlg (add (lit 20) (lit 22))
 -- 42
 
 cata prettyAlg (add (lit 20) (lit 22))
--- "(20+22)"</code></pre></figure>
+-- &quot;(20+22)&quot;</code></pre></figure>
 <p>Тук <code>Fix ExprF</code> е типът на изразите. Конструкторът <code>Fix</code> слага един слой около вече построените подизрази. Функцията <code>unFix</code> маха най-горния слой. Функцията <code>cata</code> повтаря схемата: разглоби един слой, обработи дупките с <code>fmap (cata alg)</code>, свий слоя с <code>alg</code>.</p>
 <p>Същата картина дава естествените числа като начална алгебра на функтора <code>Maybe</code>. Слоят е: или край, или един предшественик. В Haskell това е <code>Nothing</code> за нулата и <code>Just n</code> за наследника на <code>n</code>, ако <code>n</code> вече е обработен резултат. Сгъването върху естествени числа е примитивната рекурсия: казваме какво става при нула и как от резултата за предшественика се получава резултатът за наследника.</p>
 <p>Списъците са начална алгебра на функтора</p>
@@ -117,9 +119,11 @@ let ana step = Fix . fmap (ana step) . step</code></pre></figure>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 :set -XDeriveFunctor
 data TreeF a r = LeafF | NodeF r a r deriving Functor
+:{
 let split [] = LeafF; split (x:xs) = NodeF [y | y &lt;- xs, y &lt; x] x [y | y &lt;- xs, y &gt;= x]
 let flattenAlg LeafF = []; flattenAlg (NodeF left x right) = left ++ [x] ++ right
 let quicksort = cata flattenAlg . ana split
+:}
 quicksort [3, 1, 4, 1, 5, 9, 2, 6]
 -- [1,1,2,3,4,5,6,9]</code></pre></figure>
 <p>Тук <code>split</code> е коалгебра: семе е списък, стъпката произвежда или лист, или възел с две нови семена, левия и десния подсписък. Функцията <code>flattenAlg</code> е алгебра: слой от дърво, чиито дупки вече са списъци, се свива в един списък. Композицията <code>cata flattenAlg . ana split</code> първо строи дървото, после го сгъва.</p>
@@ -132,9 +136,11 @@ hylo alg step = cata alg ∘ ana step</code></pre></figure>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 :set -XDeriveFunctor
 data StreamF a r = StreamF a r deriving Functor
+:{
 let powersStep n = StreamF n (n * 2)
 let powers = ana powersStep 1
 let takeStream 0 _ = []; takeStream n (Fix (StreamF x rest)) = x : takeStream (n - 1) rest
+:}
 takeStream 6 powers
 -- [1,2,4,8,16,32]</code></pre></figure>
 <p>Семето е текущото число. Стъпката показва числото и дава следващото семе, удвоеното число. Анаморфизмът разгъва семето в поток. Ние наблюдаваме само първите шест стойности, затова изчислението приключва.</p>

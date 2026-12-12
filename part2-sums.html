@@ -74,7 +74,7 @@ data Maybe a = Nothing | Just a</code></pre></figure>
 <p><strong>Комутативност (Symmetry): </strong>a + b ≅ b + a - симетрията между Left и Right се свидетелства от инволюцията swapEither.</p>
 <p><strong>Асоциативност (Associativity): </strong>(a + b) + c ≅ a + (b + c) - вложените суми се прегрупират без загуба на информация чрез асоциатор.</p>
 <p><strong>Дистрибутивност спрямо произведение: </strong>(b + c) × a ≅ (b × a) + (c × a) - в бикартезиански затворени категории (BCC) произведението се разпределя над сумата (тъй като функторът (− × a) е ляво спрегнат на експоненциала (−)^a и следователно запазва колимитите).</p>
-<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- 1. Неутрален елемент: Either a Void ≅ a
+<figure class="codeblock"><figcaption><span class="code-label">Запис</span><span class="code-lang">Запис</span></figcaption><pre><code>-- 1. Неутрален елемент: Either a Void ≅ a
 elimZero :: Either a Void -&gt; a
 elimZero (Left a)  = a
 elimZero (Right v) = absurd v
@@ -115,7 +115,7 @@ instance Bifunctor Either where
 <p><strong>Развитие на концепцията в книгата: </strong>В по-късните глави на книгата Бартош Милевски преформулира сумите на три по-високи нива на абстракция, които обединяват алгебричните типове с универсалните конструкции:</p>
 <p><strong> Копроизведението като колимит и коклин (Cospan)</strong></p>
 <p><strong>Формула с естествен изоморфизъм: </strong>Нека J е дискретната категория с два обекта {1, 2}. Диаграма D : J -&gt; C избира двойка обекти ⟨a, b⟩, а константният функтор Δc : J -&gt; C избира целевия обект c. Естествена трансформация α : D -&gt; Δc представлява двойка стрелки (коклин / cocone). Копроизведението a + b е представящият обект (колимитът) на тези коклинове:</p>
-<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Запис</span></figcaption><pre><code class="language-haskell">[J, C](D, Δc) ≅ C(a + b, c)   ⟺   [J, C](⟨a, b⟩, Δc) ≅ C(a + b, c)</code></pre></figure>
+<figure class="codeblock"><figcaption><span class="code-label">Запис</span><span class="code-lang">Запис</span></figcaption><pre><code>[J, C](D, Δc) ≅ C(a + b, c)   ⟺   [J, C](⟨a, b⟩, Δc) ≅ C(a + b, c)</code></pre></figure>
 <p><strong>Спрегнатост (+)</strong><strong> </strong><strong>⊣</strong><strong> Δ (Sum Adjunction)</strong></p>
 <p><strong>Единица и коединица на спрегнатостта: </strong>Двойката стрелки (f : a -&gt; c, g : b -&gt; c) е единичен морфизъм в продуктовата категория C × C от ⟨a, b⟩ към Δc = ⟨c, c⟩, където Δ : C -&gt; C × C е диагоналният функтор. Така сумата се оказва ляво спрегнат функтор на Δ (докато произведението е дясно спрегнат: (+) ⊣ Δ ⊣ (×)):</p>
 <p></p>
@@ -123,7 +123,7 @@ instance Bifunctor Either where
 <ul><li><strong>Единица (Unit η): </strong>Замествайки c с a + b, идентичността id_{a+b} се пренася в единицата η : ⟨a, b⟩ -&gt; Δ(a + b), чиито компоненти са точно инжекциите ⟨Left, Right⟩.</li><li><strong>Коединица (Counit ε / Codiagonal): </strong>Замествайки ⟨a, b⟩ с Δc, идентичността id_{Δc} се пренася в коединицата ε : c + c -&gt; c, известна като codiagonal (either id id) - функцията, която сгъва два еднакви клона в един.</li></ul>
 <h2><strong>Решения на ключови упражнения от Глава 4 и 6</strong></h2>
 <p><em>Haskell: Решения на избрани упражнения за копроизведения</em></p>
-<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Упражнение 4.1.1: Всичките 4 функции от Bool -&gt; Bool (2^2 = 4)
+<figure class="codeblock"><figcaption><span class="code-label">Запис</span><span class="code-lang">Запис</span></figcaption><pre><code>-- Упражнение 4.1.1: Всичките 4 функции от Bool -&gt; Bool (2^2 = 4)
 idBool, notBool, constTrue, constFalse :: Bool -&gt; Bool
 idBool     b = if b then True  else False
 notBool    b = if b then False else True

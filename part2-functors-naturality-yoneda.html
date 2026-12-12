@@ -21,9 +21,11 @@
 <p>Най-простият пример е предикатът. Предикат върху <code>a</code> е функция <code>a -&gt; Bool</code>: дава стойност и получава отговор да или не. Ако имаме функция <code>f : b -&gt; a</code>, можем да превърнем предикат върху <code>a</code> в предикат върху <code>b</code>, като първо приложим <code>f</code>, после предиката. Посоката се е обърнала: от стрелка <code>b -&gt; a</code> получихме стрелка от предикатите върху <code>a</code> към предикатите върху <code>b</code>.</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 newtype Predicate a = Predicate { runPredicate :: a -&gt; Bool }
+:{
 let contramapPredicate f (Predicate p) = Predicate (p . f)
 let isEvenPredicate = Predicate even
-runPredicate (contramapPredicate length isEvenPredicate) "София"
+:}
+runPredicate (contramapPredicate length isEvenPredicate) &quot;София&quot;
 -- False</code></pre></figure>
 <p>Тук <code>length</code> превръща текст в число, а предикатът проверява дали числото е четно. Текстът „София“ има пет букви, затова отговорът е <code>False</code>.</p>
 <p>Такъв функтор се нарича контравариантен. В Haskell има готов клас за него в <code>Data.Functor.Contravariant</code>, но тук не го дефинираме наново. Важното е посоката: входът се обработва преди функцията, затова стрелката се обръща.</p>

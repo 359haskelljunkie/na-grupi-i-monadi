@@ -16,56 +16,66 @@
 
 <p>Както казах, програмирането е изкуството на композицията. Не в метафоричен смисъл, а буквално: всяка програма е съединяване на по-малки части в по-голяма идея.</p>
 <p>Нека за целта да вземем функция f от a до b и функция g, съответно от b до c. Тяхната композиция е нова функция, която води директно от a до c. Когато краят на едната съвпада с началото на другата, можем да ги сглобим.</p>
-<figure class="book-figure"><img src="assets/figures/rId20.png" alt="Картина 10" loading="lazy"></figure>
+<figure class="book-figure"><img src="assets/figures/rId20.png" alt="Схема: стрелки f от a към b и g от b към c се композират в стрелка от a към c." loading="lazy"></figure>
 <p>В математиката отбелязваме композицията с малко кръгче:</p>
 <p>-- Само за четене: това е формата, с конкретен пример по-долу</p>
-<figure class="book-figure"><img src="assets/figures/rId21.png" alt="Картина 11" loading="lazy"></figure>
+<figure class="book-figure"><img src="assets/figures/rId21.png" alt="Схема: композицията h = g след f, записана с кръгче." loading="lazy"></figure>
 <p>h = g . f</p>
 <p>В математиката същото се записва g ∘ f.</p>
 <p>Четем го както функциите от математиката за девети клас: „h <strong>е</strong> g <strong>след</strong> f“. Редът изглежда обърнат, но той просто следва начина, по който прилагаме функции: отдясно-наляво. Това е програмирането! За да постигнем h, го разлагаме на по-прости задачи - f и g. Те от своя страна могат да бъдат допълнително разложени и така нататък.</p>
 <p>Конкретен пример, който вече познавате от Глава 2: имаме функция <code>length</code>, която взима <code>String</code> и връща <code>Int</code>. Имаме още една функция, <code>isEven</code>, която взима <code>Int</code> и връща булева стойност, <code>Bool</code>. Композицията им взима <code>String</code> и директно връща <code>Bool</code>:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi, след като сте дефинирали isEven в Глава 2
+:{
 hasEvenLength :: String -&gt; Bool
 hasEvenLength = isEven . length
+:}
 
-hasEvenLength "haskell"   -- False
-hasEvenLength "category"  -- True</code></pre></figure>
+hasEvenLength &quot;haskell&quot;   -- False
+hasEvenLength &quot;category&quot;  -- True</code></pre></figure>
 <p>Средното, <code>Int</code>, изчезва от разписването. То не изчезва от работата: първо се броят буквите, после се проверява четността. Изчезва само от типа на готовата функция, защото отвън се вижда само началото и краят на пътя.</p>
 <p><strong>Асоциативност</strong></p>
 <p>Когато композираме повече от две функции, възниква въпросът как да ги групираме. Хубавата новина е, че няма значение: композицията е асоциативна.</p>
 <p>Да го видим с числа, преди да го покажем със скоби. Нека имаме три функции върху числа: удвояване, прибавяне на едно и повдигане на квадрат.</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
+:{
 double :: Int -&gt; Int
 double n = 2 * n
+:}
 
+:{
 addOne :: Int -&gt; Int
 addOne n = n + 1
+:}
 
+:{
 square :: Int -&gt; Int
-square n = n * n</code></pre></figure>
+square n = n * n
+:}</code></pre></figure>
 <p>Сега композираме трите по двата възможни начина и прилагаме върху <code>3</code>:</p>
 <figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">(square . addOne) . double $ 3  -- square (addOne (double 3)) = square 7 = 49
 square . (addOne . double) $ 3  -- square (addOne (double 3)) = square 7 = 49</code></pre></figure>
 <p>Резултатът е същият, защото и в двата случая функциите действат в един и същи ред: първо <code>double</code>, после <code>addOne</code>, накрая <code>square</code>. Скобите казват само коя двойка слепваме първа на хартия. Пътят не се променя.</p>
 <p>Но внимавайте с едно често недоразумение:</p>
-<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">(j . k) . f  и  j . (k . f)  са едно и също.
+<figure class="codeblock"><figcaption><span class="code-label">Запис</span><span class="code-lang">Запис</span></figcaption><pre><code>(j . k) . f  и  j . (k . f)  са едно и също.
 j . k . f    и  k . j . f    не са.</code></pre></figure>
 <p>Редът на функциите е фиксиран. Само групирането е свободно. Това ни позволява да пишем дълги вериги, без да мислим за скоби:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
+:{
 pipeline :: Int -&gt; Int
-pipeline = square . addOne . double</code></pre></figure>
+pipeline = square . addOne . double
+:}</code></pre></figure>
 <p><strong>Композицията като действие върху други функции</strong></p>
 <p>Сега по-интересното. Имаме функция <code>f</code> от <code>a</code> до <code>b</code>. Можем да я гледаме не само като връзка между <code>a</code> и <code>b</code>, но и като нещо, което действа върху всички останали функции в системата.</p>
 <p>Това звучи абстрактно, затова първо пример с познати имена. Вземете <code>isEven :: Int -&gt; Bool</code>. Всяка функция, която завършва в <code>Int</code>, може да бъде „удължена“ с <code>isEven</code> и да започне да завършва в <code>Bool</code>. Например <code>length :: String -&gt; Int</code> става <code>isEven . length :: String -&gt; Bool</code>. Това вече го направихме. Сега само му даваме име.</p>
 <h3>Първи начин: посткомпозиция</h3>
 <p>Взимаме всяка функция h, която води към a, и я „удължаваме“ с f. Резултатът вече води към b.</p>
 <p></p>
-<figure class="book-figure"><img src="assets/figures/rId22.png" alt="Картина 12" loading="lazy"></figure>
+<figure class="book-figure"><img src="assets/figures/rId22.png" alt="Схема на посткомпозицията: стрелка h към a се удължава с f до стрелка към b." loading="lazy"></figure>
 <p>Казва се „пост“, защото f идва след h в реда на изпълнение, макар в записа да стои отляво.</p>
 <h3>Втори начин: предкомпозиция</h3>
 <p>Вземаме всяка функция h, която излиза от b, и добавяме f преди нея. Резултатът излиза от a. Посоката се обръща. Това се казва предкомпозиция.</p>
 <p></p>
-<figure class="book-figure"><img src="assets/figures/rId24.png" alt="Картина 13" loading="lazy"></figure>
+<figure class="book-figure"><img src="assets/figures/rId24.png" alt="Схема на предкомпозицията: стрелка h от b се предшества от f и става стрелка от a." loading="lazy"></figure>
 <p>h     : b -&gt; x</p>
 <p>h . f : a -&gt; x</p>
 <p>Пример: нека f е length :: String -&gt; Int, а h е isEven :: Int -&gt; Bool. Тогава h ∘ f е познатото isEven . length. Функцията h излизаше от Int, а след предкомпозицията с length излиза от String.</p>
@@ -74,16 +84,20 @@ pipeline = square . addOne . double</code></pre></figure>
 <figure class="book-figure"><img src="assets/figures/rId26.jpg" alt="Схема на посткомпозицията (f . -) и предкомпозицията (- . f) с примерни типове String, Int и Bool." loading="lazy"><figcaption>Фигура 3.1. Посткомпозицията удължава функции към a до функции към b; предкомпозицията превръща функции от b във функции от a.</figcaption></figure>
 <p>В Haskell двете действия се пишат така:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
+:{
 postCompWith :: (a -&gt; b) -&gt; (x -&gt; a) -&gt; (x -&gt; b)
 postCompWith f h = f . h
+:}
 
+:{
 preCompWith :: (a -&gt; b) -&gt; (b -&gt; x) -&gt; (a -&gt; x)
-preCompWith f h = h . f</code></pre></figure>
+preCompWith f h = h . f
+:}</code></pre></figure>
 <p>Прочетете типовете бавно. <code>postCompWith</code> взима стрелка <code>f</code> и връща действие върху стрелки, които завършват там, където <code>f</code> започва. <code>preCompWith</code> взима същата стрелка <code>f</code> и връща действие върху стрелки, които започват там, където <code>f</code> завършва. Една стрелка, две действия, в противоположни посоки.</p>
 <p>Композицията не е просто операция.</p>
 <p>Тя е причината изобщо да има програми.</p>
 <h2><strong>Упражнения</strong></h2>
-<div class="exercise"><p><strong>Упражнение 3.1.</strong> Напишете <code>hasEvenLength = isEven . length</code>. Какво връща за <code>"haskell"</code> и какво за <code>"category"</code>? Първо отговорете на ръка, после проверете в GHCi.</p></div>
+<div class="exercise"><p><strong>Упражнение 3.1.</strong> Напишете функция <code>hasOddLength</code>, която казва дали текст има нечетен брой знаци, като композирате <code>length</code> с подходяща функция от <code>Int</code> към <code>Bool</code>. Проверете я за <code>"haskell"</code> и <code>"category"</code>.</p></div>
 <p class="hint">Упътване: първо пребройте буквите, после преценете четни ли са.</p>
 <div class="exercise"><p><strong>Упражнение 3.2.</strong> С функциите <code>double</code>, <code>addOne</code> и <code>square</code> от главата пресметнете на ръка <code>pipeline 2</code> и <code>pipeline 5</code>, като следвате реда на изпълнение отдясно наляво. После проверете в GHCi.</p></div>
 <div class="exercise"><p><strong>Упражнение 3.3.</strong> Нека имаме две стрелки <code>f : a → b</code> и <code>g : b → c</code>. Покажете, че посткомпозицията с композицията <code>g </code>∘<code> f</code> дава същия резултат, както първо посткомпозиция с <code>f</code>, а после с <code>g</code>. Символично:</p></div>
@@ -92,7 +106,7 @@ preCompWith f h = h . f</code></pre></figure>
 <div class="exercise"><p><strong>Упражнение 3.4.</strong> Покажете, че предкомпозицията също се композира, но редът се обръща:</p></div>
 <p><code>(- </code>∘<code> (g </code>∘<code> f)) = (- </code>∘<code> f) </code>∘<code> (- </code>∘<code> g)</code></p>
 <p class="hint">Упътване: изберете произволна стрелка <code>h : c → x</code> и приложете двете страни върху нея. Ако се объркате в посоката, върнете се към примера с <code>length</code> и <code>isEven</code> и проследете типовете.</p>
-<div class="lesson-link"><span>Haskell пътечка към тази глава:</span><span><a href="h03.html">H3. Композиция и частично прилагане</a></span></div>
+<div class="lesson-link"><span>Haskell пътечка към тази глава: </span><span><a href="h03.html">H3. Композиция и частично прилагане</a></span></div>
 <nav class="pager" aria-label="Навигация между страници"><a href="chapter-02.html"><small>Предишна</small>Haskell за нашите цели</a><a class="next" href="chapter-04.html"><small>Следваща</small>Идентичност</a></nav>
 </article></main>
 <footer><div class="wrap">„На групи и монади“ Haskell Junkie.</div></footer>
