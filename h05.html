@@ -27,7 +27,7 @@ readMaybe "42" :: Maybe Int
 readMaybe "котка" :: Maybe Int</code></pre></figure><p>Това е малък, но важен навик: на границата с външния свят първо проверяваме формата, после работим спокойно вътре.</p><div class="summary-box"><h3>Обобщение</h3><p>Maybe казва дали има стойност. Either казва дали има резултат или обяснение за провала. И двата типа правят липсата и грешката част от стрелката, а не изненада извън нея.</p></div><h2>Упражнения</h2><div class="exercise"><h4>Упражнение H5.1</h4><p>Какво връща safeHead [7]?</p><details><summary>Покажи отговора</summary><p>Just 7.</p></details></div><div class="exercise"><h4>Упражнение H5.2</h4><p>Кога divideBy връща Left?</p><details><summary>Покажи отговора</summary><p>Когато делителят е нула.</p></details></div><div class="exercise"><h4>Упражнение H5.3</h4><p>Защо readMaybe е по-безопасно от директно четене на число?</p><details><summary>Покажи отговора</summary><p>Защото при лош вход връща Nothing, вместо да хвърли грешка.</p></details></div>
 <nav class="pager" aria-label="Навигация между страници"><a href="h04.html"><small>Предишна</small>H4. Условия и съпоставяне с образец</a><a class="next" href="h06.html"><small>Следваща</small>H6. Двойки, записи и newtype</a></nav>
 </article></main>
-<footer><div class="wrap">„На групи и монади“ Haskell Junkie.</div></footer>
+<footer><div class="wrap">„На групи и монади“ by Haskell Junkie.</div></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="app.js"></script>
 </body>

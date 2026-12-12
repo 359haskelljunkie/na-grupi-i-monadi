@@ -22,7 +22,7 @@ liftA2 (+) (Just 20) Nothing
 liftA2 (++) (Right "групи") (Right " и монади")</code></pre></figure><p>liftA2 взима обикновена функция с два аргумента и я повдига в контекста. Стъпките са независими: второто число не зависи от първото. Когато зависи, вече ни трябва монада.</p><div class="summary-box"><h3>Обобщение</h3><p>Applicative комбинира независими стъпки. pure вкарва стойност, &lt;*&gt; прилага функция в контекст, а liftA2 комбинира два контекста с обикновена функция.</p></div><h2>Упражнения</h2><div class="exercise"><h4>Упражнение H12.1</h4><p>Какво е pure 7 :: Maybe Int?</p><details><summary>Покажи отговора</summary><p>Just 7.</p></details></div><div class="exercise"><h4>Упражнение H12.2</h4><p>Какво е liftA2 (*) (Just 6) (Just 7)?</p><details><summary>Покажи отговора</summary><p>Just 42.</p></details></div><div class="exercise"><h4>Упражнение H12.3</h4><p>Кога Applicative не стига?</p><details><summary>Покажи отговора</summary><p>Когато следващата стъпка зависи от резултата на предишната.</p></details></div>
 <nav class="pager" aria-label="Навигация между страници"><a href="h11.html"><small>Предишна</small>H11. Ефекти като типове</a><a class="next" href="h13.html"><small>Следваща</small>H13. Monad и do: зависими стъпки</a></nav>
 </article></main>
-<footer><div class="wrap">„На групи и монади“ Haskell Junkie.</div></footer>
+<footer><div class="wrap">„На групи и монади“ by Haskell Junkie.</div></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="app.js"></script>
 </body>

@@ -21,7 +21,7 @@ putStrLn :: String -&gt; IO ()
 main     :: IO ()</code></pre></figure><p>Затова main има тип IO (). Програмата е скрипт за външния свят. Чистите сметки живеят вътре в скрипта, но не се смесват с него без ред.</p><div class="summary-box"><h3>Обобщение</h3><p>Ефектът не се крие. Той стои в типа: Maybe за липса, Either за грешка, списък за много възможности и IO за външен свят.</p></div><h2>Упражнения</h2><div class="exercise"><h4>Упражнение H11.1</h4><p>Какъв ефект показва Maybe в типа?</p><details><summary>Покажи отговора</summary><p>Възможна липса на резултат.</p></details></div><div class="exercise"><h4>Упражнение H11.2</h4><p>Какъв ефект показва Either String Int?</p><details><summary>Покажи отговора</summary><p>Или грешка като текст, или резултат като число.</p></details></div><div class="exercise"><h4>Упражнение H11.3</h4><p>Защо IO String не е същото като String?</p><details><summary>Покажи отговора</summary><p>Защото IO String е действие, което ще даде текст, а String вече е текст.</p></details></div>
 <nav class="pager" aria-label="Навигация между страници"><a href="h10.html"><small>Предишна</small>H10. Functor на практика: fmap</a><a class="next" href="h12.html"><small>Следваща</small>H12. Applicative на практика</a></nav>
 </article></main>
-<footer><div class="wrap">„На групи и монади“ Haskell Junkie.</div></footer>
+<footer><div class="wrap">„На групи и монади“ by Haskell Junkie.</div></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="app.js"></script>
 </body>
