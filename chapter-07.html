@@ -33,7 +33,7 @@
 <p><strong>Умножение на числа.</strong> Асоциативност: <code>(2 * 3) * 4 = 24 = 2 * (3 * 4)</code>. Неутрален елемент е единицата: <code>5 * 1 = 5 = 1 * 5</code>.</p>
 <p>Забележете: едни и същи числа образуват два различни моноида в зависимост от операцията. Събирането има нула за неутрален елемент, умножението има единица. Моноидът не е само множеството. Моноидът е множеството заедно с операцията и неутралния елемент.</p>
 <p><strong>Слепване на списъци.</strong></p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 ([1, 2] ++ [3, 4]) ++ [5]  -- [1, 2, 3, 4, 5]
 [1, 2] ++ ([3, 4] ++ [5])  -- [1, 2, 3, 4, 5]
 [1, 2] ++ []               -- [1, 2]
@@ -80,13 +80,13 @@ class Semigroup a =&gt; Monoid a where
   mempty :: a                -- неутралният елемент</code></pre></figure>
 <p>Често срещаме и по-стария запис <code>mappend</code>, който е друго име на <code>&lt;&gt;</code>. Класът <code>Semigroup</code> описва операцията и без неутрален елемент, но по-нататък няма да ни трябва.</p>
 <p>Текстовете и списъците вече са моноиди:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 "Hello" &lt;&gt; " " &lt;&gt; "World"  -- "Hello World"
 mempty &lt;&gt; "Hello"          -- "Hello"
 "Hello" &lt;&gt; mempty          -- "Hello"
 [1, 2] &lt;&gt; [3, 4]           -- [1, 2, 3, 4]</code></pre></figure>
 <p>Числата са интересен случай. Те не са директно моноид, защото не е ясно коя операция да изберем, събиране или умножение. Haskell решава това с две „обвивки“ от модула <code>Data.Monoid</code>:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 import Data.Monoid
 
 getSum (Sum 3 &lt;&gt; Sum 5)              -- 8
@@ -95,7 +95,7 @@ getSum (mempty :: Sum Int)           -- 0
 getProduct (mempty :: Product Int)   -- 1</code></pre></figure>
 <p>Така едни и същи числа дават два различни моноида, точно както казахме по-горе. Обвивката казва коя операция имаме предвид.</p>
 <p>Функцията <code>mconcat</code> комбинира цял списък:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 mconcat ["a", "b", "c"]                 -- "abc"
 getSum (mconcat [Sum 1, Sum 2, Sum 3])  -- 6
 mconcat ([] :: [String])                -- ""</code></pre></figure>

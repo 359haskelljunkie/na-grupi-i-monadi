@@ -18,7 +18,7 @@
 <h2><strong>Един слой с дупки</strong></h2>
 <p>Рекурсивният тип данни може да се гледа по два начина. Можем да го гледаме цял: дърво, списък, израз. Можем да го гледаме и слой по слой: най-горният конструктор и дупките, в които стоят по-малките части.</p>
 <p>Вторият поглед е ключът. Нека имаме прости аритметични изрази: число или сума на два подизраза. Ако извадим рекурсията навън, получаваме форма с дупки:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 :set -XDeriveFunctor
 data ExprF a = Lit Int | Add a a deriving Functor</code></pre></figure>
 <p>Тук <code>a</code> не е самият израз. То е мястото, където по-късно ще сложим вече обработени подизрази. <code>Lit n</code> няма дупки. <code>Add x y</code> има две дупки, в които стоят резултатите от левия и десния подизраз.</p>
@@ -28,12 +28,12 @@ data ExprF a = Lit Int | Add a a deriving Functor</code></pre></figure>
 alg : F A -&gt; A</code></pre></figure>
 <p>Носителят е типът на резултата. Стрелката казва как един слой, чиито дупки вече са запълнени с резултати, се свива до един резултат.</p>
 <p>За <code>ExprF</code> една алгебра оценява към число:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 let evalAlg (Lit n) = n; evalAlg (Add x y) = x + y
 evalAlg (Add 20 22)
 -- 42</code></pre></figure>
 <p>Друга алгебра печата към текст:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 let prettyAlg (Lit n) = show n; prettyAlg (Add x y) = "(" ++ x ++ "+" ++ y ++ ")"
 prettyAlg (Add "20" "22")
 -- "(20+22)"</code></pre></figure>
@@ -63,7 +63,7 @@ cata alg ∘ in = alg ∘ F (cata alg)</code></pre></figure>
 in : F (μF) ≅ μF</code></pre></figure>
 <p>Тоест рекурсивният тип е точно един слой от самия себе си. Обратната стрелка разглобява най-горния слой. Това не е изненада за програмиста: изразът е или число, или сума на два израза. Но в категоричен вид това е теорема, не просто наблюдение върху синтаксиса.</p>
 <p>В Haskell началната алгебра обикновено се представя чрез типа <code>Fix</code>:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 newtype Fix f = Fix { unFix :: f (Fix f) }
 let cata alg = alg . fmap (cata alg) . unFix
 let lit n = Fix (Lit n)
@@ -76,7 +76,7 @@ cata prettyAlg (add (lit 20) (lit 22))
 <p>Тук <code>Fix ExprF</code> е типът на изразите. Конструкторът <code>Fix</code> слага един слой около вече построените подизрази. Функцията <code>unFix</code> маха най-горния слой. Функцията <code>cata</code> повтаря схемата: разглоби един слой, обработи дупките с <code>fmap (cata alg)</code>, свий слоя с <code>alg</code>.</p>
 <p>Същата картина дава естествените числа като начална алгебра на функтора <code>Maybe</code>. Слоят е: или край, или един предшественик. В Haskell това е <code>Nothing</code> за нулата и <code>Just n</code> за наследника на <code>n</code>, ако <code>n</code> вече е обработен резултат. Сгъването върху естествени числа е примитивната рекурсия: казваме какво става при нула и как от резултата за предшественика се получава резултатът за наследника.</p>
 <p>Списъците са начална алгебра на функтора</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 :set -XDeriveFunctor
 data ListF a r = NilF | ConsF a r deriving Functor</code></pre></figure>
 <p>Тук <code>a</code> е елементът, а <code>r</code> е дупката за опашката. Алгебра за списъци казва какво е резултатът за празен списък и как елемент и резултат за опашката се комбинират в резултат за целия списък. Това е точно <code>foldr</code>, само че с имената на конструкторите извадени навън.</p>
@@ -108,13 +108,13 @@ out ∘ ana step = F (ana step) ∘ step</code></pre></figure>
 out : νF ≅ F (νF)</code></pre></figure>
 <p>Структурата е точно един наблюдаем слой плюс остатъкът, който още не е наблюдаван.</p>
 <p>В Haskell анаморфизмът върху същия <code>Fix</code> изглежда така:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 let ana step = Fix . fmap (ana step) . step</code></pre></figure>
 <p>Това е огледалният образ на <code>cata</code>. При <code>cata</code> махаме слой с <code>unFix</code>, обработваме дупките и свиваме. При <code>ana</code> правим стъпка от семето, разгъваме дупките и слагаме слой с <code>Fix</code>.</p>
 <h2><strong>Quicksort като разгъване и сгъване</strong></h2>
 <p>Добър пример е quicksort, разделен на две половини. Първо списъкът се разгъва в дърво: избираме опорен елемент, по-малките отиват вляво, останалите вдясно. После дървото се сгъва обратно в списък чрез обхождане ляво, корен, дясно.</p>
 <p>Формата на един слой от дървото е:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 :set -XDeriveFunctor
 data TreeF a r = LeafF | NodeF r a r deriving Functor
 let split [] = LeafF; split (x:xs) = NodeF [y | y &lt;- xs, y &lt; x] x [y | y &lt;- xs, y &gt;= x]
@@ -129,7 +129,7 @@ hylo alg step = cata alg ∘ ana step</code></pre></figure>
 <p>В идеалния свят междинната структура може да се слее с двете преминавания и да не се строи изрично. В Haskell мързеливото оценяване понякога помага, понякога не. Категоричната схема казва каква е формата на изчислението. Тя не обещава сама по себе си, че компилаторът ще премахне междинните данни.</p>
 <h2><strong>Потоци и безкрайни структури</strong></h2>
 <p>Коалгебрите са особено естествени за потоци. Един слой на поток е стойност и остатък:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 :set -XDeriveFunctor
 data StreamF a r = StreamF a r deriving Functor
 let powersStep n = StreamF n (n * 2)

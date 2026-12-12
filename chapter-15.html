@@ -20,7 +20,7 @@
 <h2><strong>Функция като аргумент</strong></h2>
 <p>Представете си, че искаме да удвоим всяко число в списък. После искаме да го увеличим с едно. После да проверим дали е четно. Машината е една и съща: минаваме през списъка и прилагаме нещо към всеки елемент. Различно е само това „нещо“.</p>
 <p>В Haskell това се казва направо:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 map (*2) [1, 2, 3]
 -- [2, 4, 6]
 map (+1) [1, 2, 3]
@@ -36,7 +36,7 @@ f :: a -&gt; b</code></pre></figure>
 <p>Тук a -&gt; b е тип. Не стойност, не стрелка между типове в стария смисъл, а тип, чиито стойности са функции. Математиците го наричат експоненциален обект и го пишат b^a. Името идва от броенето: ако a има няколко възможности, а b има няколко възможности, функциите от a към b са много повече, защото за всеки вход трябва да изберем изход.</p>
 <p>За начинаещия е достатъчно това: a -&gt; b е типът на начините да се мине от a към b.</p>
 <p>И щом е тип, можем да имаме стойности от него. Например:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 double :: Int -&gt; Int
 double n = n * 2
 applyTwice :: (Int -&gt; Int) -&gt; Int -&gt; Int
@@ -53,41 +53,41 @@ apply :: (a -&gt; b, a) -&gt; b
 apply (f, x) = f x</code></pre></figure>
 <p>Тоест: дайте ми двойка от функция и аргумент, ще ви върна резултата. В Haskell прилагането е вградено в езика и обикновено не пишем apply. Пишем просто f x. Но идеята е същата и е добре да се види веднъж гола.</p>
 <p>Има и оператор $, който прави същото, но се чете по-удобно в дълги изрази:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 double $ 3 + 4
 -- 14</code></pre></figure>
 <p>Без $ щяхме да напишем double (3 + 4). Малка разлика, но в дълъг код спестява скоби и главоболие.</p>
 <h2><strong>Две функции наведнъж: кариране</strong></h2>
 <p>Функция на два аргумента може да се запише по два начина.</p>
 <p>Първият начин приема двойка:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 addPair :: (Int, Int) -&gt; Int
 addPair (x, y) = x + y
 addPair (3, 4)
 -- 7</code></pre></figure>
 <p>Вторият начин приема първото число и връща функция, която чака второто:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 add :: Int -&gt; Int -&gt; Int
 add x y = x + y
 add 3 4
 -- 7</code></pre></figure>
 <p>Типът Int -&gt; Int -&gt; Int се чете като Int -&gt; (Int -&gt; Int): дай ми число, ще ти върна функция от число към число. Това се нарича кариране, по името на логика Хаскел Къри, на когото е кръстен и езикът.</p>
 <p>Карирането не е трик за пестене на скоби. То позволява частично прилагане: да дадем част от аргументите сега и да запазим останалата функция за после.</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 addTen :: Int -&gt; Int
 addTen = add 10
 addTen 5
 -- 15</code></pre></figure>
 <p>addTen е нова функция, направена от старата, като сме ѝ дали първия аргумент предварително. Това е като да настроим машина и да я оставим готова за работа.</p>
 <p>Между двата записа има изоморфизъм, в смисъла на Глава 10: можем да минаваме напред и назад, без да губим информация. В Haskell тези преходи вече съществуват и се казват curry и uncurry. Не ги дефинирайте наново, те са готови:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi: curry и uncurry вече съществуват
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi: curry и uncurry вече съществуват
 curry addPair 3 4
 -- 7
 uncurry add (3, 4)
 -- 7</code></pre></figure>
 <h2><strong>Функция, която помни: затваряне</strong></h2>
 <p>Понякога функцията носи със себе си стойности от мястото, където е създадена.</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 makeAdder :: Int -&gt; (Int -&gt; Int)
 makeAdder n = \x -&gt; x + n
 addFive = makeAdder 5
@@ -98,7 +98,7 @@ addFive 10
 <p>В езика на категориите средата е обект, от който идват запомнените стойности. Функцията с памет е стрелка от тази среда към функционалния тип. За Част I е достатъчно да се види идеята: функцията може да носи контекст.</p>
 <h2><strong>Ламбда: функция без име</strong></h2>
 <p>Обратната черта \ в Haskell е ламбда, изписана с клавиатура. Записът:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 (\x -&gt; x + 1) 41
 -- 42</code></pre></figure>
 <p>означава: вземи x, върни x + 1, и веднага приложи това към 41.</p>

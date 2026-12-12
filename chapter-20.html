@@ -21,7 +21,7 @@
 <p>Отговорът е монадата.</p>
 <h2><strong>Когато обикновената композиция не стига</strong></h2>
 <p>Да вземем две безопасни операции с числа. Първата дели на дадено число, но отказва деление на нула. Втората взима квадратен корен, но отказва отрицателно число.</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 divideBy :: Double -&gt; Double -&gt; Maybe Double
 divideBy divisor number
   | divisor == 0 = Nothing
@@ -32,7 +32,7 @@ safeSqrt number
   | number &lt; 0 = Nothing
   | otherwise  = Just (sqrt number)</code></pre></figure>
 <p>Ако искаме първо да разделим на 4, после да вземем корен и накрая да разделим на 2, можем да напишем всичко ръчно:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 calculate :: Double -&gt; Maybe Double
 calculate number =
   case divideBy 4 number of
@@ -41,7 +41,7 @@ calculate number =
       case safeSqrt divided of
         Nothing -&gt; Nothing
         Just rooted -&gt; divideBy 2 rooted</code></pre></figure>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 calculate 100
 -- Just 2.5
 
@@ -50,11 +50,11 @@ calculate (-100)
 <p>Кодът работи, но е тромав. Истинската работа са трите операции. Останалото е повтарящо се проверяване: „ако предишната стъпка е успяла, продължи; ако не е, спри“. При десет стъпки това проверяване ще погълне програмата.</p>
 <p>Не можем просто да използваме обикновената композиция. Функцията <code>divideBy 4</code> има тип <code>Double -&gt; Maybe Double</code>. Функцията <code>safeSqrt</code> очаква <code>Double</code>, а не <code>Maybe Double</code>. Изходът на първата не пасва на входа на втората. Между тях има един слой <code>Maybe</code>, който трябва да бъде отворен внимателно: ако вътре има число, подаваме го нататък; ако няма, цялата верига спира с <code>Nothing</code>.</p>
 <p>Точно тази работа върши операторът <code>&gt;&gt;=</code>, който се чете „bind“. На български можем да го мислим като „свържи със следващата стъпка“.</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 calculateWithBind :: Double -&gt; Maybe Double
 calculateWithBind number =
   divideBy 4 number &gt;&gt;= safeSqrt &gt;&gt;= divideBy 2</code></pre></figure>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 calculateWithBind 100
 -- Just 2.5
 
@@ -67,7 +67,7 @@ calculateWithBind (-100)
 (&gt;&gt;=) :: m a -&gt; (a -&gt; m b) -&gt; m b</code></pre></figure>
 <p>Прочетете го бавно. Първият аргумент е изчисление или контекст <code>m a</code>, който по някакъв начин води до стойност от тип <code>a</code>. Вторият аргумент е функция, която взима тази стойност и произвежда следващо изчисление <code>m b</code>. Резултатът е обединеното изчисление <code>m b</code>.</p>
 <p>За <code>Maybe</code> можем да напишем същата идея под друго име, за да я видим отвътре:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 bindMaybe :: Maybe a -&gt; (a -&gt; Maybe b) -&gt; Maybe b
 bindMaybe Nothing  _    = Nothing
 bindMaybe (Just x) step = step x</code></pre></figure>
@@ -80,12 +80,12 @@ fmap :: (a -&gt; b) -&gt; m a -&gt; m b</code></pre></figure>
 <h2><strong>Стрелките на Клайсли</strong></h2>
 <p>Функциите от вида <code>a -&gt; m b</code> се наричат стрелки на Клайсли. Името не е важно за програмирането, но идеята е важна за книгата. Обикновената стрелка води от <code>a</code> към <code>b</code>. Стрелката на Клайсли води от <code>a</code> към изчисление, което може да даде <code>b</code>, но може и да направи още нещо: да се провали, да запише грешка, да даде много отговори или да говори с външния свят.</p>
 <p>Такива стрелки също могат да се композират. В Haskell операторът за това е <code>&gt;=&gt;</code>.</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 import Control.Monad ((&gt;=&gt;))
 
 pipeline :: Double -&gt; Maybe Double
 pipeline = divideBy 4 &gt;=&gt; safeSqrt &gt;=&gt; divideBy 2</code></pre></figure>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 pipeline 100
 -- Just 2.5
 
@@ -94,7 +94,7 @@ pipeline (-100)
 <p>Това е композиция, но не в обикновената категория на типовете и функциите. Това е композиция в нова категория, чиито обекти пак са типовете, а стрелките са функциите <code>a -&gt; m b</code>. Тя се нарича категория на Клайсли за монадата <code>m</code>.</p>
 <p>Тук книгата се връща към началото. Отново имаме обекти, стрелки, композиция и идентичност. Само че стрелките вече носят ефект. Монадата е начинът този нов вид стрелки да се държи прилично: да могат да се свързват една след друга, без редът на скобите да променя смисъла и без празната стъпка да прави нещо излишно.</p>
 <p>Идентичната стрелка в тази категория е <code>pure</code>. Тя взима обикновена стойност и я вкарва в контекста, без да добавя ефект:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 pure 10 :: Maybe Int
 -- Just 10
 
@@ -106,7 +106,7 @@ return 10 :: Maybe Int
 <p><code>return</code> е старото име на същата идея при монадите. То не означава „излез от функцията“, както в много други езици. В Haskell <code>return 10</code> просто прави изчисление, което дава 10 и не прави нищо друго. Днес обикновено се предпочита <code>pure</code>, защото името е по-честно: чиста стойност, без добавен ефект.</p>
 <h2><strong><code>do</code></strong><strong> нотацията: веригата, написана като разказ</strong></h2>
 <p>Когато стъпките имат имена и всяка следваща използва предишния резултат, веригата с <code>&gt;&gt;=</code> може да стане трудна за четене. Затова Haskell има <code>do</code> нотация. Тя не е нова магия, а по-четлив запис на същите свързвания.</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 calculateWithDo :: Double -&gt; Maybe Double
 calculateWithDo number = do
   divided &lt;- divideBy 4 number
@@ -114,12 +114,12 @@ calculateWithDo number = do
   divideBy 2 rooted</code></pre></figure>
 <p>Стрелката <code>&lt;-</code> не е присвояване в обикновения смисъл. Тя казва: изпълни тази стъпка в контекста на монадата и дай име на стойността, която тя произвежда, за да я използваме в следващите редове. Ако стъпката даде <code>Nothing</code>, няма стойност, която да получи име, и цялото изчисление спира.</p>
 <p>Последният ред няма <code>&lt;-</code>, защото той е крайният резултат на цялото <code>do</code> изчисление. Ако крайният резултат е обикновена стойност, я вкарваме с <code>pure</code>:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 describeRoot :: Double -&gt; Maybe String
 describeRoot number = do
   rooted &lt;- safeSqrt number
   pure ("Коренът е " ++ show rooted)</code></pre></figure>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 describeRoot 81
 -- Just "Коренът е 9.0"
 
@@ -128,7 +128,7 @@ describeRoot (-1)
 <p><code>do</code> нотацията е полезна, защото програмите често са разкази: първо направи това, после използвай резултата, за да решиш какво следва. Монадата е граматиката на този разказ.</p>
 <h2><strong>Грешка, която обяснява защо е спряла</strong></h2>
 <p><code>Maybe</code> казва само „не стана“. Понякога искаме да знаем защо. Тогава използваме <code>Either String a</code>: <code>Left</code> носи обяснение за грешката, а <code>Right</code> носи успешния резултат.</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 validateName :: String -&gt; Either String String
 validateName name
   | null name = Left "Името е празно."
@@ -145,7 +145,7 @@ register rawName rawAge = do
   name &lt;- validateName rawName
   age  &lt;- validateAge rawAge
   pure (name ++ ", възраст " ++ show age)</code></pre></figure>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 register "Мария" 34
 -- Right "Мария, възраст 34"
 
@@ -158,19 +158,19 @@ register "Иван" (-3)
 <p>В предишната глава видяхме, че applicative понякога може да събира няколко грешки наведнъж, защото проверките са независими. Монадата избира друг ред: стъпките са последователни и първата грешка спира разказа. Нито едното е „по-добро“ изобщо. Въпросът е какво поведение иска програмата.</p>
 <h2><strong>Списъкът като много възможности</strong></h2>
 <p>При списъка контекстът не е провал, а множество от възможности. Стойност от тип <code>[a]</code> можем да четем като „много възможни стойности от тип <code>a</code>“. Тогава <code>&gt;&gt;=</code> прилага следващата стъпка към всяка възможност и събира всички резултати.</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 pairs :: [(Int, Int)]
 pairs = do
   x &lt;- [1, 2, 3]
   y &lt;- [10, 20]
   pure (x, y)</code></pre></figure>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 pairs
 -- [(1,10),(1,20),(2,10),(2,20),(3,10),(3,20)]</code></pre></figure>
 <p>Първият ред избира <code>x</code> от три възможности. За всеки избран <code>x</code> вторият ред избира <code>y</code> от две възможности. Накрая <code>pure (x, y)</code> прави списък с една двойка за всеки път през избора. Резултатите се събират в един списък.</p>
 <p>Това е същата монада, но с друг смисъл на контекста. При <code>Maybe</code> контекстът е „може да липсва“. При <code>Either</code> е „може да спре с обяснение“. При списъка е „може да има много пътища“. Операторът <code>&gt;&gt;=</code> е един и същ, защото формата на свързването е една и съща. Различава се това какво значи да се продължи.</p>
 <p>Ако искаме да отхвърлим някои пътища, можем да върнем празен списък за тях:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 evenPairs :: [(Int, Int)]
 evenPairs = do
   x &lt;- [1, 2, 3, 4]
@@ -178,13 +178,13 @@ evenPairs = do
   if even (x + y)
     then pure (x, y)
     else []</code></pre></figure>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 evenPairs
 -- [(2,10),(2,20),(4,10),(4,20)]</code></pre></figure>
 <p>Празният списък тук играе ролята на „този път не води никъде“. Останалите пътища продължават.</p>
 <h2><strong>Вход и изход: </strong><strong><code>IO</code></strong></h2>
 <p>Най-важният пример за начинаещия програмист е <code>IO</code>. Стойност от тип <code>IO a</code> е описание на действие, което при изпълнение може да говори с външния свят и накрая да даде стойност от тип <code>a</code>. Например <code>getLine :: IO String</code> описва четене на ред от клавиатурата. <code>putStrLn :: String -&gt; IO ()</code> описва печатане на ред.</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 greet :: IO ()
 greet = do
   putStrLn "Как се казвате?"
@@ -194,12 +194,12 @@ greet = do
 <p>Тук се вижда защо монадата не е просто „кутия“. <code>IO String</code> не е кутия, в която вече стои текст. Това е план за действие, което ще произведе текст, когато програмата го изпълни. Същото важи и за други монади, които ще срещнете по-късно: <code>Reader</code> е изчисление, което чака среда; <code>State</code> е изчисление, което преобразува състояние. Формата <code>m a</code> не винаги е съд със стойност вътре. По-честно е да казваме: <code>m a</code> е изчисление или контекст, който води до <code>a</code> по правилата на <code>m</code>.</p>
 <h2><strong>Applicative или монада?</strong></h2>
 <p>В предишната глава applicative свързваше независими изчисления. Ако имаме две числа в <code>Maybe</code>, можем да ги съберем, без едното да зависи от другото:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 pure (+) &lt;*&gt; Just 2 &lt;*&gt; Just 3
 -- Just 5</code></pre></figure>
 <p>Тук изчисленията са известни предварително. Знаем, че ще събираме. Знаем и двете числа. Applicative е достатъчен.</p>
 <p>Монадата е нужна, когато следващата стъпка се избира според резултата от предишната. Например след делението решаваме какво да правим според полученото число:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 nextStep :: Double -&gt; Maybe Double
 nextStep number
   | number &gt; 10 = divideBy 2 number
@@ -208,7 +208,7 @@ nextStep number
 choosePath :: Double -&gt; Maybe Double
 choosePath number =
   divideBy 4 number &gt;&gt;= nextStep</code></pre></figure>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 choosePath 100
 -- Just 12.5
 
@@ -236,7 +236,7 @@ m &gt;&gt;= pure = m</code></pre></figure>
 pure :: a -&gt; m a
 join :: m (m a) -&gt; m a</code></pre></figure>
 <p>За <code>Maybe</code> сплескването е познато от главата за естествени трансформации:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 import Control.Monad (join)
 
 join (Just (Just 10))
@@ -248,7 +248,7 @@ join (Just Nothing)
 join Nothing
 -- Nothing</code></pre></figure>
 <p>За списъка <code>join</code> е просто слепване на списък от списъци:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 join [[1, 2], [], [3, 4]]
 -- [1,2,3,4]</code></pre></figure>
 <p>Връзката с <code>&gt;&gt;=</code> е следната. Ако имаме <code>m a</code> и стъпка <code>f :: a -&gt; m b</code>, първо прилагаме <code>f</code> вътре чрез <code>fmap</code>. Получаваме <code>m (m b)</code>: външният слой е от първото изчисление, вътрешният е от стъпката. После <code>join</code> сплесква двата слоя:</p>
@@ -270,14 +270,14 @@ m &gt;&gt;= f = join (fmap f m)</code></pre></figure>
 <p>С това обещанието от заглавието е изпълнено по същество. Не защото сме изредили всички монади на света, а защото вече виждаме формата: стрелки, които носят контекст, композиция, която спазва закони, и идентичност, която не добавя нищо излишно.</p>
 <h2><strong>Упражнения</strong></h2>
 <div class="exercise"><p><strong>Упражнение 20.1.</strong> Пресметнете на ръка, после проверете в GHCi:</p></div>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 Just 20 &gt;&gt;= divideBy 4 &gt;&gt;= safeSqrt
 Just (-20) &gt;&gt;= divideBy 4 &gt;&gt;= safeSqrt
 Nothing &gt;&gt;= safeSqrt</code></pre></figure>
 <p>Обяснете с едно изречение къде спира всяка верига.</p>
 <div class="exercise"><p><strong>Упражнение 20.2.</strong> Напишете функция <code>safeReciprocal :: Double -&gt; Maybe Double</code>, която връща <code>Nothing</code> за нула и <code>Just (1 / number)</code> иначе. После напишете <code>reciprocalRoot</code>, която първо взима реципрочната стойност, после квадратен корен, като използвате <code>&gt;&gt;=</code> или <code>do</code>.</p></div>
 <div class="exercise"><p><strong>Упражнение 20.3.</strong> Пренапишете следния <code>do</code> блок чрез <code>&gt;&gt;=</code> и ламбда:</p></div>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 example :: Maybe Int
 example = do
   x &lt;- Just 6
@@ -287,7 +287,7 @@ example = do
 <div class="exercise"><p><strong>Упражнение 20.4.</strong> Напишете списъчно изчисление, което образува всички двойки <code>(x, y)</code>, където <code>x</code> е от <code>[1, 2, 3]</code>, <code>y</code> е от <code>[1, 2, 3]</code>, и <code>x &lt; y</code>. Използвайте <code>do</code>, <code>pure</code> и празния списък за отхвърлените пътища.</p></div>
 <div class="exercise"><p><strong>Упражнение 20.5.</strong> Напишете действие <code>askCity :: IO ()</code>, което пита потребителя за име и град с <code>getLine</code>, после печата едно изречение с двете стойности. Обяснете защо редът на редовете в <code>do</code> блока има значение.</p></div>
 <div class="exercise"><p><strong>Упражнение 20.6.</strong> За списъчната монада обяснете с думи какво правят <code>pure</code> и <code>join</code>. После проверете в GHCi:</p></div>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 import Control.Monad (join)
 
 pure 5 :: [Int]

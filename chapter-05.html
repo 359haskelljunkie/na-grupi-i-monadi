@@ -37,13 +37,13 @@
 <h2>Haskell: теория и практика</h2>
 <p>Езиците за програмиране ни позволяват да говорим с компютрите, но също така и да формализираме идеи. Haskell е добър компромис между интуиция и формална структура. Също така е мощен инструмент, чрез който да „визуализираме“ теорията на категориите. Без него усещането щеше да е като да учим граматически правила, без да изучим и използваме самия книжовен език. Нонсенс.</p>
 <p>В Haskell началният обект е типът <strong>Void</strong>, който срещнахме в Глава 2. Това е тип без нито един конструктор. По-късно ще разгледаме конструкторите. От него не можем да създадем стойност - той е празен. Функцията, която въплъщава стрелката от него към всеки друг тип, се казва <code>absurd</code> и живее в модула <code>Data.Void</code>:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi: първо внеси модула
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi: първо внеси модула
 import Data.Void (Void, absurd)</code></pre></figure>
 <figure class="codeblock"><figcaption><span class="code-label read">Само за четене</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Само за четене: така изглежда типът на absurd, не я дефинирай сам
 absurd :: Void -&gt; a</code></pre></figure>
 <p>Тя е напълно валиден код. Компилаторът я приема, защото никой никога не може да я извика честно- няма как да му подадете <code>Void</code>, тъй като такава стойност не съществува. Това е програмен израз на принципа, че от невъзможното предположение следва всичко, включително коректен код.</p>
 <p>Терминалният обект е <strong>()</strong>, произнася се unit. Той съдържа точно една стойност, която също се пише <code>()</code>. Стрелката от произволен тип <code>a</code> към него е:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 bang :: Int -&gt; ()
 bang _ = ()
 
@@ -51,7 +51,7 @@ bang 42        -- ()
 bang 7         -- ()</code></pre></figure>
 <p>Каквото и да подадете, резултатът е един и същ. Точно затова стрелката е уникална: няма втори различен отговор, който да върнете. Същото може да се запише и с готовата функция <code>const</code>, която игнорира аргумента си: <code>const () :: a -&gt; ()</code>.</p>
 <p>Стрелките в обратната посока, от <code>()</code> към даден тип <code>a</code>, са елементите на <code>a</code>. Всяка такава функция просто връща конкретна стойност - наричаме я „глобален елемент“:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 answer :: () -&gt; Int
 answer () = 42
 

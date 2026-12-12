@@ -24,7 +24,7 @@
 <p>В математиката същото се записва g ∘ f.</p>
 <p>Четем го както функциите от математиката за девети клас: „h <strong>е</strong> g <strong>след</strong> f“. Редът изглежда обърнат, но той просто следва начина, по който прилагаме функции: отдясно-наляво. Това е програмирането! За да постигнем h, го разлагаме на по-прости задачи - f и g. Те от своя страна могат да бъдат допълнително разложени и така нататък.</p>
 <p>Конкретен пример, който вече познавате от Глава 2: имаме функция <code>length</code>, която взима <code>String</code> и връща <code>Int</code>. Имаме още една функция, <code>isEven</code>, която взима <code>Int</code> и връща булева стойност, <code>Bool</code>. Композицията им взима <code>String</code> и директно връща <code>Bool</code>:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi, след като си дефинирал isEven в Глава 2
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi, след като сте дефинирали isEven в Глава 2
 hasEvenLength :: String -&gt; Bool
 hasEvenLength = isEven . length
 
@@ -34,7 +34,7 @@ hasEvenLength "category"  -- True</code></pre></figure>
 <p><strong>Асоциативност</strong></p>
 <p>Когато композираме повече от две функции, възниква въпросът как да ги групираме. Хубавата новина е, че няма значение: композицията е асоциативна.</p>
 <p>Да го видим с числа, преди да го покажем със скоби. Нека имаме три функции върху числа: удвояване, прибавяне на едно и повдигане на квадрат.</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 double :: Int -&gt; Int
 double n = 2 * n
 
@@ -51,7 +51,7 @@ square . (addOne . double) $ 3  -- square (addOne (double 3)) = square 7 = 49</c
 <figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">(j . k) . f  и  j . (k . f)  са едно и също.
 j . k . f    и  k . j . f    не са.</code></pre></figure>
 <p>Редът на функциите е фиксиран. Само групирането е свободно. Това ни позволява да пишем дълги вериги, без да мислим за скоби:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 pipeline :: Int -&gt; Int
 pipeline = square . addOne . double</code></pre></figure>
 <p><strong>Композицията като действие върху други функции</strong></p>
@@ -73,7 +73,7 @@ pipeline = square . addOne . double</code></pre></figure>
 <p></p>
 <figure class="book-figure"><img src="assets/figures/rId26.jpg" alt="Схема на посткомпозицията (f . -) и предкомпозицията (- . f) с примерни типове String, Int и Bool." loading="lazy"><figcaption>Фигура 3.1. Посткомпозицията удължава функции към a до функции към b; предкомпозицията превръща функции от b във функции от a.</figcaption></figure>
 <p>В Haskell двете действия се пишат така:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 postCompWith :: (a -&gt; b) -&gt; (x -&gt; a) -&gt; (x -&gt; b)
 postCompWith f h = f . h
 

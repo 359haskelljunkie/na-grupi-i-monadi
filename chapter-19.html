@@ -17,7 +17,7 @@
 <p>В предишната глава научихме да обявяваме ефектите честно. Функцията вече не крие, че може да се провали, да върне много възможности или да общува с външния свят. Резултатът идва в контекст: <code>Maybe b</code>, <code>Either String b</code>, <code>[b]</code>, <code>IO b</code> и така нататък.</p>
 <p>Сега идва практичният въпрос: как се работи с такива резултати, без всеки път да отваряме опаковката ръчно?</p>
 <p>От функторите вече знаем една операция. <code>fmap</code> прилага обикновена функция към стойността вътре в контекста:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 fmap (+1) (Just 41)
 -- Just 42
 
@@ -43,14 +43,14 @@ class Functor f =&gt; Applicative f where
   (&lt;*&gt;) :: f (a -&gt; b) -&gt; f a -&gt; f b</code></pre></figure>
 <p>Не се плашете от подписа. Той казва две прости неща.</p>
 <p>Първо, <code>pure</code> взема обикновена стойност и я слага в контекст без допълнителен ефект. За <code>Maybe</code> това означава да я опаковаме с <code>Just</code>. За списък означава списък с един елемент. За <code>IO</code> означава действие, което не прави нищо във външния свят и просто дава стойността.</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 pure 42 :: Maybe Int
 -- Just 42
 
 pure 42 :: [Int]
 -- [42]</code></pre></figure>
 <p>Второ, операторът <code>&lt;*&gt;</code> прилага опакована функция към опакована стойност. Ако функцията е в контекст и аргументът е в контекст, резултатът също е в контекст.</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 Just (+1) &lt;*&gt; Just 41
 -- Just 42
 
@@ -61,13 +61,13 @@ Nothing &lt;*&gt; Just 41
 -- Nothing</code></pre></figure>
 <p>Тук <code>Just (+1)</code> е функция, която може да липсва. <code>Just 41</code> е число, което може да липсва. Резултатът е число, което може да липсва. Контекстът се запазва и се пренася през операцията.</p>
 <p>Има и удобен оператор <code>&lt;$&gt;</code>, който е просто <code>fmap</code>, записан като оператор:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 (+1) &lt;$&gt; Just 41
 -- Just 42</code></pre></figure>
 <p>Това позволява да пишем комбинирането на няколко стойности в един ред, който се чете почти като обикновено прилагане на функция.</p>
 <h2><strong>Събиране на две числа, които може да липсват</strong></h2>
 <p>Сега можем да съберем две числа в <code>Maybe</code>, без ръчно да отваряме опаковките:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 (+) &lt;$&gt; Just 20 &lt;*&gt; Just 22
 -- Just 42
 
@@ -79,13 +79,13 @@ Nothing &lt;*&gt; Just 41
 <p>Как работи това? Функцията <code>(+)</code> приема две числа. Първо <code>&lt;$&gt;</code> я прилага към първото опаковано число. Получаваме опакована функция, която чака второто число. После <code>&lt;*&gt;</code> прилага тази опакована функция към второто опаковано число.</p>
 <p>Тук ни помага карирането от Глава 15. Функция на два аргумента може да се разглежда като функция, която приема първия аргумент и връща функция за втория. Апликативният функтор използва точно това: подаваме аргументите един по един, но всеки от тях е в контекст.</p>
 <p>Същото работи и за функция на три аргумента:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 (\x y z -&gt; x + y + z) &lt;$&gt; Just 10 &lt;*&gt; Just 20 &lt;*&gt; Just 12
 -- Just 42</code></pre></figure>
 <p>Ако някой от аргументите липсва, целият резултат липсва. Това е честното поведение за <code>Maybe</code>: едно липсващо парче прави цялото изчисление невъзможно.</p>
 <h2><strong>Either: първата грешка спира всичко</strong></h2>
 <p>При <code>Either</code> контекстът носи грешка. Апликативното комбиниране работи по същия начин, но ако се появи <code>Left</code>, резултатът е тази грешка.</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 (+) &lt;$&gt; Right 20 &lt;*&gt; Right 22
 -- Right 42
 
@@ -103,12 +103,12 @@ data Validation e a = Failure e | Success a</code></pre></figure>
 <p>За тази глава не е нужно да пишете собствен <code>Validation</code>. Важно е да видите, че един и същ апликативен модел може да има различно поведение при грешки: <code>Either</code> спира при първата, а <code>Validation</code> ги събира.</p>
 <h2><strong>Списъци: всички комбинации</strong></h2>
 <p>При списъците контекстът означава много възможности. Апликативното комбиниране тогава дава всички комбинации.</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 (+) &lt;$&gt; [1, 2] &lt;*&gt; [10, 20]
 -- [11, 21, 12, 22]</code></pre></figure>
 <p>Тук първото число може да бъде 1 или 2, а второто може да бъде 10 или 20. Резултатът съдържа всички суми: 1 + 10, 1 + 20, 2 + 10 и 2 + 20. Редът е този, който Haskell произвежда; важно е, че никоя комбинация не е загубена.</p>
 <p>Същото става с избор на цвят и размер:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 (,) &lt;$&gt; ["червен", "син"] &lt;*&gt; ["S", "M"]
 -- [("червен","S"),("червен","M"),("син","S"),("син","M")]</code></pre></figure>
 <p>Това е много полезно, когато генерираме варианти: всички комбинации от няколко независими избора. Не е нужно да пишем вложени цикли или ръчни рекурсии. Формата на изчислението сама казва: вземи всеки цвят и всеки размер и направи двойка.</p>
@@ -122,7 +122,7 @@ greeting = (\firstName lastName -&gt; "Здравейте, " ++ firstName ++ " "
 <h2><strong>Как да четем апликативен израз</strong></h2>
 <p>В началото записът с <code>&lt;$&gt;</code> и <code>&lt;*&gt;</code> може да изглежда като редица от странни знаци. Има прост начин да се чете. Първо погледнете обикновената функция в началото. После погледнете всеки аргумент след нея и се запитайте в какъв контекст се намира той.</p>
 <p>Например:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 (\name age -&gt; name ++ " е на " ++ show age ++ " години") &lt;$&gt; Just "Мария" &lt;*&gt; Just 37
 -- Just "Мария е на 37 години"</code></pre></figure>
 <p>Обикновената функция приема име и възраст и прави изречение. Името обаче е в <code>Maybe</code>, защото може да липсва. Възрастта също е в <code>Maybe</code>, защото може да липсва. Апликативният запис казва: ако и двете ги има, направете изречението; ако нещо липсва, целият резултат липсва.</p>
@@ -133,7 +133,7 @@ greeting = (\firstName lastName -&gt; "Здравейте, " ++ firstName ++ " "
 <p>Както функторите имат закони, така и апликативните функтори имат правила, които пазят поведението им разумно. За начинаещия са достатъчни две интуиции.</p>
 <p>Първо, <code>pure</code> не трябва да добавя излишен ефект. Ако сложим стойност в контекст с <code>pure</code> и после я комбинираме, не трябва да се появява провал, допълнителна възможност или действие във външния свят.</p>
 <p>Второ, комбинирането на чисти стойности трябва да се държи като обикновено прилагане на функция:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 pure (+) &lt;*&gt; pure 20 &lt;*&gt; pure 22 :: Maybe Int
 -- Just 42</code></pre></figure>
 <p>Това е същото като <code>pure 42</code>, само че минава през апликативната машина. Ако това не беше вярно, <code>pure</code> нямаше да означава „без ефект“.</p>

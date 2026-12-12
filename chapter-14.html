@@ -19,14 +19,14 @@
 <p>Maybe увива стойност, която може да липсва. Списъкът пази много стойности една след друга.</p>
 <p>Сега идва естествен въпрос: можем ли да минем от едната форма към другата, без да гледаме самите стойности?</p>
 <p>Например от списък към Maybe: вземаме първия елемент, ако го има.</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 headMaybe :: [a] -&gt; Maybe a
 headMaybe []      = Nothing
 headMaybe (x : _) = Just x
 headMaybe [10, 20, 30]  -- Just 10
 headMaybe []            -- Nothing</code></pre></figure>
 <p>Обратната посока също става. От Maybe към списък: ако има стойност, правим списък с един елемент; ако няма, празен списък.</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 maybeToList :: Maybe a -&gt; [a]
 maybeToList Nothing  = []
 maybeToList (Just x) = [x]
@@ -83,7 +83,7 @@ reverse (fmap isEven [4, 7, 9])
 <p>Сега внимавайте, защото тук е разликата между разбиране и заучаване.</p>
 <p>Функция, която гледа стойностите, обикновено чупи условието.</p>
 <p>Например: „вземи първия елемент, но само ако е четен“.</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 headEven :: [Int] -&gt; Maybe Int
 headEven [] = Nothing
 headEven (x : _)
@@ -97,12 +97,12 @@ headEven (x : _)
 <h2><strong>Мостът към монадите</strong></h2>
 <p>Защо ни е всичко това? Защото монадата, към която вървим от заглавието на книгата, се описва точно с две естествени трансформации.</p>
 <p>Първата увива обикновена стойност във формата. За Maybe:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 wrapMaybe :: a -&gt; Maybe a
 wrapMaybe x = Just x</code></pre></figure>
 <p>Тя не гледа стойността. Само я увива. По-късно ще я срещнете под името return или pure.</p>
 <p>Втората сплесква двойна форма в единична:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 flattenMaybe :: Maybe (Maybe a) -&gt; Maybe a
 flattenMaybe Nothing         = Nothing
 flattenMaybe (Just Nothing)  = Nothing

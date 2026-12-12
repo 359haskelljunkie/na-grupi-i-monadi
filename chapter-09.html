@@ -17,7 +17,7 @@
 <p>В Глава 8 разгледахме инекциите: функции, при които различните входове винаги водят до различни изходи. Те запазват информацията и не допускат различни елементи да „се слеят“ в един и същ резултат.</p>
 <p>Сега ще разгледаме обратната страна на медала: функциите, които покриват целия си изходен тип. Те се наричат <strong>сюрекции</strong>, а категорийният им аналог носи името <strong>епиморфизъм</strong>.</p>
 <p>Да започнем с функция, която вече познаваме от Глава 8:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 boolToInt :: Bool -&gt; Int
 boolToInt False = 0
 boolToInt True  = 1</code></pre></figure>
@@ -26,7 +26,7 @@ boolToInt True  = 1</code></pre></figure>
 <figure class="book-figure"><img src="assets/figures/rId55.png" alt="Схема: boolToInt праща False в 0 и True в 1, а останалите цели числа нямат входяща стрелка." loading="lazy"><figcaption>Фигура 9.1. Функцията boolToInt покрива само две числа от Int. Останалите нямат входяща стрелка.</figcaption></figure>
 <p>Казваме, че <code>boolToInt</code> покрива само малка част от типа <code>Int</code>, точно две числа от безкрайно много. Множеството от всички реално получавани стойности на функцията се нарича неин <strong>образ</strong>. Образът на <code>boolToInt</code> е само <code>{0, 1}</code>, много малък в сравнение с целия изходен тип.</p>
 <p>Сега разгледайте друга функция, която вече използвахме:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 isEven :: Int -&gt; Bool
 isEven n = n `mod` 2 == 0</code></pre></figure>
 <p>Ако числото е четно, функцията връща <code>True</code>. Ако е нечетно, връща <code>False</code>. Интересното тук е, че функцията може да произведе и двете булеви стойности: <code>isEven 2</code> дава <code>True</code>, а <code>isEven 3</code> дава <code>False</code>. Няма булева стойност, която <code>isEven</code> да не може да произведе. Всяка стойност от <code>Bool</code> е достижима: съществува поне едно цяло число, което, подадено на <code>isEven</code>, дава тази стойност.</p>
@@ -44,14 +44,14 @@ isEven n = n `mod` 2 == 0</code></pre></figure>
 <p>Всъщност има безкрайно много числа, които водят до <code>True</code>, всички четни, и безкрайно много, които водят до <code>False</code>, всички нечетни. Важното е, че за всяка булева стойност съществува поне един прообраз. Следователно <code>isEven</code> е сюрекция.</p>
 <p><strong>Пример 2: </strong><strong><code>boolToInt</code></strong><strong> не е сюрекция.</strong> Ще покажем това, като намерим поне един елемент на <code>Int</code>, който няма прообраз. Вземете числото <code>2</code>. Съществува ли булева стойност <code>b</code>, такава че <code>boolToInt b = 2</code>? Не: <code>boolToInt False = 0</code>, а <code>boolToInt True = 1</code>. Числото <code>2</code> е недостижимо, както и <code>3</code>, <code>4</code>, <code>-1</code> и безкрайно много други. Следователно <code>boolToInt</code> не е сюрекция.</p>
 <p><strong>Пример 3: </strong><strong><code>not</code></strong><strong> е сюрекция.</strong> Логическото отрицание вече съществува в Haskell:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi: not вече съществува
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi: not вече съществува
 not True   -- False
 not False  -- True</code></pre></figure>
 <p>За <code>True</code> прообраз е <code>False</code>, защото <code>not False = True</code>. За <code>False</code> прообраз е <code>True</code>, защото <code>not True = False</code>. Всяка булева стойност има точно един прообраз. Функцията <code>not</code> покрива целия тип <code>Bool</code>, следователно е сюрекция. Тя е и инекция, тоест биекция.</p>
 <p></p>
 <figure class="book-figure"><img src="assets/figures/rId57.png" alt="Схема: not разменя False и True; всяка стойност има точно един прообраз." loading="lazy"><figcaption>Фигура 9.3: Функцията not разменя двете булеви стойности: всеки вход има различен изход и всеки изход има точно един вход.</figcaption></figure>
 <p><strong>Пример 4: </strong><strong><code>abs</code></strong><strong> не е сюрекция.</strong> Функцията за абсолютна стойност вече съществува. Използваме <code>Integer</code>, за да избегнем препълването на <code>Int</code>:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi: abs вече съществува
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi: abs вече съществува
 abs (5 :: Integer)    -- 5
 abs (-5 :: Integer)   -- 5</code></pre></figure>
 <p>За положителните числа няма проблем: <code>abs 5 = 5</code> и <code>abs (-5) = 5</code>. Но можем ли да получим <code>-3</code> като резултат? Не. Ако <code>n &gt;= 0</code>, то <code>abs n = n</code>, което е неотрицателно. Ако <code>n &lt; 0</code>, то <code>abs n = -n</code>, което е положително. Във всички случаи <code>abs n &gt;= 0</code>. Следователно отрицателните числа са недостижими и <code>abs</code> не е сюрекция.</p>
@@ -60,7 +60,7 @@ abs (-5 :: Integer)   -- 5</code></pre></figure>
 <p><strong>Пример 5: </strong><strong><code>double</code></strong><strong>.</strong> Функцията, която умножава числото по 2, покрива само четните числа. Числото <code>5</code> е недостижимо, защото няма цяло <code>n</code>, за което <code>2 * n = 5</code>. Следователно <code>double</code> не е сюрекция върху целите числа. Тя обаче е инекция, както видяхме в Глава 8.</p>
 <p><strong>Пример 6: </strong><strong><code>length</code></strong><strong>.</strong> Вградената <code>length</code> връща дължината на списък. Отрицателно число не може да бъде дължина: празният списък има дължина <code>0</code>, а всеки непразен списък има положителна дължина. Следователно <code>length</code> не е сюрекция към <code>Int</code>.</p>
 <p><strong>Пример 7: </strong><strong><code>show</code></strong><strong>.</strong> Функцията <code>show</code> превръща число в текст:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi: show вече съществува
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi: show вече съществува
 show (5 :: Int)    -- "5"
 show (-3 :: Int)   -- "-3"</code></pre></figure>
 <p>Можем ли да получим произволен текст, например <code>"hello"</code>? Не. <code>show</code> произвежда само текстови представяния на числа: низове от цифри, евентуално с минус отпред. Повечето текстове са недостижими, затова <code>show</code> не е сюрекция от <code>Int</code> към <code>String</code>.</p>
@@ -71,7 +71,7 @@ show (-3 :: Int)   -- "-3"</code></pre></figure>
 <div class="table-wrap"><table><tr><th><strong>Функция</strong></th><th><strong>Инекция?</strong></th><th><strong>Сюрекция?</strong></th><th><strong>Биекция?</strong></th></tr><tr><td>not</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>isEven</td><td>✗</td><td>✓</td><td>✗</td></tr><tr><td>boolToInt</td><td>✓</td><td>✗</td><td>✗</td></tr><tr><td>double</td><td>✓</td><td>✗</td><td>✗</td></tr><tr><td>abs</td><td>✗</td><td>✗</td><td>✗</td></tr><tr><td>length</td><td>✗</td><td>✗</td><td>✗</td></tr><tr><td>id</td><td>✓</td><td>✓</td><td>✓</td></tr></table></div>
 <p><strong>Биекции</strong></p>
 <p>Функция, която е едновременно инекция и сюрекция, се нарича <strong>биекция</strong>. Пример е <code>not</code>: двете булеви стойности си разменят местата и нищо не се губи, нищо не остава непокрито. Затова <code>not</code> може да се обърне напълно и обратната ѝ функция е самата тя:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 (not . not) True   -- True
 (not . not) False  -- False</code></pre></figure>
 <p>Ако приложим <code>not</code> два пъти, връщаме се към началната стойност. Това е точно изоморфизъм от Глава 4: двете композиции дават идентичност. В множествата биекциите и изоморфизмите са едно и също нещо. Това е темата на следващата глава.</p>
@@ -92,7 +92,7 @@ codeToError _ = Nothing</code></pre></figure>
 <p><strong>Сюрекции и дясна обратна</strong></p>
 <p>В Глава 8 видяхме, че инекцията има лява обратна <code>g</code> с <code>g </code>∘<code> f = id</code>. При сюрекцията е обратното: за всеки изход можем да изберем по един прообраз и да построим функция в обратната посока. Тя се нарича <strong>дясна обратна</strong>.</p>
 <p>За <code>isEven</code> изберете <code>0</code> за <code>True</code> и <code>1</code> за <code>False</code>:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi, след като си дефинирал isEven
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi, след като сте дефинирали isEven
 pickInt :: Bool -&gt; Int
 pickInt True  = 0
 pickInt False = 1</code></pre></figure>
@@ -130,13 +130,13 @@ A ≅ B      изоморфизъм, биекция</code></pre></figure>
 <p>Това е една от причините теорията на категориите да е интересна: твърдения, които са очевидни за множества, спират да бъдат верни в общия случай и трябва да се доказват от дефинициите, а не от интуицията за елементи.</p>
 <p><strong>Примери в Haskell</strong></p>
 <p><strong>Списъци и </strong><strong><code>Maybe</code></strong><strong>.</strong> Следващият пример използва <code>Maybe</code>, който ще въведем подробно в главата за типове суми. Засега го четете като „стойност, която може да липсва“:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 headMaybe :: [a] -&gt; Maybe a
 headMaybe []    = Nothing
 headMaybe (x:_) = Just x</code></pre></figure>
 <p>Тази функция взима първия елемент на списък, ако съществува. Тя е сюрекция: за <code>Nothing</code> прообраз е празният списък, а за <code>Just x</code> прообраз е списъкът <code>[x]</code>. Всяка стойност от <code>Maybe a</code> е достижима.</p>
 <p><strong><code>concat</code></strong><strong>.</strong> Вградената <code>concat</code> слепва списък от списъци в един дълъг списък:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi: concat вече съществува
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi: concat вече съществува
 concat [[1, 2], [3, 4], [5]]  -- [1, 2, 3, 4, 5]
 concat [[1, 2, 3]]            -- [1, 2, 3]
 concat [[1], [2, 3]]          -- [1, 2, 3]</code></pre></figure>

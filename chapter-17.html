@@ -29,7 +29,7 @@
 <ul><li>има нула;</li><li>от всяко число можем да направим следващото.</li></ul>
 <p>Това е достатъчно, за да получим всички естествени числа. Нулата е началото. Следващото след нулата е едно. Следващото след едно е две. Следващото след две е три. Няма нужда да носим в главата си безкрайна таблица. Нужни са само начало и правило за една стъпка напред.</p>
 <p>В Haskell можем да запишем тази идея като нов тип. Когато една дефиниция заема няколко реда, въведете я в GHCi между <code>:{</code> и <code>:}</code>. Пробните изрази след дефиницията пишете отделно, ред по ред.</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 -- Многоредовите дефиниции въвеждайте между :{ и :} в GHCi.
 data Nat = Zero | Succ Nat
   deriving Show
@@ -43,7 +43,7 @@ three
 <p>Прочетете дефиницията бавно: едно естествено число е или <code>Zero</code>, или <code>Succ</code> на друго естествено число. Това „друго“ отново е или <code>Zero</code>, или <code>Succ</code> на още едно. Типът се споменава в собствената си дефиниция. Това е рекурсивен тип: формата му съдържа по-малка версия на същата форма.</p>
 <p>Записът <code>deriving Show</code> казва на Haskell да може да показва стойностите като текст. Без него GHCi щеше да се оплаче, че не знае как да отпечата <code>three</code>.</p>
 <p>Сега да превърнем нашето число обратно в обикновено цяло число. Дъното е ясно: <code>Zero</code> става <code>0</code>. Стъпката също: ако знаем колко е <code>n</code>, тогава <code>Succ n</code> е с едно повече.</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 natToInt :: Nat -&gt; Int
 natToInt Zero = 0
 natToInt (Succ n) = 1 + natToInt n
@@ -53,7 +53,7 @@ natToInt three
 <p>Вижте какво се случва при <code>three</code>. Функцията вижда <code>Succ</code>, затова казва: „Едно плюс отговорът за по-малкото число.“ По-малкото число отново е <code>Succ</code>, затова пак добавяме едно. Накрая стигаме до <code>Zero</code> и получаваме <code>0</code>. Като се върнем назад, събираме единиците: <code>1 + (1 + (1 + 0))</code>, тоест <code>3</code>.</p>
 <p>Това връщане назад е важно. Рекурсията първо слиза към дъното, после сглобява отговора на връщане.</p>
 <p>Можем дори да събираме такива числа, без да ги превръщаме в <code>Int</code>. Ако първото число е нула, резултатът е второто. Ако първото е следващо на по-малко число, събираме по-малкото с второто и после правим следващото на резултата.</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 addNat :: Nat -&gt; Nat -&gt; Nat
 addNat Zero m = m
 addNat (Succ n) m = Succ (addNat n m)
@@ -68,14 +68,14 @@ addNat three (Succ Zero)
 <ul><li>празен списък <code>[]</code>;</li><li>глава и опашка, записани като <code>x : xs</code>.</li></ul>
 <p>Главата <code>x</code> е първият елемент. Опашката <code>xs</code> е останалият списък. Тя отново е или празна, или има глава и опашка. Точно както <code>Nat</code> беше <code>Zero</code> или <code>Succ</code> на по-малко <code>Nat</code>, списъкът е <code>[]</code> или елемент, последван от по-малък списък.</p>
 <p>Затова записът <code>[1, 2, 3]</code> е удобна кратка форма на по-дългия запис:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 1 : 2 : 3 : []
 -- [1,2,3]</code></pre></figure>
 <p>Операторът <code>:</code> слага елемент отпред на списък. Най-вътре е празният списък, дъното. Около него се увиват елементите един по един.</p>
 <p>Тук се вижда родството между числата и списъците. При <code>Nat</code> дъното е <code>Zero</code>, а стъпката е <code>Succ</code>. При списъка дъното е <code>[]</code>, а стъпката е <code>x : xs</code>, като при всяка стъпка носим и един елемент <code>x</code>. Формата е почти същата, само че списъкът помни повече информация по пътя.</p>
 <h2><strong>Първи рекурсивни функции върху списък</strong></h2>
 <p>Да съберем числата в списък. Дъното: сборът на празния списък е <code>0</code>. Стъпката: ако списъкът е <code>x : xs</code>, събираме опашката и добавяме главата.</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 sumNumbers :: [Int] -&gt; Int
 sumNumbers [] = 0
 sumNumbers (x : xs) = x + sumNumbers xs
@@ -92,7 +92,7 @@ sumNumbers [1, 2, 3, 4]
 = 10</code></pre></figure>
 <p>Всяко извикване получава по-къса опашка. Накрая празният списък дава <code>0</code> и събирането се довършва на връщане.</p>
 <p>Същата форма брои елементите. Главата не ни интересува, затова я записваме като <code>_</code>, което означава „тук има нещо, но няма да го използвам“.</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 countItems :: [a] -&gt; Int
 countItems [] = 0
 countItems (_ : xs) = 1 + countItems xs
@@ -101,7 +101,7 @@ countItems ["ябълка", "круша", "слива"]
 -- 3</code></pre></figure>
 <p>Типът <code>[a] -&gt; Int</code> казва, че елементите могат да бъдат от произволен тип <code>a</code>. Функцията не гледа самите елементи. Гледа само формата на списъка: празен ли е, или има глава и опашка. Това вече сме го виждали при естествените трансформации: понякога формата е всичко, което ни трябва.</p>
 <p>Можем да слепваме и думи:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 joinWords :: [String] -&gt; String
 joinWords [] = ""
 joinWords (w : ws) = w ++ joinWords ws
@@ -116,7 +116,7 @@ joinWords ["добър", "ден"]
 <p>При <code>countItems</code> дъното отново е <code>0</code>, но стъпката не използва главата и добавя <code>1</code> към резултата за опашката. При <code>joinWords</code> дъното е <code>""</code>, а стъпката слепва главата с резултата за опашката чрез <code>++</code>.</p>
 <p>Общата машина се нарича сгъване. В Haskell най-често ще срещате <code>foldr</code>. Буквата <code>r</code> идва от <em>right</em>, дясно, защото комбинирането се разгъва отдясно наляво, както видяхме при сбора: <code>1 + (2 + (3 + (4 + 0)))</code>.</p>
 <p><code>foldr</code> приема три неща: функция за стъпката, стойност за дъното и списък. Ето същите задачи, написани с нея:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 foldr (+) 0 [1, 2, 3, 4]
 -- 10
 
@@ -127,7 +127,7 @@ foldr (\x acc -&gt; x * x + acc) 0 [1, 2, 3]
 -- 14</code></pre></figure>
 <p>В третия пример <code>acc</code> е резултатът, който вече сме получили за опашката. Името идва от <em>accumulator</em>, натрупваща стойност. Стъпката казва: вземи главата <code>x</code>, повдигни я на квадрат и я добави към <code>acc</code>. За списъка <code>[1, 2, 3]</code> получаваме <code>1 + (4 + (9 + 0))</code>, тоест <code>14</code>.</p>
 <p>Можем да дадем имена на такива сгъвания:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 sumWithFold :: [Int] -&gt; Int
 sumWithFold = foldr (+) 0
 
@@ -149,7 +149,7 @@ productWithFold [1, 2, 3, 4]
 <h2><strong><code>map</code></strong><strong> пази формата</strong></h2>
 <p>Вече познаваме <code>map</code> от функторите и функционалните типове. Тя прилага функция към всеки елемент и връща списък със същата дължина и същия ред.</p>
 <p>Сега можем да я напишем сами чрез рекурсия. Дъното: празният списък се превръща в празен списък. Стъпката: преобразуваме главата с <code>f</code>, преобразуваме опашката с <code>mapList f</code> и слагаме новата глава отпред.</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 mapList :: (a -&gt; b) -&gt; [a] -&gt; [b]
 mapList _ [] = []
 mapList f (x : xs) = f x : mapList f xs
@@ -165,7 +165,7 @@ mapList length ["a", "bb", "ccc"]
 <h2><strong>Моноидът се връща: </strong><strong><code>foldMap</code></strong></h2>
 <p>Понякога всеки елемент първо трябва да се превърне в нещо, което умее да се комбинира, и после всички резултати да се комбинират. За това има <code>foldMap</code>.</p>
 <p>Името казва какво прави: първо <code>map</code>, после сгъване, но двете са слети в една операция. Ако всеки елемент се превърне в моноид, можем да комбинираме всички с <code>&lt;&gt;</code>, започвайки от <code>mempty</code>.</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 import Data.Monoid
 
 getSum (foldMap Sum [1, 2, 3, 4])

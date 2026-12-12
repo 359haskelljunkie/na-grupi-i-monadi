@@ -20,7 +20,7 @@
 <p>Въпросът не е дали да има ефекти. Въпросът е дали те са обявени честно.</p>
 <h2><strong>Чистата функция сключва договор</strong></h2>
 <p>Една чиста функция прави само това, което обещава типът ѝ. Ако приеме число и върне число, тя не печата нищо, не чете нищо, не променя нищо извън себе си и не зависи от скрито настроение на машината.</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 double :: Int -&gt; Int
 double n = n * 2
 
@@ -45,7 +45,7 @@ a -&gt; f b</code></pre></figure>
 <h2><strong>Maybe: може да няма отговор</strong></h2>
 <p>Най-простият ефект е провалът. Понякога функцията просто няма какво да върне.</p>
 <p>Делението на нула е добър пример. Ако напишем функция от две цели числа към цяло число, какво трябва да върне тя при деление на нула? Няма честно число за този случай. Затова резултатът трябва да признае, че отговор може да липсва:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 safeDiv :: Int -&gt; Int -&gt; Maybe Int
 safeDiv x y = if y == 0 then Nothing else Just (x `div` y)
 
@@ -56,7 +56,7 @@ safeDiv 20 0
 -- Nothing</code></pre></figure>
 <p>Тук <code>Maybe Int</code> означава: или има цяло число, опаковано с <code>Just</code>, или няма нищо и това е <code>Nothing</code>. Функцията не се преструва, че винаги успява. Тя казва в типа си: „ще се опитам, но не обещавам“.</p>
 <p>Същото се случва при търсене. Ако търсите име в списък с телефонни номера, човекът може да го няма там. Готовата функция <code>lookup</code> вече връща <code>Maybe</code>, защото знае това:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 lookup "ябълки" [("ябълки", 5), ("круши", 3), ("сливи", 12)]
 -- Just 5
 
@@ -65,7 +65,7 @@ lookup "праскови" [("ябълки", 5), ("круши", 3), ("сливи"
 <p>Важно е, че липсата е представена като обикновена стойност, с която програмата може да работи, а не като внезапна катастрофа.</p>
 <h2><strong>Either: провал с обяснение</strong></h2>
 <p>Понякога <code>Nothing</code> не е достатъчно. Искаме да знаем защо нещо не се е получило. Тогава използваме <code>Either</code>. По уговорка в Haskell <code>Left</code> носи грешката, а <code>Right</code> носи успешния резултат. Това е само уговорка, но е толкова разпространена, че е добре да я приемем.</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 checkAge :: Int -&gt; Either String Int
 checkAge age = if age &lt; 0 then Left "Възрастта не може да е отрицателна" else Right age
 
@@ -79,7 +79,7 @@ checkAge (-3)
 <h2><strong>Списък: много възможни отговори</strong></h2>
 <p>Ефектът не винаги е провал. Понякога изчислението има няколко възможни резултата.</p>
 <p>Представете си, че сте на кръстопът и искате всички съседни спирки, до които можете да отидете с една стъпка. Отговорът не е една спирка, а списък от възможности. Или хвърляте монета в игра и искате да разгледате и двата изхода, без още да избирате един от тях.</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 neighbours :: Int -&gt; [Int]
 neighbours n = [n - 1, n + 1]
 
@@ -98,7 +98,7 @@ Reader r a
 <h2><strong>Writer: резултат с дневник</strong></h2>
 <p>Понякога искаме изчислението да оставя следа: какво е направило, какви предупреждения е срещнало, кои стъпки е изпълнило. Тогава резултатът може да пътува заедно с дневник.</p>
 <p>В най-прост вид това е двойка от резултат и списък със съобщения:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 addWithLog :: Int -&gt; Int -&gt; (Int, [String])
 addWithLog x y = (x + y, ["събрах " ++ show x ++ " и " ++ show y])
 
@@ -109,7 +109,7 @@ addWithLog 20 22
 <h2><strong>State: скрипт, който помни къде е стигнал</strong></h2>
 <p>Някои изчисления имат състояние: брояч, текуща позиция в игра, съдържание на количка за пазаруване. Следващата стъпка зависи от предишната.</p>
 <p>Най-простата форма на такова изчисление е функция, която приема старото състояние и връща резултат заедно с новото състояние:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 nextNumber :: Int -&gt; (Int, Int)
 nextNumber n = (n, n + 1)
 

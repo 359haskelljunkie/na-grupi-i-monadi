@@ -17,7 +17,7 @@
 <p>Не всички функции се държат еднакво с информацията. Някои я запазват, други я губят. В тази глава ще видим как да различаваме двата вида и защо това е важно. Ще започнем с два примера, които водят в противоположни посоки.</p>
 <p><strong>Загуба и запазване на информация</strong></p>
 <p><strong>Пример 1: загуба на информация.</strong> Функцията <code>isEven</code> от Глава 2 взима цяло число и връща булева стойност:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 isEven :: Int -&gt; Bool
 isEven n = n `mod` 2 == 0</code></pre></figure>
 <p>Много различни входове водят до един и същ резултат:</p>
@@ -29,7 +29,7 @@ isEven 3  -- False
 isEven 5  -- False</code></pre></figure>
 <p>Всички четни числа отиват в <code>True</code>, всички нечетни във <code>False</code>. Губим информацията за конкретния вход и остава само едно негово свойство: четността. Ако знаем само, че резултатът е <code>True</code>, не можем да кажем дали входът е бил 2, 4, 6 или друго четно число.</p>
 <p><strong>Пример 2: запазване на информация.</strong> Обратно, функцията <code>boolToInt</code> превръща булеви стойности в цели числа:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 boolToInt :: Bool -&gt; Int
 boolToInt False = 0
 boolToInt True  = 1</code></pre></figure>
@@ -40,7 +40,7 @@ boolToInt True  = 1</code></pre></figure>
 <figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">x ≠ y  ⟹  f(x) ≠ f(y)</code></pre></figure>
 <p>С думи: ако два входа дават един и същ резултат, значи входовете са били равни. Различните входове никога не се сблъскват в един изход.</p>
 <p><strong>Примери за инекции</strong></p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 double :: Integer -&gt; Integer
 double x = 2 * x
 
@@ -51,18 +51,18 @@ double 5    -- 10
 addFive 1   -- 6
 addFive 2   -- 7</code></pre></figure>
 <p>Функцията <code>reverse</code>, която обръща списък, също е инекция. Тя вече съществува в Haskell, затова само я пробваме:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi: reverse вече съществува
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi: reverse вече съществува
 reverse [1, 2, 3]  -- [3, 2, 1]
 reverse [1, 2]     -- [2, 1]</code></pre></figure>
 <p>Във всеки случай различните входове дават различни изходи. При <code>reverse</code> това се вижда особено ясно: ако обърнете списъка още веднъж, се връщате към оригинала. Информация не е загубена.</p>
 <p><strong>Примери за функции, които не са инекции</strong></p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi: abs и length вече съществуват
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi: abs и length вече съществуват
 abs (-5)      -- 5
 abs 5         -- 5
 length [1, 2, 3]  -- 3
 length [5, 7, 9]  -- 3</code></pre></figure>
 <p>Различни входове, еднакъв изход. При <code>abs</code> губим знака. При <code>length</code> губим самите елементи и остава само броят им.</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 square :: Integer -&gt; Integer
 square x = x * x
 
@@ -95,7 +95,7 @@ constFive 100  -- 5</code></pre></figure>
 <p>В Глава 4 видяхме, че изоморфизмът е двойка стрелки <code>f : a → b</code> и <code>g : b → a</code>, за които <code>g </code>∘<code> f = id_a</code> и <code>f </code>∘<code> g = id_b</code>. При инекцията имаме само първата половина: има функция <code>g</code>, която „връща назад“, тоест <code>g </code>∘<code> f = id_a</code>. Тя се нарича <strong>лява обратна</strong>.</p>
 <p>Една честна бележка: за функции между множества това е вярно, когато областта <code>A</code> не е празна. Ако <code>A</code> е празна, няма откъде да вземем стойност, която лявата обратна да връща за изходите извън образа. За нашите примери областта не е празна и проблем няма.</p>
 <p>Вижте го с <code>boolToInt</code>. Лява обратна е функцията:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi, след като си дефинирал boolToInt
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi, след като сте дефинирали boolToInt
 intToBool :: Int -&gt; Bool
 intToBool 0 = False
 intToBool _ = True</code></pre></figure>

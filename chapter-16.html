@@ -75,7 +75,7 @@ f ∘ f⁻¹ = id</code></pre></figure>
 <p>Обратно, функцията <code>successor :: Int -&gt; Int</code>, която прибавя единица, е обратима. Нейната обратна функция е <code>predecessor</code>. Композициите на <code>successor</code> със самата себе си дават прибавяне на две, на три и така нататък. Обратните стрелки дават изваждане на едно, на две и така нататък. Така получаваме група, която е същата като целите числа със събиране, само че записана като функции. Това не е съвпадение. Целите числа със събиране и обратимите „премествания“ на числовата права са една и съща група в две различни облекла.</p>
 <h2><strong>Завъртания в Haskell</strong></h2>
 <p>Нека запишем завъртанията на квадрата в Haskell. Ще направим тип с четири стойности, по една за всяко завъртане:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi (като един блок с :{ и :})
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi (като един блок с :{ и :})
 data Rotation = R0 | R90 | R180 | R270
   deriving (Eq, Show)
 
@@ -100,7 +100,7 @@ inverseRot :: Rotation -&gt; Rotation
 inverseRot a = fromTurns (negate (turns a))</code></pre></figure>
 <p>Идеята е проста. Всяко завъртане се представя като брой четвърт завъртания: <code>R90</code> е едно, <code>R180</code> е две, <code>R270</code> е три. Композицията събира тези бройки и взима остатъка при деление на четири, защото четири четвърт завъртания са пълен кръг. Обратният елемент сменя знака на бройката, а <code>fromTurns</code> се грижи отрицателният резултат да се върне в диапазона от нула до три.</p>
 <p>Сега пробвайте:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi, след като си дефинирал Rotation
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi, след като сте дефинирали Rotation
 composeRot R90 R90     -- R180
 composeRot R270 R180   -- R90
 inverseRot R90         -- R270

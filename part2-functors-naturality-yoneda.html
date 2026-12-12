@@ -19,7 +19,7 @@
 <p>В Част I функторът беше карта между карти: обектите отиват в обекти, стрелките отиват в стрелки и композицията и идентичността се запазват. В Haskell най-видимата форма беше <code>fmap</code>: ако имаме функция <code>f : a -&gt; b</code>, получаваме функция <code>fmap f : F a -&gt; F b</code>.</p>
 <p>Това е ковариантният случай. Стрелката и нейният образ сочат в една и съща посока. Но не всяка конструкция се държи така. Някои обръщат посоката.</p>
 <p>Най-простият пример е предикатът. Предикат върху <code>a</code> е функция <code>a -&gt; Bool</code>: дава стойност и получава отговор да или не. Ако имаме функция <code>f : b -&gt; a</code>, можем да превърнем предикат върху <code>a</code> в предикат върху <code>b</code>, като първо приложим <code>f</code>, после предиката. Посоката се е обърнала: от стрелка <code>b -&gt; a</code> получихме стрелка от предикатите върху <code>a</code> към предикатите върху <code>b</code>.</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 newtype Predicate a = Predicate { runPredicate :: a -&gt; Bool }
 let contramapPredicate f (Predicate p) = Predicate (p . f)
 let isEvenPredicate = Predicate even
@@ -31,7 +31,7 @@ runPredicate (contramapPredicate length isEvenPredicate) "София"
 <h2><strong>Бифунктори и профунктори</strong></h2>
 <p>Някои конструкции имат два аргумента. Сумата <code>Either a b</code> и произведението <code>(a, b)</code> са ковариантни и по двата: функция върху левия компонент и функция върху десния компонент се повдигат едновременно. Това е бифунктор.</p>
 <p>В Haskell готовият <code>bimap</code> вече съществува в <code>Data.Bifunctor</code>. Не дефинираме класа наново, само го използваме.</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 import Data.Bifunctor (bimap)
 bimap length not (Left "abc")
 -- Left 3
@@ -43,7 +43,7 @@ bimap length not ("abc", True)
 -- (3,False)</code></pre></figure>
 <p>При сумата се обработва само клонът, който е налице. При произведението се обработват двата компонента. Формата е една: две функции влизат, една функция върху цялата конструкция излиза.</p>
 <p>Профункторът е смесеният случай: контравариантен по първия аргумент и ковариантен по втория. Функционалният тип е основният пример. За да превърнем функция <code>h : b -&gt; c</code> във функция <code>a -&gt; d</code>, ни трябват стрелка <code>f : a -&gt; b</code> за входа и стрелка <code>g : c -&gt; d</code> за изхода:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 let dimapFun f g h = g . h . f
 dimapFun length show (*2) "abc"
 -- "6"</code></pre></figure>
@@ -59,7 +59,7 @@ Hom(-, b) : C^op -&gt; Set</code></pre></figure>
 <p>Тук <code>C^op</code> е противоположната категория: същите обекти, но стрелките са обърнати. Функторът изпраща обект <code>x</code> към множеството от стрелки <code>x -&gt; b</code>. Стрелка <code>f : y -&gt; x</code> в изходната категория се изпраща към предкомпозиция с <code>f</code>: стрелка <code>x -&gt; b</code> става стрелка <code>y -&gt; b</code>.</p>
 <p>Това е езикът на наблюдателите от по-ранната бележка, записан като функтори: Hom-функторът събира всички наблюдения към или от обекта в една конструкция.</p>
 <p>Функторите могат и да се композират. Ако <code>F</code> и <code>G</code> са функтори, <code>F ∘ G</code> първо прилага <code>G</code>, после <code>F</code>. В Haskell това се вижда чрез <code>Compose</code>:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 import Data.Functor.Compose (Compose (..))
 fmap (fmap (+1)) (Compose (Just [1, 2, 3]))
 -- Compose {getCompose = Just [2,3,4]}</code></pre></figure>
@@ -74,7 +74,7 @@ fmap (fmap (+1)) (Compose (Just [1, 2, 3]))
 G f ∘ α_a = α_b ∘ F f</code></pre></figure>
 <p>С думи: няма значение дали първо превеждаме формата от <code>F</code> към <code>G</code> и после движим съдържанието с <code>f</code>, или първо движим съдържанието вътре във <code>F</code> и после превеждаме формата. Резултатът е един и същ.</p>
 <p>В Haskell естествените трансформации често изглеждат като полиморфни функции. Например превръщането на <code>Maybe</code> в списък:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 let maybeToList Nothing = []; maybeToList (Just x) = [x]
 fmap (+1) (maybeToList (Just 2))
 -- [3]

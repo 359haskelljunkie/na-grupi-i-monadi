@@ -22,7 +22,7 @@
 <p>Започваме с обектите, които вече познаваме от Глава 5.</p>
 <ul><li>0 е началният обект, в Haskell Void. Няма стойности.</li><li>1 е терминалният обект, в Haskell (). Има точно една стойност.</li><li>1 + 1 е обектът 2, който в програмирането познаваме като Bool: една възможност отляво, една отдясно, и важното е коя от двете сме избрали.</li></ul>
 <p>Същото става с три възможности:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 data RGB = Red | Green | Blue
 describe :: RGB -&gt; String
 describe Red   = "червено"
@@ -35,7 +35,7 @@ describe Blue  = "синьо"</code></pre></figure>
 <ul><li>Left a - лява стойност, често грешка;</li><li>Right b - дясна стойност, често успешен отговор.</li></ul>
 <p>Конструкторите Left и Right се наричат инжекции: те влагат стойност от единия тип в сумата, без да я променят. Думата вече я срещнахме в Глава 8 и тук тя означава същото: нищо не се губи, знае се откъде идва стойността.</p>
 <p>Пример: деление, което може да се провали при нула.</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 safeDivide :: Int -&gt; Int -&gt; Either String Int
 safeDivide _ 0 = Left "деление на нула"
 safeDivide x y = Right (x `div` y)
@@ -44,7 +44,7 @@ safeDivide 10 0  -- Left "деление на нула"</code></pre></figure>
 <p>За разлика от изключение, което изскача от нищото, тук провалът е обикновена стойност. Типът ни принуждава да го обработим.</p>
 <h3><strong>Как се излиза от сума</strong></h3>
 <p>За да превърнем Either e a в нещо друго, трябва да кажем какво правим и в двата случая. В Haskell за това има готова функция either. Тя вече съществува, не я дефинираме наново:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi, след като си дефинирал safeDivide
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi, след като сте дефинирали safeDivide
 showResult :: Either String Int -&gt; String
 showResult result =
   either (\err -&gt; "Грешка: " ++ err)
@@ -104,7 +104,7 @@ showResult (safeDivide 10 0)  -- "Грешка: деление на нула"</c
 <ul><li>Nothing - няма стойност;</li><li>Just a - има стойност.</li></ul>
 <p>Можем да мислим за него като за 1 + a: една възможност „нищо“ плюс всички възможности на a. Това е същата сума, само че левият клон не носи информация.</p>
 <p>Пример: първият елемент на списък, ако списъкът не е празен.</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 safeHead :: [a] -&gt; Maybe a
 safeHead []    = Nothing
 safeHead (x:_) = Just x
@@ -116,7 +116,7 @@ safeHead []            -- Nothing</code></pre></figure>
 <p>Сумите се държат като числа при събиране, с точност до изоморфизъм от Глава 10:</p>
 <ul><li>a + 0 ≅ a - прибавянето на Void не добавя нови стойности, защото от Void няма какво да дойде.</li><li>a + b ≅ b + a - ляво и дясно могат да се разменят, стига да помним, че сме ги разменили.</li><li>(a + b) + c ≅ a + (b + c) - вложените суми се прегрупират без загуба на информация.</li></ul>
 <p>Размяната се вижда веднага в код:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 swapEither :: Either a b -&gt; Either b a
 swapEither (Left a)  = Right a
 swapEither (Right b) = Left b</code></pre></figure>
@@ -127,7 +127,7 @@ swapEither (Right b) = Left b</code></pre></figure>
 <h3><strong>fmap върху сума</strong></h3>
 <p><em>Това вече го видяхме в Глава 11: Maybe и Either позволяват да трансформираме успешната страна, без да пипаме провала.</em></p>
 <p>Maybe и Either позволяват да трансформираме успешната страна, без да пипаме провала:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 fmap (* 2) (Just 21)        -- Just 42
 fmap (* 2) Nothing          -- Nothing
 fmap (* 2) (Right 21)       -- Right 42

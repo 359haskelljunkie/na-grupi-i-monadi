@@ -37,7 +37,7 @@ id :: a -&gt; a
 id x = x</code></pre></figure>
 <p>Буквата <code>a</code> в типа е произволен тип: <code>id</code> работи върху всеки. Типовата система сама определя върху кой тип действа конкретната употреба на <code>id</code>. Всяка такава употреба играе ролята на съответната категорийна идентичност: <code>id</code> върху <code>Int</code> е <code>id_Int</code>, <code>id</code> върху <code>String</code> е <code>id_String</code>, и така нататък.</p>
 <p>Проверете закона с познатите функции:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi, след като си дефинирал isEven в Глава 2
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi, след като сте дефинирали isEven в Глава 2
 (id . length) "abc"     -- 3
 (length . id) "abc"     -- 3
 (id . isEven) 4         -- True

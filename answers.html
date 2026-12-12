@@ -127,7 +127,7 @@ myBook = Book { bookTitle = "На групи и монади", bookChapters = 14
 <p>14.5. Единият път: flattenMaybe (Just (Just 4)) дава Just 4, после fmap isEven дава Just True. Другият път: fmap (fmap isEven) върху Just (Just 4) дава Just (Just True), после flattenMaybe дава Just True. Резултатите съвпадат.</p>
 <h2><strong>Глава 15 - Функционални типове</strong></h2>
 <p><strong>15.1.</strong> Например:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 twice :: (Int -&gt; Int) -&gt; Int -&gt; Int
 twice f n = f (f n)
 
@@ -139,7 +139,7 @@ twice (*2) 3
 <p><strong>15.2.</strong> Типът е <code>map :: (a -&gt; b) -&gt; [a] -&gt; [b]</code>. С думи: <code>map</code> приема функция от <code>a</code> към <code>b</code> и списък от <code>a</code>, и връща списък от <code>b</code>. В GHCi <code>:type map</code> може да покаже по-общ тип, но за тази книга тази форма е достатъчна.</p>
 <p><strong>15.3.</strong> Например <code>curry addPair 3 4</code> дава <code>7</code>, както <code>add 3 4</code>. И <code>uncurry add (3, 4)</code> дава <code>7</code>, както <code>addPair (3, 4)</code>. Двата записа носят една и съща информация: единият чака двойка, другият чака аргументите един по един.</p>
 <p><strong>15.4.</strong> Например:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 makeMultiplier :: Int -&gt; (Int -&gt; Int)
 makeMultiplier n = \x -&gt; x * n
 
@@ -157,14 +157,14 @@ triple 14
 <p><strong>16.3.</strong> От A, B, C след размяна на първите две получаваме B, A, C, а след размяна на последните две получаваме B, C, A. В обратен ред от A, B, C след размяна на последните две получаваме A, C, B, а след размяна на първите две получаваме C, A, B. Резултатите са различни, значи размените не комутират: редът на действията има значение, макар че групата пак е асоциативна и всяко действие може да се отмени.</p>
 <p><strong>16.4.</strong> Елементът <code>a</code> отменя <code>a⁻¹</code> от двете страни, защото <code>a⁻¹ • a = e</code> и <code>a • a⁻¹ = e</code>. Значи <code>a</code> е обратен елемент на <code>a⁻¹</code>. Но обратният елемент е единствен, затова <code>(a⁻¹)⁻¹ = a</code>.</p>
 <p><strong>16.5.</strong> <code>inverseRot (inverseRot R90)</code> е <code>R90</code>, а <code>composeRot R270 R270</code> е <code>R180</code>. Една възможна дефиниция е:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi, след като си дефинирал Rotation и composeRot
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi, след като сте дефинирали Rotation и composeRot
 rotateTwice :: Rotation -&gt; Rotation
 rotateTwice a = composeRot a a</code></pre></figure>
 <p>Тя дава <code>rotateTwice R0 = R0</code>, <code>rotateTwice R90 = R180</code>, <code>rotateTwice R180 = R0</code> и <code>rotateTwice R270 = R180</code>.</p>
 <p><strong>16.6.</strong> Обратимите функции от <code>Bool</code> към <code>Bool</code> са <code>id</code> и <code>not</code>. Таблицата на композицията е: <code>id</code> с <code>id</code> дава <code>id</code>, <code>id</code> с <code>not</code> дава <code>not</code>, <code>not</code> с <code>id</code> дава <code>not</code>, а <code>not</code> с <code>not</code> дава <code>id</code>. Постоянната функция, която винаги връща <code>True</code>, не е обратима, защото губи информация: от резултата <code>True</code> не може да се разбере дали входът е бил <code>True</code> или <code>False</code>. Получената група е групата с два елемента, като превключвателя от упражнение 7.5 и като размяната на две места, повторена два пъти.</p>
 <h2><strong>Глава 17 - Рекурсия, списъци и сгъване</strong></h2>
 <p><strong>17.1.</strong> Пет се записва с пет стъпки <code>Succ</code> пред <code>Zero</code>:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 five :: Nat
 five = Succ (Succ (Succ (Succ (Succ Zero))))
 
@@ -172,7 +172,7 @@ natToInt five
 -- 5</code></pre></figure>
 <p>Всяка стъпка <code>Succ</code> добавя едно при превръщането към <code>Int</code>, а <code>Zero</code> дава дъното <code>0</code>.</p>
 <p><strong>17.2.</strong> Дъното трябва да бъде <code>1</code>, защото това е неутралният елемент за умножение. Ако празният списък даваше <code>0</code>, всяко произведение щеше да стане <code>0</code>.</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 productNumbers :: [Int] -&gt; Int
 productNumbers [] = 1
 productNumbers (x : xs) = x * productNumbers xs
@@ -183,7 +183,7 @@ productNumbers [2, 3, 4]
 productNumbers []
 -- 1</code></pre></figure>
 <p><strong>17.3.</strong> При празен списък нула няма, затова отговорът е <code>False</code>. Ако главата е нула, отговорът е <code>True</code>. Иначе продължаваме с опашката.</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 containsZero :: [Int] -&gt; Bool
 containsZero [] = False
 containsZero (x : xs) = x == 0 || containsZero xs
@@ -195,7 +195,7 @@ containsZero [3, 1, 5]
 -- False</code></pre></figure>
 <p>Операторът <code>||</code> означава „или“. Достатъчно е главата да бъде нула или нулата да се намира в опашката.</p>
 <p><strong>17.4.</strong> Стъпката повдига главата на квадрат и добавя резултата към вече пресметнатата опашка. Дъното е <code>0</code>.</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 foldr (\x acc -&gt; x * x + acc) 0 [2, 3, 4]
 -- 29</code></pre></figure>
 <p>Разгънато сметката е:</p>
@@ -204,12 +204,12 @@ foldr (\x acc -&gt; x * x + acc) 0 [2, 3, 4]
 = 29</code></pre></figure>
 <p>Дъното <code>0</code> стои най-вътре, на мястото на празния списък.</p>
 <p><strong>17.5.</strong> Резултатът е:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 mapList length ["котка", "куче", "птица"]
 -- [5,4,5]</code></pre></figure>
 <p>Запазили са се броят на елементите и техният ред: изходният списък също има три елемента. Променили са се само стойностите вътре, защото всяка дума е заменена с дължината си.</p>
 <p><strong>17.6.</strong> Резултатите са:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 import Data.Monoid
 
 getProduct (foldMap Product [2, 3, 4])
@@ -220,7 +220,7 @@ getProduct (foldMap Product ([] :: [Int]))
 <p>Вторият резултат не е грешка. Когато няма елементи за комбиниране, <code>foldMap</code> връща неутралния елемент на моноида. За <code>Product</code> това е <code>1</code>, точно както произведението на празния списък в Упражнение 17.2.</p>
 <h2><strong>Глава 18 - Ефекти</strong></h2>
 <div class="exercise"><p>Упражнение 18.1. Една възможна дефиниция е:</p></div>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 safeHead :: [Int] -&gt; Maybe Int
 safeHead [] = Nothing
 safeHead (x : _) = Just x
@@ -232,7 +232,7 @@ safeHead []
 -- Nothing</code></pre></figure>
 <p>Ако въвеждате дефиницията в GHCi, двете уравнения за <code>safeHead</code> трябва да се въведат като един блок. Идеята е, че празният списък няма първи елемент, затова честният резултат е <code>Nothing</code>, а не грешка, която спира програмата.</p>
 <div class="exercise"><p>Упражнение 18.2. Например:</p></div>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 checkPassword :: String -&gt; Either String String
 checkPassword password = if null password then Left "Паролата не може да е празна" else Right password
 
@@ -244,7 +244,7 @@ checkPassword ""
 <p>Тук <code>Left</code> носи обяснението на проблема, а <code>Right</code> носи успешния резултат.</p>
 <div class="exercise"><p>Упражнение 18.3. Като обикновен списък <code>[Int]</code> е просто колекция от числа, например списък с оценки или температури. Като ефект <code>[Int]</code> означава много възможни резултати на едно изчисление. Например функцията <code>neighbours 10 = [9, 11]</code> не казва „имам две числа наведнъж“, а „възможните следващи позиции са 9 и 11“.</p></div>
 <div class="exercise"><p>Упражнение 18.4. Например:</p></div>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 deposit :: Int -&gt; Int -&gt; (String, Int)
 deposit amount balance = ("Добавени са " ++ show amount ++ " лева", balance + amount)
 
@@ -254,7 +254,7 @@ deposit 50 200
 <div class="exercise"><p>Упражнение 18.5. <code>String</code> е вече съществуващ текст. <code>IO String</code> е действие, което при изпълнение ще получи текст от външния свят. Затова <code>getLine</code> не е името, което потребителят ще напише, а скриптът за прочитане на това име. Както рецептата не е супа, така и действието не е резултатът.</p></div>
 <h2><strong>Глава 19 - Апликативни функтори</strong></h2>
 <div class="exercise"><p>Упражнение 19.1. Резултатите са:</p></div>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 (*) &lt;$&gt; Just 6 &lt;*&gt; Just 7
 -- Just 42
 
@@ -262,7 +262,7 @@ deposit 50 200
 -- Nothing</code></pre></figure>
 <p>Вторият резултат е <code>Nothing</code>, защото едното число липсва и умножението няма как да се извърши честно.</p>
 <div class="exercise"><p>Упражнение 19.2. Например:</p></div>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 (\x y z -&gt; x + y + z) &lt;$&gt; Right 10 &lt;*&gt; Right 20 &lt;*&gt; Right 12 :: Either String Int
 -- Right 42
 
@@ -270,7 +270,7 @@ deposit 50 200
 -- Left "липсва второто число"</code></pre></figure>
 <p>Анотацията на типа помага на GHCi да разбере, че работим с <code>Either String Int</code>.</p>
 <div class="exercise"><p>Упражнение 19.3. Изразът е:</p></div>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 (,) &lt;$&gt; ["ябълка", "круша"] &lt;*&gt; ["червен", "зелен"]
 -- [("ябълка","червен"),("ябълка","зелен"),("круша","червен"),("круша","зелен")]</code></pre></figure>
 <p>Получават се всички комбинации от плод и цвят.</p>
@@ -278,7 +278,7 @@ deposit 50 200
 <div class="exercise"><p>Упражнение 19.5. Пример: първо четем номер на поръчка от потребителя, после търсим тази поръчка в база данни. Второто действие не може да бъде избрано предварително, защото зависи от номера, получен в първата стъпка. Апликативният стил комбинира известни стъпки, но тук следващата стъпка се ражда от предишния резултат. За такава зависимост е нужна монада.</p></div>
 <h2><strong>Глава 20 - Монади</strong></h2>
 <p><strong>20.1.</strong></p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 Just 20 &gt;&gt;= divideBy 4 &gt;&gt;= safeSqrt
 -- Just 2.23606797749979
 
@@ -289,7 +289,7 @@ Nothing &gt;&gt;= safeSqrt
 -- Nothing</code></pre></figure>
 <p>Първата верига успява: 20 се дели на 4 и после се взима корен от 5. Втората стига до корен от отрицателно число и спира с <code>Nothing</code>. Третата няма начална стойност, затова <code>safeSqrt</code> изобщо не получава число.</p>
 <p><strong>20.2.</strong></p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 safeReciprocal :: Double -&gt; Maybe Double
 safeReciprocal number
   | number == 0 = Nothing
@@ -300,7 +300,7 @@ reciprocalRoot number =
   safeReciprocal number &gt;&gt;= safeSqrt</code></pre></figure>
 <p>Например <code>reciprocalRoot 4</code> дава <code>Just 0.5</code>, а <code>reciprocalRoot 0</code> и <code>reciprocalRoot (-4)</code> дават <code>Nothing</code>.</p>
 <p><strong>20.3.</strong></p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 example :: Maybe Int
 example =
   Just 6 &gt;&gt;= \x -&gt;
@@ -308,7 +308,7 @@ example =
   pure (x * y)</code></pre></figure>
 <p>Резултатът е <code>Just 42</code>. Зависимостта се вижда в <code>Just (x + 1)</code>: втората стъпка използва <code>x</code>, който идва от първата стъпка.</p>
 <p><strong>20.4.</strong></p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 increasingPairs :: [(Int, Int)]
 increasingPairs = do
   x &lt;- [1, 2, 3]
@@ -318,7 +318,7 @@ increasingPairs = do
     else []</code></pre></figure>
 <p>Резултатът е <code>[(1,2),(1,3),(2,3)]</code>. Двойките, които не изпълняват условието, дават празен списък и изчезват от крайния резултат.</p>
 <p><strong>20.5.</strong></p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 askCity :: IO ()
 askCity = do
   putStrLn "Как се казвате?"
@@ -328,7 +328,7 @@ askCity = do
   putStrLn (name ++ " живее в " ++ city ++ ".")</code></pre></figure>
 <p>Редът има значение, защото въпросите и отговорите са действия във външния свят. Не можем да използваме <code>name</code> и <code>city</code>, преди съответните <code>getLine</code> действия да са произвели текст. <code>do</code> блокът подрежда тези действия едно след друго чрез монадата <code>IO</code>.</p>
 <p><strong>20.6.</strong> При списъчната монада <code>pure</code> прави списък с една възможност, а <code>join</code> слепва списък от списъци в един списък.</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 import Control.Monad (join)
 
 pure 5 :: [Int]

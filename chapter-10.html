@@ -37,12 +37,12 @@ f ∘ g = id_b</code></pre></figure>
 <p>В програмирането два изоморфни типа имат едно и също външно поведение. Единият тип може да бъде реализиран чрез другия и обратно. Единият може да бъде заменен с другия, без да се променя поведението на системата, с изключение, евентуално, на производителността.</p>
 <h2><strong>Пример, който вече познавате</strong></h2>
 <p>Функцията <code>not :: Bool -&gt; Bool</code> е изоморфизъм на <code>Bool</code> със самия него, защото е обратна на самата себе си:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi: not вече съществува
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi: not вече съществува
 (not . not) True   -- True
 (not . not) False  -- False</code></pre></figure>
 <p>Двата кръгови пътя тук съвпадат, защото началният и крайният обект са един и същ. Това е най-простият възможен изоморфизъм и добра проверка дали дефиницията е разбрана.</p>
 <p>Друг пример: числата с прибавяне и изваждане на единица.</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 successor :: Int -&gt; Int
 successor n = n + 1
 
@@ -54,16 +54,16 @@ predecessor n = n - 1
 <p>А ето и пример, който не е изоморфизъм, макар да прилича. Функцията <code>boolToInt</code> от Глава 8 има лява обратна <code>intToBool</code>, но не и дясна, защото не стига до всички числа. Един кръгов път дава идентичност, другият не. За изоморфизъм трябват и двата.</p>
 <h2><strong>Синоним на тип и </strong><strong><code>newtype</code></strong><strong> в Haskell</strong></h2>
 <p>В езика Haskell често дефинираме типове чрез други типове. Ако става въпрос просто за замяна на едно име с друго, използваме синоним на типа, <em>type synonym</em>. Например:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 type MyTemperature = Int</code></pre></figure>
 <p>Това ни позволява да използваме <code>MyTemperature</code> като по-описателно име за цяло число в програма, която работи с метеорологични данни. В този случай двата типа са еднакви: единият може да бъде заменен с другия във всеки контекст, а всички функции, които приемат аргументи от тип <code>Int</code>, могат да бъдат извикани с аргумент от тип <code>MyTemperature</code>.</p>
 <p>Когато искаме да дефинираме нов тип, който е изоморфен на съществуващ тип, но не е идентичен с него, можем да използваме <code>newtype</code>. Например:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 newtype Temperature = Temp Int</code></pre></figure>
 <p>Тук <code>Temperature</code> е новият тип, а <code>Temp</code> е конструктор на данни. Конструкторът на данни е просто функция:</p>
 <figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">Temp :: Int -&gt; Temperature</code></pre></figure>
 <p>Можем да дефинираме и обратната ѝ функция:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi, след като си дефинирал Temperature
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi, след като сте дефинирали Temperature
 toInt :: Temperature -&gt; Int
 toInt (Temp i) = i</code></pre></figure>
 <p>Двете функции образуват изоморфизъм между <code>Int</code> и <code>Temperature</code>: ако увиете число в <code>Temp</code> и после го развиете с <code>toInt</code>, получавате същото число. Ако развиете температура и после я увиете отново, получавате същата температура.</p>
@@ -72,7 +72,7 @@ toInt (Temp i) = i</code></pre></figure>
 newtype Temperature = Temp { toInt :: Int }</code></pre></figure>
 <p>Записът в скобите казва: конструкторът <code>Temp</code> има поле от тип <code>Int</code>, а функцията, която изважда това поле, се казва <code>toInt</code>. Не е нова идея. Същият изоморфизъм е, записан с по-малко думи.</p>
 <p>Тъй като <code>Temperature</code> е нов тип, функциите, които работят с цели числа, няма да го приемат като аргумент. По този начин програмистът може да ограничи начините, по които той може да бъде използван. Все пак можем да използваме изоморфизма, за да разрешим избирателно някои операции, както е в този пример с прилагането на функцията <code>negate :: Int -&gt; Int</code>:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi, след като си дефинирал Temperature и toInt
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi, след като сте дефинирали Temperature и toInt
 invert :: Temperature -&gt; Temperature
 invert = Temp . negate . toInt
 
