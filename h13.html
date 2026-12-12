@@ -10,7 +10,7 @@
 <body>
 <header class="topbar"><div class="topbar-inner">
 <a class="brand" href="index.html"><span class="hs-logo" aria-hidden="true">λ=</span> На групи и монади</a>
-<nav class="topnav" aria-label="Основна навигация"><a href="index.html#contents">Съдържание</a><a href="preface.html">Предговор</a><a href="h01.html">Haskell уроци</a><a href="bibliography.html">Библиография</a></nav></div></header>
+<nav class="topnav" aria-label="Основна навигация"><a href="index.html#contents">Съдържание</a><a href="h01.html">Haskell уроци</a><a href="bibliography.html">Библиография</a></nav></div></header>
 <main class="wrap"><article class="reading">
 <p class="chapter-kicker">Haskell урок H13</p><h1>Monad и do: зависими стъпки</h1>
 <div class="goal-box"><strong>Цел:</strong> Да свързвате стъпки, при които следващата зависи от резултата на предишната, с &gt;&gt;= и do.</div><div class="lesson-link"><span>Връзка с основната книга:</span><a href="chapter-20.html">Глава 20. Монади: стъпки, които зависят една от друга</a></div><p>При Applicative стъпките са независими. При монадата следващата стъпка може да погледне резултата и да реши какво да прави. Това е разликата между събиране на две готови неща и разказ, в който всяка сцена зависи от предишната.</p><h2>bind подава резултата нататък</h2><figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">let safeSqrt n
