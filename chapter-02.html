@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haskell за нашите цели | На групи и монади</title>
+<meta name="description" content="На групи и монади - Haskell и теория на категориите за начинаещи.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="index.html"><span class="hs-logo" aria-hidden="true">λ=</span> На групи и монади</a>
+<nav class="topnav" aria-label="Основна навигация"><a href="index.html#contents">Съдържание</a><a href="preface.html">Предговор</a><a href="h01.html">Haskell уроци</a><a href="bibliography.html">Библиография</a></nav></div></header>
+<main class="wrap"><article class="reading">
+<p class="chapter-kicker">Глава 2</p><h1>Haskell за нашите цели</h1>
+
+<p>Тази книга няма да е поредният „Hello world“ курс по Haskell или друг език за програмиране. По-скоро ще го усвоим в качеството му на инструмент за онагледяване на категорийната теория. Без него да изучаваме силно абстрактна дисциплина би било трудно и лишено от смисъл. Все едно да изучаваме английска граматика, без да използваме книжовния език.</p>
+<p>Затова в тази глава изучаваме само толкова Haskell, колкото ни трябва за следващите глави. Не повече.</p>
+<p><strong>Типове и стойности</strong></p>
+<p>Всяка стойност в Haskell има тип. Записваме го с две двоеточия и четем като „е от тип“:</p>
+<figure class="codeblock"><figcaption><span class="code-label read">Само за четене</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Само за четене: това са твърдения за типовете, не дефиниции
+42      :: Int
+True    :: Bool
+"hello" :: String</code></pre></figure>
+<p>Тоест <code>42</code> е число, тип <code>Int</code>. <code>True</code> е логическа стойност, тип <code>Bool</code>. <code>"hello"</code> е низ от знаци, тип <code>String</code>.</p>
+<p>Забележете нещо, което ще ни трябва постоянно: типът започва с главна буква. <code>Int</code>, <code>Bool</code>, <code>String</code>. Стойностите и функциите започват с малка буква или са числа и текст в кавички. Това не е каприз на езика. Така, само като погледнете един запис, знаете кое е тип и кое е стойност.</p>
+<p>В Глава 1 казахме, че типовете са обектите, а функциите са стрелките между тях. Сега вече виждате обектите с очите си: <code>Int</code>, <code>Bool</code> и <code>String</code> са три обекта в категорията на типовете.</p>
+<h2>Функции</h2>
+<p>Функцията е правило, което от една стойност създава друга. Типът ѝ показва откъде-докъде се случва тя</p>
+<p>Ето функция, която проверява дали число е четно. В Haskell я няма готова под това име, затова я дефинираме сами:</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+isEven :: Int -&gt; Bool
+isEven n = n `mod` 2 == 0</code></pre></figure>
+<p>Първият ред е типът на функцията. Той казва: <code>isEven</code> е функция от <code>Int</code> към <code>Bool</code>. Вторият ред описва как работи: взима числото <code>n</code>, дели го на 2 и проверява дали остатъкът е нула. Записът с обратни апострофи, `` <code>mod</code> ``, превръща функцията <code>mod</code> в оператор между две числа. Четете го като „остатъкът от <code>n</code>, разделено на 2“.</p>
+<p>Функция се прилага към стойност, като стойността се напише след нея, без скоби:</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi, след като си дефинирал isEven
+isEven 4  -- True
+isEven 7  -- False</code></pre></figure>
+<p>Стрелката <code>-&gt;</code> в типа е същата стрелка, за която говорихме в Глава 1. Типовете са обектите, а функциите са стрелките между тях. Когато пишете <code>isEven :: Int -&gt; Bool</code>, вие всъщност рисувате стрелка от обекта <code>Int</code> към обекта <code>Bool</code> и ѝ давате име.</p>
+<p><strong>Функция, която вече съществува</strong></p>
+<p>Не всяка функция трябва да дефинираме сами. Haskell идва с готови функции в стандартната си библиотека, която се нарича Prelude. Една от тях брои елементите на списък, а за текст това значи броя на знаците:</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi: length вече съществува, не я дефинирай сам
+length "haskell"  -- 7
+length "cat"      -- 3</code></pre></figure>
+<p>Типът ѝ за нашите цели е <code>String -&gt; Int</code>: взима текст и връща число. Това е стрелка от <code>String</code> към <code>Int</code>, готова и чакаща да я използваме.</p>
+<p>Разликата е важна и ще я спазваме в цялата книга: когато функция вече съществува в Haskell, ще казваме „пробвай“, а не „дефинирай“. Когато я измисляме ние, ще я дефинираме изрично, както направихме с <code>isEven</code>.</p>
+<p><strong>Слепване на функции</strong></p>
+<p>Две функции се слепват с точка. Ако имаме <code>length :: String -&gt; Int</code> и <code>isEven :: Int -&gt; Bool</code>, можем да напишем:</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi, след като си дефинирал isEven
+hasEvenLength :: String -&gt; Bool
+hasEvenLength = isEven . length
+hasEvenLength "haskell"   -- False, защото 7 е нечетно
+hasEvenLength "category"  -- True, защото 8 е четно</code></pre></figure>
+<p>Четем отдясно наляво: първо <code>length</code>, после <code>isEven</code>. Средното, <code>Int</code>, изчезва от записа, защото е вътрешна спирка по пътя от <code>String</code> към <code>Bool</code>.</p>
+<p>Това слепване се нарича <strong>композиция</strong> и е толкова важно, че следващата глава е изцяло за него. Засега запомнете само формата: точката свързва края на едната стрелка с началото на другата. Ако краят и началото не съвпадат по тип, Haskell няма да ви позволи да ги слепите. Това не е наказание. Това е картата от Глава 1, която ви казва, че такъв път няма.</p>
+<p><strong>Два особени типа</strong></p>
+<p>В тази книга срещаме два типа, които на пръв поглед ще ви се сторят безполезни:</p>
+<p><strong><code>()</code></strong>, произнася се „unit“. Има точно една стойност, която също се пише <code>()</code>.</p>
+<p><strong><code>Void</code></strong>, няма нито една стойност.</p>
+<p>Защо са важни, ще разберем в Глави 5 и 6. Засега запомнете: единият има „единица“ стойност, а другият - „нула“.</p>
+<p>Не ги подценявайте заради простотата им. В теорията на категориите най-простите обекти често казват най-много, защото при тях няма къде да се скрие нищо. Тип с една стойност и тип без нито една стойност са двата края на скалата и книгата ще се връща към тях отново и отново.
+Не е случайно, че обсерваториите и изследователските центрове се изграждат по двата полюса на земята.</p>
+<p><strong>Как да изпробвате примерите</strong></p>
+<p>Примерите можете да изпробвате в интерактивната среда на Haskell, която се стартира с командата <code>ghci</code>. Командата <code>:t</code> показва типа на израз:</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+ghci&gt; :t isEven
+isEven :: Int -&gt; Bool
+
+ghci&gt; isEven 10
+True
+
+ghci&gt; :t length
+length :: Foldable t =&gt; t a -&gt; Int</code></pre></figure>
+<p>Не се плашете от последния ред. Той казва, че <code>length</code> работи не само за текст, а за много видове колекции. За целите на тази книга я използваме като <code>String -&gt; Int</code> и това е достатъчно. Когато типът на готова функция изглежда по-сложен от нашия пример, книгата ще го казва честно, вместо да се преструва, че сложността я няма.</p>
+<p>Едно предупреждение, което ще ви спести главоболия: в GHCi дефиницията се пише на един ред или с <code>let</code> отпред, в зависимост от версията. Ако <code>isEven n = n </code>mod<code> 2 == 0</code> не се приеме, опитайте:</p>
+<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">ghci&gt; let isEven n = n `mod` 2 == 0</code></pre></figure>
+<p>Това не е друга функция. Същата е, само начинът на въвеждане в интерактивната среда е различен.</p>
+<h2><strong>Упражнения</strong></h2>
+<div class="exercise"><p><strong>Упражнение 2.1.</strong> Напишете функция <code>isPositive :: Int -&gt; Bool</code>, която връща <code>True</code> за положителни числа. После напишете <code>double :: Int -&gt; Int</code>, която удвоява число.</p></div>
+<p class="hint">Упътване: и двете следват формата на <code>isEven</code>: първо тип, после дефиниция.</p>
+<div class="exercise"><p><strong>Упражнение 2.2.</strong> Какъв е типът на <code>isPositive . double</code>? Първо отговорете на ръка, като следвате стрелките, после проверете в GHCi с <code>:t</code>.</p></div>
+<div class="exercise"><p><strong>Упражнение 2.3.</strong> Защо <code>length . double</code> не е допустимо?</p></div>
+<p class="hint">Упътване: какво взима <code>length</code> и какво връща <code>double</code>? Кое трябва да съвпада, за да можем да слепим две функции?</p>
+<div class="exercise"><p><strong>Упражнение 2.4.</strong> Колко стойности има типът <code>Bool</code>? А типът <code>()</code>? А <code>Void</code>? Подредете трите типа по брой на стойностите им и кажете къде в тази подредба би застанал типът <code>Int</code>.</p></div>
+<p class="hint">Упътване: не е нужно да броите числата. Достатъчно е да кажете дали са повече или по-малко от стойностите на <code>Bool</code>.</p>
+<div class="lesson-link"><span>Haskell пътечка към тази глава:</span><span><a href="h01.html">H1. GHCi без страх</a> <a href="h02.html">H2. Стойности, типове и функции</a></span></div>
+<nav class="pager" aria-label="Навигация между страници"><a href="chapter-01.html"><small>Предишна</small>Стрелки навсякъде</a><a class="next" href="chapter-03.html"><small>Следваща</small>Композиция</a></nav>
+</article></main>
+<footer><div class="wrap">„На групи и монади“ - личен онлайн проект на Евгени Стоянов, a.k.a. Haskell Junkie. Част II е незадължителна.</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>H5. Maybe и Either на практика | На групи и монади</title>
+<meta name="description" content="На групи и монади - Haskell и теория на категориите за начинаещи.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="index.html"><span class="hs-logo" aria-hidden="true">λ=</span> На групи и монади</a>
+<nav class="topnav" aria-label="Основна навигация"><a href="index.html#contents">Съдържание</a><a href="preface.html">Предговор</a><a href="h01.html">Haskell уроци</a><a href="bibliography.html">Библиография</a></nav></div></header>
+<main class="wrap"><article class="reading">
+<p class="chapter-kicker">Haskell урок H5</p><h1>Maybe и Either на практика</h1>
+<div class="goal-box"><strong>Цел:</strong> Да пишете безопасни функции, които казват честно кога няма отговор и защо е спряло изчислението.</div><div class="lesson-link"><span>Връзка с основната книга:</span><a href="chapter-12.html">Глава 12. Типове суми: или това, или онова</a></div><p>Някои функции не винаги могат да отговорят. Първият елемент на празен списък не съществува. Делението на нула не е число. Вместо да се преструваме, Haskell ни дава типове, които казват истината.</p><h2>Maybe: може да има, може да няма</h2><figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">let safeHead xs =
+      case xs of
+        []    -&gt; Nothing
+        x : _ -&gt; Just x
+safeHead [10,20,30]
+safeHead ([] :: [Int])</code></pre></figure><p>Just x значи „има стойност и тя е x“. Nothing значи „няма стойност“. Типът Maybe Int е стрелка към свят, в който липсата е позволена и видима.</p><h2>Either: провал с обяснение</h2><p>Понякога само „няма“ не стига. Искаме да знаем защо. Either String Int може да носи грешка като текст отляво или резултат отдясно.</p><figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">let divideBy divisor number
+      | divisor == 0 = Left "деление на нула"
+      | otherwise    = Right (number / divisor)
+divideBy 2 10
+divideBy 0 10</code></pre></figure><p>По уговорка Left често е грешката, а Right е успешният резултат. Имената са Left и Right, но смисълът идва от нашата уговорка и от типа.</p><h2>Четене на число без катастрофа</h2><p>Когато четем текст от човек, той може да напише дума вместо число. readMaybe от Text.Read връща Maybe, вместо програмата да се счупи.</p><figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">import Text.Read (readMaybe)
+readMaybe "42" :: Maybe Int
+readMaybe "котка" :: Maybe Int</code></pre></figure><p>Това е малък, но важен навик: на границата с външния свят първо проверяваме формата, после работим спокойно вътре.</p><div class="summary-box"><h3>Обобщение</h3><p>Maybe казва дали има стойност. Either казва дали има резултат или обяснение за провала. И двата типа правят липсата и грешката част от стрелката, а не изненада извън нея.</p></div><h2>Упражнения</h2><div class="exercise"><h4>Упражнение H5.1</h4><p>Какво връща safeHead [7]?</p><details><summary>Покажи отговора</summary><p>Just 7.</p></details></div><div class="exercise"><h4>Упражнение H5.2</h4><p>Кога divideBy връща Left?</p><details><summary>Покажи отговора</summary><p>Когато делителят е нула.</p></details></div><div class="exercise"><h4>Упражнение H5.3</h4><p>Защо readMaybe е по-безопасно от директно четене на число?</p><details><summary>Покажи отговора</summary><p>Защото при лош вход връща Nothing, вместо да хвърли грешка.</p></details></div>
+<nav class="pager" aria-label="Навигация между страници"><a href="h04.html"><small>Предишна</small>H4. Условия и съпоставяне с образец</a><a class="next" href="h06.html"><small>Следваща</small>H6. Двойки, записи и newtype</a></nav>
+</article></main>
+<footer><div class="wrap">„На групи и монади“ - личен онлайн проект на Евгени Стоянов, a.k.a. Haskell Junkie. Част II е незадължителна.</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Типове суми: или това, или онова | На групи и монади</title>
+<meta name="description" content="На групи и монади - Haskell и теория на категориите за начинаещи.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="index.html"><span class="hs-logo" aria-hidden="true">λ=</span> На групи и монади</a>
+<nav class="topnav" aria-label="Основна навигация"><a href="index.html#contents">Съдържание</a><a href="preface.html">Предговор</a><a href="h01.html">Haskell уроци</a><a href="bibliography.html">Библиография</a></nav></div></header>
+<main class="wrap"><article class="reading">
+<p class="chapter-kicker">Глава 12</p><h1>Типове суми: или това, или онова</h1>
+
+<p>Понякога една стойност е едно от две неща.</p>
+<p>Светофарът е червен, жълт или зелен. Резултатът от изчисление е или грешка, или отговор. Търсенето в списък или намира елемент, или не намира нищо.</p>
+<p>Тип, който казва „или това, или онова“, се нарича тип сума (sum type). В теорията на категориите същата идея се нарича копроизведение (coproduct), но първо да я разберем, после да ѝ даваме второ име.</p>
+<p>Името идва от аритметиката на типовете: ако единият тип има a възможности, а другият има b възможности, сумата има a + b възможности.</p>
+<h3><strong>Строителните тухлички: 0, 1 и 2</strong></h3>
+<p>Започваме с обектите, които вече познаваме от Глава 5.</p>
+<ul><li>0 е началният обект, в Haskell Void. Няма стойности.</li><li>1 е терминалният обект, в Haskell (). Има точно една стойност.</li><li>1 + 1 е обектът 2, който в програмирането познаваме като Bool: една възможност отляво, една отдясно, и важното е коя от двете сме избрали.</li></ul>
+<p>Същото става с три възможности:</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+data RGB = Red | Green | Blue
+describe :: RGB -&gt; String
+describe Red   = "червено"
+describe Green = "зелено"
+describe Blue  = "синьо"</code></pre></figure>
+<p>Тук има три конструктора и нито един от тях не носи допълнителна стойност. Това е 1 + 1 + 1.</p>
+<p>Забележете ритъма, той ще се повтаря през цялата глава: конструираме с един от конструкторите, а използваме чрез разглеждане на всички случаи. Няма трети път и няма скрит случай.</p>
+<h3><strong>Either: грешка или отговор</strong></h3>
+<p>Когато заменим единиците в 1 + 1 с произволни типове a и b, получаваме сумата a + b. В Haskell тя се казва Either a b и вече съществува, затова не я дефинираме наново. Само я използваме:</p>
+<ul><li>Left a - лява стойност, често грешка;</li><li>Right b - дясна стойност, често успешен отговор.</li></ul>
+<p>Конструкторите Left и Right се наричат инжекции: те влагат стойност от единия тип в сумата, без да я променят. Думата вече я срещнахме в Глава 8 и тук тя означава същото: нищо не се губи, знае се откъде идва стойността.</p>
+<p>Пример: деление, което може да се провали при нула.</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+safeDivide :: Int -&gt; Int -&gt; Either String Int
+safeDivide _ 0 = Left "деление на нула"
+safeDivide x y = Right (x `div` y)
+safeDivide 10 2  -- Right 5
+safeDivide 10 0  -- Left "деление на нула"</code></pre></figure>
+<p>За разлика от изключение, което изскача от нищото, тук провалът е обикновена стойност. Типът ни принуждава да го обработим.</p>
+<h3><strong>Как се излиза от сума</strong></h3>
+<p>За да превърнем Either e a в нещо друго, трябва да кажем какво правим и в двата случая. В Haskell за това има готова функция either. Тя вече съществува, не я дефинираме наново:</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi, след като си дефинирал safeDivide
+showResult :: Either String Int -&gt; String
+showResult result =
+  either (\err -&gt; "Грешка: " ++ err)
+         (\n   -&gt; "Отговор: " ++ show n)
+         result
+showResult (safeDivide 10 2)  -- "Отговор: 5"
+showResult (safeDivide 10 0)  -- "Грешка: деление на нула"</code></pre></figure>
+<p>Това е цялата идея, казана на езика на стрелките:</p>
+<p>&gt; Функция от a + b към c е същото като двойка функции: една от a към c и една от b към c.</p>
+<p>Това се нарича универсално свойство на сумата. Думата „универсално“ звучи страшно, но тук тя значи нещо просто: за всяка двойка стрелки f : a -&gt; c и g : b -&gt; c съществува точно една стрелка h : a + b -&gt; c, която се съгласува с тях, и тя е either f g.</p>
+<div class="figure-placeholder">Фигура 11.1: Двете инжекции Left и Right влизат в a + b, а единствената стрелка h = either f g излиза към c.</div>
+<p>Обратната посока също работи. Ако вече имаме функция h :: Either a b -&gt; c, можем да я разложим на двете ѝ половини, като я композираме с инжекциите: h . Left и h . Right. Нищо не се губи и в двете посоки. Затова казваме, че двете описания са еквивалентни, а не просто подобни.</p>
+<h3><strong>Maybe: нещо или нищо</strong></h3>
+<p>Типът Maybe a също вече съществува в Haskell:</p>
+<ul><li>Nothing - няма стойност;</li><li>Just a - има стойност.</li></ul>
+<p>Можем да мислим за него като за 1 + a: една възможност „нищо“ плюс всички възможности на a. Това е същата сума, само че левият клон не носи информация.</p>
+<p>Пример: първият елемент на списък, ако списъкът не е празен.</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+safeHead :: [a] -&gt; Maybe a
+safeHead []    = Nothing
+safeHead (x:_) = Just x
+safeHead [10, 20, 30]  -- Just 10
+safeHead []            -- Nothing</code></pre></figure>
+<p>Отново провалът не е катастрофа. Той е стойност, с която програмата може да продължи честно.</p>
+<p>Разликата между Maybe и Either е в това колко знаем при провал. Nothing казва само „няма“. Left "деление на нула" казва и защо няма. Изборът между тях е избор колко информация искаме да запазим, а това вече го знаем от Глава 8.</p>
+<h3><strong>Малка алгебра на сумите</strong></h3>
+<p>Сумите се държат като числа при събиране, с точност до изоморфизъм от Глава 10:</p>
+<ul><li>a + 0 ≅ a - прибавянето на Void не добавя нови стойности, защото от Void няма какво да дойде.</li><li>a + b ≅ b + a - ляво и дясно могат да се разменят, стига да помним, че сме ги разменили.</li><li>(a + b) + c ≅ a + (b + c) - вложените суми се прегрупират без загуба на информация.</li></ul>
+<p>Размяната се вижда веднага в код:</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+swapEither :: Either a b -&gt; Either b a
+swapEither (Left a)  = Right a
+swapEither (Right b) = Left b</code></pre></figure>
+<p>Това е изоморфизмът от Глава 10 в действие: двете посоки са една и съща функция, приложена два пъти, и кръговият път дава идентичността. Пълната алгебра, с дистрибутивността спрямо произведението, отива в Част II, защото произведението още не сме го въвели.</p>
+<h3><strong>Сумата в логиката</strong></h3>
+<p>В логиката типът сума съответства на „или“. Да докажеш „A или B“ значи да представиш доказателство за едното от двете и да кажеш кое е. Точно това правят Left и Right: стойност плюс етикет откъде идва.</p>
+<p>Произведението, което идва в следващата глава, съответства на „и“. Сумата е „или“, произведението е „и“. Подробната форма на това съответствие, с името на Къри, Хауърд и Ламбек, е за Част II. Тук е достатъчно да се види, че програмирането, логиката и теорията на категориите казват едно и също нещо с различни думи.</p>
+<h3><strong>Предварителен поглед: fmap върху сума</strong></h3>
+<p><em>Този раздел е поглед напред. Главата за функтори още не е в основния ред на книгата, затова тук само показваме, че нещо такова съществува. Ако ви се стори рано, пропуснете го при първо четене.</em></p>
+<p>Maybe и Either позволяват да трансформираме успешната страна, без да пипаме провала:</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+fmap (* 2) (Just 21)        -- Just 42
+fmap (* 2) Nothing          -- Nothing
+fmap (* 2) (Right 21)       -- Right 42
+fmap (* 2) (Left "грешка")  -- Left "грешка"</code></pre></figure>
+<p>Това е причината сумите да са толкова полезни: можем да продължим да обработваме отговора, без на всяка стъпка ръчно да проверяваме дали вече сме се провалили. По-късно монадите ще дадат начин да свързваме стъпки, всяка от които сама може да се провали. Но сумата трябва да е ясна преди това.</p>
+<h3><strong>Какво следва</strong></h3>
+<p>Сега имаме единия от двата основни начина да комбинираме типове: сума, или това, или онова.</p>
+<p>Следващата глава е за другия: произведение, и това, и онова. Двойки, проекции и защо произведението се дефинира чрез входящите стрелки, точно обратното на сумата.</p>
+<h3><strong>Упражнения</strong></h3>
+<div class="exercise"><p>Упражнение 12.1. Напишете функция, която описва светофар:</p></div>
+<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">data Light = RedLight | YellowLight | GreenLight</code></pre></figure>
+<p>Функцията трябва да връща текст за всеки цвят. Колко е това като сума от единици?</p>
+<div class="exercise"><p>Упражнение 12.2. Напишете safeTail :: [a] -&gt; Maybe [a], която връща опашката на списъка, ако списъкът не е празен. После я пробвайте върху празен и непразен списък.</p></div>
+<div class="exercise"><p>Упражнение 12.3. Защо Either String Int носи повече информация от Maybe Int, когато изчислението се провали?</p></div>
+<p class="hint">Упътване: какво знае читателят на грешката в единия и в другия случай?</p>
+<div class="exercise"><p>Упражнение 12.4. Колко стойности има типът Either Bool Bool? Изпишете ги всичките. Колко стойности има Maybe Bool?</p></div>
+<div class="exercise"><p>Упражнение 12.5. Покажете, че swapEither . swapEither е идентичността. Проверете го върху Left True и Right False, после го кажете с думи за произволна стойност.</p></div>
+<div class="exercise"><p>Упражнение 12.6. По-трудно. Нека h :: Either a b -&gt; c. Покажете с думи защо двойката (h . Left, h . Right) определя h еднозначно, тоест защо от двете половини можем да възстановим цялата функция.</p></div>
+<p class="hint">Упътване: всяка стойност на Either a b е или Left a, или Right b. Трети случай няма.</p>
+<div class="lesson-link"><span>Haskell пътечка към тази глава:</span><span><a href="h05.html">H5. Maybe и Either на практика</a></span></div>
+<nav class="pager" aria-label="Навигация между страници"><a href="chapter-11.html"><small>Предишна</small>Функтори</a><a class="next" href="chapter-13.html"><small>Следваща</small>Типове произведения: двойки и записи</a></nav>
+</article></main>
+<footer><div class="wrap">„На групи и монади“ - личен онлайн проект на Евгени Стоянов, a.k.a. Haskell Junkie. Част II е незадължителна.</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

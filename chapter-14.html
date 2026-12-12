@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Естествени трансформации | На групи и монади</title>
+<meta name="description" content="На групи и монади - Haskell и теория на категориите за начинаещи.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="index.html"><span class="hs-logo" aria-hidden="true">λ=</span> На групи и монади</a>
+<nav class="topnav" aria-label="Основна навигация"><a href="index.html#contents">Съдържание</a><a href="preface.html">Предговор</a><a href="h01.html">Haskell уроци</a><a href="bibliography.html">Библиография</a></nav></div></header>
+<main class="wrap"><article class="reading">
+<p class="chapter-kicker">Глава 14</p><h1>Естествени трансформации</h1>
+
+<h2><strong>От една форма към друга</strong></h2>
+<p>В главата за функтори видяхме, че функторът пази формата и пренася стрелките вътре в нея.</p>
+<p>Maybe увива стойност, която може да липсва. Списъкът пази много стойности една след друга.</p>
+<p>Сега идва естествен въпрос: можем ли да минем от едната форма към другата, без да гледаме самите стойности?</p>
+<p>Например от списък към Maybe: вземаме първия елемент, ако го има.</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+headMaybe :: [a] -&gt; Maybe a
+headMaybe []      = Nothing
+headMaybe (x : _) = Just x
+headMaybe [10, 20, 30]  -- Just 10
+headMaybe []            -- Nothing</code></pre></figure>
+<p>Обратната посока също става. От Maybe към списък: ако има стойност, правим списък с един елемент; ако няма, празен списък.</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+maybeToList :: Maybe a -&gt; [a]
+maybeToList Nothing  = []
+maybeToList (Just x) = [x]
+maybeToList (Just 10)  -- [10]
+maybeToList Nothing    -- []</code></pre></figure>
+<p>Забележете какво не правят тези две функции. Те не проверяват дали числото е четно. Не броят букви. Не ги интересува дали a е Int, Bool или String. Те работят само с формата: има ли стойност, колко стойности има, коя е първата.</p>
+<p>Точно това е идеята.</p>
+<h2><strong>Какво е естествена трансформация</strong></h2>
+<p>Естествената трансформация е начин да минем от един функтор към друг, по един и същи начин за всеки тип.</p>
+<p>Ако функторите са F и G, естествената трансформация е семейство от функции:</p>
+<figure class="codeblock"><figcaption><span class="code-label read">Само за четене</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Само за четене: това е схема, не код за копиране
+alpha :: F a -&gt; G a</code></pre></figure>
+<p>за всеки тип a. В нашите примери:</p>
+<ul><li>headMaybe :: [a] -&gt; Maybe a е трансформация от списъка към Maybe;</li><li>maybeToList :: Maybe a -&gt; [a] е трансформация от Maybe към списъка.</li></ul>
+<p>Но не всяка функция от вида F a -&gt; G a заслужава да се нарече естествена. Трябва да изпълнява едно условие. То е цялата глава, затова ще го кажем бавно.</p>
+<h2><strong>Условието: редът не трябва да има значение</strong></h2>
+<p>Вземете функция f, която променя стойностите. Например:</p>
+<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">isEven :: Int -&gt; Bool
+isEven n = n `mod` 2 == 0</code></pre></figure>
+<p>Сега имаме два пътя от [Int] към Maybe Bool.</p>
+<p>Първи път: първо вземаме първия елемент, после прилагаме isEven вътре в Maybe.</p>
+<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">fmap isEven (headMaybe [4, 7, 9])
+-- fmap isEven (Just 4)
+-- Just True</code></pre></figure>
+<p>Втори път: първо прилагаме isEven върху всеки елемент на списъка, после вземаме първия.</p>
+<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">headMaybe (fmap isEven [4, 7, 9])
+-- headMaybe [True, False, False]
+-- Just True</code></pre></figure>
+<p>Резултатът е същият. Не е случайно и не е само за този пример. За всяка функция f и всеки списък xs важи:</p>
+<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">fmap f (headMaybe xs) = headMaybe (fmap f xs)</code></pre></figure>
+<p>Това равенство е условието за естественост. На думи: няма значение дали първо променяме стойностите и после сменяме формата, или първо сменяме формата и после променяме стойностите. Крайният резултат е един и същ.</p>
+<p>Ако си го нарисувате, получавате квадрат, в който двата пътя от единия ъгъл до срещуположния дават същия резултат. Затова математиците казват, че квадратът „комутира“. Не се плашете от думата. Тя значи само това: двата пътя съвпадат.</p>
+<h2><strong>Защо това работи</strong></h2>
+<p>Причината е проста и вече я видяхме: headMaybe не гледа стойностите.</p>
+<p>Тя не знае дали първият елемент е 4 или True. Тя само проверява дали списъкът е празен. Затова е все едно дали isEven е минала преди нея или след нея: тя ще вземе първия елемент така или иначе, а isEven ще се приложи точно върху него.</p>
+<p>Същото важи за maybeToList:</p>
+<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">fmap f (maybeToList m) = maybeToList (fmap f m)</code></pre></figure>
+<p>Проверете с m = Just 4 и f = isEven:</p>
+<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">fmap isEven (maybeToList (Just 4))  -- fmap isEven [4]  = [True]
+maybeToList (fmap isEven (Just 4))  -- maybeToList (Just True) = [True]</code></pre></figure>
+<p>И с m = Nothing двата пътя дават []. Формата се сменя, стойността не се докосва, затова редът няма значение.</p>
+<h2><strong>Още един пример: обръщане на списък</strong></h2>
+<p>Функцията reverse обръща списък:</p>
+<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">reverse [1, 2, 3]  -- [3, 2, 1]</code></pre></figure>
+<p>Тя е трансформация от списъка към самия него: [a] -&gt; [a]. Естествена ли е?</p>
+<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">fmap isEven (reverse [4, 7, 9])
+-- fmap isEven [9, 7, 4]
+-- [False, False, True]
+reverse (fmap isEven [4, 7, 9])
+-- reverse [True, False, False]
+-- [False, False, True]</code></pre></figure>
+<p>Да. reverse мести местата, но не гледа стойностите. Затова е все едно кога прилагаме f: всеки елемент ще бъде променен точно веднъж, където и да се намира.</p>
+<h2><strong>Какво не е естествена трансформация</strong></h2>
+<p>Сега внимавайте, защото тук е разликата между разбиране и заучаване.</p>
+<p>Функция, която гледа стойностите, обикновено чупи условието.</p>
+<p>Например: „вземи първия елемент, но само ако е четен“.</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+headEven :: [Int] -&gt; Maybe Int
+headEven [] = Nothing
+headEven (x : _)
+  | even x    = Just x
+  | otherwise = Nothing</code></pre></figure>
+<p>Това вече не работи за всеки тип a, а само за Int, и решението зависи от самата стойност. Ако първо променим стойностите с някоя функция, отговорът може да се смени по начин, който другият път не предвижда.</p>
+<p>Същото важи за сортиране, за филтриране по условие върху стойностите и за всяка функция, която пита „какво точно има вътре“, вместо само „каква е формата“.</p>
+<p>Краткото правило за тази книга е:</p>
+<p>&gt; Естествената трансформация сменя формата, без да гледа стойностите. Затова тя се разбира добре с fmap: редът на двете операции няма значение.</p>
+<p>Това не е пълната математическа дефиниция, но е честна работна версия за Част I. Пълната версия, с категориите на функторите и Йонеда, е в Част II, където ѝ е мястото.</p>
+<h2><strong>Мостът към монадите</strong></h2>
+<p>Защо ни е всичко това? Защото монадата, към която вървим от заглавието на книгата, се описва точно с две естествени трансформации.</p>
+<p>Първата увива обикновена стойност във формата. За Maybe:</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+wrapMaybe :: a -&gt; Maybe a
+wrapMaybe x = Just x</code></pre></figure>
+<p>Тя не гледа стойността. Само я увива. По-късно ще я срещнете под името return или pure.</p>
+<p>Втората сплесква двойна форма в единична:</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+flattenMaybe :: Maybe (Maybe a) -&gt; Maybe a
+flattenMaybe Nothing         = Nothing
+flattenMaybe (Just Nothing)  = Nothing
+flattenMaybe (Just (Just x)) = Just x
+flattenMaybe (Just (Just 10))  -- Just 10
+flattenMaybe (Just Nothing)    -- Nothing
+flattenMaybe Nothing           -- Nothing</code></pre></figure>
+<p>И тя не гледа стойността x. Гледа само колко слоя увиване има и дали някой слой е празен.</p>
+<p>Това е подготовката. В следващата глава ще вземем тези две операции, ще добавим законите, които трябва да спазват, и ще получим монадата. Без тази глава монадата изглежда като трик. С нея тя е следващата естествена стъпка.</p>
+<h2><strong>Упражнения</strong></h2>
+<div class="exercise"><p>Упражнение 14.1. Пресметнете на ръка, после проверете в GHCi:</p></div>
+<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">headMaybe ["ябълка", "круша"]
+maybeToList (Just True)
+reverse (fmap length ["a", "bb", "ccc"])
+fmap length (reverse ["a", "bb", "ccc"])</code></pre></figure>
+<p>Последните два реда трябва да дадат еднакъв резултат. Обяснете с едно изречение защо.</p>
+<div class="exercise"><p>Упражнение 14.2. Покажете, че maybeToList изпълнява условието за естественост, когато m = Nothing и f е произволна функция. Кои са двата пътя и какво дава всеки от тях?</p></div>
+<div class="exercise"><p>Упражнение 14.3. Функцията take 2 :: [a] -&gt; [a] взима първите два елемента. Естествена трансформация ли е? Проверете с пример по ваш избор дали</p></div>
+<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">fmap f (take 2 xs) = take 2 (fmap f xs)</code></pre></figure>
+<p>и обяснете защо резултатът е такъв, като използвате правилото „гледа ли стойностите, или само формата“.</p>
+<div class="exercise"><p>Упражнение 14.4. Защо функцията, която от списък с числа връща само четните числа, не може да бъде естествена трансформация [a] -&gt; [a] за всеки тип a? Дайте две различни причини.</p></div>
+<p class="hint">Упътване: едната причина е за типовете, другата е за това какво гледа функцията.</p>
+<div class="exercise"><p>Упражнение 14.5. Проверете на ръка, че flattenMaybe не гледа стойността: пресметнете двата пътя за f = isEven и вход Just (Just 4).</p></div>
+<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">fmap isEven (flattenMaybe (Just (Just 4)))
+flattenMaybe (fmap (fmap isEven) (Just (Just 4)))</code></pre></figure>
+<p>Ако двата резултата съвпадат, сте видели със собствените си очи защо сплескването ще може да участва в дефиницията на монада.</p>
+<h2><strong>Накъде отиваме</strong></h2>
+<p>Сега имаме трите парчета:</p>
+<ul><li>функторът пренася стрелки вътре във форма и пази композицията;</li><li>естествената трансформация сменя една форма с друга, без да гледа стойностите;</li><li>увиването и сплескването са двете трансформации, от които ще сглобим монадата.</li></ul>
+<p>Остава да кажем какви закони трябва да спазват увиването и сплескването, за да можем да свързваме изчисления едно след друго, без да се чупи нищо. Това е следващата глава.</p>
+<div class="lesson-link"><span>Haskell пътечка към тази глава:</span><span><a href="h10.html">H10. Functor на практика: fmap</a></span></div>
+<nav class="pager" aria-label="Навигация между страници"><a href="chapter-13.html"><small>Предишна</small>Типове произведения: двойки и записи</a><a class="next" href="chapter-15.html"><small>Следваща</small>Функционални типове: стрелки като неща</a></nav>
+</article></main>
+<footer><div class="wrap">„На групи и монади“ - личен онлайн проект на Евгени Стоянов, a.k.a. Haskell Junkie. Част II е незадължителна.</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

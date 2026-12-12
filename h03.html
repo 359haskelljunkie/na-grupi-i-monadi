@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>H3. Композиция и частично прилагане | На групи и монади</title>
+<meta name="description" content="На групи и монади - Haskell и теория на категориите за начинаещи.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="index.html"><span class="hs-logo" aria-hidden="true">λ=</span> На групи и монади</a>
+<nav class="topnav" aria-label="Основна навигация"><a href="index.html#contents">Съдържание</a><a href="preface.html">Предговор</a><a href="h01.html">Haskell уроци</a><a href="bibliography.html">Библиография</a></nav></div></header>
+<main class="wrap"><article class="reading">
+<p class="chapter-kicker">Haskell урок H3</p><h1>Композиция и частично прилагане</h1>
+<div class="goal-box"><strong>Цел:</strong> Да слепвате функции с точка, да разбирате частичното прилагане и да не се плашите от оператора $.</div><div class="lesson-link"><span>Връзка с основната книга:</span><a href="chapter-03.html">Глава 3. Композиция</a></div><p>Композицията е сърцето на книгата. Ако една функция води от String към Int, а друга от Int към Bool, двете заедно водят от String към Bool. Средният тип е вътрешна спирка.</p><figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">let isEven n = n `mod` 2 == 0
+let hasEvenLength = isEven . length
+hasEvenLength "haskell"
+hasEvenLength "category"</code></pre></figure><p>Четем отдясно наляво: първо length, после isEven. Точката не е украса. Тя казва, че краят на едната стрелка е началото на другата.</p><h2>Частично прилагане: функция с един аргумент по-малко</h2><p>Функция с два аргумента може да получи само първия. Резултатът не е грешка, а нова функция, която чака втория аргумент.</p><figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">let add x y = x + y
+let addFive = add 5
+addFive 10
+:type addFive</code></pre></figure><p>addFive е стрелка от Int към Int, макар че е родена от функция с два аргумента. Това е карирането в действие, макар че името му ще дойде по-късно.</p><h2>Операторът $ маха скоби</h2><p>Знакът $ казва: приложи функцията отляво към всичко отдясно. Той не прави магия, само спестява скоби и помага редът да се чете.</p><figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">length $ "групи" ++ " и монади"
+isEven $ length "стрелка"</code></pre></figure><p>Когато се колебаете, сложете скоби. Скобите не са срам. Те са начин да кажете на машината и на себе си какво точно имате предвид.</p><div class="summary-box"><h3>Обобщение</h3><p>Точката слепва стрелки, частичното прилагане прави нова функция от стара, а $ подрежда прилагането без гора от скоби.</p></div><h2>Упражнения</h2><div class="exercise"><h4>Упражнение H3.1</h4><p>Какъв е типът на isEven . length за текст?</p><details><summary>Покажи отговора</summary><p>String -&gt; Bool.</p></details></div><div class="exercise"><h4>Упражнение H3.2</h4><p>Ако add е както в урока, какво е add 2 3?</p><details><summary>Покажи отговора</summary><p>5.</p></details></div><div class="exercise"><h4>Упражнение H3.3</h4><p>Пренапишете length ("a" ++ "bc") със $.</p><details><summary>Покажи отговора</summary><p>length $ "a" ++ "bc".</p></details></div>
+<nav class="pager" aria-label="Навигация между страници"><a href="h02.html"><small>Предишна</small>H2. Стойности, типове и функции</a><a class="next" href="h04.html"><small>Следваща</small>H4. Условия и съпоставяне с образец</a></nav>
+</article></main>
+<footer><div class="wrap">„На групи и монади“ - личен онлайн проект на Евгени Стоянов, a.k.a. Haskell Junkie. Част II е незадължителна.</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

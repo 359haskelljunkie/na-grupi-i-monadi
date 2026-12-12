@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Типове суми и копроизведения в дълбочина | На групи и монади</title>
+<meta name="description" content="На групи и монади - Haskell и теория на категориите за начинаещи.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="index.html"><span class="hs-logo" aria-hidden="true">λ=</span> На групи и монади</a>
+<nav class="topnav" aria-label="Основна навигация"><a href="index.html#contents">Съдържание</a><a href="preface.html">Предговор</a><a href="h01.html">Haskell уроци</a><a href="bibliography.html">Библиография</a></nav></div></header>
+<main class="wrap"><article class="reading">
+<p class="chapter-kicker">Част II - незадължителна</p><h1>Типове суми и копроизведения в дълбочина</h1>
+<div class="note"><p><strong>Незадължителна бележка.</strong> Част II не е нужна, за да завършите книгата. Четете я само ако ви е любопитно.</p></div>
+<p><strong>Основна философска идея</strong><strong>
+</strong>В теорията на категориите обектите нямат вътрешна структура и не надничаме в техните елементи. Докато произведението (Product) се дефинира чрез входящи стрелки (mapping-in), сумата (Sum Type / Coproduct) се дефинира дуално чрез изходящи стрелки (mapping-out): да дефинираш функция от a + b към c, е напълно еквивалентно на това да дадеш двойка функции (f : a -&gt; c, g : b -&gt; c).</p>
+<p><strong>1. Строителни тухлички: 0, 1, 2 (Bool) и Изброявания</strong></p>
+<p><strong>Композиране на обекти: </strong>Преди да съберем произволни два типа a и b, започваме с най-простите обекти в категорията: началния обект 0 (Void) и терминалния обект 1 (Unit). Събирайки терминалния обект със себе си (1 + 1), получаваме обекта 2, който в програмирането познаваме като Bool.</p>
+<p><strong>O</strong><strong>т миналите глави:</strong><strong>
+</strong><strong>0 (Void </strong><strong>е</strong><strong> Начален обект): </strong>Няма входящи стрелки (освен идентичността) и няма глобални елементи (1 -&gt; 0). Притежава единствено изходяща стрелка absurd :: Void -&gt; a, към всеки обект (<em>експлозия от противоречие</em> в логиката).</p>
+<p><strong>1 (</strong><strong> </strong><strong>) </strong><strong>е</strong><strong> Терминален обект): </strong>Има единствена входяща стрелка (!) :: a -&gt; () от всеки обект и единствен глобален елемент () :: () -&gt; (). В логиката съответства на истината (True ⊤).</p>
+<p><strong>2 = 1 + 1 (Bool): </strong>Дефинира се чрез два конструктора (инжекции) от терминалния обект: True :: () -&gt; Bool и False :: () -&gt; Bool. Всяко изображение h :: Bool -&gt; A се определя еднозначно от двойка елементи (x, y) на A.</p>
+<p></p>
+<figure class="book-figure"><img src="assets/figures/rId68.png" alt="Picture 39" loading="lazy"></figure>
+<p><em>                               </em><em>Haskell: Bool и обобщени изброими типове (Enumerations)</em></p>
+<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- GADT дефиниция и елиминация (if-then-else / pattern matching)
+data Bool where
+  True  :: Bool
+  False :: Bool
+
+-- Универсално свойство: двойка елементи (x, y) определя функция Bool -&gt; A
+elimBool :: a -&gt; a -&gt; (Bool -&gt; a)
+elimBool x y b = if b then x else y
+
+-- Изброим тип с три конструктора (1 + 1 + 1)
+data RGB = Red | Green | Blue
+
+elimRGB :: a -&gt; a -&gt; a -&gt; (RGB -&gt; a)
+elimRGB x y z c = case c of
+  Red   -&gt; x
+  Green -&gt; y
+  Blue  -&gt; z</code></pre></figure>
+<p><strong>Дефиниция на Sum Type (Either a b) и Универсално свойство</strong></p>
+<p><strong>От 1 + 1 към a + b: </strong>Когато заменим единиците в 1 + 1 с произволни типове a и b, получаваме копроизведението a + b (в Haskell: Either a b). То се задава чрез две правила за въвеждане (инжекциите Left и Right) и универсално правило за елиминация (mapping-out).</p>
+<p></p>
+<figure class="book-figure"><img src="assets/figures/rId70.png" alt="Picture 40" loading="lazy"><figcaption><em>Фиг. 2: Комутативна диаграма на сумата. За всяка двойка стрелки f : a -&gt; c и g : b -&gt; c съществува единствена стрелка h = [f, g] : a + b -&gt; c.</em></figcaption></figure>
+<ul><li><strong>Правила за въвеждане (Introduction): </strong>Left :: a -&gt; Either a b и Right :: b -&gt; Either a b влагат компонентите в сумата.</li><li><strong>Правило за елиминация (Elimination): </strong>Всяка функция h :: Either a b -&gt; c поражда двойка (h . Left, h . Right), и обратно - всяка двойка (f, g) еднозначно определя h = either f g.</li><li><strong>Правило за изчисление (β-редукция): </strong>Прилагането на елиминатора върху конструирана стойност възстановява съответния клон: either f g (Left a) = f a и either f g (Right b) = g b.</li><li><strong>Уникалност (η-конверсия): </strong>Възстановяването на конструкторите дава идентичността: either Left Right = id (η-конверсия).</li></ul>
+<p><em>Haskell: Either a b, универсалният елиминатор either и Maybe a </em><em>≅</em><em> 1 + a</em></p>
+<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">data Either a b where
+  Left  :: a -&gt; Either a b
+  Right :: b -&gt; Either a b
+
+-- Каноничен елиминатор (копроизведение на морфизми [f, g])
+either :: (a -&gt; c) -&gt; (b -&gt; c) -&gt; Either a b -&gt; c
+either f g e = case e of
+  Left  a -&gt; f a
+  Right b -&gt; g b
+
+-- Обратна посока на биекцията: разлагане на изходяща стрелка
+unEither :: (Either a b -&gt; c) -&gt; (a -&gt; c, b -&gt; c)
+unEither h = (h . Left, h . Right)
+
+-- Maybe a като сума 1 + a (частични функции)
+data Maybe a = Nothing | Just a</code></pre></figure>
+<h2><strong>Съответствието на Къри</strong><strong>-</strong><strong>Хауърд</strong><strong>-</strong><strong>Ламбек</strong></h2>
+<p><strong>Единна перспектива: </strong>Сумата в теорията на категориите, типът Either в програмирането и логическата дизюнкция (OR) са три лица на една и съща абстракция:</p>
+<p></p>
+<figure class="book-figure"><img src="assets/figures/rId72.png" alt="Picture 41" loading="lazy"></figure>
+<h2><strong>Кокартезиански категории и Алгебра на сумите</strong></h2>
+<p><strong>Аритметика на типовете: </strong>Категория, в която съществуват начален обект 0 и копроизведение a + b за всяка двойка обекти, се нарича <strong>кокартезианска</strong> (<strong>cocartesian category</strong>). В нея сумата образува симетрична моноидална структура с неутрален елемент 0, като всички алгебрични закони важат с точност до изоморфизъм (≅).</p>
+<p><strong>Неутрален елемент (Identity): </strong>a + 0 ≅ a (и 1 + 0 ≅ 1) - прибавянето на Void не добавя нови стойности, защото единствената стрелка от 0 към целевия обект е absurd.</p>
+<p><strong>Комутативност (Symmetry): </strong>a + b ≅ b + a - симетрията между Left и Right се свидетелства от инволюцията swapEither.</p>
+<p><strong>Асоциативност (Associativity): </strong>(a + b) + c ≅ a + (b + c) - вложените суми се прегрупират без загуба на информация чрез асоциатор.</p>
+<p><strong>Дистрибутивност спрямо произведение: </strong>(b + c) × a ≅ (b × a) + (c × a) - в бикартезиански затворени категории (BCC) произведението се разпределя над сумата (тъй като функторът (− × a) е ляво спрегнат на експоненциала (−)^a и следователно запазва колимитите).</p>
+<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- 1. Неутрален елемент: Either a Void ≅ a
+elimZero :: Either a Void -&gt; a
+elimZero (Left a)  = a
+elimZero (Right v) = absurd v
+
+introZero :: a -&gt; Either a Void
+introZero = Left
+
+-- 2. Комутативност: Either a b ≅ Either b a
+swapEither :: Either a b -&gt; Either b a
+swapEither (Left a)  = Right a
+swapEither (Right b) = Left b
+
+-- 3. Асоциативност: Either (Either a b) c ≅ Either a (Either b c)
+assocSum :: Either (Either a b) c -&gt; Either a (Either b c)
+assocSum (Left (Left a))  = Left a
+assocSum (Left (Right b)) = Right (Left b)
+assocSum (Right c)        = Right (Right c)
+
+-- 4. Дистрибутивност: (Either b c, a) ≅ Either (b, a) (c, a)
+undist :: (Either b c, a) -&gt; Either (b, a) (c, a)
+undist (Left b, a)  = Left (b, a)
+undist (Right c, a) = Right (c, a)</code></pre></figure>
+<h2><strong>Функториалност на сумата (Bifunctor)</strong></h2>
+<p><strong>Повдигане на двойка стрелки (bimap): </strong>Сумата е ковариантна и по двата си аргумента - тя е бифунктор (+) : C × C -&gt; C. Ако разполагаме с два морфизма f : a -&gt; a' и g : b -&gt; b', композициите (Left' . f) и (Right' . g) образуват коклин (cospan) към a' + b', което по универсалното свойство индуцира единствен морфизъм f + g : a + b -&gt; a' + b'.</p>
+<p class="caption"><em> </em><em>Фиг</em><em>. 3: </em><em>Функториалност на сумата. Двойката морфизми (f, g) се повдига до bimap f g = either (Left . f) (Right . g).</em></p>
+<figure class="book-figure"><img src="assets/figures/rId74.png" alt="Picture 42" loading="lazy"><figcaption><em> </em><em>Фиг</em><em>. 3: </em><em>Функториалност на сумата. Двойката морфизми (f, g) се повдига до bimap f g = either (Left . f) (Right . g).</em></figcaption></figure>
+<p><em>Haskell: Инстанция на Bifunctor за Either</em></p>
+<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">class Bifunctor f where
+  bimap :: (a -&gt; a') -&gt; (b -&gt; b') -&gt; f a b -&gt; f a' b'
+
+instance Bifunctor Either where
+  -- Категоричен запис чрез универсалния елиминатор:
+  bimap f g = either (Left . f) (Right . g)
+  -- Еквивалентно чрез pattern matching:
+  -- bimap f _ (Left a)  = Left (f a)
+  -- bimap _ g (Right b) = Right (g b)</code></pre></figure>
+<h2><strong>По-висша абстракция: Колимити, Спрегнатост, Призми и Σ-типове</strong></h2>
+<p><strong>Развитие на концепцията в книгата: </strong>В по-късните глави на книгата Бартош Милевски преформулира сумите на три по-високи нива на абстракция, които обединяват алгебричните типове с универсалните конструкции:</p>
+<p><strong> Копроизведението като колимит и коклин (Cospan)</strong></p>
+<p><strong>Формула с естествен изоморфизъм: </strong>Нека J е дискретната категория с два обекта {1, 2}. Диаграма D : J -&gt; C избира двойка обекти ⟨a, b⟩, а константният функтор Δc : J -&gt; C избира целевия обект c. Естествена трансформация α : D -&gt; Δc представлява двойка стрелки (коклин / cocone). Копроизведението a + b е представящият обект (колимитът) на тези коклинове:</p>
+<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Запис</span></figcaption><pre><code class="language-haskell">[J, C](D, Δc) ≅ C(a + b, c)   ⟺   [J, C](⟨a, b⟩, Δc) ≅ C(a + b, c)</code></pre></figure>
+<p><strong>Спрегнатост (+)</strong><strong> </strong><strong>⊣</strong><strong> Δ (Sum Adjunction)</strong></p>
+<p><strong>Единица и коединица на спрегнатостта: </strong>Двойката стрелки (f : a -&gt; c, g : b -&gt; c) е единичен морфизъм в продуктовата категория C × C от ⟨a, b⟩ към Δc = ⟨c, c⟩, където Δ : C -&gt; C × C е диагоналният функтор. Така сумата се оказва ляво спрегнат функтор на Δ (докато произведението е дясно спрегнат: (+) ⊣ Δ ⊣ (×)):</p>
+<p></p>
+<figure class="book-figure"><img src="assets/figures/rId76.png" alt="Picture 43" loading="lazy"><figcaption><em>Фиг. 4: Спрегнатостта (+) </em><em>⊣</em><em> </em><em>Δ</em><em> </em><em>свързва</em><em> </em><em>морфизмите</em><em> </em><em>в</em><em> C </em><em>×</em><em> C </em><em>с</em><em> </em><em>морфизмите</em><em> </em><em>от</em><em> a + b </em><em>в</em><em> C.</em></figcaption></figure>
+<ul><li><strong>Единица (Unit η): </strong>Замествайки c с a + b, идентичността id_{a+b} се пренася в единицата η : ⟨a, b⟩ -&gt; Δ(a + b), чиито компоненти са точно инжекциите ⟨Left, Right⟩.</li><li><strong>Коединица (Counit ε / Codiagonal): </strong>Замествайки ⟨a, b⟩ с Δc, идентичността id_{Δc} се пренася в коединицата ε : c + c -&gt; c, известна като codiagonal (either id id) - функцията, която сгъва два еднакви клона в един.</li></ul>
+<h2><strong>Решения на ключови упражнения от Глава 4 и 6</strong></h2>
+<p><em>Haskell: Решения на избрани упражнения за копроизведения</em></p>
+<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Упражнение 4.1.1: Всичките 4 функции от Bool -&gt; Bool (2^2 = 4)
+idBool, notBool, constTrue, constFalse :: Bool -&gt; Bool
+idBool     b = if b then True  else False
+notBool    b = if b then False else True
+constTrue  b = if b then True  else True
+constFalse b = if b then False else False
+
+-- Упражнение 5.1.2 / 5.1.4: Канонична стрелка Either b (a, b) -&gt; (Maybe a, b)
+maybeAB :: Either b (a, b) -&gt; (Maybe a, b)
+maybeAB (Left b)       = (Nothing, b)
+maybeAB (Right (a, b)) = (Just a,  b)
+
+-- Упражнение 6.3.1: Изоморфизъм (Bool, a) ≅ Either a a
+toEither :: (Bool, a) -&gt; Either a a
+toEither (True,  x) = Left x
+toEither (False, x) = Right x
+
+fromEither :: Either a a -&gt; (Bool, a)
+fromEither (Left x)  = (True,  x)
+fromEither (Right x) = (False, x)</code></pre></figure>
+
+<nav class="pager" aria-label="Навигация между страници"><a href="part2-function-types.html"><small>Предишна</small>Функционални типове в дълбочина</a><a class="next" href="part2-products.html"><small>Следваща</small>Типове произведения, моноидални категории и вътрешни моноиди</a></nav>
+</article></main>
+<footer><div class="wrap">„На групи и монади“ - личен онлайн проект на Евгени Стоянов, a.k.a. Haskell Junkie. Част II е незадължителна.</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

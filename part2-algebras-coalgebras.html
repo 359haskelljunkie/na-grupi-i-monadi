@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Алгебри и коалгебри | На групи и монади</title>
+<meta name="description" content="На групи и монади - Haskell и теория на категориите за начинаещи.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="index.html"><span class="hs-logo" aria-hidden="true">λ=</span> На групи и монади</a>
+<nav class="topnav" aria-label="Основна навигация"><a href="index.html#contents">Съдържание</a><a href="preface.html">Предговор</a><a href="h01.html">Haskell уроци</a><a href="bibliography.html">Библиография</a></nav></div></header>
+<main class="wrap"><article class="reading">
+<p class="chapter-kicker">Част II - незадължителна</p><h1>Алгебри и коалгебри</h1>
+<div class="note"><p><strong>Незадължителна бележка.</strong> Част II не е нужна, за да завършите книгата. Четете я само ако ви е любопитно.</p></div>
+<p><em>Незадължителна бележка за напреднали. Тя свързва рекурсията, сгъването на списъци и разгъването на потоци в една картина. Част I не зависи от нея. Тук обаче се вижда защо </em><em><code>foldr</code></em><em>, </em><em><code>unfoldr</code></em><em> и много рекурсивни типове данни не са отделни трикове, а две посоки на една и съща идея.</em></p>
+<h2><strong>Един слой с дупки</strong></h2>
+<p>Рекурсивният тип данни може да се гледа по два начина. Можем да го гледаме цял: дърво, списък, израз. Можем да го гледаме и слой по слой: най-горният конструктор и дупките, в които стоят по-малките части.</p>
+<p>Вторият поглед е ключът. Нека имаме прости аритметични изрази: число или сума на два подизраза. Ако извадим рекурсията навън, получаваме форма с дупки:</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+:set -XDeriveFunctor
+data ExprF a = Lit Int | Add a a deriving Functor</code></pre></figure>
+<p>Тук <code>a</code> не е самият израз. То е мястото, където по-късно ще сложим вече обработени подизрази. <code>Lit n</code> няма дупки. <code>Add x y</code> има две дупки, в които стоят резултатите от левия и десния подизраз.</p>
+<p>Функторът <code>ExprF</code> описва един слой на израза. Той казва какви конструктори има и къде са рекурсивните позиции. Не казва как се оценява изразът. Оценяването е отделна стъпка.</p>
+<p>Алгебра за функтора <code>F</code> е двойка от носител <code>A</code> и стрелка</p>
+<figure class="codeblock"><figcaption><span class="code-label read">Само за четене</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Само за четене
+alg : F A -&gt; A</code></pre></figure>
+<p>Носителят е типът на резултата. Стрелката казва как един слой, чиито дупки вече са запълнени с резултати, се свива до един резултат.</p>
+<p>За <code>ExprF</code> една алгебра оценява към число:</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+let evalAlg (Lit n) = n; evalAlg (Add x y) = x + y
+evalAlg (Add 20 22)
+-- 42</code></pre></figure>
+<p>Друга алгебра печата към текст:</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+let prettyAlg (Lit n) = show n; prettyAlg (Add x y) = "(" ++ x ++ "+" ++ y ++ ")"
+prettyAlg (Add "20" "22")
+-- "(20+22)"</code></pre></figure>
+<p>Забележете, че и двете алгебри получават един и същ вид слой. Разликата е само в носителя и в свиването. При оценяването дупките съдържат числа и се събират. При печатането дупките съдържат текстове и се слепват със скоби и знак плюс.</p>
+<p>Това е много практично разделяне. Формата на данните е една. Тълкуванията са много. Алгебрата е тълкуване на един слой, при условие че по-малките части вече са тълкувани.</p>
+<h2><strong>Морфизми между алгебри</strong></h2>
+<p>Алгебрите за един и същ функтор образуват категория. Обектите са алгебри. Стрелка от алгебра <code>(A, alg)</code> към алгебра <code>(B, beta)</code> е функция <code>h : A -&gt; B</code>, която уважава свиването на слоя:</p>
+<figure class="codeblock"><figcaption><span class="code-label read">Само за четене</span><span class="code-lang">Запис</span></figcaption><pre><code class="language-haskell">-- Само за четене
+h ∘ alg = beta ∘ F h</code></pre></figure>
+<p>С думи: ако първо свием слой в <code>A</code> и после преведем резултата към <code>B</code>, трябва да получим същото, както ако първо преведем всички дупки към <code>B</code> и после свием слоя там.</p>
+<p>Това условие е точно изискването преводът да не чупи структурата. Ако <code>h</code> превръща числа в текстове чрез <code>show</code>, то не е морфизъм от оценяващата алгебра към печатащата алгебра в горния смисъл, защото <code>show (x + y)</code> не е същото като <code>"(" ++ show x ++ "+" ++ show y ++ ")"</code>. Двете тълкувания са различни и преводът между тях не е просто <code>show</code> върху крайния резултат. Това не е дефект. Това показва, че алгебрите носят различна информация.</p>
+<h2><strong>Начална алгебра и катаморфизъм</strong></h2>
+<p>Сред всички алгебри за даден функтор има една особена: началната алгебра. Тя е началният обект в категорията на алгебрите. Това означава, че от нея към всяка друга алгебра има точно една стрелка, която уважава структурата.</p>
+<p>Тази единствена стрелка се нарича катаморфизъм, на английски catamorphism. В програмирането тя е обобщеното сгъване, fold.</p>
+<p>Ако началната алгебра е <code>μF</code> със структурна стрелка</p>
+<figure class="codeblock"><figcaption><span class="code-label read">Само за четене</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Само за четене
+in : F (μF) -&gt; μF</code></pre></figure>
+<p>а целевата алгебра е <code>(A, alg)</code>, катаморфизмът</p>
+<figure class="codeblock"><figcaption><span class="code-label read">Само за четене</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Само за четене
+cata alg : μF -&gt; A</code></pre></figure>
+<p>е единствената стрелка, за която важи</p>
+<figure class="codeblock"><figcaption><span class="code-label read">Само за четене</span><span class="code-lang">Запис</span></figcaption><pre><code class="language-haskell">-- Само за четене
+cata alg ∘ in = alg ∘ F (cata alg)</code></pre></figure>
+<p>Четете равенството отдясно наляво като рецепта. За да обработим един слой от рекурсивни данни, първо обработваме рекурсивно дупките, после свиваме слоя с <code>alg</code>. Това е точно рекурсията, която програмистът пише ръчно, но тук тя е извадена като обща схема.</p>
+<p>Лемата на Lambek казва, че структурната стрелка на началната алгебра е изоморфизъм:</p>
+<figure class="codeblock"><figcaption><span class="code-label read">Само за четене</span><span class="code-lang">Запис</span></figcaption><pre><code class="language-haskell">-- Само за четене
+in : F (μF) ≅ μF</code></pre></figure>
+<p>Тоест рекурсивният тип е точно един слой от самия себе си. Обратната стрелка разглобява най-горния слой. Това не е изненада за програмиста: изразът е или число, или сума на два израза. Но в категоричен вид това е теорема, не просто наблюдение върху синтаксиса.</p>
+<p>В Haskell началната алгебра обикновено се представя чрез типа <code>Fix</code>:</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+newtype Fix f = Fix { unFix :: f (Fix f) }
+let cata alg = alg . fmap (cata alg) . unFix
+let lit n = Fix (Lit n)
+let add x y = Fix (Add x y)
+cata evalAlg (add (lit 20) (lit 22))
+-- 42
+
+cata prettyAlg (add (lit 20) (lit 22))
+-- "(20+22)"</code></pre></figure>
+<p>Тук <code>Fix ExprF</code> е типът на изразите. Конструкторът <code>Fix</code> слага един слой около вече построените подизрази. Функцията <code>unFix</code> маха най-горния слой. Функцията <code>cata</code> повтаря схемата: разглоби един слой, обработи дупките с <code>fmap (cata alg)</code>, свий слоя с <code>alg</code>.</p>
+<p>Същата картина дава естествените числа като начална алгебра на функтора <code>Maybe</code>. Слоят е: или край, или един предшественик. В Haskell това е <code>Nothing</code> за нулата и <code>Just n</code> за наследника на <code>n</code>, ако <code>n</code> вече е обработен резултат. Сгъването върху естествени числа е примитивната рекурсия: казваме какво става при нула и как от резултата за предшественика се получава резултатът за наследника.</p>
+<p>Списъците са начална алгебра на функтора</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+:set -XDeriveFunctor
+data ListF a r = NilF | ConsF a r deriving Functor</code></pre></figure>
+<p>Тук <code>a</code> е елементът, а <code>r</code> е дупката за опашката. Алгебра за списъци казва какво е резултатът за празен списък и как елемент и резултат за опашката се комбинират в резултат за целия списък. Това е точно <code>foldr</code>, само че с имената на конструкторите извадени навън.</p>
+<p>Затова сгъването не е магия. То е единственият начин да се тълкува рекурсивна структура слой по слой, ако тълкуването на слоя е дадено и искаме то да уважава конструкторите.</p>
+<h2><strong>Коалгебри: семе, което расте</strong></h2>
+<p>Сега обръщаме стрелката. Алгебрата свива слой към резултат. Коалгебрата разгъва семе към слой и нови семена.</p>
+<p>Коалгебра за функтора <code>F</code> е двойка от носител <code>S</code> и стрелка</p>
+<figure class="codeblock"><figcaption><span class="code-label read">Само за четене</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Само за четене
+step : S -&gt; F S</code></pre></figure>
+<p>Носителят тук е типът на семето или състоянието. Стрелката казва: от едно семе произведи един слой, в чиито дупки стоят следващите семена.</p>
+<p>Ако алгебрата е оценяване, коалгебрата е генериране. Алгебрата пита: ако частите вече са обработени, какъв е резултатът за цялото? Коалгебрата пита: ако имам семе, какъв е следващият слой и какви семена остават за по-нататък?</p>
+<p>Морфизъм между коалгебри също уважава структурата, но стрелките са обърнати. Ако <code>(S, step)</code> и <code>(T, next)</code> са коалгебри, стрелка <code>h : S -&gt; T</code> е морфизъм, когато</p>
+<figure class="codeblock"><figcaption><span class="code-label read">Само за четене</span><span class="code-lang">Запис</span></figcaption><pre><code class="language-haskell">-- Само за четене
+next ∘ h = F h ∘ step</code></pre></figure>
+<p>С думи: ако първо преведем семето и после направим стъпка, трябва да получим същия слой, както ако първо направим стъпка и после преведем всички следващи семена.</p>
+<p>Терминалната коалгебра е терминалният обект в категорията на коалгебрите. От всяка коалгебра към нея има точно една стрелка. Тази стрелка се нарича анаморфизъм, на английски anamorphism. В програмирането това е разгъването, unfold.</p>
+<p>Ако терминалната коалгебра е <code>νF</code> със стрелка за наблюдение</p>
+<figure class="codeblock"><figcaption><span class="code-label read">Само за четене</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Само за четене
+out : νF -&gt; F (νF)</code></pre></figure>
+<p>а изходната коалгебра е <code>(S, step)</code>, анаморфизмът</p>
+<figure class="codeblock"><figcaption><span class="code-label read">Само за четене</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Само за четене
+ana step : S -&gt; νF</code></pre></figure>
+<p>е единствената стрелка, за която важи</p>
+<figure class="codeblock"><figcaption><span class="code-label read">Само за четене</span><span class="code-lang">Запис</span></figcaption><pre><code class="language-haskell">-- Само за четене
+out ∘ ana step = F (ana step) ∘ step</code></pre></figure>
+<p>Рецептата е обратната на сгъването. За да построим структура от семе, правим една стъпка, получаваме слой с нови семена и рекурсивно разгъваме всяко семе в дупките.</p>
+<p>Двойствената лема на Lambek казва, че и тук структурната стрелка е изоморфизъм:</p>
+<figure class="codeblock"><figcaption><span class="code-label read">Само за четене</span><span class="code-lang">Запис</span></figcaption><pre><code class="language-haskell">-- Само за четене
+out : νF ≅ F (νF)</code></pre></figure>
+<p>Структурата е точно един наблюдаем слой плюс остатъкът, който още не е наблюдаван.</p>
+<p>В Haskell анаморфизмът върху същия <code>Fix</code> изглежда така:</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+let ana step = Fix . fmap (ana step) . step</code></pre></figure>
+<p>Това е огледалният образ на <code>cata</code>. При <code>cata</code> махаме слой с <code>unFix</code>, обработваме дупките и свиваме. При <code>ana</code> правим стъпка от семето, разгъваме дупките и слагаме слой с <code>Fix</code>.</p>
+<h2><strong>Quicksort като разгъване и сгъване</strong></h2>
+<p>Добър пример е quicksort, разделен на две половини. Първо списъкът се разгъва в дърво: избираме опорен елемент, по-малките отиват вляво, останалите вдясно. После дървото се сгъва обратно в списък чрез обхождане ляво, корен, дясно.</p>
+<p>Формата на един слой от дървото е:</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+:set -XDeriveFunctor
+data TreeF a r = LeafF | NodeF r a r deriving Functor
+let split [] = LeafF; split (x:xs) = NodeF [y | y &lt;- xs, y &lt; x] x [y | y &lt;- xs, y &gt;= x]
+let flattenAlg LeafF = []; flattenAlg (NodeF left x right) = left ++ [x] ++ right
+let quicksort = cata flattenAlg . ana split
+quicksort [3, 1, 4, 1, 5, 9, 2, 6]
+-- [1,1,2,3,4,5,6,9]</code></pre></figure>
+<p>Тук <code>split</code> е коалгебра: семе е списък, стъпката произвежда или лист, или възел с две нови семена, левия и десния подсписък. Функцията <code>flattenAlg</code> е алгебра: слой от дърво, чиито дупки вече са списъци, се свива в един списък. Композицията <code>cata flattenAlg . ana split</code> първо строи дървото, после го сгъва.</p>
+<p>Такава композиция се нарича хиломорфизъм, на английски hylomorphism:</p>
+<figure class="codeblock"><figcaption><span class="code-label read">Само за четене</span><span class="code-lang">Запис</span></figcaption><pre><code class="language-haskell">-- Само за четене
+hylo alg step = cata alg ∘ ana step</code></pre></figure>
+<p>В идеалния свят междинната структура може да се слее с двете преминавания и да не се строи изрично. В Haskell мързеливото оценяване понякога помага, понякога не. Категоричната схема казва каква е формата на изчислението. Тя не обещава сама по себе си, че компилаторът ще премахне междинните данни.</p>
+<h2><strong>Потоци и безкрайни структури</strong></h2>
+<p>Коалгебрите са особено естествени за потоци. Един слой на поток е стойност и остатък:</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+:set -XDeriveFunctor
+data StreamF a r = StreamF a r deriving Functor
+let powersStep n = StreamF n (n * 2)
+let powers = ana powersStep 1
+let takeStream 0 _ = []; takeStream n (Fix (StreamF x rest)) = x : takeStream (n - 1) rest
+takeStream 6 powers
+-- [1,2,4,8,16,32]</code></pre></figure>
+<p>Семето е текущото число. Стъпката показва числото и дава следващото семе, удвоеното число. Анаморфизмът разгъва семето в поток. Ние наблюдаваме само първите шест стойности, затова изчислението приключва.</p>
+<p>Тук се вижда разликата между начална алгебра и терминална коалгебра. Началната алгебра <code>μF</code> съдържа крайни, добре основани конструкции: изрази, списъци, естествени числа, построени от конструктори за краен брой стъпки. Терминалната коалгебра <code>νF</code> съдържа поведение, което може да се наблюдава безкрайно: потоци, процеси, състояния, които винаги дават следващ слой.</p>
+<p>Затова често се казва, че <code>μF</code> е най-малката неподвижна точка на <code>F</code>, а <code>νF</code> е най-голямата неподвижна точка. Най-малката съдържа само това, което трябва да бъде построено. Най-голямата съдържа всичко, което може да бъде наблюдавано съгласувано слой след слой.</p>
+<h2><strong>Честното предупреждение за Haskell</strong></h2>
+<p>Дотук говорихме така, сякаш типовете в Haskell са множества, а функциите са тотални математически функции. За Част II това е полезна идеализация, но не е цялата истина.</p>
+<p>В Haskell всеки тип съдържа и дъно, bottom, записвано понякога като <code>⊥</code>: неприключващо изчисление, <code>undefined</code>, грешка при оценяване. Затова <code>Fix F</code> в Haskell не е точно нито началната алгебра, нито терминалната коалгебра от категорията на множествата. Поради мързеливото оценяване в него могат да живеят и безкрайни структури, и частични структури с дъно в дупките.</p>
+<p>Това има последици. Катаморфизмът върху безкрайна или частична структура може да не приключи. Анаморфизмът може да произведе структура, чийто следващ слой никога не се появява. Единствеността на стрелките от началната алгебра и към терминалната коалгебра важи в чистия модел с тотални функции. В Haskell тя е ръководство за разсъждение, не гаранция за всяка програма, която типовата система пропуска.</p>
+<p>Това не прави схемата безполезна. Напротив, тя казва какво би трябвало да означава програмата, когато приключва и когато наблюденията са крайни. Но читателят трябва да знае границата: Haskell не е категорията на множествата. Той е език с мързеливо оценяване, рекурсия и дъно във всеки тип. Категоричната картина е карта, не самата територия.</p>
+<p>Същото предупреждение важи и за бързото сортиране по-горе. За краен списък то работи. За безкраен списък <code>split</code> може да не приключи още при разделянето, защото трябва да обходи опашката, за да реши кои елементи са по-малки от опорния. Схемата <code>ana</code> после <code>cata</code> не спасява програма, чиято стъпка не произвежда следващ слой.</p>
+<h2><strong>Упражнения</strong></h2>
+<div class="exercise"><p>Упражнение II.B.1. За функтора <code>Maybe</code>, гледан като форма на естествени числа, напишете алгебра с носител <code>Int</code>, която брои колко наследника има числото. Какво прави съответният катаморфизъм върху <code>Fix Maybe</code>?</p></div>
+<div class="exercise"><p>Упражнение II.B.2. Напишете коалгебра за <code>StreamF Int</code>, която от семе <code>n</code> показва <code>n</code> и продължава със семе <code>n - 1</code>. Какви са първите пет наблюдения, ако започнем от <code>5</code>?</p></div>
+<div class="exercise"><p>Упражнение II.B.3. Обяснете с думи разликата между <code>μF</code> и <code>νF</code>. Защо в Haskell тази разлика се размива?</p></div>
+<h2><strong>Кратки отговори</strong></h2>
+<p>Отговор II.B.1. Алгебрата е <code>let countAlg Nothing = 0; countAlg (Just n) = n + 1</code>. Катаморфизмът <code>cata countAlg</code> превръща естествено число, представено чрез <code>Fix Maybe</code>, в броя на конструкторите <code>Just</code>, тоест в обикновената му числова стойност.</p>
+<p>Отговор II.B.2. Стъпката е <code>let countdownStep n = StreamF n (n - 1)</code>. От семе <code>5</code> първите пет наблюдения са <code>[5,4,3,2,1]</code>. След това потокът продължава с <code>0</code>, <code>-1</code> и така нататък, ако продължим да наблюдаваме.</p>
+<p>Отговор II.B.3. <code>μF</code> е началната алгебра: крайни конструкции, построени от конструктори. <code>νF</code> е терминалната коалгебра: поведение, което се наблюдава слой след слой и може да е безкрайно. В Haskell <code>Fix F</code> допуска и крайни, и безкрайни, и частични стойности с дъно, затова една и съща типова форма се използва и за двете идеи, но теоремите за единственост трябва да се четат с уговорката за тоталност.</p>
+
+<nav class="pager" aria-label="Навигация между страници"><a href="part2-adjunctions.html"><small>Предишна</small>Спрегнатости</a><span></span></nav>
+</article></main>
+<footer><div class="wrap">„На групи и монади“ - личен онлайн проект на Евгени Стоянов, a.k.a. Haskell Junkie. Част II е незадължителна.</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

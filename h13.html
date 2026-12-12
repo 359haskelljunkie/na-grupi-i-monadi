@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>H13. Monad и do: зависими стъпки | На групи и монади</title>
+<meta name="description" content="На групи и монади - Haskell и теория на категориите за начинаещи.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="index.html"><span class="hs-logo" aria-hidden="true">λ=</span> На групи и монади</a>
+<nav class="topnav" aria-label="Основна навигация"><a href="index.html#contents">Съдържание</a><a href="preface.html">Предговор</a><a href="h01.html">Haskell уроци</a><a href="bibliography.html">Библиография</a></nav></div></header>
+<main class="wrap"><article class="reading">
+<p class="chapter-kicker">Haskell урок H13</p><h1>Monad и do: зависими стъпки</h1>
+<div class="goal-box"><strong>Цел:</strong> Да свързвате стъпки, при които следващата зависи от резултата на предишната, с &gt;&gt;= и do.</div><div class="lesson-link"><span>Връзка с основната книга:</span><a href="chapter-20.html">Глава 20. Монади: стъпки, които зависят една от друга</a></div><p>При Applicative стъпките са независими. При монадата следващата стъпка може да погледне резултата и да реши какво да прави. Това е разликата между събиране на две готови неща и разказ, в който всяка сцена зависи от предишната.</p><h2>bind подава резултата нататък</h2><figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">let safeSqrt n
+      | n &lt; 0 = Nothing
+      | otherwise = Just (sqrt n)
+Just 100 &gt;&gt;= safeSqrt
+Nothing &gt;&gt;= safeSqrt
+Just (-100) &gt;&gt;= safeSqrt</code></pre></figure><p>Операторът &gt;&gt;= взима изчисление и функция, която от резултата прави ново изчисление. При Maybe липсата спира веригата. При успех стойността се подава нататък.</p><h2>do нотацията е същата верига, написана като разказ</h2><figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">let calculate n = do
+      rooted &lt;- safeSqrt n
+      pure (rooted + 1)
+calculate 100
+calculate (-100)</code></pre></figure><p>Редът rooted &lt;- safeSqrt n значи: изпълни стъпката, ако има резултат, наречи го rooted и продължи. pure накрая вкарва крайната стойност обратно в контекста.</p><h2>Същият ритъм при IO</h2><figure class="codeblock"><figcaption><span class="code-label read">Само за четене</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">main :: IO ()
+main = do
+  putStrLn "Как се казвате?"
+  name &lt;- getLine
+  putStrLn ("Здравейте, " ++ name ++ "!")</code></pre></figure><p>Това е само за четене тук, защото е цяла програма. Във файл тя се записва като main и се изпълнява от Haskell. Ритъмът е същият: стъпка, резултат, следваща стъпка, която зависи от резултата.</p><div class="summary-box"><h3>Обобщение</h3><p>Монадата свързва зависими стъпки. &gt;&gt;= подава резултата нататък, а do записва същата верига като разказ отгоре надолу.</p></div><h2>Упражнения</h2><div class="exercise"><h4>Упражнение H13.1</h4><p>Какво е Just 9 &gt;&gt;= safeSqrt, ако safeSqrt е от урока?</p><details><summary>Покажи отговора</summary><p>Just 3.0.</p></details></div><div class="exercise"><h4>Упражнение H13.2</h4><p>Какво става при Nothing &gt;&gt;= safeSqrt?</p><details><summary>Покажи отговора</summary><p>Nothing, защото няма стойност за следващата стъпка.</p></details></div><div class="exercise"><h4>Упражнение H13.3</h4><p>Защо в do използваме &lt;-, а не =?</p><details><summary>Покажи отговора</summary><p>Защото взимаме резултата от изчисление в контекст, а не просто даваме име на обикновена стойност.</p></details></div>
+<nav class="pager" aria-label="Навигация между страници"><a href="h12.html"><small>Предишна</small>H12. Applicative на практика</a><a class="next" href="h14.html"><small>Следваща</small>H14. Малък финален проект</a></nav>
+</article></main>
+<footer><div class="wrap">„На групи и монади“ - личен онлайн проект на Евгени Стоянов, a.k.a. Haskell Junkie. Част II е незадължителна.</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

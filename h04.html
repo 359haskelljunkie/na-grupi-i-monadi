@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>H4. Условия и съпоставяне с образец | На групи и монади</title>
+<meta name="description" content="На групи и монади - Haskell и теория на категориите за начинаещи.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="index.html"><span class="hs-logo" aria-hidden="true">λ=</span> На групи и монади</a>
+<nav class="topnav" aria-label="Основна навигация"><a href="index.html#contents">Съдържание</a><a href="preface.html">Предговор</a><a href="h01.html">Haskell уроци</a><a href="bibliography.html">Библиография</a></nav></div></header>
+<main class="wrap"><article class="reading">
+<p class="chapter-kicker">Haskell урок H4</p><h1>Условия и съпоставяне с образец</h1>
+<div class="goal-box"><strong>Цел:</strong> Да избирате път според стойността с if, guards и case, без да превръщате кода в лабиринт.</div><div class="lesson-link"><span>Връзка с основната книга:</span><a href="chapter-08.html">Глава 8. Инективни функции</a></div><p>Много функции трябва да вземат решение. Ако числото е положително, кажи едно. Ако не е, кажи друго. Haskell има няколко начина за това и всеки има своето място.</p><h2>if за два пътя</h2><figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">let signWord n = if n &gt;= 0 then "неотрицателно" else "отрицателно"
+signWord 5
+signWord (-3)</code></pre></figure><p>В Haskell if винаги има else. Функцията трябва да върне нещо и в двата случая, защото стрелката трябва да стигне някъде.</p><h2>Guards за няколко условия</h2><p>Когато условията са повече, guards се четат като списък от случаи. Всяка черта | е нов въпрос. otherwise значи „във всички останали случаи“.</p><figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">let grade n
+      | n &gt;= 90 = "отличен"
+      | n &gt;= 70 = "добър"
+      | otherwise = "още работа"
+grade 95
+grade 72
+grade 40</code></pre></figure><p>В GHCi многоредовата дефиниция се въвежда като един блок. Ако вашият GHCi се оплаче от отстъпите, използвайте :{ и :} около блока или напишете функцията във файл.</p><h2>Съпоставяне с образец: гледаме формата</h2><p>При Maybe и списъците въпросът не е само колко е стойността, а каква е формата ѝ. Има ли стойност, или няма? Списъкът празен ли е, или има глава и опашка?</p><figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">let describe maybeNumber =
+      case maybeNumber of
+        Nothing -&gt; "няма число"
+        Just n  -&gt; "има число"
+describe Nothing
+describe (Just 42)</code></pre></figure><p>Съпоставянето с образец е честно: изброяваме формите и казваме какво правим с всяка. Компилаторът може да ни предупреди, ако сме забравили форма.</p><div class="summary-box"><h3>Обобщение</h3><p>if избира между два пътя, guards подреждат няколко условия, а case и съпоставянето с образец гледат формата на стойността.</p></div><h2>Упражнения</h2><div class="exercise"><h4>Упражнение H4.1</h4><p>Какво връща signWord 0?</p><details><summary>Покажи отговора</summary><p>"неотрицателно", защото условието е n &gt;= 0.</p></details></div><div class="exercise"><h4>Упражнение H4.2</h4><p>Кога се стига до otherwise в grade?</p><details><summary>Покажи отговора</summary><p>Когато никое предишно условие не е вярно.</p></details></div><div class="exercise"><h4>Упражнение H4.3</h4><p>Какви са двете форми на Maybe a?</p><details><summary>Покажи отговора</summary><p>Nothing и Just x, където x е стойност от тип a.</p></details></div>
+<nav class="pager" aria-label="Навигация между страници"><a href="h03.html"><small>Предишна</small>H3. Композиция и частично прилагане</a><a class="next" href="h05.html"><small>Следваща</small>H5. Maybe и Either на практика</a></nav>
+</article></main>
+<footer><div class="wrap">„На групи и монади“ - личен онлайн проект на Евгени Стоянов, a.k.a. Haskell Junkie. Част II е незадължителна.</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

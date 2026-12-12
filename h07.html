@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>H7. Списъци: map, filter и рекурсия | На групи и монади</title>
+<meta name="description" content="На групи и монади - Haskell и теория на категориите за начинаещи.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="index.html"><span class="hs-logo" aria-hidden="true">λ=</span> На групи и монади</a>
+<nav class="topnav" aria-label="Основна навигация"><a href="index.html#contents">Съдържание</a><a href="preface.html">Предговор</a><a href="h01.html">Haskell уроци</a><a href="bibliography.html">Библиография</a></nav></div></header>
+<main class="wrap"><article class="reading">
+<p class="chapter-kicker">Haskell урок H7</p><h1>Списъци: map, filter и рекурсия</h1>
+<div class="goal-box"><strong>Цел:</strong> Да виждате списъка като празен или глава с опашка и да обработвате много стойности с map и filter.</div><div class="lesson-link"><span>Връзка с основната книга:</span><a href="chapter-17.html">Глава 17. Рекурсия, списъци и сгъване</a></div><p>Списъкът в Haskell е или празен, записан [], или глава и опашка, записани x : xs. Това не е само синтаксис. Това е формата, по която мислим рекурсията.</p><figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">1 : [2,3,4]
+[] :: [Int]
+length [10,20,30]</code></pre></figure><p>Знакът : слага един елемент отпред. Списъкът [1,2,3] е удобен запис за 1 : 2 : 3 : [].</p><h2>map променя всеки елемент</h2><figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">map (* 2) [1,2,3,4]
+map length ["групи", "монади", "стрелки"]</code></pre></figure><p>map не променя формата на списъка. Ако влязат четири елемента, излизат четири елемента. Променя се съдържанието, не опаковката. Това е функторът от Глава 11, видян с ръце.</p><h2>filter избира</h2><figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">filter even [1,2,3,4,5,6]
+filter (&gt; 3) [1,2,3,4,5,6]</code></pre></figure><p>filter може да промени дължината, защото някои елементи отпадат. Затова filter не е естествена трансформация в смисъла на книгата: той гледа съдържанието и решава кого да остави.</p><h2>Рекурсия: дъно и стъпка</h2><figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">let sumList xs =
+      case xs of
+        []     -&gt; 0
+        x : rest -&gt; x + sumList rest
+sumList [1,2,3,4]</code></pre></figure><p>Празният списък е дъното. При непразен списък взимаме главата и се доверяваме, че по-малката задача за опашката вече е решена. Това доверие е рекурсията.</p><div class="summary-box"><h3>Обобщение</h3><p>Списъкът е празен или глава с опашка. map променя съдържанието, filter избира, а рекурсията решава малката задача и добавя една стъпка.</p></div><h2>Упражнения</h2><div class="exercise"><h4>Упражнение H7.1</h4><p>Какво е map (+ 1) [10,20]?</p><details><summary>Покажи отговора</summary><p>[11,21].</p></details></div><div class="exercise"><h4>Упражнение H7.2</h4><p>Какво е filter odd [1,2,3,4]?</p><details><summary>Покажи отговора</summary><p>[1,3].</p></details></div><div class="exercise"><h4>Упражнение H7.3</h4><p>Кое е дъното в sumList?</p><details><summary>Покажи отговора</summary><p>Празният списък [], чиято сума е 0.</p></details></div>
+<nav class="pager" aria-label="Навигация между страници"><a href="h06.html"><small>Предишна</small>H6. Двойки, записи и newtype</a><a class="next" href="h08.html"><small>Следваща</small>H8. Сгъване: foldr, foldl и foldMap</a></nav>
+</article></main>
+<footer><div class="wrap">„На групи и монади“ - личен онлайн проект на Евгени Стоянов, a.k.a. Haskell Junkie. Част II е незадължителна.</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

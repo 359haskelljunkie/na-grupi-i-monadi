@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Функтори, естественост и Йонеда в дълбочина | На групи и монади</title>
+<meta name="description" content="На групи и монади - Haskell и теория на категориите за начинаещи.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="index.html"><span class="hs-logo" aria-hidden="true">λ=</span> На групи и монади</a>
+<nav class="topnav" aria-label="Основна навигация"><a href="index.html#contents">Съдържание</a><a href="preface.html">Предговор</a><a href="h01.html">Haskell уроци</a><a href="bibliography.html">Библиография</a></nav></div></header>
+<main class="wrap"><article class="reading">
+<p class="chapter-kicker">Част II - незадължителна</p><h1>Функтори, естественост и Йонеда в дълбочина</h1>
+<div class="note"><p><strong>Незадължителна бележка.</strong> Част II не е нужна, за да завършите книгата. Четете я само ако ви е любопитно.</p></div>
+<p><em>Незадължителна бележка за напреднали. Тя е разширение и карта, а не повторение на по-ранната бележка за естествеността и трика на Йонеда. Там видяхме семействата </em><em><code>α</code></em><em> и </em><em><code>β</code></em><em>, наблюдателите и възстановяването на изоморфизъм от стойността върху идентичната стрелка. Тук поставяме същата идея в по-широка рамка: видове функтори, естествени трансформации, представими функтори, общата лема на Йонеда и граници и колимити.</em></p>
+<h2><strong>Функторът има посока</strong></h2>
+<p>В Част I функторът беше карта между карти: обектите отиват в обекти, стрелките отиват в стрелки и композицията и идентичността се запазват. В Haskell най-видимата форма беше <code>fmap</code>: ако имаме функция <code>f : a -&gt; b</code>, получаваме функция <code>fmap f : F a -&gt; F b</code>.</p>
+<p>Това е ковариантният случай. Стрелката и нейният образ сочат в една и съща посока. Но не всяка конструкция се държи така. Някои обръщат посоката.</p>
+<p>Най-простият пример е предикатът. Предикат върху <code>a</code> е функция <code>a -&gt; Bool</code>: дава стойност и получава отговор да или не. Ако имаме функция <code>f : b -&gt; a</code>, можем да превърнем предикат върху <code>a</code> в предикат върху <code>b</code>, като първо приложим <code>f</code>, после предиката. Посоката се е обърнала: от стрелка <code>b -&gt; a</code> получихме стрелка от предикатите върху <code>a</code> към предикатите върху <code>b</code>.</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+newtype Predicate a = Predicate { runPredicate :: a -&gt; Bool }
+let contramapPredicate f (Predicate p) = Predicate (p . f)
+let isEvenPredicate = Predicate even
+runPredicate (contramapPredicate length isEvenPredicate) "София"
+-- False</code></pre></figure>
+<p>Тук <code>length</code> превръща текст в число, а предикатът проверява дали числото е четно. Текстът „София“ има пет букви, затова отговорът е <code>False</code>.</p>
+<p>Такъв функтор се нарича контравариантен. В Haskell има готов клас за него в <code>Data.Functor.Contravariant</code>, но тук не го дефинираме наново. Важното е посоката: входът се обработва преди функцията, затова стрелката се обръща.</p>
+<p>Това води до правилото за полярността. В тип като <code>a -&gt; b</code> позицията на <code>a</code> е отрицателна, защото е вход. Позицията на <code>b</code> е положителна, защото е изход. Ако <code>a</code> се появи отново вътре във вход на вход, посоката се обръща два пъти и става отново положителна. Затова функционалният тип е контравариантен по първия аргумент и ковариантен по втория.</p>
+<h2><strong>Бифунктори и профунктори</strong></h2>
+<p>Някои конструкции имат два аргумента. Сумата <code>Either a b</code> и произведението <code>(a, b)</code> са ковариантни и по двата: функция върху левия компонент и функция върху десния компонент се повдигат едновременно. Това е бифунктор.</p>
+<p>В Haskell готовият <code>bimap</code> вече съществува в <code>Data.Bifunctor</code>. Не дефинираме класа наново, само го използваме.</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+import Data.Bifunctor (bimap)
+bimap length not (Left "abc")
+-- Left 3
+
+bimap length not (Right True)
+-- Right False
+
+bimap length not ("abc", True)
+-- (3,False)</code></pre></figure>
+<p>При сумата се обработва само клонът, който е налице. При произведението се обработват двата компонента. Формата е една: две функции влизат, една функция върху цялата конструкция излиза.</p>
+<p>Профункторът е смесеният случай: контравариантен по първия аргумент и ковариантен по втория. Функционалният тип е основният пример. За да превърнем функция <code>h : b -&gt; c</code> във функция <code>a -&gt; d</code>, ни трябват стрелка <code>f : a -&gt; b</code> за входа и стрелка <code>g : c -&gt; d</code> за изхода:</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+let dimapFun f g h = g . h . f
+dimapFun length show (*2) "abc"
+-- "6"</code></pre></figure>
+<p>Тук входът първо се превръща от текст в дължина, после се удвоява, после се печата. Операцията <code>dimap</code> казва: подготви входа, приложи функцията, обработи изхода. Това е същата идея, която при функционалните типове се появи като функториалност с обратна посока.</p>
+<h2><strong>Hom-функторът и стрелките като наблюдения</strong></h2>
+<p>За фиксиран обект <code>a</code> можем да гледаме всички стрелки, които излизат от <code>a</code>. Това дава ковариантен функтор</p>
+<figure class="codeblock"><figcaption><span class="code-label read">Само за четене</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Само за четене
+Hom(a, -) : C -&gt; Set</code></pre></figure>
+<p>Той изпраща обект <code>x</code> към множеството от стрелки <code>a -&gt; x</code>. Стрелка <code>f : x -&gt; y</code> се изпраща към посткомпозиция с <code>f</code>: стрелка <code>a -&gt; x</code> става стрелка <code>a -&gt; y</code>.</p>
+<p>Обратно, за фиксиран обект <code>b</code> можем да гледаме всички стрелки, които влизат в <code>b</code>. Това дава контравариантен функтор</p>
+<figure class="codeblock"><figcaption><span class="code-label read">Само за четене</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Само за четене
+Hom(-, b) : C^op -&gt; Set</code></pre></figure>
+<p>Тук <code>C^op</code> е противоположната категория: същите обекти, но стрелките са обърнати. Функторът изпраща обект <code>x</code> към множеството от стрелки <code>x -&gt; b</code>. Стрелка <code>f : y -&gt; x</code> в изходната категория се изпраща към предкомпозиция с <code>f</code>: стрелка <code>x -&gt; b</code> става стрелка <code>y -&gt; b</code>.</p>
+<p>Това е езикът на наблюдателите от по-ранната бележка, записан като функтори: Hom-функторът събира всички наблюдения към или от обекта в една конструкция.</p>
+<p>Функторите могат и да се композират. Ако <code>F</code> и <code>G</code> са функтори, <code>F ∘ G</code> първо прилага <code>G</code>, после <code>F</code>. В Haskell това се вижда чрез <code>Compose</code>:</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+import Data.Functor.Compose (Compose (..))
+fmap (fmap (+1)) (Compose (Just [1, 2, 3]))
+-- Compose {getCompose = Just [2,3,4]}</code></pre></figure>
+<p>Тук външният слой е <code>Maybe</code>, вътрешният е списък. Вътрешното <code>fmap (+1)</code> обработва числата в списъка. Външното <code>fmap</code> повдига тази обработка през <code>Maybe</code>. Композицията на функтори е композиция на слоеве.</p>
+<h2><strong>Естествена трансформация като съгласуван превод</strong></h2>
+<p>Ако функторът е карта между категории, естествената трансформация е превод между два такива начина на картиране.</p>
+<p>Нека <code>F</code> и <code>G</code> са функтори от <code>C</code> към <code>D</code>. Естествена трансформация <code>α : F -&gt; G</code> е семейство от стрелки</p>
+<figure class="codeblock"><figcaption><span class="code-label read">Само за четене</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Само за четене
+α_a : F a -&gt; G a</code></pre></figure>
+<p>по една за всеки обект <code>a</code>, такива че за всяка стрелка <code>f : a -&gt; b</code> важи</p>
+<figure class="codeblock"><figcaption><span class="code-label read">Само за четене</span><span class="code-lang">Запис</span></figcaption><pre><code class="language-haskell">-- Само за четене
+G f ∘ α_a = α_b ∘ F f</code></pre></figure>
+<p>С думи: няма значение дали първо превеждаме формата от <code>F</code> към <code>G</code> и после движим съдържанието с <code>f</code>, или първо движим съдържанието вътре във <code>F</code> и после превеждаме формата. Резултатът е един и същ.</p>
+<p>В Haskell естествените трансформации често изглеждат като полиморфни функции. Например превръщането на <code>Maybe</code> в списък:</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
+let maybeToList Nothing = []; maybeToList (Just x) = [x]
+fmap (+1) (maybeToList (Just 2))
+-- [3]
+
+maybeToList (fmap (+1) (Just 2))
+-- [3]</code></pre></figure>
+<p>Функцията <code>maybeToList</code> не знае какъв е типът на съдържанието. Тя не може да го разгледа, да го сравни или да избере поведение според стойността му. Тя може само да промени формата: нищо става празен списък, нещо става списък с един елемент. Затова редът между промяната на формата и обработката на съдържанието няма значение.</p>
+<p>Това е връзката с параметричността. Полиморфната функция, която не използва специални операции върху типа, обикновено е естествена, защото няма как да се държи различно за различните типове. Това е идеята зад израза „теореми безплатно“: от самия тип следват равенства. Уговорката е, че дъното и строгите операции като <code>seq</code> могат да нарушат чистата картина в реалния Haskell.</p>
+<p>Естествените трансформации могат да се композират вертикално: ако <code>α : F -&gt; G</code> и <code>β : G -&gt; H</code>, тогава <code>β ∘ α : F -&gt; H</code> има компоненти <code>β_a ∘ α_a</code>. Могат да се композират и хоризонтално, когато функторите сами се композират. Така се появява категорията на функторите: стрелките между обекти дават място и на стрелки между функтори.</p>
+<h2><strong>Представими функтори</strong></h2>
+<p>Някои функтори към множествата са просто Hom-функтори в маскировка. Функтор <code>F : C -&gt; Set</code> се нарича представим, ако има обект <code>r</code> и естествен изоморфизъм</p>
+<figure class="codeblock"><figcaption><span class="code-label read">Само за четене</span><span class="code-lang">Запис</span></figcaption><pre><code class="language-haskell">-- Само за четене
+F a ≅ Hom(r, a)</code></pre></figure>
+<p>Обектът <code>r</code> представя функтора. Стойностите на <code>F a</code> съответстват на стрелките от <code>r</code> към <code>a</code>.</p>
+<p>В програмирането функторът, който изпраща <code>a</code> към <code>r -&gt; a</code>, е представим от <code>r</code> по построение. Обратно, структура, която се държи като функция от ключове към стойности, може да се представи като такава функция. Потокът е функция от естествени числа към стойности: дай ми индекс, ще ти дам елемента на тази позиция. Двете посоки често се наричат <code>tabulate</code> и <code>index</code>: записване на функция като структура и четене на структура по ключ.</p>
+<p>Представимостта казва: тази конструкция не съдържа повече информация от стрелките от един фиксиран обект. Универсалните конструкции от Част I често са точно такива твърдения, а представимият функтор е общият език за тях.</p>
+<h2><strong>Лемата на Йонеда</strong></h2>
+<p>Сега можем да кажем общата лема на Йонеда. Нека <code>F : C -&gt; Set</code> е функтор, а <code>a</code> е обект на <code>C</code>. Тогава естествените трансформации от Hom-функтора <code>Hom(a, -)</code> към <code>F</code> съответстват едно към едно на елементите на <code>F a</code>:</p>
+<figure class="codeblock"><figcaption><span class="code-label read">Само за четене</span><span class="code-lang">Запис</span></figcaption><pre><code class="language-haskell">-- Само за четене
+Nat(Hom(a, -), F) ≅ F a</code></pre></figure>
+<p>Едната посока е трикът, който вече видяхме. Ако имаме естествена трансформация <code>α : Hom(a, -) -&gt; F</code>, оценяваме компонентата при <code>a</code> върху идентичната стрелка:</p>
+<figure class="codeblock"><figcaption><span class="code-label read">Само за четене</span><span class="code-lang">Запис</span></figcaption><pre><code class="language-haskell">-- Само за четене
+α_a(id_a) : F a</code></pre></figure>
+<p>Другата посока е също толкова проста. Ако имаме елемент <code>x : F a</code>, дефинираме естествена трансформация, чиято компонента при <code>b</code> изпраща стрелка <code>f : a -&gt; b</code> към</p>
+<figure class="codeblock"><figcaption><span class="code-label read">Само за четене</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Само за четене
+F f x : F b</code></pre></figure>
+<p>Естествеността гарантира, че тези две конструкции са обратни. Цялото семейство от преводи е определено от една стойност при идентичната стрелка. Това е същата сила, която в по-ранната бележка възстанови изоморфизъм от семейството <code>α</code>. Тук тя е казана за произволен функтор <code>F</code>, не само за Hom-функтор.</p>
+<p>Има и контравариантна форма. Ако <code>F : C^op -&gt; Set</code> е предсноп, на английски presheaf, тогава</p>
+<figure class="codeblock"><figcaption><span class="code-label read">Само за четене</span><span class="code-lang">Запис</span></figcaption><pre><code class="language-haskell">-- Само за четене
+Nat(Hom(-, a), F) ≅ F a</code></pre></figure>
+<p>Тук обектът <code>a</code> се наблюдава чрез входящите стрелки към него. Това е формата, която води до вграждането на Йонеда:</p>
+<figure class="codeblock"><figcaption><span class="code-label read">Само за четене</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Само за четене
+C -&gt; [C^op, Set]
+a ↦ Hom(-, a)</code></pre></figure>
+<p>Всеки обект се изпраща към функтора на всички стрелки към него. Лемата на Йонеда казва, че това вграждане е напълно вярно: стрелките между обекти съответстват точно на естествените трансформации между техните образи. С други думи, обектът се определя от системата на всички наблюдения към него, а стрелките между обекти се определят от съгласуваните преводи между тези системи.</p>
+<p>Не е нужно да знаем вътрешното устройство на обекта. Достатъчно е да знаем как всички други обекти го виждат чрез стрелки и как тези гледни точки се съгласуват.</p>
+<p>В Haskell лемата на Йонеда се появява и като тип:</p>
+<figure class="codeblock"><figcaption><span class="code-label read">Само за четене</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Само за четене
+{-# LANGUAGE RankNTypes #-}
+newtype Yoneda f a = Yoneda { runYoneda :: forall b. (a -&gt; b) -&gt; f b }
+
+liftYoneda :: Functor f =&gt; f a -&gt; Yoneda f a
+liftYoneda fa = Yoneda (\g -&gt; fmap g fa)
+
+lowerYoneda :: Yoneda f a -&gt; f a
+lowerYoneda y = runYoneda y id</code></pre></figure>
+<p>Тук стойност от <code>Yoneda f a</code> е начин, по който за всяка функция <code>a -&gt; b</code> да получим <code>f b</code>. Лемата казва, че това е същото като самата стойност <code>f a</code>. Практическата полза е, че няколко последователни <code>fmap</code> върху <code>Yoneda</code> се сливат в композиция на функции и се изпълняват чак при <code>lowerYoneda</code>. Отново формата не е украшение. Тя променя начина на изчисление.</p>
+<h2><strong>Граници и колимити</strong></h2>
+<p>Границата и колимитът са общата форма на много универсални конструкции. Нека имаме малка категория от форми <code>J</code> и диаграма</p>
+<figure class="codeblock"><figcaption><span class="code-label read">Само за четене</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Само за четене
+D : J -&gt; C</code></pre></figure>
+<p>Диаграмата избира обекти и стрелки в <code>C</code> според формата на <code>J</code>. Конус върху диаграмата е обект <code>c</code> заедно със стрелки от <code>c</code> към всеки обект от диаграмата, съгласувани със стрелките в диаграмата. Границата на диаграмата е универсалният конус: всеки друг конус минава през него по точно един начин.</p>
+<p>Произведението е граница на диаграма от два обекта без стрелки между тях. Терминалният обект е граница на празната диаграма. Изравнителят, equalizer, е граница на диаграма с две успоредни стрелки.</p>
+<p>Колимитът е двойствената конструкция. Коконус е обект <code>c</code> заедно със стрелки от всеки обект на диаграмата към <code>c</code>, съгласувани със стрелките в диаграмата. Колимитът е универсалният коконус: всеки друг коконус минава през него по точно един начин.</p>
+<p>Сумата е колимит на два обекта без стрелки между тях. Началният обект е колимит на празната диаграма. Коизравнителят, coequalizer, е колимит на две успоредни стрелки.</p>
+<p>Изравнителят заслужава отделен поглед. Нека имаме две стрелки</p>
+<figure class="codeblock"><figcaption><span class="code-label read">Само за четене</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Само за четене
+f, g : a -&gt; b</code></pre></figure>
+<p>Изравнителят е обект <code>e</code> със стрелка <code>i : e -&gt; a</code>, такава че</p>
+<figure class="codeblock"><figcaption><span class="code-label read">Само за четене</span><span class="code-lang">Запис</span></figcaption><pre><code class="language-haskell">-- Само за четене
+f ∘ i = g ∘ i</code></pre></figure>
+<p>и всяка друга стрелка <code>h : x -&gt; a</code>, за която <code>f ∘ h = g ∘ h</code>, минава еднозначно през <code>i</code>. В множествата това е подмножеството от елементите на <code>a</code>, върху които <code>f</code> и <code>g</code> съвпадат:</p>
+<figure class="codeblock"><figcaption><span class="code-label read">Само за четене</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Само за четене
+e = { x in a | f x = g x }</code></pre></figure>
+<p>Коизравнителят е обратното. Той е обект <code>q</code> със стрелка <code>p : b -&gt; q</code>, такава че</p>
+<figure class="codeblock"><figcaption><span class="code-label read">Само за четене</span><span class="code-lang">Запис</span></figcaption><pre><code class="language-haskell">-- Само за четене
+p ∘ f = p ∘ g</code></pre></figure>
+<p>и всяка друга стрелка от <code>b</code>, която изравнява <code>f</code> и <code>g</code>, минава еднозначно през <code>p</code>. В множествата това е фактормножеството на <code>b</code>, в което <code>f x</code> и <code>g x</code> се отъждествяват за всяко <code>x</code>, заедно с всички последици от тези отъждествявания.</p>
+<p>В Haskell няма общ тип, който автоматично да строи изравнител или коизравнител за произволни функции. Изравнителят прилича на подтип с условие, например четни числа сред целите числа. Коизравнителят прилича на тип с отъждествяване, например рационални числа от двойки числител и знаменател, където различни двойки могат да означават едно и също число. Такива типове се правят ръчно, с умни конструктори и скрити представяния.</p>
+<p>Границите и колимитите се свързват и със спрегнатостта. Константната диаграма е диагонален функтор от <code>C</code> към категорията на диаграмите. Колимитът е ляво спрегнат на този функтор, а границата е дясно спрегнат:</p>
+<figure class="codeblock"><figcaption><span class="code-label read">Само за четене</span><span class="code-lang">Запис</span></figcaption><pre><code class="language-haskell">-- Само за четене
+Colim ⊣ Δ ⊣ Lim</code></pre></figure>
+<p>Това е същата картина като при сумата и произведението, само че диаграмата вече може да има произволна малка форма. Сумата и произведението са най-малките нетривиални случаи. Границата и колимитът са общото име.</p>
+<h2><strong>Как да се чете тази карта</strong></h2>
+<p>Тази бележка е карта на връзки, не списък за наизустяване. Контравариантният функтор обяснява защо входът обръща посоката. Hom-функторът превръща стрелките в наблюдения. Естествената трансформация казва кога преводът между форми е съгласуван. Лемата на Йонеда казва, че системата от наблюдения е определена от стойността върху идентичността. Границата и колимитът обобщават универсалните конструкции от двойки обекти към цели диаграми.</p>
+<p>Ако Част I е пътят, Част II е гледката отвисоко: много конструкции са един и същ жест в различни посоки - вземи стрелките на сериозно и питай какво универсално свойство ги определя.</p>
+<h2><strong>Упражнения</strong></h2>
+<div class="exercise"><p>Упражнение II.C.1. Нека <code>Predicate a</code> е както в началото на бележката. Напишете предикат върху текстове, който проверява дали дължината е четна, като използвате <code>contramapPredicate</code>. Коя стрелка обръща посоката тук?</p></div>
+<div class="exercise"><p>Упражнение II.C.2. Нека <code>F</code> е функтор и <code>x : F a</code>. Дефинирайте естествена трансформация <code>α : Hom(a, -) -&gt; F</code>, като кажете какво е <code>α_b f</code> за <code>f : a -&gt; b</code>. Какво получавате, ако после приложите трика на Йонеда към тази трансформация?</p></div>
+<div class="exercise"><p>Упражнение II.C.3. В множествата нека <code>f, g : Int -&gt; Int</code> са <code>f n = n * n</code> и <code>g n = n</code>. Опишете изравнителя на <code>f</code> и <code>g</code>. После опишете с думи какво отъждествява коизравнителят им.</p></div>
+<h2><strong>Кратки отговори</strong></h2>
+<p>Отговор II.C.1. Предикатът е <code>contramapPredicate length (Predicate even)</code>. Стрелката <code>length : String -&gt; Int</code> върви от текст към число, но преобразува предикат върху числа в предикат върху текстове. Затова посоката на функтора е обратна на посоката на стрелката.</p>
+<p>Отговор II.C.2. Дефиницията е <code>α_b f = F f x</code>. Ако приложим трика на Йонеда, получаваме <code>α_a(id_a) = F id_a x = x</code>. Тоест от елемента строим естествена трансформация, а от естествената трансформация възстановяваме същия елемент.</p>
+<p>Отговор II.C.3. Изравнителят е множеството от цели числа <code>n</code>, за които <code>n * n = n</code>, тоест <code>{0, 1}</code>, със стрелката на включване към <code>Int</code>. Коизравнителят е фактормножество на <code>Int</code>, в което за всяко <code>n</code> се отъждествяват <code>n * n</code> и <code>n</code>, заедно с всички отъждествявания, които следват от това чрез транзитивност. Например <code>2</code> се отъждествява с <code>4</code>, а <code>4</code> се отъждествява с <code>16</code>, затова <code>2</code>, <code>4</code> и <code>16</code> попадат в един клас.</p>
+
+<nav class="pager" aria-label="Навигация между страници"><a href="part2-naturality-yoneda.html"><small>Предишна</small>Естественост и трикът на Йонеда</a><a class="next" href="part2-function-types.html"><small>Следваща</small>Функционални типове в дълбочина</a></nav>
+</article></main>
+<footer><div class="wrap">„На групи и монади“ - личен онлайн проект на Евгени Стоянов, a.k.a. Haskell Junkie. Част II е незадължителна.</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

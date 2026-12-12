@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Типове произведения: двойки и записи | На групи и монади</title>
+<meta name="description" content="На групи и монади - Haskell и теория на категориите за начинаещи.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="index.html"><span class="hs-logo" aria-hidden="true">λ=</span> На групи и монади</a>
+<nav class="topnav" aria-label="Основна навигация"><a href="index.html#contents">Съдържание</a><a href="preface.html">Предговор</a><a href="h01.html">Haskell уроци</a><a href="bibliography.html">Библиография</a></nav></div></header>
+<main class="wrap"><article class="reading">
+<p class="chapter-kicker">Глава 13</p><h1>Типове произведения: двойки и записи</h1>
+
+<h2><strong>И това, и онова</strong></h2>
+<p>В предишната глава сумата казваше „или това, или онова“.</p>
+<p>Произведението казва обратното: „и това, и онова“.</p>
+<p>Точка в равнината е и хоризонтална координата, и вертикална координата. Човек в програма може да е и име, и възраст. Резултат от деление с остатък е и частно, и остатък.</p>
+<p>Тип, който държи две стойности заедно, се нарича тип произведение.</p>
+<p>Името идва от аритметиката на типовете: ако единият тип има a възможности, а другият има b възможности, двойката има a * b възможности.</p>
+<h2><strong>Двойката в Haskell</strong></h2>
+<p>Най-простото произведение е двойката:</p>
+<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">point :: (Int, Int)
+point = (3, 5)</code></pre></figure>
+<p>Първата стойност се взима с fst, втората със snd. Те вече съществуват в Haskell:</p>
+<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">fst point  -- 3
+snd point  -- 5</code></pre></figure>
+<p>По-често разглобяваме двойката чрез съпоставяне с образец:</p>
+<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">distanceFromOrigin :: (Double, Double) -&gt; Double
+distanceFromOrigin (x, y) = sqrt (x * x + y * y)</code></pre></figure>
+<p>Така имената x и y казват какво означават компонентите. Това е по-четливо от fst и snd навсякъде.</p>
+<h2><strong>Как се прави функция към произведение</strong></h2>
+<p>Тук е важната идея.</p>
+<p>За да направим функция, която връща двойка, е достатъчно да направим две функции: една за първия компонент и една за втория.</p>
+<p>Пример: за една дума искаме и дължината ѝ, и дали дължината е четна.</p>
+<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">wordInfo :: String -&gt; (Int, Bool)
+wordInfo word = (length word, isEven (length word))
+  where
+    isEven n = n `mod` 2 == 0</code></pre></figure>
+<p>Пробвайте:</p>
+<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">wordInfo "haskell"   -- (7, False)
+wordInfo "category"  -- (8, True)</code></pre></figure>
+<p>На езика на стрелките: стрелка към произведение a × b е същото като двойка стрелки, една към a и една към b.</p>
+<p>Това се нарича универсално свойство на произведението. Не е нужно да запомняте термина веднага. Запомнете движението: задачата „направи двойка“ се разлага на две по-малки задачи.</p>
+<p>Това е същото разлагане, за което говорихме при композицията. Програмирането отново е съединяване на малки части.</p>
+<h2><strong>Записи: двойки с имена</strong></h2>
+<p>Когато компонентите станат повече, голите двойки и тройки стават трудни за четене. Кое беше първото число, кое второто?</p>
+<p>Затова Haskell има записи с имена на полетата:</p>
+<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">data Person = Person
+  { personName :: String
+  , personAge  :: Int
+  }</code></pre></figure>
+<p>Създаваме стойност така:</p>
+<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">evgeni :: Person
+evgeni = Person { personName = "Evgeni", personAge = 40 }</code></pre></figure>
+<p>И взимаме полетата по име:</p>
+<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">personName evgeni  -- "Evgeni"
+personAge evgeni   -- 40</code></pre></figure>
+<p>Записът пак е произведение: човекът е и име, и възраст. Разликата е, че проекциите имат смислени имена, вместо да се казват само първо и второ.</p>
+<p>Внимавайте с имена като fst и snd за полета на запис. Те вече съществуват в Haskell и ще се сблъскат с вградените функции. Давайте на полетата собствени имена.</p>
+<h2><strong>Празното произведение</strong></h2>
+<p>Какво става, ако нямаме нито един компонент?</p>
+<p>Получаваме типа (), който вече познаваме като терминален обект. Той има точно една стойност.</p>
+<p>Това пасва на аритметиката: произведението с единица не променя нищо.</p>
+<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- (a, ()) носи същата информация като само a
+dropUnit :: (a, ()) -&gt; a
+dropUnit (x, ()) = x
+addUnit :: a -&gt; (a, ())
+addUnit x = (x, ())</code></pre></figure>
+<p>Двете функции се връщат една друга. Затова казваме, че (a, ()) и a са изоморфни: различна форма, същото информационно съдържание.</p>
+<h2><strong>Размяна и прегрупиране</strong></h2>
+<p>Двойката може да се размени:</p>
+<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">swapPair :: (a, b) -&gt; (b, a)
+swapPair (x, y) = (y, x)</code></pre></figure>
+<p>Тройката може да се прегрупира:</p>
+<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">assocPair :: ((a, b), c) -&gt; (a, (b, c))
+assocPair ((x, y), z) = (x, (y, z))</code></pre></figure>
+<p>Информацията не се губи и не се добавя. Променя се само формата, в която я държим.</p>
+<p>Това е същата идея като при изоморфизмите: два типа могат да изглеждат различно и пак да носят една и съща информация.</p>
+<h2><strong>Промяна вътре в двойката</strong></h2>
+<p>Ако имаме функция за първия компонент и функция за втория, можем да ги приложим едновременно:</p>
+<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">mapPair :: (a -&gt; a') -&gt; (b -&gt; b') -&gt; (a, b) -&gt; (a', b')
+mapPair f g (x, y) = (f x, g y)</code></pre></figure>
+<p>Пример:</p>
+<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">mapPair length not ("haskell", True)
+-- (7, False)</code></pre></figure>
+<p>Това е връзката с функторите от предишните глави: произведението също може да пренася стрелки, по една за всеки компонент.</p>
+<p>В стандартната библиотека това се прави с bimap от Data.Bifunctor, но за начинаещ е достатъчно да се види движението с mapPair. Името може да дойде после.</p>
+<h2><strong>Сума и произведение заедно</strong></h2>
+<p>Сега имаме двата основни начина да комбинираме типове:</p>
+<ul><li>сума, Either a b: или a, или b. Използва се чрез разглеждане на случаи.</li><li>произведение, (a, b): и a, и b. Използва се чрез проекции или съпоставяне с образец.</li></ul>
+<p>В логиката произведението е „и“, сумата е „или“. В програмирането произведението е запис, сумата е избор между конструктори.</p>
+<p>Почти всеки тип данни, който ще срещнете, е комбинация от тези две идеи.</p>
+<h2><strong>Упражнения</strong></h2>
+<div class="exercise"><p>Упражнение 13.1. Напишете функция, която от двойка числа връща тяхната сума и произведение като двойка:</p></div>
+<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">sumAndProduct :: (Int, Int) -&gt; (Int, Int)</code></pre></figure>
+<div class="exercise"><p>Упражнение 13.2. Дефинирайте запис Book с полета за заглавие и брой глави. Създайте една книга и вземете двете полета по име.</p></div>
+<div class="exercise"><p>Упражнение 13.3. Покажете с пример, че swapPair (swapPair (x, y)) е същото като (x, y).</p></div>
+<div class="exercise"><p>Упражнение 13.4. Колко стойности има типът (Bool, Bool)? Изпишете ги. Колко има (Bool, RGB), ако RGB има три стойности?</p></div>
+<p class="hint">Упътване: при произведение възможностите се умножават.</p>
+<div class="exercise"><p>Упражнение 13.5. Защо (a, ()) не носи повече информация от само a? Коя е обратната функция на dropUnit?</p></div>
+<h2><strong>Накъде отиваме</strong></h2>
+<p>Сега можем да комбинираме типове с „или“ и с „и“, можем да пренасяме функции с функтори и можем да сравняваме типове чрез изоморфизми.</p>
+<p>Следващата стъпка е да сравняваме самите функтори. Това са естествените трансформации. След тях монадата спира да бъде страшна дума и става конкретен начин да свързваме изчисления.</p>
+<div class="lesson-link"><span>Haskell пътечка към тази глава:</span><span><a href="h06.html">H6. Двойки, записи и newtype</a></span></div>
+<nav class="pager" aria-label="Навигация между страници"><a href="chapter-12.html"><small>Предишна</small>Типове суми: или това, или онова</a><a class="next" href="chapter-14.html"><small>Следваща</small>Естествени трансформации</a></nav>
+</article></main>
+<footer><div class="wrap">„На групи и монади“ - личен онлайн проект на Евгени Стоянов, a.k.a. Haskell Junkie. Част II е незадължителна.</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

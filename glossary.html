@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Речник и означения | На групи и монади</title>
+<meta name="description" content="На групи и монади - Haskell и теория на категориите за начинаещи.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="index.html"><span class="hs-logo" aria-hidden="true">λ=</span> На групи и монади</a>
+<nav class="topnav" aria-label="Основна навигация"><a href="index.html#contents">Съдържание</a><a href="preface.html">Предговор</a><a href="h01.html">Haskell уроци</a><a href="bibliography.html">Библиография</a></nav></div></header>
+<main class="wrap"><article class="reading">
+<p class="chapter-kicker">Част I</p><h1>Речник и означения</h1>
+
+<p><em>Този речник събира термините от Част I. Не е нужно да го учите наизуст. Той е тук, за да можете да проверите дума, която сте забравили, без да търсите из цялата книга. За всяка дума даваме българския термин, английския термин, означението, ако има такова, и едно изречение.</em></p>
+<h2><strong>Термини</strong></h2>
+<p>Български термин - Английски термин - Означение - Какво значи</p>
+<p class="glossary-entry"><strong>категория</strong> - category - C, D - Съвкупност от обекти и стрелки между тях, с композиция и идентична стрелка за всеки обект.</p>
+<p class="glossary-entry"><strong>обект</strong> - object - a, b, x - „Нещо“ в категорията, което познаваме само чрез стрелките към и от него.</p>
+<p class="glossary-entry"><strong>стрелка, морфизъм</strong> - arrow, morphism - f : a -&gt; b - Връзка от един обект към друг, например функция от един тип към друг.</p>
+<p class="glossary-entry"><strong>източник</strong> - domain - a в f : a -&gt; b - Обектът, от който стрелката тръгва.</p>
+<p class="glossary-entry"><strong>цел</strong> - codomain - b в f : a -&gt; b - Обектът, в който стрелката пристига.</p>
+<p class="glossary-entry"><strong>композиция</strong> - composition - g ∘ f - Две стрелки, слепени една след друга: първо f, после g.</p>
+<p class="glossary-entry"><strong>идентична стрелка</strong> - identity arrow - id, id_a - Стрелката от обект към самия него, която не прави нищо.</p>
+<p class="glossary-entry"><strong>асоциативност</strong> - associativity - (h ∘ g) ∘ f = h ∘ (g ∘ f) - При композиция групирането няма значение, редът има.</p>
+<p class="glossary-entry"><strong>комутативна диаграма</strong> - commutative diagram - - - Рисунка от обекти и стрелки, в която всички пътища между два обекта дават същия резултат.</p>
+<p class="glossary-entry"><strong>начален обект</strong> - initial object - 0, Void - Обект, от който към всеки друг обект има точно една стрелка, и който няма елементи.</p>
+<p class="glossary-entry"><strong>терминален обект</strong> - terminal object - 1, () - Обект, към който от всеки друг обект има точно една стрелка, и който има точно един елемент.</p>
+<p class="glossary-entry"><strong>елемент, глобален елемент</strong> - element, global element - x :: A, стрелка 1 -&gt; A - Стойност от тип A, видяна като стрелка от терминалния обект към A.</p>
+<p class="glossary-entry"><strong>моноид</strong> - monoid - &lt;&gt; и mempty - Неща, които могат да се комбинират асоциативно и имат неутрален елемент, който не променя нищо.</p>
+<p class="glossary-entry"><strong>неутрален елемент</strong> - neutral element, identity element - mempty, "" - Елементът на моноида, който при комбиниране оставя другото непроменено.</p>
+<p class="glossary-entry"><strong>инекция, инективна функция</strong> - injective function - - - Функция, която не губи информация: различни входове дават различни изходи.</p>
+<p class="glossary-entry"><strong>мономорфизъм</strong> - monomorphism - - - Стрелка, която може да се съкрати отляво в композиции, обобщение на инекцията.</p>
+<p class="glossary-entry"><strong>сюрекция, сюрективна функция</strong> - surjective function - - - Функция, която покрива целия изход: всеки елемент на изхода има поне един прообраз.</p>
+<p class="glossary-entry"><strong>епиморфизъм</strong> - epimorphism - - - Стрелка, която може да се съкрати отдясно в композиции, обобщение на сюрекцията.</p>
+<p class="glossary-entry"><strong>биекция</strong> - bijection - - - Функция, която е едновременно инективна и сюрективна, тоест обратима.</p>
+<p class="glossary-entry"><strong>изоморфизъм</strong> - isomorphism - a ≅ b - Две стрелки в двете посоки, чиито композиции са идентичности: обектите са неразличими чрез стрелки.</p>
+<p class="glossary-entry"><strong>обратна стрелка</strong> - inverse arrow - f⁻¹ - Стрелката, която отменя друга стрелка и връща в изходната точка.</p>
+<p class="glossary-entry"><strong>тип сума</strong> - sum type - a + b, Either a b - Тип „или това, или онова“: стойността е от единия или от другия тип и знаем кой.</p>
+<p class="glossary-entry"><strong>копроизведение</strong> - coproduct - a + b - Същата идея като типа сума, казана на езика на стрелките: функция от a + b е двойка функции.</p>
+<p class="glossary-entry"><strong>тип произведение</strong> - product type - a × b, (a, b) - Тип „и това, и онова“: стойността държи и двете неща заедно.</p>
+<p class="glossary-entry"><strong>проекция</strong> - projection - fst, snd - Стрелката, която от двойка изважда първата или втората съставка.</p>
+<p class="glossary-entry"><strong>функтор</strong> - functor - F, fmap - Пренасяне на цяла категория в друга, без да се късат връзките: обекти в обекти, стрелки в стрелки.</p>
+<p class="glossary-entry"><strong>ендофунктор</strong> - endofunctor - - - Функтор от категория към самата нея, например Maybe върху типовете.</p>
+<p class="glossary-entry"><strong>естествена трансформация</strong> - natural transformation - α : F -&gt; G - Съгласуван начин да се мине от една форма към друга за всички типове наведнъж, така че редът да няма значение.</p>
+<p class="glossary-entry"><strong>естественост</strong> - naturality - - - Условието редът да няма значение: първо смени опаковката или първо трансформирай съдържанието, резултатът е същият.</p>
+<p class="glossary-entry"><strong>тип</strong> - type - Int, Bool, String - Съвкупност от стойности с обща форма, в книгата разглеждана като обект.</p>
+<p class="glossary-entry"><strong>типова променлива</strong> - type variable - a, b - Място в тип, на което може да застане произволен тип, например a в Maybe a.</p>
+<p class="glossary-entry"><strong>конструктор</strong> - constructor - Just, Nothing, Left, Right - Начин да се построи стойност от даден тип, например Just 5 е стойност от тип Maybe Int.</p>
+<p class="glossary-entry"><strong>съпоставяне с образци</strong> - pattern matching - - - Разглеждане на стойност по формата ѝ: ако е Nothing, направи това, ако е Just x, направи онова.</p>
+<p class="glossary-entry"><strong>Prelude</strong> - Prelude - - - Стандартната библиотека на Haskell, която се зарежда автоматично и в която вече живеят length, not, id и много други.</p>
+<p class="glossary-entry"><strong>GHCi</strong> - GHCi - ghci&gt; - Интерактивната среда, в която пишете ред Haskell и веднага получавате отговор.</p>
+<p class="glossary-entry"><strong>група</strong> - group - - - Моноид, в който всеки елемент има обратен елемент: всяка стъпка може да се върне назад.</p>
+<p class="glossary-entry"><strong>обратен елемент</strong> - inverse element - a⁻¹ - Елементът, който отменя a и при комбиниране с него дава неутралния елемент.</p>
+<p class="glossary-entry"><strong>рекурсия</strong> - recursion - - - Начин да се реши задача чрез дъно и стъпка към по-малка задача от същия вид.</p>
+<p class="glossary-entry"><strong>сгъване</strong> - fold - foldr, foldMap - Машина, която минава през списък и комбинира елементите му в един резултат.</p>
+<p class="glossary-entry"><strong>ефект</strong> - effect - a -&gt; f b - Допълнително поведение на изчисление, например провал, много възможности, дневник, среда, състояние или вход и изход.</p>
+<p class="glossary-entry"><strong>апликативен функтор</strong> - applicative functor - pure, &lt;*&gt; - Контекст, в който независими стъпки могат да се комбинират заедно.</p>
+<p class="glossary-entry"><strong>монада</strong> - monad - &gt;&gt;=, pure, join - Контекст, в който следващата стъпка може да зависи от резултата на предишната.</p>
+<p class="glossary-entry"><strong>стрелка на Клайсли</strong> - Kleisli arrow - a -&gt; m b - Стъпка, която от обикновена стойност прави изчисление в контекст m.</p>
+<p class="glossary-entry"><strong>bind</strong> - bind - &gt;&gt;= - Операцията, която подава резултата от едно изчисление на следваща стъпка.</p>
+<p class="glossary-entry"><strong>pure</strong> - pure - pure :: a -&gt; f a - Вкарване на обикновена стойност в контекст, без допълнителен ефект.</p>
+<p class="glossary-entry"><strong>join</strong> - join - join :: m (m a) -&gt; m a - Сплескване на два слоя контекст в един слой.</p>
+<h2><strong>Означения</strong></h2>
+<p>Означение - Как се чете - Какво значи</p>
+<p class="glossary-entry"><strong>f : a -&gt; b</strong> - „f е стрелка от a към b“ - Стрелката f тръгва от обекта a и пристига в обекта b.</p>
+<p class="glossary-entry"><strong>g ∘ f</strong> - „g след f“ - Композиция: първо се прилага f, после g. В Haskell същото се пише g . f.</p>
+<p class="glossary-entry"><strong>id_a</strong> - „идентичността на a“ - Стрелката от a към a, която не прави нищо.</p>
+<p class="glossary-entry"><strong>x :: A</strong> - „x е от тип A“ - Стойността x принадлежи на типа A. Двете точки са Haskell запис.</p>
+<p class="glossary-entry"><strong>a ≅ b</strong> - „a е изоморфно на b“ - Между a и b има стрелки в двете посоки, които се отменят взаимно.</p>
+<p class="glossary-entry"><strong>0</strong> - „нула“ - Началният обект, в Haskell типът Void без стойности.</p>
+<p class="glossary-entry"><strong>1</strong> - „едно“ - Терминалният обект, в Haskell типът () с една стойност.</p>
+<p class="glossary-entry"><strong>2</strong> - „две“ - Обектът 1 + 1, в Haskell типът Bool с две стойности.</p>
+<p class="glossary-entry"><strong>a + b</strong> - „a плюс b“ - Типът сума: или стойност от a, или стойност от b.</p>
+<p class="glossary-entry"><strong>a × b</strong> - „a по b“ - Типът произведение: двойка от стойност от a и стойност от b.</p>
+<p class="glossary-entry"><strong>f &lt;&gt; g</strong> - „f комбинирано с g“ - Операцията на моноида в Haskell, например слепване на текст или събиране на числа.</p>
+<p class="glossary-entry"><strong>mempty</strong> - „празният елемент“ - Неутралният елемент на моноида, например празният текст "".</p>
+<p class="glossary-entry"><strong>fmap f</strong> - „fmap на f“ - Функцията f, приложена вътре в опаковка като Maybe или списък, без да се сменя опаковката.</p>
+<p class="glossary-entry"><strong>α, β</strong> - „алфа“, „бета“ - Обичайни имена на естествени трансформации и семейства от стрелки.</p>
+<p class="glossary-entry"><strong>!</strong> - „банг“ - Единствената стрелка към терминалния обект, когато искаме да ѝ дадем име.</p>
+<p class="glossary-entry"><strong>a⁻¹</strong> - „обратното на a“ - Елементът, който отменя a в група.</p>
+<p class="glossary-entry"><strong>pure x</strong> - „pure на x“ - Обикновената стойност x, вкарана в контекст без допълнителен ефект.</p>
+<p class="glossary-entry"><strong>f &lt;*&gt; x</strong> - „f аплицирано към x“ - Функция в контекст, приложена към стойност в същия контекст.</p>
+<p class="glossary-entry"><strong>m &gt;&gt;= f</strong> - „m bind f“ - Резултатът от изчислението m се подава на стъпката f.</p>
+<p class="glossary-entry"><strong>join mm</strong> - „join на mm“ - Два слоя контекст се сплескват в един.</p>
+<p class="glossary-entry"><strong>foldr f z xs</strong> - „foldr“ - Списъкът xs се сгъва отдясно с операция f и дъно z.</p>
+<h2><strong>Една уговорка за думите</strong></h2>
+<p>В тази книга казваме „инекция“ и „инективна функция“, а не „инжекция“. Не защото второто е грешно, а защото първото е думата, с която книгата започна, и една дума за едно нещо е по-лесна за читателя от две думи за същото. Английските термини даваме при първата употреба, за да можете да търсите по-нататък, а после използваме българските.</p>
+
+<nav class="pager" aria-label="Навигация между страници"><a href="conclusion.html"><small>Предишна</small>Заключение на Част I</a><a class="next" href="answers.html"><small>Следваща</small>Отговори на упражненията</a></nav>
+</article></main>
+<footer><div class="wrap">„На групи и монади“ - личен онлайн проект на Евгени Стоянов, a.k.a. Haskell Junkie. Част II е незадължителна.</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
