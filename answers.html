@@ -13,6 +13,7 @@
 <nav class="topnav" aria-label="Основна навигация"><a href="index.html#contents">Съдържание</a><a href="h01.html">Haskell уроци</a><a href="history.html">Историята на Haskell</a><a href="bibliography.html">Библиография</a></nav></div></header>
 <main class="wrap"><article class="reading">
 <p class="chapter-kicker">Част I</p><h1>Отговори на упражненията</h1>
+<p class="answers-cyrillic-note">Малка бележка за кирилицата: в отговорите резултатите са написани с кирилица, както се четат. Когато ги пробвате в GHCi, той може да покаже текста като кодове от вида <code>\1075\1088...</code>. Това е същият текст. Ако резултатът е обикновен низ, отпечатайте го с <code>putStrLn</code> и ще го видите нормално.</p>
 
 <p><em>Кратки отговори към упражненията от Част I. Глава 9 има отговори в самата глава и тук не се повтаря. Отговорите са кратки нарочно: те показват пътя, но разбирането идва, когато напишете решението сами и го пробвате.</em></p>
 <h2><strong>Глава 1</strong></h2>
@@ -147,7 +148,7 @@ data Book = Book
 :}
 :{
 myBook :: Book
-myBook = Book { bookTitle = &quot;На групи и монади&quot;, bookChapters = 14 }
+myBook = Book { bookTitle = &quot;На групи и монади&quot;, bookChapters = 20 }
 :}</code></pre></figure>
 <p>После bookTitle myBook дава заглавието, а bookChapters myBook дава броя на главите.</p>
 <p>13.3. Например (True, 5) след първото разменяне става (5, True), а след второто се връща в (True, 5). Същото става за всяка двойка.</p>
@@ -172,7 +173,7 @@ twice (+1) 40
 
 twice (*2) 3
 -- 12</code></pre></figure>
-<p><strong>15.2.</strong> Типът е <code>map :: (a -&gt; b) -&gt; [a] -&gt; [b]</code>. С думи: <code>map</code> приема функция от <code>a</code> към <code>b</code> и списък от <code>a</code>, и връща списък от <code>b</code>. В GHCi <code>:type map</code> може да покаже по-общ тип, но за тази книга тази форма е достатъчна.</p>
+<p><strong>15.2.</strong> Типът е <code>map :: (a -&gt; b) -&gt; [a] -&gt; [b]</code>. С думи: <code>map</code> приема функция от <code>a</code> към <code>b</code> и списък от <code>a</code>, и връща списък от <code>b</code>. Точно този тип показва и GHCi при <code>:type map</code>.</p>
 <p><strong>15.3.</strong> Например <code>curry addPair 3 4</code> дава <code>7</code>, както <code>add 3 4</code>. И <code>uncurry add (3, 4)</code> дава <code>7</code>, както <code>addPair (3, 4)</code>. Двата записа носят една и съща информация: единият чака двойка, другият чака аргументите един по един.</p>
 <p><strong>15.4.</strong> Например:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi

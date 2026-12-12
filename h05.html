@@ -20,9 +20,11 @@ let headMaybe xs =
         x : _ -&gt; Just x
 :}
 headMaybe [10,20,30]
-headMaybe ([] :: [Int])</code></pre></figure><p>Just x значи „има стойност и тя е x“. Nothing значи „няма стойност“. Типът Maybe Int е стрелка към свят, в който липсата е позволена и видима.</p><h2>Either: провал с обяснение</h2><p>Понякога само „няма“ не стига. Искаме да знаем защо. Either String Int може да носи грешка като текст отляво или резултат отдясно.</p><figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">let divideBy divisor number
+headMaybe ([] :: [Int])</code></pre></figure><p>Just x значи „има стойност и тя е x“. Nothing значи „няма стойност“. Типът Maybe Int е стрелка към свят, в който липсата е позволена и видима.</p><h2>Either: провал с обяснение</h2><p>Понякога само „няма“ не стига. Искаме да знаем защо. Either String Int може да носи грешка като текст отляво или резултат отдясно.</p><figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">:{
+let divideBy divisor number
       | divisor == 0 = Left "деление на нула"
       | otherwise    = Right (number / divisor)
+:}
 divideBy 2 10
 divideBy 0 10</code></pre></figure><p>По уговорка Left често е грешката, а Right е успешният резултат. Имената са Left и Right, но смисълът идва от нашата уговорка и от типа.</p><h2>Четене на число без катастрофа</h2><p>Когато четем текст от човек, той може да напише дума вместо число. readMaybe от Text.Read връща Maybe, вместо програмата да се счупи.</p><figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">import Text.Read (readMaybe)
 readMaybe "42" :: Maybe Int

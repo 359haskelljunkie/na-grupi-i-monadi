@@ -23,7 +23,8 @@ isEven :: Int -&gt; Bool
 isEven n = n `mod` 2 == 0
 :}</code></pre></figure>
 <p>Много различни входове водят до един и същ резултат:</p>
-<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">isEven 2  -- True
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
+isEven 2  -- True
 isEven 4  -- True
 isEven 6  -- True
 isEven 1  -- False
@@ -104,7 +105,7 @@ constFive 100  -- 5</code></pre></figure>
 <p>Един контрапример е достатъчен, за да покажем, че функцията не е инекция.</p>
 <p>Двата метода не са равностойни по сила. Контрапримерът приключва въпроса веднага. Доказването трябва да покрие всички входове, не само няколко примера. Това, че една функция не се е сблъскала на числата, които сте пробвали, не значи, че е инекция.</p>
 <p><strong>Инекции и изоморфизми</strong></p>
-<p>В Глава 4 видяхме, че изоморфизмът е двойка стрелки <code>f : a → b</code> и <code>g : b → a</code>, за които <code>g </code>∘<code> f = id_a</code> и <code>f </code>∘<code> g = id_b</code>. При инекцията имаме само първата половина: има функция <code>g</code>, която „връща назад“, тоест <code>g </code>∘<code> f = id_a</code>. Тя се нарича <strong>лява обратна</strong>.</p>
+<p>В Глава 4 видяхме, че изоморфизмът е двойка стрелки <code>f : a → b</code> и <code>g : b → a</code>, за които <code>g ∘ f = id_a</code> и <code>f ∘ g = id_b</code>. При инекцията имаме само първата половина: има функция <code>g</code>, която „връща назад“, тоест <code>g ∘ f = id_a</code>. Тя се нарича <strong>лява обратна</strong>.</p>
 <p>Една честна бележка: за функции между множества това е вярно, когато областта <code>A</code> не е празна. Ако <code>A</code> е празна, няма откъде да вземем стойност, която лявата обратна да връща за изходите извън образа. За нашите примери областта не е празна и проблем няма.</p>
 <p>Вижте го с <code>boolToInt</code>. Лява обратна е функцията:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi, след като сте дефинирали boolToInt
@@ -114,14 +115,15 @@ intToBool 0 = False
 intToBool _ = True
 :}</code></pre></figure>
 <p>Тя връща назад това, което е направила <code>boolToInt</code>:</p>
-<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">(intToBool . boolToInt) False  -- False
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
+(intToBool . boolToInt) False  -- False
 (intToBool . boolToInt) True   -- True</code></pre></figure>
 <p>Тоест <code>intToBool . boolToInt = id</code>. Но обратното не е вярно: <code>boolToInt . intToBool</code> не е <code>id</code>, защото <code>intToBool 5 = True</code>, а <code>boolToInt True = 1</code>, не <code>5</code>. Функцията <code>boolToInt</code> не стига до всички числа, затова не е изоморфизъм, а само инекция.</p>
 <p>Запомнете тази асиметрия. Тя е цялата разлика между инекция, сюрекция и изоморфизъм, и следващата глава е за другата половина.</p>
 <p><strong>Инекциите в езика на стрелките</strong></p>
 <p>Дотук говорихме за елементи: <code>x</code>, <code>y</code>, входове, изходи. Теорията на категориите иска да каже същото, без да отваря обектите и да гледа елементите им. Категорийният аналог на инекцията се нарича <strong>мономорфизъм</strong>.</p>
 <p><strong>Дефиниция.</strong> Стрелката <code>f : a → b</code> е мономорфизъм, ако може да се съкрати отляво: за всеки обект <code>x</code> и всеки две стрелки <code>g, h : x → a</code>, ако</p>
-<p><code>f </code>∘<code> g = f </code>∘<code> h</code></p>
+<p><code>f ∘ g = f ∘ h</code></p>
 <p>тогава</p>
 <figure class="codeblock"><figcaption><span class="code-label">Запис</span><span class="code-lang">Запис</span></figcaption><pre><code>g = h</code></pre></figure>
 <p>Прочетете го бавно. Ако след прилагане на <code>f</code> два пътя станат неразличими, значи те са били еднакви още преди <code>f</code>. Функцията <code>f</code> не смачква различни неща в едно. Това е точно инекцията, казана със стрелки вместо с елементи.</p>

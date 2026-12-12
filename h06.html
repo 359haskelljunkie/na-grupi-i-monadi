@@ -22,7 +22,7 @@ data Person = Person { personName :: String, personAge :: Int }
   deriving (Show)
 :}
 let ana = Person &quot;Ана&quot; 31
-personName ana
+putStrLn (personName ana)
 personAge ana</code></pre></figure><p>В GHCi многоредовата дефиниция може да иска блок с :{ и :}. Смисълът е прост: Person има име и възраст, а функциите personName и personAge вадят полетата.</p><h2>newtype: същото число, друг смисъл</h2><p>Понякога числото е температура, друг път е възраст, трети път е цена. Ако всички са Int, компилаторът няма как да ни спре да ги смесим. newtype дава собствено име на обвивката.</p><figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">:{
 newtype Temperature = Temperature Int
   deriving (Show)
