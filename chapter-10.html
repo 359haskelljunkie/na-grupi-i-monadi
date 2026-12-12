@@ -44,7 +44,7 @@ f ∘ g = id_b</code></pre></figure>
 <p>Друг пример: числата с прибавяне и изваждане на единица.</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 :{
-successor :: Int -&gt; Int
+successor :: Integer -&gt; Integer
 successor n = n + 1
 :}
 
@@ -65,7 +65,8 @@ type MyTemperature = Int</code></pre></figure>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 newtype Temperature = Temp Int</code></pre></figure>
 <p>Тук <code>Temperature</code> е новият тип, а <code>Temp</code> е конструктор на данни. Конструкторът на данни е просто функция:</p>
-<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">Temp :: Int -&gt; Temperature</code></pre></figure>
+<figure class="codeblock"><figcaption><span class="code-label read">Само за четене</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Само за четене
+Temp :: Int -&gt; Temperature</code></pre></figure>
 <p>Можем да дефинираме и обратната ѝ функция:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi, след като сте дефинирали Temperature
 :{

@@ -13,10 +13,8 @@
 <nav class="topnav" aria-label="Основна навигация"><a href="index.html#contents">Съдържание</a><a href="h01.html">Haskell уроци</a><a href="history.html">Историята на Haskell</a><a href="bibliography.html">Библиография</a></nav></div></header>
 <main class="wrap"><article class="reading">
 <p class="chapter-kicker">Haskell урок H3</p><h1>Композиция и частично прилагане</h1>
-<div class="goal-box"><strong>Цел:</strong> Да слепвате функции с точка, да разбирате частичното прилагане и да не се плашите от оператора $.</div><div class="lesson-link"><span>Връзка с основната книга:</span><a href="chapter-03.html">Глава 3. Композиция</a></div><p>Композицията е сърцето на книгата. Ако една функция води от String към Int, а друга от Int към Bool, двете заедно водят от String към Bool. Средният тип е вътрешна спирка.</p><figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">:{
-let isEven n = n `mod` 2 == 0
+<div class="goal-box"><strong>Цел:</strong> Да слепвате функции с точка, да разбирате частичното прилагане и да не се плашите от оператора $.</div><div class="lesson-link"><span>Връзка с основната книга:</span><a href="chapter-03.html">Глава 3. Композиция</a></div><p>Композицията е сърцето на книгата. Ако една функция води от String към Int, а друга от Int към Bool, двете заедно водят от String към Bool. Средният тип е вътрешна спирка.</p><figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">let isEven n = n `mod` 2 == 0
 let hasEvenLength = isEven . length
-:}
 hasEvenLength &quot;haskell&quot;
 hasEvenLength &quot;category&quot;</code></pre></figure><p>Четем отдясно наляво: първо length, после isEven. Точката не е украса. Тя казва, че краят на едната стрелка е началото на другата.</p><h2>Частично прилагане: функция с един аргумент по-малко</h2><p>Функция с два аргумента може да получи само първия. Резултатът не е грешка, а нова функция, която чака втория аргумент.</p><figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">:{
 let add x y = x + y

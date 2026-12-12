@@ -35,7 +35,7 @@ describe Blue  = &quot;синьо&quot;
 <h3><strong>Either: грешка или отговор</strong></h3>
 <p>Когато заменим единиците в 1 + 1 с произволни типове a и b, получаваме сумата a + b. В Haskell тя се казва Either a b и вече съществува, затова не я дефинираме наново. Само я използваме:</p>
 <ul><li>Left a - лява стойност, често грешка;</li><li>Right b - дясна стойност, често успешен отговор.</li></ul>
-<p>Конструкторите Left и Right се наричат инжекции: те влагат стойност от единия тип в сумата, без да я променят. Думата вече я срещнахме в Глава 8 и тук тя означава същото: нищо не се губи, знае се откъде идва стойността.</p>
+<p>Конструкторите Left и Right се наричат инекции: те влагат стойност от единия тип в сумата, без да я променят. Думата вече я срещнахме в Глава 8 и тук тя означава същото: нищо не се губи, знае се откъде идва стойността.</p>
 <p>Пример: деление, което може да се провали при нула.</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 :{
@@ -52,10 +52,10 @@ safeDivide 10 0  -- Left &quot;деление на нула&quot;</code></pre></
 :{
 showResult :: Either String Int -&gt; String
 showResult result =
-:}
   either (\err -&gt; &quot;Грешка: &quot; ++ err)
          (\n   -&gt; &quot;Отговор: &quot; ++ show n)
          result
+:}
 showResult (safeDivide 10 2)  -- &quot;Отговор: 5&quot;
 showResult (safeDivide 10 0)  -- &quot;Грешка: деление на нула&quot;</code></pre></figure>
 <p>Това е цялата идея, казана на езика на стрелките:</p>
@@ -78,7 +78,7 @@ showResult (safeDivide 10 0)  -- &quot;Грешка: деление на нул�
   <path d="M120,70 C280,10 430,10 545,120" fill="none" stroke="#665d75" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arr)"/>
   <path d="M120,290 C280,350 430,350 545,240" fill="none" stroke="#665d75" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arr)"/>
 
-  <!-- инжекции Left и Right -->
+  <!-- инекции Left и Right -->
   <path d="M125,85 L255,150" fill="none" stroke="#3f1d6e" stroke-width="2.5" marker-end="url(#arr)"/>
   <path d="M125,275 L255,210" fill="none" stroke="#3f1d6e" stroke-width="2.5" marker-end="url(#arr)"/>
 
@@ -102,9 +102,9 @@ showResult (safeDivide 10 0)  -- &quot;Грешка: деление на нул�
     <text x="392" y="162" fill="#d63384">h = either f g</text>
   </g>
 </svg>
-<figcaption>Фигура 12.1. Двете инжекции Left и Right влизат в a + b, а единствената стрелка h = either f g излиза към c. Пунктираните f и g са двете половини, с които h се съгласува.</figcaption>
+<figcaption>Фигура 12.1. Двете инекции Left и Right влизат в a + b, а единствената стрелка h = either f g излиза към c. Пунктираните f и g са двете половини, с които h се съгласува.</figcaption>
 </figure>
-<p>Обратната посока също работи. Ако вече имаме функция h :: Either a b -&gt; c, можем да я разложим на двете ѝ половини, като я композираме с инжекциите: h . Left и h . Right. Нищо не се губи и в двете посоки. Затова казваме, че двете описания са еквивалентни, а не просто подобни.</p>
+<p>Обратната посока също работи. Ако вече имаме функция h :: Either a b -&gt; c, можем да я разложим на двете ѝ половини, като я композираме с инекциите: h . Left и h . Right. Нищо не се губи и в двете посоки. Затова казваме, че двете описания са еквивалентни, а не просто подобни.</p>
 <h3><strong>Maybe: нещо или нищо</strong></h3>
 <p>Типът Maybe a също вече съществува в Haskell:</p>
 <ul><li>Nothing - няма стойност;</li><li>Just a - има стойност.</li></ul>
@@ -112,12 +112,12 @@ showResult (safeDivide 10 0)  -- &quot;Грешка: деление на нул�
 <p>Пример: първият елемент на списък, ако списъкът не е празен.</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 :{
-safeHead :: [a] -&gt; Maybe a
-safeHead []    = Nothing
-safeHead (x:_) = Just x
+headMaybe :: [a] -&gt; Maybe a
+headMaybe []    = Nothing
+headMaybe (x:_) = Just x
 :}
-safeHead [10, 20, 30]  -- Just 10
-safeHead []            -- Nothing</code></pre></figure>
+headMaybe [10, 20, 30]  -- Just 10
+headMaybe []            -- Nothing</code></pre></figure>
 <p>Отново провалът не е катастрофа. Той е стойност, с която програмата може да продължи честно.</p>
 <p>Разликата между Maybe и Either е в това колко знаем при провал. Nothing казва само „няма“. Left "деление на нула" казва и защо няма. Изборът между тях е избор колко информация искаме да запазим, а това вече го знаем от Глава 8.</p>
 <h3><strong>Малка алгебра на сумите</strong></h3>
@@ -146,15 +146,16 @@ fmap (* 2) (Left "грешка")  -- Left "грешка"</code></pre></figure>
 <p>Сега имаме единия от двата основни начина да комбинираме типове: сума, или това, или онова.</p>
 <p>Следващата глава е за другия: произведение, и това, и онова. Двойки, проекции и защо произведението се дефинира чрез входящите стрелки, точно обратното на сумата.</p>
 <h3><strong>Упражнения</strong></h3>
-<div class="exercise"><p>Упражнение 12.1. Напишете функция, която описва светофар:</p></div>
-<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">data Light = RedLight | YellowLight | GreenLight</code></pre></figure>
+<div class="exercise"><p><strong>Упражнение 12.1.</strong> Напишете функция, която описва светофар:</p></div>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
+data Light = RedLight | YellowLight | GreenLight</code></pre></figure>
 <p>Функцията трябва да връща текст за всеки цвят. Колко е това като сума от единици?</p>
-<div class="exercise"><p>Упражнение 12.2. Напишете safeTail :: [a] -&gt; Maybe [a], която връща опашката на списъка, ако списъкът не е празен. После я пробвайте върху празен и непразен списък.</p></div>
-<div class="exercise"><p>Упражнение 12.3. Защо Either String Int носи повече информация от Maybe Int, когато изчислението се провали?</p></div>
+<div class="exercise"><p><strong>Упражнение 12.2.</strong> Напишете safeTail :: [a] -&gt; Maybe [a], която връща опашката на списъка, ако списъкът не е празен. После я пробвайте върху празен и непразен списък.</p></div>
+<div class="exercise"><p><strong>Упражнение 12.3.</strong> Защо Either String Int носи повече информация от Maybe Int, когато изчислението се провали?</p></div>
 <p class="hint">Упътване: какво знае читателят на грешката в единия и в другия случай?</p>
-<div class="exercise"><p>Упражнение 12.4. Колко стойности има типът Either Bool Bool? Изпишете ги всичките. Колко стойности има Maybe Bool?</p></div>
-<div class="exercise"><p>Упражнение 12.5. Покажете, че swapEither . swapEither е идентичността. Проверете го върху Left True и Right False, после го кажете с думи за произволна стойност.</p></div>
-<div class="exercise"><p>Упражнение 12.6. По-трудно. Нека h :: Either a b -&gt; c. Покажете с думи защо двойката (h . Left, h . Right) определя h еднозначно, тоест защо от двете половини можем да възстановим цялата функция.</p></div>
+<div class="exercise"><p><strong>Упражнение 12.4.</strong> Колко стойности има типът Either Bool Bool? Изпишете ги всичките. Колко стойности има Maybe Bool?</p></div>
+<div class="exercise"><p><strong>Упражнение 12.5.</strong> Покажете, че swapEither . swapEither е идентичността. Проверете го върху Left True и Right False, после го кажете с думи за произволна стойност.</p></div>
+<div class="exercise"><p><strong>Упражнение 12.6.</strong> По-трудно. Нека h :: Either a b -&gt; c. Покажете с думи защо двойката (h . Left, h . Right) определя h еднозначно, тоест защо от двете половини можем да възстановим цялата функция.</p></div>
 <p class="hint">Упътване: всяка стойност на Either a b е или Left a, или Right b. Трети случай няма.</p>
 <div class="lesson-link"><span>Haskell пътечка към тази глава: </span><span><a href="h05.html">H5. Maybe и Either на практика</a></span></div>
 <nav class="pager" aria-label="Навигация между страници"><a href="chapter-11.html"><small>Предишна</small>Функтори</a><a class="next" href="chapter-13.html"><small>Следваща</small>Типове произведения: двойки и записи</a></nav>

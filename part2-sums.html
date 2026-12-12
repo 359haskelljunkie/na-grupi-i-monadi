@@ -21,46 +21,60 @@
 <p><strong>O</strong><strong>т миналите глави:</strong><strong>
 </strong><strong>0 (Void </strong><strong>е</strong><strong> Начален обект): </strong>Няма входящи стрелки (освен идентичността) и няма глобални елементи (1 -&gt; 0). Притежава единствено изходяща стрелка absurd :: Void -&gt; a, към всеки обект (<em>експлозия от противоречие</em> в логиката).</p>
 <p><strong>1 (</strong><strong> </strong><strong>) </strong><strong>е</strong><strong> Терминален обект): </strong>Има единствена входяща стрелка (!) :: a -&gt; () от всеки обект и единствен глобален елемент () :: () -&gt; (). В логиката съответства на истината (True ⊤).</p>
-<p><strong>2 = 1 + 1 (Bool): </strong>Дефинира се чрез два конструктора (инжекции) от терминалния обект: True :: () -&gt; Bool и False :: () -&gt; Bool. Всяко изображение h :: Bool -&gt; A се определя еднозначно от двойка елементи (x, y) на A.</p>
+<p><strong>2 = 1 + 1 (Bool): </strong>Дефинира се чрез два конструктора (инекции) от терминалния обект: True :: () -&gt; Bool и False :: () -&gt; Bool. Всяко изображение h :: Bool -&gt; A се определя еднозначно от двойка елементи (x, y) на A.</p>
 <p></p>
 <figure class="book-figure"><img src="assets/figures/rId68.png" alt="Picture 39" loading="lazy"></figure>
 <p><em>                               </em><em>Haskell: Bool и обобщени изброими типове (Enumerations)</em></p>
-<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- GADT дефиниция и елиминация (if-then-else / pattern matching)
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
+-- GADT дефиниция и елиминация (if-then-else / pattern matching)
+:{
 data Bool where
   True  :: Bool
   False :: Bool
+:}
 
 -- Универсално свойство: двойка елементи (x, y) определя функция Bool -&gt; A
+:{
 elimBool :: a -&gt; a -&gt; (Bool -&gt; a)
 elimBool x y b = if b then x else y
+:}
 
 -- Изброим тип с три конструктора (1 + 1 + 1)
 data RGB = Red | Green | Blue
 
+:{
 elimRGB :: a -&gt; a -&gt; a -&gt; (RGB -&gt; a)
 elimRGB x y z c = case c of
   Red   -&gt; x
   Green -&gt; y
-  Blue  -&gt; z</code></pre></figure>
+  Blue  -&gt; z
+:}</code></pre></figure>
 <p><strong>Дефиниция на Sum Type (Either a b) и Универсално свойство</strong></p>
-<p><strong>От 1 + 1 към a + b: </strong>Когато заменим единиците в 1 + 1 с произволни типове a и b, получаваме копроизведението a + b (в Haskell: Either a b). То се задава чрез две правила за въвеждане (инжекциите Left и Right) и универсално правило за елиминация (mapping-out).</p>
+<p><strong>От 1 + 1 към a + b: </strong>Когато заменим единиците в 1 + 1 с произволни типове a и b, получаваме копроизведението a + b (в Haskell: Either a b). То се задава чрез две правила за въвеждане (инекциите Left и Right) и универсално правило за елиминация (mapping-out).</p>
 <p></p>
 <figure class="book-figure"><img src="assets/figures/rId70.png" alt="Picture 40" loading="lazy"><figcaption><em>Фиг. 2: Комутативна диаграма на сумата. За всяка двойка стрелки f : a -&gt; c и g : b -&gt; c съществува единствена стрелка h = [f, g] : a + b -&gt; c.</em></figcaption></figure>
 <ul><li><strong>Правила за въвеждане (Introduction): </strong>Left :: a -&gt; Either a b и Right :: b -&gt; Either a b влагат компонентите в сумата.</li><li><strong>Правило за елиминация (Elimination): </strong>Всяка функция h :: Either a b -&gt; c поражда двойка (h . Left, h . Right), и обратно - всяка двойка (f, g) еднозначно определя h = either f g.</li><li><strong>Правило за изчисление (β-редукция): </strong>Прилагането на елиминатора върху конструирана стойност възстановява съответния клон: either f g (Left a) = f a и either f g (Right b) = g b.</li><li><strong>Уникалност (η-конверсия): </strong>Възстановяването на конструкторите дава идентичността: either Left Right = id (η-конверсия).</li></ul>
 <p><em>Haskell: Either a b, универсалният елиминатор either и Maybe a </em><em>≅</em><em> 1 + a</em></p>
-<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">data Either a b where
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
+:{
+data Either a b where
   Left  :: a -&gt; Either a b
   Right :: b -&gt; Either a b
+:}
 
 -- Каноничен елиминатор (копроизведение на морфизми [f, g])
+:{
 either :: (a -&gt; c) -&gt; (b -&gt; c) -&gt; Either a b -&gt; c
 either f g e = case e of
   Left  a -&gt; f a
   Right b -&gt; g b
+:}
 
 -- Обратна посока на биекцията: разлагане на изходяща стрелка
+:{
 unEither :: (Either a b -&gt; c) -&gt; (a -&gt; c, b -&gt; c)
 unEither h = (h . Left, h . Right)
+:}
 
 -- Maybe a като сума 1 + a (частични функции)
 data Maybe a = Nothing | Just a</code></pre></figure>
@@ -102,15 +116,20 @@ undist (Right c, a) = Right (c, a)</code></pre></figure>
 <p class="caption"><em> </em><em>Фиг</em><em>. 3: </em><em>Функториалност на сумата. Двойката морфизми (f, g) се повдига до bimap f g = either (Left . f) (Right . g).</em></p>
 <figure class="book-figure"><img src="assets/figures/rId74.png" alt="Picture 42" loading="lazy"><figcaption><em> </em><em>Фиг</em><em>. 3: </em><em>Функториалност на сумата. Двойката морфизми (f, g) се повдига до bimap f g = either (Left . f) (Right . g).</em></figcaption></figure>
 <p><em>Haskell: Инстанция на Bifunctor за Either</em></p>
-<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">class Bifunctor f where
-  bimap :: (a -&gt; a') -&gt; (b -&gt; b') -&gt; f a b -&gt; f a' b'
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
+:{
+class Bifunctor f where
+  bimap :: (a -&gt; a&#x27;) -&gt; (b -&gt; b&#x27;) -&gt; f a b -&gt; f a&#x27; b&#x27;
+:}
 
+:{
 instance Bifunctor Either where
   -- Категоричен запис чрез универсалния елиминатор:
   bimap f g = either (Left . f) (Right . g)
   -- Еквивалентно чрез pattern matching:
   -- bimap f _ (Left a)  = Left (f a)
-  -- bimap _ g (Right b) = Right (g b)</code></pre></figure>
+  -- bimap _ g (Right b) = Right (g b)
+:}</code></pre></figure>
 <h2><strong>По-висша абстракция: Колимити, Спрегнатост, Призми и Σ-типове</strong></h2>
 <p><strong>Развитие на концепцията в книгата: </strong>В по-късните глави на книгата Бартош Милевски преформулира сумите на три по-високи нива на абстракция, които обединяват алгебричните типове с универсалните конструкции:</p>
 <p><strong> Копроизведението като колимит и коклин (Cospan)</strong></p>
@@ -120,7 +139,7 @@ instance Bifunctor Either where
 <p><strong>Единица и коединица на спрегнатостта: </strong>Двойката стрелки (f : a -&gt; c, g : b -&gt; c) е единичен морфизъм в продуктовата категория C × C от ⟨a, b⟩ към Δc = ⟨c, c⟩, където Δ : C -&gt; C × C е диагоналният функтор. Така сумата се оказва ляво спрегнат функтор на Δ (докато произведението е дясно спрегнат: (+) ⊣ Δ ⊣ (×)):</p>
 <p></p>
 <figure class="book-figure"><img src="assets/figures/rId76.png" alt="Picture 43" loading="lazy"><figcaption><em>Фиг. 4: Спрегнатостта (+) </em><em>⊣</em><em> </em><em>Δ</em><em> </em><em>свързва</em><em> </em><em>морфизмите</em><em> </em><em>в</em><em> C </em><em>×</em><em> C </em><em>с</em><em> </em><em>морфизмите</em><em> </em><em>от</em><em> a + b </em><em>в</em><em> C.</em></figcaption></figure>
-<ul><li><strong>Единица (Unit η): </strong>Замествайки c с a + b, идентичността id_{a+b} се пренася в единицата η : ⟨a, b⟩ -&gt; Δ(a + b), чиито компоненти са точно инжекциите ⟨Left, Right⟩.</li><li><strong>Коединица (Counit ε / Codiagonal): </strong>Замествайки ⟨a, b⟩ с Δc, идентичността id_{Δc} се пренася в коединицата ε : c + c -&gt; c, известна като codiagonal (either id id) - функцията, която сгъва два еднакви клона в един.</li></ul>
+<ul><li><strong>Единица (Unit η): </strong>Замествайки c с a + b, идентичността id_{a+b} се пренася в единицата η : ⟨a, b⟩ -&gt; Δ(a + b), чиито компоненти са точно инекциите ⟨Left, Right⟩.</li><li><strong>Коединица (Counit ε / Codiagonal): </strong>Замествайки ⟨a, b⟩ с Δc, идентичността id_{Δc} се пренася в коединицата ε : c + c -&gt; c, известна като codiagonal (either id id) - функцията, която сгъва два еднакви клона в един.</li></ul>
 <h2><strong>Решения на ключови упражнения от Глава 4 и 6</strong></h2>
 <p><em>Haskell: Решения на избрани упражнения за копроизведения</em></p>
 <figure class="codeblock"><figcaption><span class="code-label">Запис</span><span class="code-lang">Запис</span></figcaption><pre><code>-- Упражнение 4.1.1: Всичките 4 функции от Bool -&gt; Bool (2^2 = 4)

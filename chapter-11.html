@@ -27,42 +27,51 @@
 <ul><li>Int става Maybe Int;</li><li>Bool става Maybe Bool;</li><li>String става Maybe String.</li></ul>
 <p>Това е пренасянето на обектите.</p>
 <p>Какво става със стрелките? Ако имаме функция:</p>
-<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">isEven :: Int -&gt; Bool
-isEven n = n `mod` 2 == 0</code></pre></figure>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
+:{
+isEven :: Int -&gt; Bool
+isEven n = n `mod` 2 == 0
+:}</code></pre></figure>
 <p>искаме да получим функция:</p>
-<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">Maybe Int -&gt; Maybe Bool</code></pre></figure>
+<figure class="codeblock"><figcaption><span class="code-label">Запис</span><span class="code-lang">Запис</span></figcaption><pre><code>Maybe Int -&gt; Maybe Bool</code></pre></figure>
 <p>Тя трябва да работи така:</p>
 <ul><li>ако входът е Nothing, изходът е Nothing;</li><li>ако входът е Just n, прилагаме isEven върху n и увиваме резултата в Just.</li></ul>
 <p>В Haskell това се пише с fmap:</p>
-<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">fmap isEven (Just 4)   -- Just True
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
+fmap isEven (Just 4)   -- Just True
 fmap isEven (Just 3)   -- Just False
 fmap isEven Nothing    -- Nothing</code></pre></figure>
 <p>fmap е пренасянето на стрелките.</p>
 <h2><strong>Списъците правят същото</strong></h2>
 <p>Списъкът също е конструктор на типове. Той превръща a в [a].</p>
 <p>Ако имаме функция от Int към Bool, fmap я пренася към функция от [Int] към [Bool], като я прилага върху всеки елемент:</p>
-<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">fmap isEven [1, 2, 3, 4]  -- [False, True, False, True]</code></pre></figure>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
+fmap isEven [1, 2, 3, 4]  -- [False, True, False, True]</code></pre></figure>
 <p>Структурата на списъка се запазва. Променят се само стойностите вътре.</p>
 <p>Това е общата идея: функторът пази формата и пренася стрелките вътре в нея.</p>
 <h2><strong>Двата закона</strong></h2>
 <p>Не всяко пренасяне е функтор. Трябва да пази две неща.</p>
 <h3><strong>1. Идентичността остава идентичност</strong></h3>
 <p>Ако не правим нищо преди пренасянето, не трябва да правим нищо и след него:</p>
-<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">fmap id x = x</code></pre></figure>
+<figure class="codeblock"><figcaption><span class="code-label read">Само за четене</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Само за четене: това е закон, не дефиниция за въвеждане
+fmap id x = x</code></pre></figure>
 <p>Пример:</p>
-<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">fmap id (Just 42)  -- Just 42
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
+fmap id (Just 42)  -- Just 42
 fmap id [1, 2, 3]  -- [1, 2, 3]</code></pre></figure>
 <h3><strong>2. Композицията се запазва</strong></h3>
 <p>Ако първо приложим f, после g, резултатът трябва да е същият, както ако първо ги композираме и после пренесем:</p>
-<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">fmap (g . f) x = fmap g (fmap f x)</code></pre></figure>
+<figure class="codeblock"><figcaption><span class="code-label read">Само за четене</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Само за четене: това е закон, не дефиниция за въвеждане
+fmap (g . f) x = fmap g (fmap f x)</code></pre></figure>
 <p>С познатите ни функции:</p>
-<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">fmap (isEven . length) (Just "haskell")
--- Just False, защото "haskell" има 7 букви
-fmap isEven (fmap length (Just "haskell"))
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
+fmap (isEven . length) (Just &quot;haskell&quot;)
+-- Just False, защото &quot;haskell&quot; има 7 букви
+fmap isEven (fmap length (Just &quot;haskell&quot;))
 -- пак Just False</code></pre></figure>
 <p>Редът на пренасянето не променя резултата. Това не е дреболия. Това е причината функторите да са полезни: можем да мислим за програмата вътре в структурата, без да се тревожим за самата структура.</p>
 <h2><strong>Как изглежда това в Haskell</strong></h2>
-<p>В стандартната библиотека функторът е клас от типове. Следният фрагмент е само за четене, не го копирайте в GHCi, защото Functor вече съществува:</p>
+<p>В стандартната библиотека функторът е типов клас. Следният фрагмент е само за четене, не го копирайте в GHCi, защото Functor вече съществува:</p>
 <figure class="codeblock"><figcaption><span class="code-label read">Само за четене</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Само за четене: вече е дефинирано в Prelude
 class Functor f where
   fmap :: (a -&gt; b) -&gt; f a -&gt; f b</code></pre></figure>
@@ -72,22 +81,26 @@ class Functor f where
 <h2><strong>Either също е функтор</strong></h2>
 <p>Типът Either e a често се използва за резултат, който може да е грешка (Left e) или успех (Right a).</p>
 <p>fmap действа само върху успешната страна:</p>
-<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">fmap isEven (Right 4)       -- Right True
-fmap isEven (Left "грешка") -- Left "грешка"</code></pre></figure>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
+fmap isEven (Right 4)       -- Right True
+fmap isEven (Left &quot;грешка&quot;) -- Left &quot;грешка&quot;</code></pre></figure>
+<p>Малка практическа бележка: когато GHCi показва низ с кирилица, той често го изписва като кодове, например <code>Left &quot;\1075\1088\1077\1096\1082\1072&quot;</code> вместо <code>Left &quot;грешка&quot;</code>. Това е същият текст, само показването е такова. Ако искате да го прочетете нормално, отпечатайте го с <code>putStrLn</code>. В книгата ще пишем резултатите с кирилица, както се четат.</p>
 <p>Грешката минава непокътната. Това е точно поведението, което искаме, когато пишем програми, които могат да се провалят: продължаваме да трансформираме успеха, без всеки път ръчно да проверяваме за грешка.</p>
 <p>По-късно, при монадите, ще видим как да свързваме такива стъпки една след друга. Но първо функторът трябва да е ясен сам по себе си.</p>
 <h2><strong>Какво функторът не е</strong></h2>
 <p>Функторът не е просто „нещо, върху което може да се извика map“.</p>
 <p>Това е добро начало за интуиция, но същността е в законите: идентичност и композиция се запазват. Ако едно пренасяне чупи тези закони, то може да е полезна функция, но не е функтор и разсъжденията ни за него спират да важат.</p>
 <h2><strong>Упражнения</strong></h2>
-<div class="exercise"><p>Упражнение 11.1. Пресметнете на ръка, после проверете в GHCi:</p></div>
-<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">fmap length (Just "category")
+<div class="exercise"><p><strong>Упражнение 11.1.</strong> Пресметнете на ръка, после проверете в GHCi:</p></div>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
+fmap length (Just &quot;category&quot;)
 fmap length Nothing
 fmap not [True, False, True]</code></pre></figure>
-<div class="exercise"><p>Упражнение 11.2. Нека double x = 2 * x. Покажете с пример, че:</p></div>
-<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">fmap (isEven . double) (Just 3) = fmap isEven (fmap double (Just 3))</code></pre></figure>
-<div class="exercise"><p>Упражнение 11.3. Защо fmap за Either e не променя стойността в Left? Какво би се счупило, ако я променяше?</p></div>
-<div class="exercise"><p>Упражнение 11.4. Измислете пренасяне за Maybe, което чупи закона за идентичността. Например функция, която винаги връща Nothing. Защо тя не може да бъде fmap на функтор?</p></div>
+<div class="exercise"><p><strong>Упражнение 11.2.</strong> Нека double x = 2 * x. Покажете с пример, че:</p></div>
+<figure class="codeblock"><figcaption><span class="code-label read">Само за четене</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Само за четене: това е закон, не дефиниция за въвеждане
+fmap (isEven . double) (Just 3) = fmap isEven (fmap double (Just 3))</code></pre></figure>
+<div class="exercise"><p><strong>Упражнение 11.3.</strong> Защо fmap за Either e не променя стойността в Left? Какво би се счупило, ако я променяше?</p></div>
+<div class="exercise"><p><strong>Упражнение 11.4.</strong> Измислете пренасяне за Maybe, което чупи закона за идентичността. Например функция, която винаги връща Nothing. Защо тя не може да бъде fmap на функтор?</p></div>
 <p class="hint">Упътване: приложете я върху Just 42 и сравнете с id.</p>
 <h2><strong>Накъде отиваме</strong></h2>
 <p>Сега вече имаме език за следващите стъпки:</p>

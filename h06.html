@@ -17,12 +17,16 @@
 fst point
 snd point
 let (x, y) = point
-x + y</code></pre></figure><p>Двойката е бърза и удобна, но след време човек забравя кое беше първо и кое второ. За по-големи неща записите дават имена.</p><h2>Запис: двойка с имена</h2><figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">data Person = Person { personName :: String, personAge :: Int }
+x + y</code></pre></figure><p>Двойката е бърза и удобна, но след време човек забравя кое беше първо и кое второ. За по-големи неща записите дават имена.</p><h2>Запис: двойка с имена</h2><figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">:{
+data Person = Person { personName :: String, personAge :: Int }
   deriving (Show)
-let ana = Person "Ана" 31
+:}
+let ana = Person &quot;Ана&quot; 31
 personName ana
-personAge ana</code></pre></figure><p>В GHCi многоредовата дефиниция може да иска блок с :{ и :}. Смисълът е прост: Person има име и възраст, а функциите personName и personAge вадят полетата.</p><h2>newtype: същото число, друг смисъл</h2><p>Понякога числото е температура, друг път е възраст, трети път е цена. Ако всички са Int, компилаторът няма как да ни спре да ги смесим. newtype дава собствено име на обвивката.</p><figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">newtype Temperature = Temperature Int
+personAge ana</code></pre></figure><p>В GHCi многоредовата дефиниция може да иска блок с :{ и :}. Смисълът е прост: Person има име и възраст, а функциите personName и personAge вадят полетата.</p><h2>newtype: същото число, друг смисъл</h2><p>Понякога числото е температура, друг път е възраст, трети път е цена. Ако всички са Int, компилаторът няма как да ни спре да ги смесим. newtype дава собствено име на обвивката.</p><figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">:{
+newtype Temperature = Temperature Int
   deriving (Show)
+:}
 let today = Temperature 18
 today</code></pre></figure><p>Отвътре пак е Int, но отвън типът казва какво означава. Това е малка стена срещу глупави грешки и хубав пример как типът пази смисъла.</p><div class="summary-box"><h3>Обобщение</h3><p>Двойката държи две неща, записът им дава имена, а newtype пази смисъла на стойност, която иначе би се смесила с други числа.</p></div><h2>Упражнения</h2><div class="exercise"><h4>Упражнение H6.1</h4><p>Какво връща snd ("София", 42)?</p><details><summary>Покажи отговора</summary><p>42.</p></details></div><div class="exercise"><h4>Упражнение H6.2</h4><p>Защо записът е по-ясен от тройка за човек?</p><details><summary>Покажи отговора</summary><p>Защото полетата имат имена и не трябва да помним реда.</p></details></div><div class="exercise"><h4>Упражнение H6.3</h4><p>Какво печелим от newtype Temperature?</p><details><summary>Покажи отговора</summary><p>Компилаторът различава температура от обикновено число.</p></details></div>
 <nav class="pager" aria-label="Навигация между страници"><a href="h05.html"><small>Предишна</small>H5. Maybe и Either на практика</a><a class="next" href="h07.html"><small>Следваща</small>H7. Списъци: map, filter и рекурсия</a></nav>

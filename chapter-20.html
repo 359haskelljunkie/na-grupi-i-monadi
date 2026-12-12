@@ -22,27 +22,31 @@
 <h2><strong>Когато обикновената композиция не стига</strong></h2>
 <p>Да вземем две безопасни операции с числа. Първата дели на дадено число, но отказва деление на нула. Втората взима квадратен корен, но отказва отрицателно число.</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
+:{
 divideBy :: Double -&gt; Double -&gt; Maybe Double
 divideBy divisor number
   | divisor == 0 = Nothing
   | otherwise    = Just (number / divisor)
+:}
 
+:{
 safeSqrt :: Double -&gt; Maybe Double
 safeSqrt number
   | number &lt; 0 = Nothing
-  | otherwise  = Just (sqrt number)</code></pre></figure>
+  | otherwise  = Just (sqrt number)
+:}</code></pre></figure>
 <p>Ако искаме първо да разделим на 4, после да вземем корен и накрая да разделим на 2, можем да напишем всичко ръчно:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 :{
 calculate :: Double -&gt; Maybe Double
 calculate number =
-:}
   case divideBy 4 number of
     Nothing -&gt; Nothing
     Just divided -&gt;
       case safeSqrt divided of
         Nothing -&gt; Nothing
-        Just rooted -&gt; divideBy 2 rooted</code></pre></figure>
+        Just rooted -&gt; divideBy 2 rooted
+:}</code></pre></figure>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 calculate 100
 -- Just 2.5
@@ -56,8 +60,8 @@ calculate (-100)
 :{
 calculateWithBind :: Double -&gt; Maybe Double
 calculateWithBind number =
-:}
-  divideBy 4 number &gt;&gt;= safeSqrt &gt;&gt;= divideBy 2</code></pre></figure>
+  divideBy 4 number &gt;&gt;= safeSqrt &gt;&gt;= divideBy 2
+:}</code></pre></figure>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 calculateWithBind 100
 -- Just 2.5
@@ -118,19 +122,19 @@ return 10 :: Maybe Int
 :{
 calculateWithDo :: Double -&gt; Maybe Double
 calculateWithDo number = do
-:}
   divided &lt;- divideBy 4 number
   rooted  &lt;- safeSqrt divided
-  divideBy 2 rooted</code></pre></figure>
+  divideBy 2 rooted
+:}</code></pre></figure>
 <p>Стрелката <code>&lt;-</code> не е присвояване в обикновения смисъл. Тя казва: изпълни тази стъпка в контекста на монадата и дай име на стойността, която тя произвежда, за да я използваме в следващите редове. Ако стъпката даде <code>Nothing</code>, няма стойност, която да получи име, и цялото изчисление спира.</p>
 <p>Последният ред няма <code>&lt;-</code>, защото той е крайният резултат на цялото <code>do</code> изчисление. Ако крайният резултат е обикновена стойност, я вкарваме с <code>pure</code>:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 :{
 describeRoot :: Double -&gt; Maybe String
 describeRoot number = do
-:}
   rooted &lt;- safeSqrt number
-  pure (&quot;Коренът е &quot; ++ show rooted)</code></pre></figure>
+  pure (&quot;Коренът е &quot; ++ show rooted)
+:}</code></pre></figure>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 describeRoot 81
 -- Just "Коренът е 9.0"
@@ -141,24 +145,28 @@ describeRoot (-1)
 <h2><strong>Грешка, която обяснява защо е спряла</strong></h2>
 <p><code>Maybe</code> казва само „не стана“. Понякога искаме да знаем защо. Тогава използваме <code>Either String a</code>: <code>Left</code> носи обяснение за грешката, а <code>Right</code> носи успешния резултат.</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
+:{
 validateName :: String -&gt; Either String String
 validateName name
   | null name = Left &quot;Името е празно.&quot;
   | otherwise = Right name
+:}
 
+:{
 validateAge :: Int -&gt; Either String Int
 validateAge age
   | age &lt; 0   = Left &quot;Възрастта не може да бъде отрицателна.&quot;
   | age &gt; 130 = Left &quot;Възрастта изглежда нереална.&quot;
   | otherwise = Right age
+:}
 
 :{
 register :: String -&gt; Int -&gt; Either String String
 register rawName rawAge = do
-:}
   name &lt;- validateName rawName
   age  &lt;- validateAge rawAge
-  pure (name ++ &quot;, възраст &quot; ++ show age)</code></pre></figure>
+  pure (name ++ &quot;, възраст &quot; ++ show age)
+:}</code></pre></figure>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 register "Мария" 34
 -- Right "Мария, възраст 34"
@@ -176,10 +184,10 @@ register "Иван" (-3)
 :{
 pairs :: [(Int, Int)]
 pairs = do
-:}
   x &lt;- [1, 2, 3]
   y &lt;- [10, 20]
-  pure (x, y)</code></pre></figure>
+  pure (x, y)
+:}</code></pre></figure>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 pairs
 -- [(1,10),(1,20),(2,10),(2,20),(3,10),(3,20)]</code></pre></figure>
@@ -190,12 +198,12 @@ pairs
 :{
 evenPairs :: [(Int, Int)]
 evenPairs = do
-:}
   x &lt;- [1, 2, 3, 4]
   y &lt;- [10, 20]
   if even (x + y)
     then pure (x, y)
-    else []</code></pre></figure>
+    else []
+:}</code></pre></figure>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 evenPairs
 -- [(2,10),(2,20),(4,10),(4,20)]</code></pre></figure>
@@ -206,10 +214,10 @@ evenPairs
 :{
 greet :: IO ()
 greet = do
-:}
   putStrLn &quot;Как се казвате?&quot;
   name &lt;- getLine
-  putStrLn (&quot;Здравейте, &quot; ++ name ++ &quot;!&quot;)</code></pre></figure>
+  putStrLn (&quot;Здравейте, &quot; ++ name ++ &quot;!&quot;)
+:}</code></pre></figure>
 <p>Когато напишете <code>greet</code> в GHCi, действието се изпълнява: първо се печата въпросът, после се чака отговор, после се печата поздравът. Редът е важен. Не можем да поздравим човека, преди да знаем името му. Втората стъпка зависи от първата, затова това е монадична верига, а не просто две независими изчисления.</p>
 <p>Тук се вижда защо монадата не е просто „кутия“. <code>IO String</code> не е кутия, в която вече стои текст. Това е план за действие, което ще произведе текст, когато програмата го изпълни. Същото важи и за други монади, които ще срещнете по-късно: <code>Reader</code> е изчисление, което чака среда; <code>State</code> е изчисление, което преобразува състояние. Формата <code>m a</code> не винаги е съд със стойност вътре. По-честно е да казваме: <code>m a</code> е изчисление или контекст, който води до <code>a</code> по правилата на <code>m</code>.</p>
 <h2><strong>Applicative или монада?</strong></h2>
@@ -220,16 +228,18 @@ pure (+) &lt;*&gt; Just 2 &lt;*&gt; Just 3
 <p>Тук изчисленията са известни предварително. Знаем, че ще събираме. Знаем и двете числа. Applicative е достатъчен.</p>
 <p>Монадата е нужна, когато следващата стъпка се избира според резултата от предишната. Например след делението решаваме какво да правим според полученото число:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
+:{
 nextStep :: Double -&gt; Maybe Double
 nextStep number
   | number &gt; 10 = divideBy 2 number
   | otherwise   = safeSqrt number
+:}
 
 :{
 choosePath :: Double -&gt; Maybe Double
 choosePath number =
-:}
-  divideBy 4 number &gt;&gt;= nextStep</code></pre></figure>
+  divideBy 4 number &gt;&gt;= nextStep
+:}</code></pre></figure>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 choosePath 100
 -- Just 12.5
@@ -293,10 +303,8 @@ m &gt;&gt;= f = join (fmap f m)</code></pre></figure>
 <h2><strong>Упражнения</strong></h2>
 <div class="exercise"><p><strong>Упражнение 20.1.</strong> Пресметнете на ръка, после проверете в GHCi:</p></div>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
-:{
 Just 20 &gt;&gt;= divideBy 4 &gt;&gt;= safeSqrt
 Just (-20) &gt;&gt;= divideBy 4 &gt;&gt;= safeSqrt
-:}
 Nothing &gt;&gt;= safeSqrt</code></pre></figure>
 <p>Обяснете с едно изречение къде спира всяка верига.</p>
 <div class="exercise"><p><strong>Упражнение 20.2.</strong> Напишете функция <code>safeReciprocal :: Double -&gt; Maybe Double</code>, която връща <code>Nothing</code> за нула и <code>Just (1 / number)</code> иначе. После напишете <code>reciprocalRoot</code>, която първо взима реципрочната стойност, после квадратен корен, като използвате <code>&gt;&gt;=</code> или <code>do</code>.</p></div>
@@ -305,10 +313,10 @@ Nothing &gt;&gt;= safeSqrt</code></pre></figure>
 :{
 example :: Maybe Int
 example = do
-:}
   x &lt;- Just 6
   y &lt;- Just (x + 1)
-  pure (x * y)</code></pre></figure>
+  pure (x * y)
+:}</code></pre></figure>
 <p>Какъв е резултатът? Къде се вижда, че втората стъпка зависи от първата?</p>
 <div class="exercise"><p><strong>Упражнение 20.4.</strong> Напишете списъчно изчисление, което образува всички двойки <code>(x, y)</code>, където <code>x</code> е от <code>[1, 2, 3]</code>, <code>y</code> е от <code>[1, 2, 3]</code>, и <code>x &lt; y</code>. Използвайте <code>do</code>, <code>pure</code> и празния списък за отхвърлените пътища.</p></div>
 <div class="exercise"><p><strong>Упражнение 20.5.</strong> Напишете действие <code>askCity :: IO ()</code>, което пита потребителя за име и град с <code>getLine</code>, после печата едно изречение с двете стойности. Обяснете защо редът на редовете в <code>do</code> блока има значение.</p></div>

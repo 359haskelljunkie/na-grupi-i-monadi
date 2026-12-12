@@ -53,8 +53,8 @@ length "cat"      -- 3</code></pre></figure>
 hasEvenLength :: String -&gt; Bool
 hasEvenLength = isEven . length
 :}
-hasEvenLength "haskell"   -- False, защото 7 е нечетно
-hasEvenLength "category"  -- True, защото 8 е четно</code></pre></figure>
+hasEvenLength &quot;haskell&quot;   -- False, защото 7 е нечетно
+hasEvenLength &quot;category&quot;  -- True, защото 8 е четно</code></pre></figure>
 <p>Четем отдясно наляво: първо <code>length</code>, после <code>isEven</code>. Средното, <code>Int</code>, изчезва от записа, защото е вътрешна спирка по пътя от <code>String</code> към <code>Bool</code>.</p>
 <p>Това слепване се нарича <strong>композиция</strong> и е толкова важно, че следващата глава е изцяло за него. Засега запомнете само формата: точката свързва края на едната стрелка с началото на другата. Ако краят и началото не съвпадат по тип, Haskell няма да ви позволи да ги слепите. Това не е наказание. Това е картата от Глава 1, която ви казва, че такъв път няма.</p>
 <h2>Два особени типа</h2>
@@ -76,7 +76,8 @@ ghci&gt; :t length
 length :: Foldable t =&gt; t a -&gt; Int</code></pre></figure>
 <p>Не се плашете от последния ред. Той казва, че <code>length</code> работи не само за текст, а за много видове колекции. За целите на тази книга я използваме като <code>String -&gt; Int</code> и това е достатъчно. Когато типът на готова функция изглежда по-сложен от нашия пример, книгата ще го казва честно, вместо да се преструва, че сложността я няма.</p>
 <p>Едно предупреждение, което ще ви спести главоболия: сигнатурата на тип не се въвежда сама на отделен ред в GHCi. Когато дефиницията е в няколко реда, въведете ги заедно в блок с <code>:{</code> и <code>:}</code>, както направихме по-горе. За кратка дефиниция на един ред можете да използвате и <code>let</code>:</p>
-<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">ghci&gt; let isEven n = n `mod` 2 == 0</code></pre></figure>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
+ghci&gt; let isEven n = n `mod` 2 == 0</code></pre></figure>
 <p>Това не е друга функция. Същата е, само начинът на въвеждане в интерактивната среда е различен.</p>
 <h2>Упражнения</h2>
 <div class="exercise"><p><strong>Упражнение 2.1.</strong> Напишете функция <code>isPositive :: Int -&gt; Bool</code>, която връща <code>True</code> за положителни числа. После напишете <code>double :: Int -&gt; Int</code>, която удвоява число.</p></div>

@@ -15,7 +15,8 @@
 <p class="chapter-kicker">Част II - незадължителна</p><h1>Типове произведения, моноидални категории и вътрешни моноиди</h1>
 <div class="note"><p><strong>Незадължителна бележка.</strong> Част II не е нужна, за да завършите книгата. Четете я само ако ви е любопитно.</p></div>
 <p>Можем да използваме типове суми (<em>sum types</em>), за да изброим възможните стойности на даден тип, но това кодиране може да бъде разточително. Бяха ни нужни десет конструктора само за да кодираме числата от нула до девет:</p>
-<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">data Digit = Zero | One | Two | Three | ... | Nine</code></pre></figure>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
+data Digit = Zero | One | Two | Three | ... | Nine</code></pre></figure>
 <p>Но ако комбинираме две цифри в една структура от данни - двуцифрено десетично число - ще можем да кодираме сто числа. Или, както би казал Лао Дзъ, само с четири цифри можете да кодирате десет хиляди числа.</p>
 <p>Тип данни, който комбинира два типа по този начин, се нарича <strong>произведение</strong> (<em>product</em>) или <strong>декартово произведение</strong> (<em>cartesian product</em>, кръстено на Рене Декарт, 1596-1650). Неговото определящо свойство е правилото за елиминиране: от a × b излизат две стрелки; едната, наречена „fst“, отива към <em>a</em>, а другата, наречена „snd“, отива към <em>b</em>. Те се наричат <em>(декартови) проекции</em>. Те ни позволяват да извлечем <em>a</em> и <em>b</em> от произведението a × b.</p>
 <p></p>
@@ -31,7 +32,8 @@
 <figure class="book-figure"><img src="assets/figures/rId80.png" alt="Picture 46" loading="lazy"><figcaption>Фигура 5.3. Универсално свойство на произведението a × b за произволен обект c.</figcaption></figure>
 <p>Както направихме и преди с типа сума, можем да обърнем тази идея и да използваме тази диаграма, за да <em>дефинираме</em> типа произведение: налагаме условието двойка функции <em>f</em> и <em>g</em> да бъде във взаимно еднозначно съответствие с <em>изображение навътре</em> (<em>mapping in</em>) от <em>c</em> към a × b. Това е <strong>правилото за въвеждане</strong> (<em>introduction rule</em>) за произведението.</p>
 <p>В частност, изображението от терминалния обект се използва в Haskell за дефиниране на тип произведение. При дадени два елемента, <code>a :: A</code> и <code>b :: B</code>, конструираме произведението:</p>
-<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">(a, b) :: (A, B)</code></pre></figure>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
+(a, b) :: (A, B)</code></pre></figure>
 <p>Вграденият синтаксис за произведения представлява точно това: чифт скоби и запетая между тях. Той работи както за дефиниране на произведението от два типа <code>(A, B)</code>, така и за конструктора на данни <code>(a, b)</code>, който приема два елемента и ги свързва в двойка.</p>
 <p>Никога не бива да изпускаме от поглед целта на програмирането: да разлагаме сложните задачи на поредица от по-прости. Виждаме това отново в дефиницията на произведението. Всеки път, когато трябва да конструираме изображение <em>към</em> произведението, ние го разлагаме на две по-малки задачи за конструиране на двойка функции, всяка от които изобразява в един от компонентите на произведението. Това е толкова просто, колкото да кажем, че за да реализираме функция, връщаща двойка стойности, е достатъчно да реализираме две функции, всяка от които връща единия елемент от двойката.</p>
 <h2><strong>Логика</strong></h2>
@@ -60,14 +62,21 @@
 <p>Можем да образуваме произволни произведения в Haskell, като използваме нотацията за кортежи (<em>tuples</em>). Например произведение от три типа се записва като <code>(A, B, C)</code>. Терм от този тип може да бъде конструиран от три елемента: <code>(a, b, c)</code>.</p>
 <p>В това, което математиците наричат „злоупотреба с нотацията“ (<em>abuse of notation</em>), произведението от нула типове се записва като <code>()</code> - празен кортеж, който съвпада с терминалния обект, или единичния тип (<em>unit type</em>). Това е така, защото произведението се държи много подобно на умножението на числа, като терминалният обект играе ролята на единицата.</p>
 <p>В Haskell, вместо да дефинираме отделни проекции за всички кортежи, използваме синтаксиса за съпоставяне с образци (<em>pattern matching</em>). Например, за да извлечем третия компонент от тройка, бихме написали:</p>
-<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">thrd :: (a, b, c) -&gt; c
-thrd (_, _, c) = c</code></pre></figure>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
+:{
+thrd :: (a, b, c) -&gt; c
+thrd (_, _, c) = c
+:}</code></pre></figure>
 <p>Използваме заместващи символи (<code>_</code> / <em>wildcards</em>) за компонентите, които искаме да игнорираме.</p>
 <p>Лао Дзъ е казал, че „именуването е началото на всички отделни неща“. В програмирането проследяването на смисъла на компонентите на даден кортеж е трудно, без да им дадем имена. Синтаксисът за записи (<em>record syntax</em>) ни позволява да дадем имена на проекциите. Ето дефиницията на произведение, написана в стил на запис:</p>
-<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">data Product a b = Pair { fst :: a, snd :: b }</code></pre></figure>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
+data Product a b = Pair { fst :: a, snd :: b }</code></pre></figure>
 <p><code>Pair</code> е конструкторът на данни, а <code>fst</code> и <code>snd</code> са проекциите. Ето как може да се използва за деклариране и инициализиране на конкретна двойка:</p>
-<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">ic :: Product Int Char
-ic = Pair 10 'A'</code></pre></figure>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
+:{
+ic :: Product Int Char
+ic = Pair 10 &#x27;A&#x27;
+:}</code></pre></figure>
 <p><strong>5.1 Декартова категория (Cartesian Category)</strong></p>
 <p>В Haskell можем да дефинираме произведение на всеки два типа. Категория, в която съществуват всички произведения и съществува терминален обект, се нарича <em>декартова</em> (<em>cartesian</em>).</p>
 <p><strong>Аритметика на кортежите</strong></p>
@@ -77,10 +86,14 @@ ic = Pair 10 'A'</code></pre></figure>
 <p>Те показват, че за всеки обект <em>x</em> стрелките към a × b са във взаимно еднозначно съответствие със стрелките към b × a. Това е така, защото всяка от тези стрелки се определя от една и съща двойка <em>f</em> и <em>g</em>.</p>
 <p>Можете да проверите, че условието за естественост (<em>naturality condition</em>) е изпълнено, защото когато промените гледната точка чрез k : x' → x, всички стрелки, започващи в <em>x</em>, се изместват чрез предкомпозиция (− ∘ k).</p>
 <p>В Haskell този изоморфизъм може да бъде реализиран като функция, която е обратна сама на себе си:</p>
-<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">swap :: (a, b) -&gt; (b, a)
-swap x = (snd x, fst x)</code></pre></figure>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
+:{
+swap :: (a, b) -&gt; (b, a)
+swap x = (snd x, fst x)
+:}</code></pre></figure>
 <p>Ето същата функция, написана чрез съпоставяне с образци:</p>
-<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">swap (x, y) = (y, x)</code></pre></figure>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
+swap (x, y) = (y, x)</code></pre></figure>
 <p>Важно е да помним, че произведението е симетрично само „с точност до изоморфизъм“ (<em>up to isomorphism</em>). Това не означава, че размяната на местата в двойките няма да промени поведението на програмата. Симетрията означава, че информационното съдържание на разменената двойка е същото, но достъпът до него трябва да бъде променен.</p>
 <p>Терминалният обект е единицата на произведението: 1 × a ≅ a. Стрелката, която свидетелства за изоморфизма между 1 × a и <em>a</em>, се нарича <em>ляв унитор</em> (<em>left unitor</em>):</p>
 <p>λ : 1 × a → a</p>
@@ -98,19 +111,25 @@ swap x = (snd x, fst x)</code></pre></figure>
 <p>λ⁻¹ ∘ snd = id</p>
 <p>Този вид разсъждения с универсални конструкции е напълно стандартен.</p>
 <p>Ето още няколко изоморфизма, написани на Haskell (без доказателства за съществуване на обратни). Това е асоциативността:</p>
-<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">assoc :: ((a, b), c) -&gt; (a, (b, c))
-assoc ((a, b), c) = (a, (b, c))</code></pre></figure>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
+:{
+assoc :: ((a, b), c) -&gt; (a, (b, c))
+assoc ((a, b), c) = (a, (b, c))
+:}</code></pre></figure>
 <p>А това е дясната единица:</p>
-<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">runit :: (a, ()) -&gt; a
-runit (a, _) = a</code></pre></figure>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
+:{
+runit :: (a, ()) -&gt; a
+runit (a, _) = a
+:}</code></pre></figure>
 <p>Тези две функции съответстват на <em>асоциатора</em> (<em>associator</em>):</p>
 <p>α : (a × b) × c → a × (b × c)</p>
 <p>и на <em>десния унитор</em> (<em>right unitor</em>):</p>
 <p>ρ : a × 1 → a</p>
-<div class="exercise"><p>Упражнение 5.1.1. Покажете, че биекцията в доказателството за лявата единица е естествена. Упътване: сменете фокуса с помощта на стрелка g : a → b.</p></div>
-<div class="exercise"><p>Упражнение 5.1.2. Конструирайте стрелка h : b + a × b → (1 + a) × b. Единствена ли е тази стрелка?<br>Упътване 1: Това е изображение към произведение, така че се задава чрез двойка стрелки. Тези стрелки от своя страна изобразяват от сума, така че всяка се задава чрез двойка стрелки.<br>Упътване 2: Изображението b → 1 + a се задава чрез (Left ∘ !).</p></div>
-<div class="exercise"><p>Упражнение 3. Повторете предишното упражнение, но този път разглеждайки h като изображение от сума.</p></div>
-<div class="exercise"><p>Упражнение 4. Реализирайте функция в Haskell maybeAB :: Either b (a, b) -&gt; (Maybe a, b). Дали тази функция е еднозначно определена от своята сигнатура на типа, или има известна свобода?</p></div>
+<div class="exercise"><p><strong>Упражнение 5.1.</strong>1. Покажете, че биекцията в доказателството за лявата единица е естествена. Упътване: сменете фокуса с помощта на стрелка g : a → b.</p></div>
+<div class="exercise"><p><strong>Упражнение 5.1.</strong>2. Конструирайте стрелка h : b + a × b → (1 + a) × b. Единствена ли е тази стрелка?<br>Упътване 1: Това е изображение към произведение, така че се задава чрез двойка стрелки. Тези стрелки от своя страна изобразяват от сума, така че всяка се задава чрез двойка стрелки.<br>Упътване 2: Изображението b → 1 + a се задава чрез (Left ∘ !).</p></div>
+<div class="exercise"><p><strong>Упражнение 3.</strong> Повторете предишното упражнение, но този път разглеждайки h като изображение от сума.</p></div>
+<div class="exercise"><p><strong>Упражнение 4.</strong> Реализирайте функция в Haskell maybeAB :: Either b (a, b) -&gt; (Maybe a, b). Дали тази функция е еднозначно определена от своята сигнатура на типа, или има известна свобода?</p></div>
 <h2><strong>Функториалност</strong></h2>
 <p>Да предположим, че имаме стрелки, които изобразяват <em>a</em> и <em>b</em> в някакви <em>a'</em> и <em>b'</em>:</p>
 <p>f : a → a'
@@ -176,10 +195,13 @@ g : b → b'</p>
 <p>μ : m × m → m</p>
 <p>Единичният елемент може да се дефинира като стрелка от терминалния обект 1:</p>
 <p>η : 1 → m</p>
-<p>Бихме могли да преведем това описание директно на Haskell, като дефинираме клас от типове, снабден с два метода, традиционно наричани <code>mappend</code> и <code>mempty</code>:</p>
-<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">class Monoid m where
+<p>Бихме могли да преведем това описание директно на Haskell, като дефинираме типов клас, снабден с два метода, традиционно наричани <code>mappend</code> и <code>mempty</code>:</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
+:{
+class Monoid m where
   mappend :: (m, m) -&gt; m
-  mempty  :: () -&gt; m</code></pre></figure>
+  mempty  :: () -&gt; m
+:}</code></pre></figure>
 <p>Съвсем скоро ще видим истинската дефиниция в стандартната библиотека на Haskell.</p>
 <p>Двете стрелки μ и η трябва да удовлетворяват законите на моноида, но отново трябва да ги формулираме „на едро“, без да прибягваме до елементи.</p>
 <p>За да формулираме закона за лявата единица, първо създаваме произведението 1 × m. След това използваме η, за да „изберем единичния елемент в <em>m</em>“ или, на езика на стрелките, да превърнем 1 в <em>m</em>. Тъй като оперираме върху произведение 1 × m, трябва да повдигнем двойката ⟨η, idₘ⟩, което гарантира, че „не пипаме“ <em>m</em>. Накрая извършваме „умножението“ чрез μ.</p>
@@ -204,22 +226,35 @@ g : b → b'</p>
 <h2><strong>Моноиди в Haskell</strong></h2>
 <p>Независимо от своята простота, моноидът има няколко съставни части. Той има единицата, бинарната операция и трите закона.</p>
 <p>Ако го оголим само до бинарната операция без единица и без асоциативност, получаваме първичната структура, наречена <em>магма</em> (<em>magma</em>). Магма с асоциативност се нарича <em>полугрупа</em> (<em>semigroup</em>). Тъй като в Haskell нямаме начин да изразим законите, не можем да различим магма от полугрупа. Затова дефинираме един клас с бинарен инфиксен оператор <code>&lt;&gt;</code>:</p>
-<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">class Semigroup a where
-  (&lt;&gt;) :: a -&gt; a -&gt; a</code></pre></figure>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
+:{
+class Semigroup a where
+  (&lt;&gt;) :: a -&gt; a -&gt; a
+:}</code></pre></figure>
 <p>Сега можем да дефинираме моноид като полугрупа с единица (и закони за единицата). В Haskell изразяваме тази зависимост, като изискваме <code>Semigroup</code> да бъде <em>суперклас</em> (<em>superclass</em>) на <code>Monoid</code>:</p>
-<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">class Semigroup a =&gt; Monoid a where
-  mempty :: a</code></pre></figure>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
+:{
+class Semigroup a =&gt; Monoid a where
+  mempty :: a
+:}</code></pre></figure>
 <p>По този начин <code>Monoid</code> наследява бинарната операция <code>&lt;&gt;</code> от <code>Semigroup</code> и добавя към нея единичния елемент <code>mempty</code>.</p>
 <p>Интересен пример за моноид предоставят <em>ендоморфизмите</em>, тоест морфизмите, чийто източник и цел съвпадат:</p>
-<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">newtype Endo a = Endo (a -&gt; a)</code></pre></figure>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
+newtype Endo a = Endo (a -&gt; a)</code></pre></figure>
 <p>Бинарната операция се задава чрез композиция:</p>
-<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">instance Semigroup (Endo a) where
-  (Endo f) &lt;&gt; (Endo g) = Endo (f . g)</code></pre></figure>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
+:{
+instance Semigroup (Endo a) where
+  (Endo f) &lt;&gt; (Endo g) = Endo (f . g)
+:}</code></pre></figure>
 <p>Единицата на композицията е тъждественият морфизъм, така че имаме:</p>
-<figure class="codeblock"><figcaption><span class="code-label">Код</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">instance Monoid (Endo a) where
-  mempty = Endo id</code></pre></figure>
-<div class="exercise"><p>Упражнение 1. Дефинирайте инстанция на Monoid за булеви стойности, използвайки логическо И (AND) като бинарна операция. За да го отличите от други моноиди над Bool, използвайте трика с newtype:<br>newtype All = All Bool</p></div>
-<div class="exercise"><p>Упражнение 2. Дефинирайте инстанция на Monoid за булеви стойности, използвайки логическо ИЛИ (OR) като бинарна операция. Използвайте различен newtype:<br>newtype Any = Any Bool</p></div>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
+:{
+instance Monoid (Endo a) where
+  mempty = Endo id
+:}</code></pre></figure>
+<div class="exercise"><p><strong>Упражнение 1.</strong> Дефинирайте инстанция на Monoid за булеви стойности, използвайки логическо И (AND) като бинарна операция. За да го отличите от други моноиди над Bool, използвайте трика с newtype:<br>newtype All = All Bool</p></div>
+<div class="exercise"><p><strong>Упражнение 2.</strong> Дефинирайте инстанция на Monoid за булеви стойности, използвайки логическо ИЛИ (OR) като бинарна операция. Използвайте различен newtype:<br>newtype Any = Any Bool</p></div>
 
 <nav class="pager" aria-label="Навигация между страници"><a href="part2-sums.html"><small>Предишна</small>Типове суми и копроизведения в дълбочина</a><a class="next" href="part2-adjunctions.html"><small>Следваща</small>Спрегнатости</a></nav>
 </article></main>
