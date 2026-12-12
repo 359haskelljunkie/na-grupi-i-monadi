@@ -55,7 +55,49 @@ showResult (safeDivide 10 0)  -- "Грешка: деление на нула"</c
 <p>Това е цялата идея, казана на езика на стрелките:</p>
 <p>&gt; Функция от a + b към c е същото като двойка функции: една от a към c и една от b към c.</p>
 <p>Това се нарича универсално свойство на сумата. Думата „универсално“ звучи страшно, но тук тя значи нещо просто: за всяка двойка стрелки f : a -&gt; c и g : b -&gt; c съществува точно една стрелка h : a + b -&gt; c, която се съгласува с тях, и тя е either f g.</p>
-<div class="figure-placeholder">Фигура 11.1: Двете инжекции Left и Right влизат в a + b, а единствената стрелка h = either f g излиза към c.</div>
+<figure class="book-figure">
+<svg viewBox="0 0 640 360" role="img" aria-labelledby="fig12-title fig12-desc" style="max-width:100%;height:auto;background:#fff;border:1px solid #e7def2;border-radius:10px;padding:.5rem">
+  <title id="fig12-title">Универсално свойство на сумата a + b</title>
+  <desc id="fig12-desc">Инжекциите Left от a и Right от b влизат в a + b. Пунктираните стрелки f от a към c и g от b към c се съгласуват с единствената стрелка h = either f g от a + b към c.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3f1d6e"/>
+    </marker>
+    <marker id="arr-pink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d63384"/>
+    </marker>
+  </defs>
+
+  <!-- пунктирани f и g: a -> c, b -> c -->
+  <path d="M120,70 C280,10 430,10 545,120" fill="none" stroke="#665d75" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arr)"/>
+  <path d="M120,290 C280,350 430,350 545,240" fill="none" stroke="#665d75" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arr)"/>
+
+  <!-- инжекции Left и Right -->
+  <path d="M125,85 L255,150" fill="none" stroke="#3f1d6e" stroke-width="2.5" marker-end="url(#arr)"/>
+  <path d="M125,275 L255,210" fill="none" stroke="#3f1d6e" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <!-- единствената h = either f g -->
+  <path d="M365,180 L530,180" fill="none" stroke="#d63384" stroke-width="3" marker-end="url(#arr-pink)"/>
+
+  <!-- обекти -->
+  <g font-family="Georgia,'Times New Roman',serif" font-size="30" fill="#241f2e" text-anchor="middle">
+    <text x="90" y="82">a</text>
+    <text x="90" y="302">b</text>
+    <text x="310" y="192">a + b</text>
+    <text x="575" y="192">c</text>
+  </g>
+
+  <!-- етикети на стрелките -->
+  <g font-family="'Courier New',Courier,monospace" font-size="19">
+    <text x="150" y="105" fill="#3f1d6e">Left</text>
+    <text x="150" y="272" fill="#3f1d6e">Right</text>
+    <text x="315" y="38" fill="#665d75">f</text>
+    <text x="315" y="342" fill="#665d75">g</text>
+    <text x="392" y="162" fill="#d63384">h = either f g</text>
+  </g>
+</svg>
+<figcaption>Фигура 12.1. Двете инжекции Left и Right влизат в a + b, а единствената стрелка h = either f g излиза към c. Пунктираните f и g са двете половини, с които h се съгласува.</figcaption>
+</figure>
 <p>Обратната посока също работи. Ако вече имаме функция h :: Either a b -&gt; c, можем да я разложим на двете ѝ половини, като я композираме с инжекциите: h . Left и h . Right. Нищо не се губи и в двете посоки. Затова казваме, че двете описания са еквивалентни, а не просто подобни.</p>
 <h3><strong>Maybe: нещо или нищо</strong></h3>
 <p>Типът Maybe a също вече съществува в Haskell:</p>
@@ -82,8 +124,8 @@ swapEither (Right b) = Left b</code></pre></figure>
 <h3><strong>Сумата в логиката</strong></h3>
 <p>В логиката типът сума съответства на „или“. Да докажеш „A или B“ значи да представиш доказателство за едното от двете и да кажеш кое е. Точно това правят Left и Right: стойност плюс етикет откъде идва.</p>
 <p>Произведението, което идва в следващата глава, съответства на „и“. Сумата е „или“, произведението е „и“. Подробната форма на това съответствие, с името на Къри, Хауърд и Ламбек, е за Част II. Тук е достатъчно да се види, че програмирането, логиката и теорията на категориите казват едно и също нещо с различни думи.</p>
-<h3><strong>Предварителен поглед: fmap върху сума</strong></h3>
-<p><em>Този раздел е поглед напред. Главата за функтори още не е в основния ред на книгата, затова тук само показваме, че нещо такова съществува. Ако ви се стори рано, пропуснете го при първо четене.</em></p>
+<h3><strong>fmap върху сума</strong></h3>
+<p><em>Това вече го видяхме в Глава 11: Maybe и Either позволяват да трансформираме успешната страна, без да пипаме провала.</em></p>
 <p>Maybe и Either позволяват да трансформираме успешната страна, без да пипаме провала:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвай в GHCi
 fmap (* 2) (Just 21)        -- Just 42
