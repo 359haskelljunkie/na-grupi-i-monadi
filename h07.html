@@ -10,7 +10,7 @@
 <body>
 <header class="topbar"><div class="topbar-inner">
 <a class="brand" href="index.html"><span class="hs-logo" aria-hidden="true">λ=</span> На групи и монади</a>
-<nav class="topnav" aria-label="Основна навигация"><a href="index.html#contents">Съдържание</a><a href="h01.html">Haskell уроци</a><a href="history.html">История на Haskell</a><a href="bibliography.html">Библиография</a></nav></div></header>
+<nav class="topnav" aria-label="Основна навигация"><a href="index.html#contents">Съдържание</a><a href="h01.html">Haskell уроци</a><a href="history.html">Историята на Haskell</a><a href="bibliography.html">Библиография</a></nav></div></header>
 <main class="wrap"><article class="reading">
 <p class="chapter-kicker">Haskell урок H7</p><h1>Списъци: map, filter и рекурсия</h1>
 <div class="goal-box"><strong>Цел:</strong> Да виждате списъка като празен или глава с опашка и да обработвате много стойности с map и filter.</div><div class="lesson-link"><span>Връзка с основната книга:</span><a href="chapter-17.html">Глава 17. Рекурсия, списъци и сгъване</a></div><p>Списъкът в Haskell е или празен, записан [], или глава и опашка, записани x : xs. Това не е само синтаксис. Това е формата, по която мислим рекурсията.</p><figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">1 : [2,3,4]

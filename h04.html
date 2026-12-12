@@ -10,7 +10,7 @@
 <body>
 <header class="topbar"><div class="topbar-inner">
 <a class="brand" href="index.html"><span class="hs-logo" aria-hidden="true">λ=</span> На групи и монади</a>
-<nav class="topnav" aria-label="Основна навигация"><a href="index.html#contents">Съдържание</a><a href="h01.html">Haskell уроци</a><a href="history.html">История на Haskell</a><a href="bibliography.html">Библиография</a></nav></div></header>
+<nav class="topnav" aria-label="Основна навигация"><a href="index.html#contents">Съдържание</a><a href="h01.html">Haskell уроци</a><a href="history.html">Историята на Haskell</a><a href="bibliography.html">Библиография</a></nav></div></header>
 <main class="wrap"><article class="reading">
 <p class="chapter-kicker">Haskell урок H4</p><h1>Условия и съпоставяне с образец</h1>
 <div class="goal-box"><strong>Цел:</strong> Да избирате път според стойността с if, guards и case, без да превръщате кода в лабиринт.</div><div class="lesson-link"><span>Връзка с основната книга:</span><a href="chapter-08.html">Глава 8. Инективни функции</a></div><p>Много функции трябва да вземат решение. Ако числото е положително, кажи едно. Ако не е, кажи друго. Haskell има няколко начина за това и всеки има своето място.</p><h2>if за два пътя</h2><figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">let signWord n = if n &gt;= 0 then "неотрицателно" else "отрицателно"
