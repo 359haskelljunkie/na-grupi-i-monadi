@@ -21,7 +21,7 @@ foldMap Sum [1,2,3,4]
 foldMap (\word -&gt; [length word]) ["групи", "монади"]</code></pre></figure><p>Sum увива число така, че комбинирането му да е събиране. Списъкът също е моноид чрез слепване. Тук Глава 7 и Глава 17 се срещат съвсем практично.</p><div class="summary-box"><h3>Обобщение</h3><p>Сгъването е рекурсия, превърната в машина. Операцията казва как се комбинира, дъното казва откъде се тръгва, а моноидът обяснява защо машината работи.</p></div><h2>Упражнения</h2><div class="exercise"><h4>Упражнение H8.1</h4><p>Какво е foldr (+) 0 [5,6,7]?</p><details><summary>Покажи отговора</summary><p>18.</p></details></div><div class="exercise"><h4>Упражнение H8.2</h4><p>Кое е дъното при foldr (*) 1 xs и защо?</p><details><summary>Покажи отговора</summary><p>1, защото е неутралният елемент за умножение.</p></details></div><div class="exercise"><h4>Упражнение H8.3</h4><p>Какво прави foldMap Sum [2,3]?</p><details><summary>Покажи отговора</summary><p>Дава Sum 5, тоест числата са превърнати в Sum и комбинирани със събиране.</p></details></div>
 <nav class="pager" aria-label="Навигация между страници"><a href="h07.html"><small>Предишна</small>H7. Списъци: map, filter и рекурсия</a><a class="next" href="h09.html"><small>Следваща</small>H9. Типови класове без магия</a></nav>
 </article></main>
-<footer><div class="wrap">„На групи и монади“ - личен онлайн проект на Евгени Стоянов, a.k.a. Haskell Junkie. Част II е незадължителна.</div></footer>
+<footer><div class="wrap">„На групи и монади“ Haskell Junkie.</div></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="app.js"></script>
 </body>

@@ -12,7 +12,7 @@
 <a class="brand" href="index.html"><span class="hs-logo" aria-hidden="true">λ=</span> На групи и монади</a>
 <nav class="topnav" aria-label="Основна навигация"><a href="index.html#contents">Съдържание</a><a href="preface.html">Предговор</a><a href="h01.html">Haskell уроци</a><a href="bibliography.html">Библиография</a></nav></div></header>
 <main class="wrap"><article class="reading">
-<p class="chapter-kicker">Haskell урок H1</p><h1>GHCi. </h1>
+<p class="chapter-kicker">Haskell урок H1</p><h1>GHCi</h1>
 <div class="goal-box"><strong>Цел:</strong> Да отворите GHCi, да зададете няколко въпроса и да не се плашите от първото съобщение за грешка.</div><div class="lesson-link"><span>Връзка с основната книга:</span><a href="chapter-02.html">Глава 2. Haskell за нашите цели</a></div><p>GHCi е разговор. Вие пишете един ред, Haskell отговаря веднага. Не е нужно първо да напишете цяла програма и чак после да разберете дали нещо работи. За тази книга това е голямо облекчение: всяка идея може да се пипне с ръце.</p><h2>Стъпка 1: изрази</h2><p>Започнете с неща, чийто отговор вече знаете. Така окото свиква с ритъма, без умът да се бори с нова идея.</p><figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">2 + 3
 length "София"
 even 10
@@ -23,7 +23,7 @@ double (double 3)</code></pre></figure><p>Първият ред казва: doub
 :type True</code></pre></figure><p>Ако напишете нещо грешно, GHCi ще даде грешка. Прочетете само първия ред на грешката. Обикновено там пише най-важното: непознато име, липсваща скоба или типове, които не съвпадат. Грешката не е присъда. Тя е информация къде точно сте се разминали с машината.</p><div class="summary-box"><h3>Обобщение</h3><p>GHCi е място за малки въпроси. Пишете израз, получавате отговор, давате име с let и питате за тип с :type. Когато има грешка, четете първия ред и поправяте една малка причина.</p></div><h2>Упражнения</h2><div class="exercise"><h4>Упражнение H1.1</h4><p>Какво ще отговори GHCi на length "монада"?</p><details><summary>Покажи отговора</summary><p>6, защото думата има шест знака.</p></details></div><div class="exercise"><h4>Упражнение H1.2</h4><p>Дефинирайте triple, която утроява число, и я приложете към 7.</p><details><summary>Покажи отговора</summary><p>let triple x = 3 * x, после triple 7 дава 21.</p></details></div><div class="exercise"><h4>Упражнение H1.3</h4><p>Как ще попитате GHCi за типа на not?</p><details><summary>Покажи отговора</summary><p>С :type not. Отговорът е not :: Bool -&gt; Bool.</p></details></div>
 <nav class="pager" aria-label="Навигация между страници"><a href="index.html#contents"><small>Предишна</small>Съдържание</a><a class="next" href="h02.html"><small>Следваща</small>H2. Стойности, типове и функции</a></nav>
 </article></main>
-<footer><div class="wrap">„На групи и монади“  Haskell Junkie. </div></footer>
+<footer><div class="wrap">„На групи и монади“ Haskell Junkie.</div></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="app.js"></script>
 </body>

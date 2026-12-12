@@ -29,7 +29,7 @@ main = do
   putStrLn ("Здравейте, " ++ name ++ "!")</code></pre></figure><p>Това е само за четене тук, защото е цяла програма. Във файл тя се записва като main и се изпълнява от Haskell. Ритъмът е същият: стъпка, резултат, следваща стъпка, която зависи от резултата.</p><div class="summary-box"><h3>Обобщение</h3><p>Монадата свързва зависими стъпки. &gt;&gt;= подава резултата нататък, а do записва същата верига като разказ отгоре надолу.</p></div><h2>Упражнения</h2><div class="exercise"><h4>Упражнение H13.1</h4><p>Какво е Just 9 &gt;&gt;= safeSqrt, ако safeSqrt е от урока?</p><details><summary>Покажи отговора</summary><p>Just 3.0.</p></details></div><div class="exercise"><h4>Упражнение H13.2</h4><p>Какво става при Nothing &gt;&gt;= safeSqrt?</p><details><summary>Покажи отговора</summary><p>Nothing, защото няма стойност за следващата стъпка.</p></details></div><div class="exercise"><h4>Упражнение H13.3</h4><p>Защо в do използваме &lt;-, а не =?</p><details><summary>Покажи отговора</summary><p>Защото взимаме резултата от изчисление в контекст, а не просто даваме име на обикновена стойност.</p></details></div>
 <nav class="pager" aria-label="Навигация между страници"><a href="h12.html"><small>Предишна</small>H12. Applicative на практика</a><a class="next" href="h14.html"><small>Следваща</small>H14. Малък финален проект</a></nav>
 </article></main>
-<footer><div class="wrap">„На групи и монади“ - личен онлайн проект на Евгени Стоянов, a.k.a. Haskell Junkie. Част II е незадължителна.</div></footer>
+<footer><div class="wrap">„На групи и монади“ Haskell Junkie.</div></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="app.js"></script>
 </body>
