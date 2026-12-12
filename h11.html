@@ -10,7 +10,7 @@
 <body>
 <header class="topbar"><div class="topbar-inner">
 <a class="brand" href="index.html"><span class="hs-logo" aria-hidden="true">λ=</span> На групи и монади</a>
-<nav class="topnav" aria-label="Основна навигация"><a href="index.html#contents">Съдържание</a><a href="h01.html">Haskell уроци</a><a href="bibliography.html">Библиография</a></nav></div></header>
+<nav class="topnav" aria-label="Основна навигация"><a href="index.html#contents">Съдържание</a><a href="h01.html">Haskell уроци</a><a href="history.html">История на Haskell</a><a href="bibliography.html">Библиография</a></nav></div></header>
 <main class="wrap"><article class="reading">
 <p class="chapter-kicker">Haskell урок H11</p><h1>Ефекти като типове</h1>
 <div class="goal-box"><strong>Цел:</strong> Да виждате ефекта в типа на функцията: провал, много възможности или разговор с външния свят.</div><div class="lesson-link"><span>Връзка с основната книга:</span><a href="chapter-18.html">Глава 18. Ефекти: когато функцията прави и нещо друго</a></div><p>Чистата функция само смята. Ефектната стъпка прави и нещо друго: може да се провали, да даде много възможности, да чете вход или да печата. В Haskell това друго нещо се вижда в типа.</p><figure class="codeblock"><figcaption><span class="code-label read">Само за четене</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">safeHead :: [a] -&gt; Maybe a

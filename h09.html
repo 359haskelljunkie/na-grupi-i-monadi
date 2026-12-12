@@ -10,7 +10,7 @@
 <body>
 <header class="topbar"><div class="topbar-inner">
 <a class="brand" href="index.html"><span class="hs-logo" aria-hidden="true">λ=</span> На групи и монади</a>
-<nav class="topnav" aria-label="Основна навигация"><a href="index.html#contents">Съдържание</a><a href="h01.html">Haskell уроци</a><a href="bibliography.html">Библиография</a></nav></div></header>
+<nav class="topnav" aria-label="Основна навигация"><a href="index.html#contents">Съдържание</a><a href="h01.html">Haskell уроци</a><a href="history.html">История на Haskell</a><a href="bibliography.html">Библиография</a></nav></div></header>
 <main class="wrap"><article class="reading">
 <p class="chapter-kicker">Haskell урок H9</p><h1>Типови класове без магия</h1>
 <div class="goal-box"><strong>Цел:</strong> Да разбирате типовия клас като обещание за операции, които типът умее да прави.</div><div class="lesson-link"><span>Връзка с основната книга:</span><a href="chapter-07.html">Глава 7. Моноиди</a></div><p>Типовият клас не е клас като в обектно-ориентираното програмиране. Той е списък от операции, които един тип обещава да поддържа. Eq обещава сравнение за равенство. Show обещава превръщане в текст. Ord обещава подреждане.</p><figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">1 == 1

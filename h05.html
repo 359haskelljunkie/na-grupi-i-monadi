@@ -10,7 +10,7 @@
 <body>
 <header class="topbar"><div class="topbar-inner">
 <a class="brand" href="index.html"><span class="hs-logo" aria-hidden="true">λ=</span> На групи и монади</a>
-<nav class="topnav" aria-label="Основна навигация"><a href="index.html#contents">Съдържание</a><a href="h01.html">Haskell уроци</a><a href="bibliography.html">Библиография</a></nav></div></header>
+<nav class="topnav" aria-label="Основна навигация"><a href="index.html#contents">Съдържание</a><a href="h01.html">Haskell уроци</a><a href="history.html">История на Haskell</a><a href="bibliography.html">Библиография</a></nav></div></header>
 <main class="wrap"><article class="reading">
 <p class="chapter-kicker">Haskell урок H5</p><h1>Maybe и Either на практика</h1>
 <div class="goal-box"><strong>Цел:</strong> Да пишете безопасни функции, които казват честно кога няма отговор и защо е спряло изчислението.</div><div class="lesson-link"><span>Връзка с основната книга:</span><a href="chapter-12.html">Глава 12. Типове суми: или това, или онова</a></div><p>Някои функции не винаги могат да отговорят. Първият елемент на празен списък не съществува. Делението на нула не е число. Вместо да се преструваме, Haskell ни дава типове, които казват истината.</p><h2>Maybe: може да има, може да няма</h2><figure class="codeblock"><figcaption><span class="code-label try">Пробвай в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">let safeHead xs =
