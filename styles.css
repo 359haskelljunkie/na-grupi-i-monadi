@@ -180,3 +180,6 @@ footer{border-top:1px solid #e5e5e5;color:#777}
 
 .hs-logo-img{width:118px;height:auto;display:block}
 @media (max-width:760px){.hs-logo-img{width:76px}}
+
+.toc.haskell-track h3{color:#5e2b97}
+.toc.haskell-track ol{list-style:none;padding-left:0}
