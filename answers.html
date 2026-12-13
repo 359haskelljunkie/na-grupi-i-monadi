@@ -46,7 +46,7 @@ double n = 2 * n
 <p>4.3. Разгледайте i ∘ j. Понеже i е идентичност, резултатът е j. Понеже j е идентичност, резултатът е i. Значи i = j.</p>
 <p>4.4. Идентичната стрелка е стрелката от 3 към 3, защото 3 ≤ 3. Втора различна няма, защото между две числа в тази категория има най-много една стрелка.</p>
 <h2><strong>Глава 5</strong></h2>
-<p>5.1. От Bool към () има 1 функция. От () към Bool има 2 функции, едната връща True, другата връща False. От Void към Bool има 1 честна функция, защото няма вход, върху който да се сбърка.</p>
+<p>5.1. От Bool към () има 1 функция. От () към Bool има 2 функции, едната връща True, другата връща False. От Void към Bool има 1 функция, защото няма вход, върху който да се сбърка.</p>
 <p><em>5.2.</em></p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 :{
@@ -281,7 +281,7 @@ headMaybe [10, 20, 30]
 
 headMaybe []
 -- Nothing</code></pre></figure>
-<p>Ако въвеждате дефиницията в GHCi, двете уравнения за <code>headMaybe</code> трябва да се въведат като един блок. Идеята е, че празният списък няма първи елемент, затова честният резултат е <code>Nothing</code>, а не грешка, която спира програмата.</p>
+<p>Ако въвеждате дефиницията в GHCi, двете уравнения за <code>headMaybe</code> трябва да се въведат като един блок. Идеята е, че празният списък няма първи елемент, затова резултатът е <code>Nothing</code>, а не грешка, която спира програмата.</p>
 <div class="exercise"><p><strong>Упражнение 18.2.</strong> Например:</p></div>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 :{
@@ -315,7 +315,7 @@ deposit 50 200
 
 (*) &lt;$&gt; Just 6 &lt;*&gt; Nothing
 -- Nothing</code></pre></figure>
-<p>Вторият резултат е <code>Nothing</code>, защото едното число липсва и умножението няма как да се извърши честно.</p>
+<p>Вторият резултат е <code>Nothing</code>, защото едното число липсва и умножението няма как да се извърши.</p>
 <div class="exercise"><p><strong>Упражнение 19.2.</strong> Например:</p></div>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 (\x y z -&gt; x + y + z) &lt;$&gt; Right 10 &lt;*&gt; Right 20 &lt;*&gt; Right 12 :: Either String Int

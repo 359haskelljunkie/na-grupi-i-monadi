@@ -22,7 +22,7 @@ let average xs
       | otherwise = Just (sum xs / fromIntegral (length xs))
 :}
 average [10,20,30]
-average []</code></pre></figure><p>Тук няма външен свят. Само типове, списъци и честна липса при празен списък. Такава чиста част се пробва лесно в GHCi.</p><h2>После скриптът за външния свят</h2><figure class="codeblock"><figcaption><span class="code-label read">Само за четене</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">import Text.Read (readMaybe)
+average []</code></pre></figure><p>Тук няма външен свят. Само типове, списъци и ясна липса при празен списък. Такава чиста част се пробва лесно в GHCi.</p><h2>После скриптът за външния свят</h2><figure class="codeblock"><figcaption><span class="code-label read">Само за четене</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">import Text.Read (readMaybe)
 
 parseNumbers :: String -&gt; Maybe [Double]
 parseNumbers text = traverse readMaybe (words text)
