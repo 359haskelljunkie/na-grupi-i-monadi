@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Шифърът на Цезар и руните | На групи и монади</title>
+<meta name="description" content="Шифърът на Цезар в Haskell, Atbash и страницата A WARNING от Liber Primus, с малък преводач между латински букви и руни.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="index.html"><span class="hs-logo" aria-hidden="true">λ=</span> На групи и монади</a>
+<nav class="topnav" aria-label="Основна навигация"><a href="index.html#contents">Съдържание</a><a href="h01.html">Haskell уроци</a><a href="history.html">Историята на Haskell</a><a href="bibliography.html">Библиография</a></nav></div></header>
+<main class="wrap"><article class="reading">
+<p class="chapter-kicker">Преди предговора</p><h1>Шифърът на Цезар и руните</h1>
+<div class="goal-box"><strong>Цел:</strong> Да напишете малък шифър в Haskell, да видите защо обратната стъпка го разшифрова и после да разчетете една истинска страница с руни.</div>
+<p>Тази страница стои преди предговора като врата. Не е нужна за книгата. Ако искате, минете направо към <a href="preface.html">предговора</a>. Ако останете, ще напишем един от най-старите шифри и ще го обърнем наопаки.</p>
+<h2>Шифърът на Цезар</h2>
+<p>Идеята е проста: всяка буква се мести с фиксиран брой места в азбуката. При местене с 3 буквата A става D, B става E, а Z се завърта обратно към C. Юлий Цезар е използвал такова местене, а Graham Hutton го използва като пример в своята книга за Haskell. Тук го преразказваме с наши думи.</p>
+<p>Първо местенето на една буква. Кодовете на главните латински букви вървят подред, затова изваждаме кода на <code>'A'</code>, добавяме местенето, взимаме остатъка при деление на 26 и връщаме обратно към буква. Остатъкът, <code>mod</code>, е това, което завърта края на азбуката към началото.</p>
+<figure class="codeblock"><figcaption><span class="code-label read">Само за четене</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">import Data.Char (chr, isAsciiUpper, ord)
+
+shift :: Int -&gt; Char -&gt; Char
+shift n c
+  | isAsciiUpper c = chr $ a + ((ord c - a + n) `mod` 26)
+  | otherwise      = c
+  where
+    a = ord 'A'
+
+caesar :: Int -&gt; String -&gt; String
+caesar n = map (shift n)
+
+main :: IO ()
+main = mapM_ putStrLn [p, c, p']
+  where
+    p  = "PROGRAMMING PRAXIS"
+    c  = caesar 3 p
+    p' = caesar (-3) c</code></pre></figure>
+<p>Забележете колко малко е същинският шифър: <code>caesar n = map (shift n)</code>. Функцията <code>shift n</code> знае какво да прави с една буква, а <code>map</code> я прилага към всяка буква на текста. Интервалите остават непокътнати, защото гардът пуска само главните латински букви.</p>
+<p>Разшифроването не е нова програма. То е същата програма с обратно местене: <code>caesar (-3)</code> връща всяка буква три места назад. В езика на книгата това е обратна стрелка: първо шифровате, после разшифровате и сте отново в началото.</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">let shift n c = if c &gt;= 'A' &amp;&amp; c &lt;= 'Z' then toEnum (fromEnum 'A' + ((fromEnum c - fromEnum 'A' + n) `mod` 26)) else c
+map (shift 3) "PROGRAMMING PRAXIS"
+map (shift (-3)) "SURJUDPPLQJ SUDALV"</code></pre></figure>
+<p>Първият ред е същата идея, събрана на един ред за GHCi. Вторият ред шифрова, третият разшифрова. Ако смените 3 с друго число, шифърът се сменя, но формата му остава същата.</p>
+<h2>Atbash: азбуката в огледало</h2>
+<p>Има и по-стар трик: азбуката се обръща като в огледало. Първата буква се разменя с последната, втората с предпоследната и така нататък. Това се нарича Atbash. При него шифроването и разшифроването са една и съща операция, защото огледалото, приложено два пъти, връща оригинала.</p>
+<p>Ако буквите са номерирани от 0 до 28, както ще бъде след малко при руните, огледалото е една сметка:</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">atbash :: Int -&gt; Int
+atbash i = 28 - i
+
+atbash (atbash 24)</code></pre></figure>
+<p>Резултатът е 24, откъдето сме тръгнали. Това е малка инволюция: стрелка, която е обратна на самата себе си. В Глава 10 ще срещнете изоморфизмите, а в Глава 16 групите, където всяка стъпка може да се върне назад. Шифрите са добър първи пример и за двете.</p>
+<h2>Една страница от Liber Primus</h2>
+<p>През 2014 г. загадката Cicada 3301 публикува <em>Liber Primus</em>, книга, написана с 29 руни. Азбуката се нарича Gematria Primus. Всяка руна отговаря на латинска буква или на двойка букви като TH и NG, и носи просто число. Някои латински букви споделят руна: U и V са една руна, C и K също, S и Z също. Затова разчетеният текст понякога изглежда като BOOC вместо BOOK и читателят довършва смисъла.</p>
+<div class="table-wrap"><table class="rune-table"><caption class="caption">Gematria Primus: руна, латински запис и просто число.</caption><tr><td><span class="r">ᚠ</span><br>F<br>2</td><td><span class="r">ᚢ</span><br>U<br>3</td><td><span class="r">ᚦ</span><br>TH<br>5</td><td><span class="r">ᚩ</span><br>O<br>7</td><td><span class="r">ᚱ</span><br>R<br>11</td><td><span class="r">ᚳ</span><br>C<br>13</td><td><span class="r">ᚷ</span><br>G<br>17</td><td><span class="r">ᚹ</span><br>W<br>19</td><td><span class="r">ᚺ</span><br>H<br>23</td><td><span class="r">ᚾ</span><br>N<br>29</td></tr><tr><td><span class="r">ᛁ</span><br>I<br>31</td><td><span class="r">ᛄ</span><br>J<br>37</td><td><span class="r">ᛇ</span><br>EO<br>41</td><td><span class="r">ᛈ</span><br>P<br>43</td><td><span class="r">ᛉ</span><br>X<br>47</td><td><span class="r">ᛋ</span><br>S<br>53</td><td><span class="r">ᛏ</span><br>T<br>59</td><td><span class="r">ᛒ</span><br>B<br>61</td><td><span class="r">ᛖ</span><br>E<br>67</td><td><span class="r">ᛗ</span><br>M<br>71</td></tr><tr><td><span class="r">ᛚ</span><br>L<br>73</td><td><span class="r">ᛝ</span><br>NG<br>79</td><td><span class="r">ᛟ</span><br>OE<br>83</td><td><span class="r">ᛞ</span><br>D<br>89</td><td><span class="r">ᚪ</span><br>A<br>97</td><td><span class="r">ᚫ</span><br>AE<br>101</td><td><span class="r">ᚣ</span><br>Y<br>103</td><td><span class="r">ᛡ</span><br>IA<br>107</td><td><span class="r">ᛠ</span><br>EA<br>109</td></tr></table></div>
+<p>Първата страница на книгата се казва A WARNING, предупреждение. Тя е шифрована точно с Atbash: всяка руна е заменена с огледалната си в таблицата от 29 руни. Ето самата страница.</p>
+<figure class="book-figure"><img src="assets/liber-primus-warning.jpg" alt="Страницата A WARNING от Liber Primus: руничен текст с червени инициали и две цикади отстрани" style="max-width:100%;height:auto;background:#fff"><figcaption>Страницата A WARNING от <em>Liber Primus</em> (Cicada 3301, 2014). Източник: Cicada 3301.</figcaption></figure>
+<p>Като приложите огледалото руна по руна, се получава следният текст. Руната за NG може да се чете и като ING, затова първата дума излиза WARNNG и се чете WARNING.</p>
+<div class="warning-text">
+<p>A WARNING</p>
+<p>BELIEVE NOTHING FROM THIS BOOK</p>
+<p>EXCEPT WHAT YOU KNOW TO BE TRUE</p>
+<p>TEST THE KNOWLEDGE</p>
+<p>FIND YOUR TRUTH</p>
+<p>EXPERIENCE YOUR DEATH</p>
+<p>DO NOT EDIT OR CHANGE THIS BOOK</p>
+<p>OR THE MESSAGE CONTAINED WITHIN</p>
+<p>EITHER THE WORDS OR THEIR NUMBERS</p>
+<p>FOR ALL IS SACRED</p>
+</div>
+<p>На български: не вярвайте на нищо от тази книга, освен на това, което знаете, че е вярно. Проверете знанието. Намерете своята истина. Това е добър съвет и за тази книга тук.</p>
+<p>Има и числа, както обещава последният ред. Ако всяка руна се замени с нейното просто число от таблицата, сумата на всеки ред е просто число: 757, 1009, 691, 353, 769, 911, 1051, 859 и 677. Някои от тях, прочетени наобратно, пак са прости. Огледалото е навсякъде.</p>
+<h2>Пробвайте сами</h2>
+<p>Тук можете да превеждате между латински букви и руни. Пишете в едното поле и другото се обновява. Ако включите Atbash, преводът минава през огледалото, както на страницата по-горе. Опитайте да напишете A WARNING с включен Atbash и после да върнете руните обратно.</p>
+<div class="rune-tool">
+<label for="rune-latin">Латински букви</label>
+<textarea id="rune-latin" rows="3">A WARNING</textarea>
+<label for="rune-runes">Руни</label>
+<textarea id="rune-runes" class="rune-out" rows="3"></textarea>
+<div class="tool-row">
+<label style="margin:0"><input type="checkbox" id="rune-atbash" checked> Atbash (огледало)</label>
+<button type="button" id="rune-copy">Копирай руните</button>
+</div>
+<p class="tool-note">Двойките TH, EO, NG, OE, AE, IA и EA са по една руна. V се пише с руната на U, K с руната на C, Z с руната на S.</p>
+</div>
+<div class="summary-box"><h3>Обобщение</h3><p>Шифърът на Цезар е местене, Atbash е огледало. И при двата разшифроването е обратната стрелка на шифроването. В Haskell цялата работа се събира в една функция за една буква и един <code>map</code> за целия текст.</p></div>
+<h2>Упражнения</h2>
+<div class="exercise"><h4>Упражнение 1</h4><p>Какво дава <code>caesar 3 "HASKELL"</code>?</p><details><summary>Покажи отговора</summary><p>KDVNHOO. Всяка буква се мести с три места напред.</p></details></div>
+<div class="exercise"><h4>Упражнение 2</h4><p>Защо <code>caesar 26</code> не променя текста?</p><details><summary>Покажи отговора</summary><p>Защото местенето с 26 е пълен кръг в азбуката от 26 букви, а <code>mod 26</code> го свежда до 0.</p></details></div>
+<div class="exercise"><h4>Упражнение 3</h4><p>С тулчето по-горе, без Atbash, напишете думата MONAD. Колко руни получавате и защо?</p><details><summary>Покажи отговора</summary><p>Пет руни, по една за всяка буква, защото в MONAD няма двойка от таблицата.</p></details></div>
+<nav class="pager" aria-label="Навигация между страници"><a href="index.html#contents"><small>Предишна</small>Съдържание</a><a class="next" href="preface.html"><small>Следваща</small>Предговор</a></nav>
+</article></main>
+<footer><div class="wrap">„На групи и монади“ Евгени Екимов.</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+
+<script>
+(function () {
+  "use strict";
+  var TOKENS = ["F","U","TH","O","R","C","G","W","H","N","I","J","EO","P","X","S","T","B","E","M","L","NG","OE","D","A","AE","Y","IA","EA"];
+  var RUNES = ["\u16A0","\u16A2","\u16A6","\u16A9","\u16B1","\u16B3","\u16B7","\u16B9","\u16BA","\u16BE","\u16C1","\u16C4","\u16C7","\u16C8","\u16C9","\u16CB","\u16CF","\u16D2","\u16D6","\u16D7","\u16DA","\u16DD","\u16DF","\u16DE","\u16AA","\u16AB","\u16A3","\u16E1","\u16E0"];
+  var ALIAS = { "V": "U", "K": "C", "Z": "S" };
+  var DIGRAPHS = ["TH","EO","NG","OE","AE","IA","EA"];
+  var latinEl = document.getElementById("rune-latin");
+  var runesEl = document.getElementById("rune-runes");
+  var atbashEl = document.getElementById("rune-atbash");
+  if (!latinEl || !runesEl) { return; }
+  function idxOfToken(tok) { return TOKENS.indexOf(tok); }
+  function latinToRunes(text) {
+    var up = text.toUpperCase(), out = "", i = 0;
+    while (i < up.length) {
+      var two = up.substr(i, 2), tok = null;
+      if (DIGRAPHS.indexOf(two) !== -1) { tok = two; i += 2; }
+      else if (/[A-Z]/.test(up[i])) { tok = ALIAS[up[i]] || up[i]; i += 1; }
+      else { out += up[i]; i += 1; continue; }
+      var idx = idxOfToken(tok);
+      if (idx === -1) { continue; }
+      if (atbashEl && atbashEl.checked) { idx = 28 - idx; }
+      out += RUNES[idx];
+    }
+    return out;
+  }
+  function runesToLatin(text) {
+    var out = "";
+    for (var i = 0; i < text.length; i++) {
+      var ch = text[i]; if (ch === "\u16BB") { ch = "\u16BA"; } if (ch === "\u16DC") { ch = "\u16DD"; }
+      var idx = RUNES.indexOf(ch);
+      if (idx === -1) { out += text[i]; continue; }
+      if (atbashEl && atbashEl.checked) { idx = 28 - idx; }
+      out += TOKENS[idx];
+    }
+    return out;
+  }
+  var updating = false;
+  function fromLatin() { if (updating) return; updating = true; runesEl.value = latinToRunes(latinEl.value); updating = false; }
+  function fromRunes() { if (updating) return; updating = true; latinEl.value = runesToLatin(runesEl.value); updating = false; }
+  latinEl.addEventListener("input", fromLatin);
+  runesEl.addEventListener("input", fromRunes);
+  if (atbashEl) { atbashEl.addEventListener("change", fromLatin); }
+  var copyBtn = document.getElementById("rune-copy");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", function () {
+      runesEl.select();
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(runesEl.value); }
+      else { try { document.execCommand("copy"); } catch (e) {} }
+      copyBtn.textContent = "Копирано";
+      window.setTimeout(function () { copyBtn.textContent = "Копирай руните"; }, 1800);
+    });
+  }
+  fromLatin();
+})();
+</script>
+
+</body>
+</html>

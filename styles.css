@@ -184,3 +184,18 @@ footer{border-top:1px solid #e5e5e5;color:#777}
 .toc.haskell-track h3{color:#5e2b97}
 .toc.haskell-track ol{list-style:none;padding-left:0}
 footer{text-align:center}
+
+.rune-tool{border:1px solid var(--line);border-left:5px solid var(--pink);border-radius:var(--radius);padding:1.1rem 1.2rem;margin:1.4rem 0;background:#fff}
+.rune-tool label{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-weight:700;color:var(--purple-dark);display:block;margin:.7rem 0 .3rem}
+.rune-tool textarea{width:100%;min-height:5.5rem;padding:.7rem .8rem;border:1px solid var(--code-border);border-radius:8px;background:#fff;color:var(--ink);font-family:"Courier New",Courier,monospace;font-size:1.05rem;line-height:1.5;resize:vertical}
+.rune-tool .rune-out{font-size:1.35rem;letter-spacing:.04em;background:var(--purple-soft)}
+.rune-tool .tool-row{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;margin-top:.8rem;font-family:"Segoe UI",system-ui,Arial,sans-serif;font-size:.95rem}
+.rune-tool button{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-weight:700;padding:.5rem 1rem;border-radius:999px;border:1px solid var(--purple);background:var(--purple);color:#fff;cursor:pointer}
+.rune-tool button:hover{background:var(--pink);border-color:var(--pink)}
+.rune-tool .tool-note{color:var(--muted);font-size:.92rem}
+.rune-table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.95rem}
+.rune-table th,.rune-table td{border-bottom:1px solid var(--line);padding:.35rem .5rem;text-align:center}
+.rune-table th{background:var(--purple-soft);font-family:"Segoe UI",system-ui,Arial,sans-serif}
+.rune-table .r{font-size:1.3rem}
+.warning-text{border:1px solid var(--line);border-left:5px solid var(--purple);border-radius:var(--radius);padding:1rem 1.2rem;margin:1.2rem 0;background:var(--pink-soft)}
+.warning-text p{margin:.35rem 0;font-family:"Courier New",Courier,monospace;font-size:.98rem}
