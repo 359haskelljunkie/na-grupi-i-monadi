@@ -13,7 +13,7 @@
 <nav class="topnav" aria-label="Основна навигация"><a href="index.html#contents">Съдържание</a><a href="h01.html">Haskell уроци</a><a href="history.html">Историята на Haskell</a><a href="bibliography.html">Библиография</a></nav></div></header>
 <main class="wrap"><article class="reading">
 <p class="chapter-kicker">Част II - незадължителна</p><h1>Функтори, естественост и Йонеда в дълбочина</h1>
-<div class="note license-note"><p><strong>За източниците и лиценза.</strong> Бележките в Част II са адаптация и преразказ по материали на автора, събирани с години. Основните източници са Saunders Mac Lane, Emily Riehl и Eugenia Cheng, а за естествеността и Йонеда - Bartosz Milewski, <em>Category Theory for Programmers</em>, която е под лиценз <a href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)</a>. Затова и този производен текст се споделя под същия лиценз. Подробности има в <a href="bibliography.html">библиографията</a>.</p></div>
+<div class="note license-note"><p><strong>За източниците и лиценза.</strong> Бележките в Част II са превод и адаптация, с преразказ по материали на автора, събирани с години. Страниците „Естественост и трикът на Йонеда“ и „Типове произведения, моноидални категории и вътрешни моноиди“ следват отблизо Bartosz Milewski, <em>Category Theory for Programmers</em> (<a href="https://github.com/hmemcpy/milewski-ctfp-pdf">оригиналът</a>), която е под лиценз <a href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)</a>. Промените спрямо оригинала са: превод на български, преразказ и съкращения, нова номерация на разделите, фигурите и упражненията и Haskell примери, пригодени за GHCi. Основните други източници са Saunders Mac Lane, Emily Riehl и Eugenia Cheng. Затова и този производен текст се споделя под същия лиценз. Подробности има в <a href="bibliography.html">библиографията</a>.</p></div>
 
 <div class="note"><p><strong>Незадължителна бележка.</strong> Част II не е нужна, за да завършите книгата. Четете я само ако ви е любопитно.</p></div>
 <p><em>Незадължителна бележка за напреднали. Тя е разширение и карта, а не повторение на по-ранната бележка за естествеността и трика на Йонеда. Там видяхме семействата </em><em><code>α</code></em><em> и </em><em><code>β</code></em><em>, наблюдателите и възстановяването на изоморфизъм от стойността върху идентичната стрелка. Тук поставяме същата идея в по-широка рамка: видове функтори, естествени трансформации, представими функтори, общата лема на Йонеда и граници и колимити.</em></p>
@@ -23,10 +23,8 @@
 <p>Най-простият пример е предикатът. Предикат върху <code>a</code> е функция <code>a -&gt; Bool</code>: дава стойност и получава отговор да или не. Ако имаме функция <code>f : b -&gt; a</code>, можем да превърнем предикат върху <code>a</code> в предикат върху <code>b</code>, като първо приложим <code>f</code>, после предиката. Посоката се е обърнала: от стрелка <code>b -&gt; a</code> получихме стрелка от предикатите върху <code>a</code> към предикатите върху <code>b</code>.</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 newtype Predicate a = Predicate { runPredicate :: a -&gt; Bool }
-:{
 let contramapPredicate f (Predicate p) = Predicate (p . f)
 let isEvenPredicate = Predicate even
-:}
 runPredicate (contramapPredicate length isEvenPredicate) &quot;София&quot;
 -- False</code></pre></figure>
 <p>Тук <code>length</code> превръща текст в число, а предикатът проверява дали числото е четно. Текстът „София“ има пет букви, затова отговорът е <code>False</code>.</p>
@@ -65,8 +63,8 @@ Hom(-, b) : C^op -&gt; Set</code></pre></figure>
 <p>Функторите могат и да се композират. Ако <code>F</code> и <code>G</code> са функтори, <code>F ∘ G</code> първо прилага <code>G</code>, после <code>F</code>. В Haskell това се вижда чрез <code>Compose</code>:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 import Data.Functor.Compose (Compose (..))
-fmap (fmap (+1)) (Compose (Just [1, 2, 3]))
--- Compose {getCompose = Just [2,3,4]}</code></pre></figure>
+fmap (+1) (Compose (Just [1, 2, 3]))
+-- Compose (Just [2,3,4])</code></pre></figure>
 <p>Тук външният слой е <code>Maybe</code>, вътрешният е списък. Вътрешното <code>fmap (+1)</code> обработва числата в списъка. Външното <code>fmap</code> повдига тази обработка през <code>Maybe</code>. Композицията на функтори е композиция на слоеве.</p>
 <h2><strong>Естествена трансформация като съгласуван превод</strong></h2>
 <p>Ако функторът е карта между категории, естествената трансформация е превод между два такива начина на картиране.</p>

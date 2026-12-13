@@ -13,7 +13,7 @@
 <nav class="topnav" aria-label="Основна навигация"><a href="index.html#contents">Съдържание</a><a href="h01.html">Haskell уроци</a><a href="history.html">Историята на Haskell</a><a href="bibliography.html">Библиография</a></nav></div></header>
 <main class="wrap"><article class="reading">
 <p class="chapter-kicker">Част II - незадължителна</p><h1>Алгебри и коалгебри</h1>
-<div class="note license-note"><p><strong>За източниците и лиценза.</strong> Бележките в Част II са адаптация и преразказ по материали на автора, събирани с години. Основните източници са Saunders Mac Lane, Emily Riehl и Eugenia Cheng, а за естествеността и Йонеда - Bartosz Milewski, <em>Category Theory for Programmers</em>, която е под лиценз <a href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)</a>. Затова и този производен текст се споделя под същия лиценз. Подробности има в <a href="bibliography.html">библиографията</a>.</p></div>
+<div class="note license-note"><p><strong>За източниците и лиценза.</strong> Бележките в Част II са превод и адаптация, с преразказ по материали на автора, събирани с години. Страниците „Естественост и трикът на Йонеда“ и „Типове произведения, моноидални категории и вътрешни моноиди“ следват отблизо Bartosz Milewski, <em>Category Theory for Programmers</em> (<a href="https://github.com/hmemcpy/milewski-ctfp-pdf">оригиналът</a>), която е под лиценз <a href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)</a>. Промените спрямо оригинала са: превод на български, преразказ и съкращения, нова номерация на разделите, фигурите и упражненията и Haskell примери, пригодени за GHCi. Основните други източници са Saunders Mac Lane, Emily Riehl и Eugenia Cheng. Затова и този производен текст се споделя под същия лиценз. Подробности има в <a href="bibliography.html">библиографията</a>.</p></div>
 
 <div class="note"><p><strong>Незадължителна бележка.</strong> Част II не е нужна, за да завършите книгата. Четете я само ако ви е любопитно.</p></div>
 <p><em>Незадължителна бележка за напреднали. Тя свързва рекурсията, сгъването на списъци и разгъването на потоци в една картина. Част I не зависи от нея. Тук обаче се вижда защо </em><em><code>foldr</code></em><em>, </em><em><code>unfoldr</code></em><em> и много рекурсивни типове данни не са отделни трикове, а две посоки на една и съща идея.</em></p>
@@ -67,11 +67,9 @@ in : F (μF) ≅ μF</code></pre></figure>
 <p>В Haskell началната алгебра обикновено се представя чрез типа <code>Fix</code>:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 newtype Fix f = Fix { unFix :: f (Fix f) }
-:{
 let cata alg = alg . fmap (cata alg) . unFix
 let lit n = Fix (Lit n)
 let add x y = Fix (Add x y)
-:}
 cata evalAlg (add (lit 20) (lit 22))
 -- 42
 
@@ -121,11 +119,9 @@ let ana step = Fix . fmap (ana step) . step</code></pre></figure>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 :set -XDeriveFunctor
 data TreeF a r = LeafF | NodeF r a r deriving Functor
-:{
 let split [] = LeafF; split (x:xs) = NodeF [y | y &lt;- xs, y &lt; x] x [y | y &lt;- xs, y &gt;= x]
 let flattenAlg LeafF = []; flattenAlg (NodeF left x right) = left ++ [x] ++ right
 let quicksort = cata flattenAlg . ana split
-:}
 quicksort [3, 1, 4, 1, 5, 9, 2, 6]
 -- [1,1,2,3,4,5,6,9]</code></pre></figure>
 <p>Тук <code>split</code> е коалгебра: семе е списък, стъпката произвежда или лист, или възел с две нови семена, левия и десния подсписък. Функцията <code>flattenAlg</code> е алгебра: слой от дърво, чиито дупки вече са списъци, се свива в един списък. Композицията <code>cata flattenAlg . ana split</code> първо строи дървото, после го сгъва.</p>
@@ -138,11 +134,9 @@ hylo alg step = cata alg ∘ ana step</code></pre></figure>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 :set -XDeriveFunctor
 data StreamF a r = StreamF a r deriving Functor
-:{
 let powersStep n = StreamF n (n * 2)
 let powers = ana powersStep 1
 let takeStream 0 _ = []; takeStream n (Fix (StreamF x rest)) = x : takeStream (n - 1) rest
-:}
 takeStream 6 powers
 -- [1,2,4,8,16,32]</code></pre></figure>
 <p>Семето е текущото число. Стъпката показва числото и дава следващото семе, удвоеното число. Анаморфизмът разгъва семето в поток. Ние наблюдаваме само първите шест стойности, затова изчислението приключва.</p>
@@ -153,7 +147,7 @@ takeStream 6 powers
 <p>В Haskell всеки тип съдържа и дъно, bottom, записвано понякога като <code>⊥</code>: неприключващо изчисление, <code>undefined</code>, грешка при оценяване. Затова <code>Fix F</code> в Haskell не е точно нито началната алгебра, нито терминалната коалгебра от категорията на множествата. Поради мързеливото оценяване в него могат да живеят и безкрайни структури, и частични структури с дъно в дупките.</p>
 <p>Това има последици. Катаморфизмът върху безкрайна или частична структура може да не приключи. Анаморфизмът може да произведе структура, чийто следващ слой никога не се появява. Единствеността на стрелките от началната алгебра и към терминалната коалгебра важи в чистия модел с тотални функции. В Haskell тя е ръководство за разсъждение, не гаранция за всяка програма, която типовата система пропуска.</p>
 <p>Това не прави схемата безполезна. Напротив, тя казва какво би трябвало да означава програмата, когато приключва и когато наблюденията са крайни. Но читателят трябва да знае границата: Haskell не е категорията на множествата. Той е език с мързеливо оценяване, рекурсия и дъно във всеки тип. Категоричната картина е карта, не самата територия.</p>
-<p>Същото предупреждение важи и за бързото сортиране по-горе. За краен списък то работи. За безкраен списък <code>split</code> може да не приключи още при разделянето, защото трябва да обходи опашката, за да реши кои елементи са по-малки от опорния. Схемата <code>ana</code> после <code>cata</code> не спасява програма, чиято стъпка не произвежда следващ слой.</p>
+<p>Същото предупреждение важи и за бързото сортиране по-горе. За краен списък то работи. За безкраен списък картината е по-фина. Самата стъпка <code>split</code> връща първия слой лениво: тя не трябва да обходи цялата опашка, за да покаже опорния елемент, а подсписъците остават неизчислени семена. Проблемът идва после, в <code>cata</code>: за да даде първия елемент на сортирания списък, сгъването трябва да види цялото дърво, а то никога не свършва. Схемата <code>ana</code> после <code>cata</code> не спасява програма, чието сгъване чака безкрайна структура.</p>
 <h2><strong>Упражнения</strong></h2>
 <div class="exercise"><p>Упражнение II.B.1. За функтора <code>Maybe</code>, гледан като форма на естествени числа, напишете алгебра с носител <code>Int</code>, която брои колко наследника има числото. Какво прави съответният катаморфизъм върху <code>Fix Maybe</code>?</p></div>
 <div class="exercise"><p>Упражнение II.B.2. Напишете коалгебра за <code>StreamF Int</code>, която от семе <code>n</code> показва <code>n</code> и продължава със семе <code>n - 1</code>. Какви са първите пет наблюдения, ако започнем от <code>5</code>?</p></div>
