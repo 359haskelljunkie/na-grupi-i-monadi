@@ -57,7 +57,7 @@ square n = n * n
 square . (addOne . double) $ 3  -- square (addOne (double 3)) = square 7 = 49</code></pre></figure>
 <p>Резултатът е същият, защото и в двата случая функциите действат в един и същи ред: първо <code>double</code>, после <code>addOne</code>, накрая <code>square</code>. Скобите казват само коя двойка слепваме първа на хартия. Пътят не се променя.</p>
 <p>Но внимавайте с едно често недоразумение:</p>
-<figure class="codeblock"><figcaption><span class="code-label">Запис</span><span class="code-lang">Запис</span></figcaption><pre><code>(j . k) . f  и  j . (k . f)  са едно и също.
+<figure class="codeblock"><figcaption><span class="code-lang">Запис</span></figcaption><pre><code>(j . k) . f  и  j . (k . f)  са едно и също.
 j . k . f    и  k . j . f    не са.</code></pre></figure>
 <p>Редът на функциите е фиксиран. Само групирането е свободно. Това ни позволява да пишем дълги вериги, без да мислим за скоби:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi

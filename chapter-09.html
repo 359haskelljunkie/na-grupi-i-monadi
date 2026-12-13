@@ -106,7 +106,7 @@ pickInt False = 1
 <p><strong>Дефиниция.</strong> Стрелката <code>f : A → B</code> е <strong>епиморфизъм</strong>, ако може да се съкрати отдясно: за всеки обект <code>C</code> и всеки две стрелки <code>g, h : B → C</code>, ако</p>
 <p><code>g ∘ f = h ∘ f</code></p>
 <p>тогава</p>
-<figure class="codeblock"><figcaption><span class="code-label">Запис</span><span class="code-lang">Запис</span></figcaption><pre><code>g = h</code></pre></figure>
+<figure class="codeblock"><figcaption><span class="code-lang">Запис</span></figcaption><pre><code>g = h</code></pre></figure>
 <p>Сравнете с мономорфизма от Глава 8. Там <code>f</code> се съкращаваше отляво. Тук <code>f</code> се съкращава отдясно. Двете дефиниции са огледални и това не е случайно: теорията на категориите е пълна с такива двойки.</p>
 <p>В множествата и в типовете на Haskell епиморфизмите съвпадат със сюрекциите. В общия случай дефиницията със съкращаване е по-подходяща, защото не говори за елементи и работи във всяка категория.</p>
 <p><strong>Интуиция: рисуване с цветове.</strong> Представете си, че имаме функция <code>f : A → B</code> и искаме да разберем дали <code>f</code> покрива целия тип <code>B</code>, без да „надничаме“ в обектите. Ще използваме други функции, които „рисуват“ елементите на <code>B</code> с цветове.</p>
@@ -119,7 +119,7 @@ pickInt False = 1
 <p></p>
 <figure class="book-figure"><img src="assets/figures/rId60.png" alt="Схема: boolToInt, след това две оцветявания g и h на Int, които се различават само при недостижимото 2." loading="lazy"><figcaption>Фигура 9.6. При boolToInt двата художника се различават само при 2, което е недостижимо. След композиция разликата изчезва.</figcaption></figure>
 <p><strong>Нотация.</strong> Епиморфизмите често се чертаят със стрелка с два върха. За сравнение:</p>
-<figure class="codeblock"><figcaption><span class="code-label">Запис</span><span class="code-lang">Запис</span></figcaption><pre><code>A -&gt; B     обикновена стрелка
+<figure class="codeblock"><figcaption><span class="code-lang">Запис</span></figcaption><pre><code>A -&gt; B     обикновена стрелка
 A &gt;-&gt; B    мономорфизъм, инекция
 A -&gt;&gt; B    епиморфизъм, сюрекция
 A ≅ B      изоморфизъм, биекция</code></pre></figure>

@@ -33,7 +33,7 @@ isEven :: Int -&gt; Bool
 isEven n = n `mod` 2 == 0
 :}</code></pre></figure>
 <p>искаме да получим функция:</p>
-<figure class="codeblock"><figcaption><span class="code-label">Запис</span><span class="code-lang">Запис</span></figcaption><pre><code>Maybe Int -&gt; Maybe Bool</code></pre></figure>
+<figure class="codeblock"><figcaption><span class="code-lang">Запис</span></figcaption><pre><code>Maybe Int -&gt; Maybe Bool</code></pre></figure>
 <p>Тя трябва да работи така:</p>
 <ul><li>ако входът е Nothing, изходът е Nothing;</li><li>ако входът е Just n, прилагаме isEven върху n и увиваме резултата в Just.</li></ul>
 <p>В Haskell това се пише с fmap:</p>

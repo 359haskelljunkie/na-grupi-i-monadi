@@ -93,7 +93,7 @@ sumNumbers (x : xs) = x + sumNumbers xs
 sumNumbers [1, 2, 3, 4]
 -- 10</code></pre></figure>
 <p>Пресметнете го на ръка:</p>
-<figure class="codeblock"><figcaption><span class="code-label">Запис</span><span class="code-lang">Запис</span></figcaption><pre><code>sumNumbers [1, 2, 3, 4]
+<figure class="codeblock"><figcaption><span class="code-lang">Запис</span></figcaption><pre><code>sumNumbers [1, 2, 3, 4]
 = 1 + sumNumbers [2, 3, 4]
 = 1 + (2 + sumNumbers [3, 4])
 = 1 + (2 + (3 + sumNumbers [4]))
@@ -159,7 +159,7 @@ productWithFold [1, 2, 3, 4]
 -- 24</code></pre></figure>
 <p>Забележете дъното при произведението. То е <code>1</code>, не <code>0</code>, защото <code>1</code> е неутралният елемент за умножение. При сбора дъното е <code>0</code>, неутралният елемент за събиране. При слепването на текст дъното е <code>""</code>. Моноидите от Глава 7 тихо се връщат: дъното на сгъването често е неутралният елемент на операцията.</p>
 <p>Какво точно прави <code>foldr</code> със списъка? Той заменя конструкторите на списъка. Празният списък <code>[]</code> се заменя с дъното, а всеки <code>:</code> се заменя с функцията за стъпката. Списъкът <code>[1, 2, 3]</code> е <code>1 : 2 : 3 : []</code>. След замяната получаваме:</p>
-<figure class="codeblock"><figcaption><span class="code-label">Запис</span><span class="code-lang">Запис</span></figcaption><pre><code>foldr step bottom [1, 2, 3]
+<figure class="codeblock"><figcaption><span class="code-lang">Запис</span></figcaption><pre><code>foldr step bottom [1, 2, 3]
 = step 1 (step 2 (step 3 bottom))</code></pre></figure>
 <p>Това е много чиста гледна точка. Списъкът е форма, построена от <code>[]</code> и <code>:</code>. Сгъването е начин да изтълкуваме същата форма по друг начин: кажете какво означава празното и какво означава една стъпка, и цялото значение е определено.</p>
 <p>Същото става и с <code>Nat</code>. Ако кажем какво е стойността при <code>Zero</code> и как се променя при <code>Succ</code>, получаваме функция от <code>Nat</code>. Например <code>natToInt</code> казва: при нула върни <code>0</code>, при всяка стъпка добави <code>1</code>. Друга функция може да казва: при нула върни <code>""</code>, при всяка стъпка добави една звездичка. Формата е същата, тълкуването е различно.</p>
