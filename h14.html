@@ -16,17 +16,32 @@
 <div class="goal-box"><strong>Цел:</strong> Да съберете вход, проверка с Maybe, списъци и печат в една малка програма, без да се изгубите.</div><div class="lesson-link"><span>Връзка с основната книга:</span><a href="conclusion.html">Заключение на Част I</a></div><p>Финалният проект е малък нарочно. Програмата пита за числа, разделени с интервал, проверява дали всички са числа и печата средната стойност. Ако входът е лош, казва го спокойно.</p><h2>Първо чистата част</h2><p>Започваме далеч от IO. Първо превръщаме текст в списък от числа, ако това е възможно. После смятаме средната стойност, ако списъкът не е празен.</p><figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">import Text.Read (readMaybe)
 let parseNumbers text = traverse readMaybe (words text) :: Maybe [Double]
 parseNumbers "10 20 30"
-parseNumbers "10 котка 30"</code></pre></figure><p>words разделя текста на думи. readMaybe се опитва да прочете всяка дума като число. traverse събира много Maybe резултати в един Maybe списък: или всички успяват, или целият резултат е Nothing.</p><figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">let average xs
+parseNumbers "10 котка 30"</code></pre></figure><p>words разделя текста на думи. readMaybe се опитва да прочете всяка дума като число. Остава traverse, който още не сме срещали: той е като map, но всяка стъпка може да се провали. traverse readMaybe прилага readMaybe към всяка дума и събира многото Maybe резултати в един Maybe списък: или всички успяват и получаваме Just със списъка, или една дума се провали и целият резултат е Nothing.</p><figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">:{
+let average xs
       | null xs = Nothing
       | otherwise = Just (sum xs / fromIntegral (length xs))
+:}
 average [10,20,30]
-average []</code></pre></figure><p>Тук няма външен свят. Само типове, списъци и честна липса при празен списък. Такава чиста част се пробва лесно в GHCi.</p><h2>После скриптът за външния свят</h2><figure class="codeblock"><figcaption><span class="code-label read">Само за четене</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">main :: IO ()
+average []</code></pre></figure><p>Тук няма външен свят. Само типове, списъци и честна липса при празен списък. Такава чиста част се пробва лесно в GHCi.</p><h2>После скриптът за външния свят</h2><figure class="codeblock"><figcaption><span class="code-label read">Само за четене</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">import Text.Read (readMaybe)
+
+parseNumbers :: String -&gt; Maybe [Double]
+parseNumbers text = traverse readMaybe (words text)
+
+average :: [Double] -&gt; Maybe Double
+average xs
+  | null xs = Nothing
+  | otherwise = Just (sum xs / fromIntegral (length xs))
+
+main :: IO ()
 main = do
   putStrLn "Въведете числа, разделени с интервал:"
   line &lt;- getLine
-  case parseNumbers line &gt;&gt;= average of
+  case parseNumbers line of
     Nothing -&gt; putStrLn "Не можах да прочета числата."
-    Just result -&gt; putStrLn ("Средна стойност: " ++ show result)</code></pre></figure><p>Това е цяла програма за файл, затова тук е само за четене. В нея се срещат почти всички уроци: вход с IO, проверка с Maybe, списъци, зависима стъпка с &gt;&gt;= и печат на резултат.</p><p>Ако тази програма ви изглежда разбираема, Haskell пътечката е свършила работата си. Не сте станали Haskell програмист за един ден. Но вече можете да четете малки програми и да виждате стрелките в тях.</p><div class="summary-box"><h3>Обобщение</h3><p>Малката програма събира чиста сметка и IO скрипт. Първо проверяваме входа с Maybe, после смятаме, накрая печатаме. Редът е важен: границата с външния свят е тънка, вътрешността е спокойна.</p></div><h2>Упражнения</h2><div class="exercise"><h4>Упражнение H14.1</h4><p>Какво връща parseNumbers "1 2 3"?</p><details><summary>Покажи отговора</summary><p>Just [1.0,2.0,3.0].</p></details></div><div class="exercise"><h4>Упражнение H14.2</h4><p>Защо average връща Maybe Double, а не Double?</p><details><summary>Покажи отговора</summary><p>Защото празният списък няма средна стойност.</p></details></div><div class="exercise"><h4>Упражнение H14.3</h4><p>Къде в main се вижда зависима стъпка?</p><details><summary>Покажи отговора</summary><p>В parseNumbers line &gt;&gt;= average: average зависи от успешно прочетените числа.</p></details></div>
+    Just [] -&gt; putStrLn "Не въведохте числа."
+    Just numbers -&gt; case average numbers of
+      Nothing -&gt; putStrLn "Не въведохте числа."
+      Just result -&gt; putStrLn ("Средна стойност: " ++ show result)</code></pre></figure><p>Това е цяла програма за файл, затова тук е само за четене: с import, двете чисти функции от по-горе и main, готова да се запише във файл и да се изпълни. Забележете, че празният вход е отделен случай: четенето е успяло, просто няма числа, и програмата казва точно това. В нея се срещат почти всички уроци: вход с IO, проверка с Maybe, списъци и печат на резултат.</p><p>Ако тази програма ви изглежда разбираема, Haskell пътечката е свършила работата си. Не сте станали Haskell програмист за един ден. Но вече можете да четете малки програми и да виждате стрелките в тях.</p><div class="summary-box"><h3>Обобщение</h3><p>Малката програма събира чиста сметка и IO скрипт. Първо проверяваме входа с Maybe, после смятаме, накрая печатаме. Редът е важен: границата с външния свят е тънка, вътрешността е спокойна.</p></div><h2>Упражнения</h2><div class="exercise"><h4>Упражнение H14.1</h4><p>Какво връща parseNumbers "1 2 3"?</p><details><summary>Покажи отговора</summary><p>Just [1.0,2.0,3.0].</p></details></div><div class="exercise"><h4>Упражнение H14.2</h4><p>Защо average връща Maybe Double, а не Double?</p><details><summary>Покажи отговора</summary><p>Защото празният списък няма средна стойност.</p></details></div><div class="exercise"><h4>Упражнение H14.3</h4><p>Къде в main се вижда зависима стъпка?</p><details><summary>Покажи отговора</summary><p>В parseNumbers line &gt;&gt;= average: average зависи от успешно прочетените числа.</p></details></div>
 <nav class="pager" aria-label="Навигация между страници"><a href="h13.html"><small>Предишна</small>H13. Monad и do: зависими стъпки</a><a class="next" href="conclusion.html"><small>Следваща</small>Заключение на Част I</a></nav>
 </article></main>
 <footer><div class="wrap">„На групи и монади“ Евгени Екимов.</div></footer>

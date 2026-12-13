@@ -49,9 +49,9 @@ section{padding:2.6rem 0}
 .contents-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:2rem;align-items:start}
 .toc{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem 1.4rem;box-shadow:0 6px 22px rgba(94,43,151,.06)}
 .toc h3{margin:.2rem 0 .8rem}
-.toc ol,.toc ul{margin:0;padding-left:1.3rem}
+.toc ol,.toc ul{margin:0;padding-left:0;list-style:none}
 .toc li{margin:.34rem 0}
-.toc .part{list-style:none;margin:1rem 0 .4rem -1.3rem;font-family:"Segoe UI",system-ui,Arial,sans-serif;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;color:var(--pink)}
+.toc .part{list-style:none;margin:1rem 0 .4rem 0;font-family:"Segoe UI",system-ui,Arial,sans-serif;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;color:var(--pink)}
 .toc a{text-decoration:none}.toc a:hover{text-decoration:underline}
 .badge{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-size:.7rem;font-weight:800;background:var(--purple);color:#fff;border-radius:999px;padding:.12rem .55rem;margin-left:.45rem;vertical-align:middle;white-space:nowrap}
 .badge-hs{background:var(--pink)}
