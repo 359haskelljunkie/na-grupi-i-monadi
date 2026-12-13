@@ -66,18 +66,18 @@ hasEvenLength &quot;category&quot;  -- True, защото 8 е четно</code>
 <h2>Как да изпробвате примерите</h2>
 <p>Примерите можете да изпробвате в интерактивната среда на Haskell, която се стартира с командата <code>ghci</code>. Командата <code>:t</code> показва типа на израз:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
-ghci&gt; :t isEven
+λ :t isEven
 isEven :: Int -&gt; Bool
 
-ghci&gt; isEven 10
+λ isEven 10
 True
 
-ghci&gt; :t length
+λ :t length
 length :: Foldable t =&gt; t a -&gt; Int</code></pre></figure>
 <p>Не се плашете от последния ред. Той казва, че <code>length</code> работи не само за текст, а за много видове колекции. За целите на тази книга я използваме като <code>String -&gt; Int</code> и това е достатъчно. Когато типът на готова функция изглежда по-сложен от нашия пример, книгата ще го казва честно, вместо да се преструва, че сложността я няма.</p>
 <p>Едно предупреждение, което ще ви спести главоболия: сигнатурата на тип не се въвежда сама на отделен ред в GHCi. Когато дефиницията е в няколко реда, въведете ги заедно в блок с <code>:{</code> и <code>:}</code>, както направихме по-горе. За кратка дефиниция на един ред можете да използвате и <code>let</code>:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
-ghci&gt; let isEven n = n `mod` 2 == 0</code></pre></figure>
+λ let isEven n = n `mod` 2 == 0</code></pre></figure>
 <p>Това не е друга функция. Същата е, само начинът на въвеждане в интерактивната среда е различен.</p>
 <h2>Упражнения</h2>
 <div class="exercise"><p><strong>Упражнение 2.1.</strong> Напишете функция <code>isPositive :: Int -&gt; Bool</code>, която връща <code>True</code> за положителни числа. После напишете <code>double :: Int -&gt; Int</code>, която удвоява число.</p></div>
