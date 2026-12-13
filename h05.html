@@ -20,7 +20,7 @@ let headMaybe xs =
         x : _ -&gt; Just x
 :}
 headMaybe [10,20,30]
-headMaybe ([] :: [Int])</code></pre></figure><p>Just x значи „има стойност и тя е x“. Nothing значи „няма стойност“. Типът Maybe Int е стрелка към свят, в който липсата е позволена и видима.</p><h2>Either: провал с обяснение</h2><p>Понякога само „няма“ не стига. Искаме да знаем защо. Either String Int може да носи грешка като текст отляво или резултат отдясно.</p><figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">:{
+headMaybe ([] :: [Int])</code></pre></figure><p>Just x значи „има стойност и тя е x“. Nothing значи „няма стойност“.<sup class="notepad-letter" style="color:#e91e63;font-weight:700">P</sup> Типът Maybe Int е стрелка към свят, в който липсата е позволена и видима.</p><h2>Either: провал с обяснение</h2><p>Понякога само „няма“ не стига. Искаме да знаем защо. Either String Int може да носи грешка като текст отляво или резултат отдясно.</p><figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">:{
 let divideBy divisor number
       | divisor == 0 = Left "деление на нула"
       | otherwise    = Right (number / divisor)
