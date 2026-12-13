@@ -13,8 +13,10 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);whi
 figure{margin:0;text-align:center}
 figure img{max-width:min(92vw,620px);max-height:82vh;width:auto;height:auto;display:block;margin:0 auto}
 .puzzle{display:flex;gap:.5rem;justify-content:center;margin:1.1rem 0 .4rem}
-.square{width:3rem;height:3rem;padding:0;background:#000;color:#fff;border:1px solid #000;font-family:"Courier New",Courier,monospace;font-size:1.4rem;font-weight:700;letter-spacing:.04em;cursor:pointer;text-shadow:0 0 1px #fff;box-shadow:inset 0 0 0 1px #333}
-.square:hover,.square:focus{background:#fff;color:#000;outline:1px solid #000;outline-offset:2px}
+.square{width:3rem;height:3rem;padding:0;background:#fff;color:#000;border:1px solid #000;font-family:"Courier New",Courier,monospace;font-size:1.4rem;font-weight:700;letter-spacing:.04em;cursor:pointer}
+.square:first-child{color:#c1121f}
+.square:hover,.square:focus{background:#000;color:#fff;outline:1px solid #000;outline-offset:2px}
+.square:first-child:hover,.square:first-child:focus{background:#fff;color:#c1121f}
 .puzzle.solved .square{cursor:default}
 .unlock{display:none;margin-top:.9rem;text-align:center}
 .unlock.show{display:block}
