@@ -27,20 +27,20 @@ footer{text-align:center;font-size:.72rem;color:#aaa;padding:0 1rem 1rem}
 <main><article class="reading">
 <h1>Предупреждение</h1>
 <figure><img src="assets/liber-primus-warning.jpg" alt="Шифрована страница с руни, червени инициали и две цикади отстрани"></figure>
-<div class="puzzle" id="intus-puzzle" role="group" aria-label="Пет квадратчета с букви"></div>
+<div class="puzzle" id="intus-puzzle" role="group" aria-label="Пет квадратчета с руни"></div>
 <p class="unlock" id="intus-unlock"><a href="h15.html" aria-label="Влез в Intus">[ Intus ]</a></p>
 </article></main>
 <footer>„На групи и монади“ Евгени Екимов.</footer>
 <script>
 (function(){
   var variants=[
-    ["A","I","E","O","Y","U"],
-    ["M","H","N","R","X","K"],
-    ["F","L","E","Z","T","I"],
-    ["V","O","C","J","Q","U"],
-    ["Z","X","C","G","B","S"]
+    ["ᚠ","ᛁ","ᚢ","ᚦ","ᚩ","ᚱ"],
+    ["ᚷ","ᚹ","ᚾ","ᚻ","ᛃ","ᛈ"],
+    ["ᛋ","ᛒ","ᛖ","ᛗ","ᛏ","ᛚ"],
+    ["ᛜ","ᛟ","ᛞ","ᚪ","ᚫ","ᚢ"],
+    ["ᚣ","ᛡ","ᛠ","ᚠ","ᚦ","ᛋ"]
   ];
-  var target="INTUS";
+  var target="ᛁᚾᛏᚢᛋ";
   var idx=[0,0,0,0,0];
   var box=document.getElementById("intus-puzzle");
   var unlock=document.getElementById("intus-unlock");
