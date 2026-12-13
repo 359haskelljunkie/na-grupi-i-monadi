@@ -11,10 +11,15 @@ body{margin:0;background:#fff;color:#555;font-family:Georgia,"Times New Roman",s
 main{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1rem;box-sizing:border-box}
 h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 figure{margin:0;text-align:center}
-figure img{max-width:min(92vw,620px);max-height:88vh;width:auto;height:auto;display:block;margin:0 auto}
-.small{margin-top:.8rem;font-size:.78rem;text-align:center}
-.small a{color:#777;text-decoration:none;border-bottom:1px dotted #bbb}
-.small a:hover{color:#5e5086}
+figure img{max-width:min(92vw,620px);max-height:82vh;width:auto;height:auto;display:block;margin:0 auto}
+.puzzle{display:flex;gap:.5rem;justify-content:center;margin:1.1rem 0 .4rem}
+.square{width:3rem;height:3rem;padding:0;background:#000;color:#fff;border:1px solid #000;font-family:"Courier New",Courier,monospace;font-size:1.4rem;font-weight:700;letter-spacing:.04em;cursor:pointer;text-shadow:0 0 1px #fff;box-shadow:inset 0 0 0 1px #333}
+.square:hover,.square:focus{background:#fff;color:#000;outline:1px solid #000;outline-offset:2px}
+.puzzle.solved .square{cursor:default}
+.unlock{display:none;margin-top:.9rem;text-align:center}
+.unlock.show{display:block}
+.unlock a{display:inline-block;color:#000;background:#fff;text-decoration:none;border:1px solid #000;padding:.45rem 1.1rem;font-family:"Courier New",Courier,monospace;font-size:.95rem;letter-spacing:.08em}
+.unlock a:hover,.unlock a:focus{color:#fff;background:#000;outline:none}
 footer{text-align:center;font-size:.72rem;color:#aaa;padding:0 1rem 1rem}
 </style>
 </head>
@@ -22,8 +27,48 @@ footer{text-align:center;font-size:.72rem;color:#aaa;padding:0 1rem 1rem}
 <main><article class="reading">
 <h1>Предупреждение</h1>
 <figure><img src="assets/liber-primus-warning.jpg" alt="Шифрована страница с руни, червени инициали и две цикади отстрани"></figure>
-<p class="small"><a href="h15.html">За да разберете какво пише на страницата с руните</a></p>
+<div class="puzzle" id="intus-puzzle" role="group" aria-label="Пет квадратчета с букви"></div>
+<p class="unlock" id="intus-unlock"><a href="h15.html" aria-label="Влез в Intus">[ Intus ]</a></p>
+<noscript><p style="text-align:center;font-size:.78rem"><a href="h15.html">За да разберете какво пише на страницата с руните</a></p></noscript>
 </article></main>
 <footer>„На групи и монади“ Евгени Екимов.</footer>
+<script>
+(function(){
+  var variants=[
+    ["A","I","E","O","Y","U"],
+    ["M","H","N","R","X","K"],
+    ["F","L","E","Z","T","I"],
+    ["V","O","C","J","Q","U"],
+    ["Z","X","C","G","B","S"]
+  ];
+  var target="INTUS";
+  var idx=[0,0,0,0,0];
+  var box=document.getElementById("intus-puzzle");
+  var unlock=document.getElementById("intus-unlock");
+  var buttons=[];
+  function word(){return idx.map(function(v,i){return variants[i][v];}).join("");}
+  function solved(){
+    box.classList.add("solved");
+    unlock.classList.add("show");
+    try{localStorage.setItem("intus-solved","1");}catch(e){}
+  }
+  function render(){
+    buttons.forEach(function(b,i){b.textContent=variants[i][idx[i]];b.setAttribute("aria-label","Квадратче "+(i+1)+": "+variants[i][idx[i]]);});
+    if(word()===target)solved();
+  }
+  variants.forEach(function(v,i){
+    var b=document.createElement("button");
+    b.type="button";b.className="square";
+    b.addEventListener("click",function(){idx[i]=(idx[i]+1)%variants[i].length;render();});
+    box.appendChild(b);buttons.push(b);
+  });
+  var remembered=false;
+  try{remembered=localStorage.getItem("intus-solved")==="1";}catch(e){}
+  if(remembered){
+    idx=target.split("").map(function(ch,i){return variants[i].indexOf(ch);});
+  }
+  render();
+})();
+</script>
 </body>
 </html>
