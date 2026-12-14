@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>H2. Стойности, типове и функции | На групи и монади</title>
 <meta name="description" content="На групи и монади - Haskell и теория на категориите за начинаещи.">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=footer2">
 </head>
 <body>
 <header class="topbar"><div class="topbar-inner">
@@ -23,7 +23,7 @@ not False
 putStrLn (id "стрелка")</code></pre></figure><p>Внимавайте с обратното: ако все пак дефинирате готово име, GHCi няма да се оплаче. Например след let length x = 42 новата дефиниция тихо скрива старата и length "abc" ще върне 42. Затова готовите функции ги пробваме, а не ги предефинираме: грешката не се вижда, а резултатът става грешен.</p><div class="summary-box"><h3>Обобщение</h3><p>Стойността е конкретното нещо, типът е неговата форма, а функцията е стрелка между типове. Сигнатурата се чете отляво надясно: вход, стрелка, изход.</p></div><h2>Упражнения</h2><div class="exercise"><h4>Упражнение H2.1</h4><p>Какъв е типът на isEven?</p><details><summary>Покажи отговора</summary><p>GHCi показва Integral a =&gt; a -&gt; Bool: работи за всеки цял тип. За Int това е стрелката Int -&gt; Bool.</p></details></div><div class="exercise"><h4>Упражнение H2.2</h4><p>Кое е тип и кое е стойност в True :: Bool?</p><details><summary>Покажи отговора</summary><p>True е стойност, Bool е тип.</p></details></div><div class="exercise"><h4>Упражнение H2.3</h4><p>Защо не дефинираме length сами в GHCi?</p><details><summary>Покажи отговора</summary><p>Защото length вече съществува в Prelude; пробваме я, вместо да я предефинираме.</p></details></div>
 <nav class="pager" aria-label="Навигация между страници"><a href="h01.html"><small>Предишна</small>H1. GHCi</a><a class="next" href="h03.html"><small>Следваща</small>H3. Композиция и частично прилагане</a></nav>
 </article></main>
-<footer class="useful-links"><div class="wrap"><h2>Полезни линкове</h2><nav aria-label="Полезни линкове"><a href="https://haskell.org">Haskell.org</a><a href="http://learnyouahaskell.com">Learn You a Haskell for Great Good</a><a href="https://github.com/hmemcpy/milewski-ctfp-pdf">Category Theory for Programmers</a></nav><p class="byline">by haskell junkie</p></div></footer>
+<footer class="useful-links" style="background:linear-gradient(135deg,#2e1a47,#4a2c6d);color:#fff;padding:2.4rem 1rem 2.6rem;text-align:left;font-family:Helvetica,Arial,sans-serif;font-size:.82rem;line-height:1.55;border-top:none"><div class="wrap" style="max-width:1100px;margin:0 auto"><h2 style="color:#fff;font-size:1.35rem;margin:0 0 1rem">Полезни линкове</h2><nav aria-label="Полезни линкове" style="display:flex;flex-wrap:wrap;gap:.7rem 2.5rem"><a style="color:#e7a6ff" href="https://haskell.org">Haskell.org</a><a style="color:#e7a6ff" href="http://learnyouahaskell.com">Learn You a Haskell for Great Good</a><a style="color:#e7a6ff" href="https://github.com/hmemcpy/milewski-ctfp-pdf">Category Theory for Programmers</a></nav><p class="byline" style="margin:1.4rem 0 0;color:#d8cbea;font-size:.78rem">by haskell junkie</p></div></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="app.js"></script>
 </body>
