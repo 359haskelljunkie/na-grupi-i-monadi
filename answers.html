@@ -415,10 +415,10 @@ algLength (ConsF _ acc) = 1 + acc
 <h2><strong>Глава 18 - Ефекти</strong></h2>
 <p>18.1. <code>length</code> е тотална и чиста върху крайни списъци: за всеки списък дава броя на елементите и не докосва нищо извън аргумента. <code>head</code> е чиста, но частична: върху празен списък няма отговор и изчислението се проваля с грешка при изпълнение, която типът <code>[a] -&gt; a</code> не признава. Делението на цели числа също е частично заради нулевия делител. <code>getLine</code> е тотално като скрипт, но ефектът му е вход от външния свят: резултатът зависи от това, което потребителят напише, и типът <code>IO String</code> го обявява.</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ :{
-λ safeHead :: [Int] -&gt; Maybe Int
-λ safeHead [] = Nothing
-λ safeHead (x : _) = Just x
-λ :}
+safeHead :: [Int] -&gt; Maybe Int
+safeHead [] = Nothing
+safeHead (x : _) = Just x
+:}
 λ safeHead [5, 6]
 Just 5
 λ safeHead []
@@ -427,24 +427,24 @@ Nothing</code></pre></figure>
 <p>18.2.</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ data RootError = NegativeArgument deriving (Show)
 λ :{
-λ checkedRoot :: Double -&gt; Either RootError Double
-λ checkedRoot x = if x &lt; 0 then Left NegativeArgument else Right (sqrt x)
-λ :}
-λ checkedRoot 81
+checkedRoot :: Double -&gt; Either RootError Double
+checkedRoot x = if x &lt; 0 then Left NegativeArgument else Right (sqrt x)
+:}
+checkedRoot 81
 Right 9.0
-λ checkedRoot (-1)
+checkedRoot (-1)
 Left NegativeArgument</code></pre></figure>
 <p>Собственият тип изброява точно възможните причини. Обработката с pattern matching може да се провери за пълнота от компилатора, а печатна грешка в низово съобщение не може да се хване по никакъв начин. Освен това причината може да носи данни, ако по-късно потрябва.</p>
 <p>18.3.</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ :{
-λ loggedSquare :: Int -&gt; Writer [String] Int
-λ loggedSquare n = Writer (n * n, ["square"])
-λ twiceLogged :: Int -&gt; Writer [String] Int
-λ twiceLogged n =
-λ   let (m, log1) = runWriter (loggedSquare n)
-λ       (k, log2) = runWriter (loggedSquare m)
-λ   in Writer (k, log1 ++ log2)
-λ :}
+loggedSquare :: Int -&gt; Writer [String] Int
+loggedSquare n = Writer (n * n, ["square"])
+twiceLogged :: Int -&gt; Writer [String] Int
+twiceLogged n =
+  let (m, log1) = runWriter (loggedSquare n)
+      (k, log2) = runWriter (loggedSquare m)
+  in Writer (k, log1 ++ log2)
+:}
 λ runWriter (loggedSquare 3)
 (9,["square"])
 λ runWriter (twiceLogged 3)
@@ -452,20 +452,20 @@ Left NegativeArgument</code></pre></figure>
 <p>Ръчната композиция разглобява двете опаковки, подава резултата на първата стъпка като вход на втората и слепва дневниците с <code>++</code> в ред на изпълнение. Слепването е моноидната операция на списъците, а празният дневник <code>[]</code> е неутралният елемент. Точно тази ръчна работа Глава 20 ще опакова веднъж завинаги.</p>
 <p>18.4.</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ :{
-λ ask :: Reader e e
-λ ask = Reader id
-λ :}
+ask :: Reader e e
+ask = Reader id
+:}
 λ instance Functor (Reader e) where fmap g (Reader h) = Reader (g . h)
 λ runReader (fmap taxPercent ask) (Config 20 5)
 20</code></pre></figure>
 <p><code>ask</code> е скрипт, който при изпълнение връща самата среда. <code>fmap</code> увива скрипта с преобразуване на резултата: първо се изпълнява <code>h</code> върху средата, после <code>g</code> върху резултата, тоест композицията <code>g . h</code>. Инстанцията не е дублирана, защото типът <code>Reader</code> е дефиниран от вас в тази сесия и за него още няма инстанция. Библиотечният <code>Reader</code> от <code>transformers</code> вече има своя инстанция на <code>Functor</code>, и втора инстанция за същия тип и клас се отхвърля: компилаторът трябва да знае еднозначно коя да ползва.</p>
 <p>18.5.</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ :{
-λ pop :: State [Int] (Maybe Int)
-λ pop = State (\stack -&gt; case stack of
-λ   []     -&gt; (Nothing, [])
-λ   x : xs -&gt; (Just x, xs))
-λ :}
+pop :: State [Int] (Maybe Int)
+pop = State (\stack -&gt; case stack of
+  []     -&gt; (Nothing, [])
+  x : xs -&gt; (Just x, xs))
+:}
 λ runState pop [7, 8, 9]
 (Just 7,[8,9])
 λ runState pop []
@@ -482,9 +482,9 @@ Left NegativeArgument</code></pre></figure>
 <p>При <code>Reader</code> скриптът изпълнява извикващият, като подаде среда с <code>runReader</code>. При <code>State</code> също извикващият, като подаде начално състояние с <code>runState</code>. При <code>IO</code> изпълнителят е самата среда за изпълнение и вие нямате достъп до нея отвътре. Формата е една и съща, различава се кой държи изпълнението.</p>
 <p>18.8.</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ :{
-λ pureCont :: a -&gt; Cont r a
-λ pureCont x = Cont (\k -&gt; k x)
-λ :}
+pureCont :: a -&gt; Cont r a
+pureCont x = Cont (\k -&gt; k x)
+:}
 λ runCont (pureCont 7) (* 6)
 42
 λ runCont (fmap id (pureCont 7)) (* 6)
@@ -514,13 +514,13 @@ Just 42</code></pre></figure>
 <p>Хомоморфизмът казва, че две готови стойности без ефект се комбинират като чисти стойности: опаковката не добавя нищо от себе си и може да се сложи чак накрая. Размяната казва, че готовата стойност отдясно може да мине отляво като функцията <code>($ 21)</code>, която подава 21 на функцията, която получи. Ефектът на лявата страна - тук самата опаковка <code>Just</code> - остава непокътнат и на същото място.</p>
 <p>19.3. С <code>Validation</code> и инстанциите от главата в сесията:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ :{
-λ checkName :: String -&gt; Validation [String] String
-λ checkName name = if null name then Failure ["name"] else Success name
-λ checkYear :: Int -&gt; Validation [String] Int
-λ checkYear year = if year &gt; 0 then Success year else Failure ["year"]
-λ makeRecord :: String -&gt; Int -&gt; Validation [String] (String, Int)
-λ makeRecord name year = (,) &lt;$&gt; checkName name &lt;*&gt; checkYear year
-λ :}
+checkName :: String -&gt; Validation [String] String
+checkName name = if null name then Failure ["name"] else Success name
+checkYear :: Int -&gt; Validation [String] Int
+checkYear year = if year &gt; 0 then Success year else Failure ["year"]
+makeRecord :: String -&gt; Int -&gt; Validation [String] (String, Int)
+makeRecord name year = (,) &lt;$&gt; checkName name &lt;*&gt; checkYear year
+:}
 λ makeRecord "" 0
 Failure ["name","year"]
 λ makeRecord "Ivan" 0
@@ -551,19 +551,19 @@ Success ("Ivan",2024)</code></pre></figure>
 <p>19.7. С парсера и инстанциите от главата в сесията:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ import Control.Applicative (Alternative (..))
 λ :{
-λ threeDigits :: Parser Int
-λ threeDigits = (\a b c -&gt; digitToInt a * 100 + digitToInt b * 10 + digitToInt c)
-λ                 &lt;$&gt; digit &lt;*&gt; digit &lt;*&gt; digit
-λ digitOrMark :: Parser Char
-λ digitOrMark = digit &lt;|&gt; pure '?'
-λ :}
-λ parse threeDigits "407x"
+threeDigits :: Parser Int
+threeDigits = (\a b c -&gt; digitToInt a * 100 + digitToInt b * 10 + digitToInt c)
+                &lt;$&gt; digit &lt;*&gt; digit &lt;*&gt; digit
+digitOrMark :: Parser Char
+digitOrMark = digit &lt;|&gt; pure '?'
+:}
+parse threeDigits "407x"
 Just (407,"x")
-λ parse threeDigits "40x"
+parse threeDigits "40x"
 Nothing
-λ parse digitOrMark "5x"
+parse digitOrMark "5x"
 Just ('5',"x")
-λ parse digitOrMark "x"
+parse digitOrMark "x"
 Just ('?',"x")</code></pre></figure>
 <p>При <code>"40x"</code> третата цифра се търси върху <code>"x"</code> и парсването се проваля цялото: апликативното сливане на парсери проваля всичко при първия неуспех. При <code>digitOrMark</code> върху <code>"x"</code> първият парсер се проваля, без да изяде вход, и алтернативата <code>pure '?'</code> успява върху оригиналния вход, затова остатъкът е цялото <code>"x"</code>.</p>
 <p>19.8. (а) Апликативно: двете полета се проверяват независимо и грешките могат дори да се съберат с <code>Validation</code>.</p>
@@ -574,71 +574,71 @@ Just ('?',"x")</code></pre></figure>
 <p>20.1. С <code>halve</code> и <code>nextStep</code> от главата в сесията:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ Just 160 &gt;&gt;= halve &gt;&gt;= nextStep
 Just 40
-λ Just 12 &gt;&gt;= halve &gt;&gt;= nextStep
+Just 12 &gt;&gt;= halve &gt;&gt;= nextStep
 Just 7
-λ Just 9 &gt;&gt;= halve &gt;&gt;= nextStep
+Just 9 &gt;&gt;= halve &gt;&gt;= nextStep
 Nothing
-λ (halve &gt;=&gt; nextStep) 160
+(halve &gt;=&gt; nextStep) 160
 Just 40
-λ (halve &gt;=&gt; nextStep) 9
+(halve &gt;=&gt; nextStep) 9
 Nothing</code></pre></figure>
 <p>Първата верига минава през 80, което е по-голямо от 10, затова <code>nextStep</code> дели отново и дава 40. Втората стига до 6 и затова добавя единица. Третата се проваля още при <code>halve</code>, защото 9 е нечетно, и <code>nextStep</code> не получава стойност. Решението коя сметка е втората стъпка се взима вътре в <code>nextStep</code>, след като резултатът на <code>halve</code> е известен: свързването подава стойността на функцията и едва тогава се строи продължението.</p>
 <p>20.2.</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ pure 20 &gt;&gt;= halve
 Just 10
-λ halve 20
+halve 20
 Just 10
-λ Just 20 &gt;&gt;= pure
+Just 20 &gt;&gt;= pure
 Just 20
-λ ((Just 160 &gt;&gt;= halve) &gt;&gt;= nextStep) &gt;&gt;= halve
+((Just 160 &gt;&gt;= halve) &gt;&gt;= nextStep) &gt;&gt;= halve
 Just 20
-λ (Just 160 &gt;&gt;= halve) &gt;&gt;= (\y -&gt; nextStep y &gt;&gt;= halve)
+(Just 160 &gt;&gt;= halve) &gt;&gt;= (\y -&gt; nextStep y &gt;&gt;= halve)
 Just 20</code></pre></figure>
 <p>Лявата идентичност пази вмъкването на готова стойност: <code>pure</code> преди стъпка не добавя ефект и може да се махне. Дясната идентичност пази края на веригата: стъпка, която само опакова резултата, не променя изчислението. Асоциативността пази прегрупирането: веригата минава през 80 и 40 до 20 при двете групирания, затова помощна функция може да се извади от средата на веригата, без смисълът да се промени.</p>
 <p>20.3.</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ import Control.Monad (join)
-λ join (Just (Just 7))
+join (Just (Just 7))
 Just 7
-λ join (Just Nothing)
+join (Just Nothing)
 Nothing
-λ join Nothing
+join Nothing
 Nothing
-λ join [[1, 2], [], [3]]
+join [[1, 2], [], [3]]
 [1,2,3]
-λ join (fmap (\x -&gt; [x, x * 10]) [1, 2, 3])
+join (fmap (\x -&gt; [x, x * 10]) [1, 2, 3])
 [1,10,2,20,3,30]</code></pre></figure>
 <p>При <code>Maybe</code> сплескването дава стойност само ако и двата слоя я имат. При списъка то слепва вътрешните списъци в ред. В последния пример външният слой е списъкът от възможности <code>[1, 2, 3]</code>, а вътрешният слой е списъкът от резултати на стъпката за всяка възможност: след <code>fmap</code> имате <code>[[1, 10], [2, 20], [3, 30]]</code>, а <code>join</code> го сплесква в един списък. Това е точно <code>&gt;&gt;=</code> за списъка, разгънато по формулата <code>join (fmap f m)</code>.</p>
 <p>20.4. С инстанциите от главата в сесията:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ runWriter (audit 20 &gt;&gt;= \n -&gt; audit (n * 2))
 (43,["inc","inc"])
-λ runState (tick &gt;&gt;= \x -&gt; pure (x * 10)) 7
+runState (tick &gt;&gt;= \x -&gt; pure (x * 10)) 7
 (70,8)</code></pre></figure>
 <p>Първата стъпка дава 21 и запис <code>"inc"</code>, втората се строи от удвоената стойност 42 и дава 43 с още един запис. Дневниците се слепват в ред на изпълнение, затова редът е първият запис, после вторият. При състоянието <code>tick</code> връща 7 и оставя 8, а <code>pure (x * 10)</code> само опакова 70, без да пипа състоянието: неутралният ефект на <code>State</code> оставя състоянието непроменено, затова крайното състояние е 8.</p>
 <p>20.5. С парсера и инстанцията на <code>Monad</code> от главата в сесията:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ import Control.Monad (replicateM)
 λ :{
-λ counted :: Parser String
-λ counted = digit &gt;&gt;= \c -&gt; replicateM (digitToInt c) digit
-λ :}
-λ parse counted "3123x"
+counted :: Parser String
+counted = digit &gt;&gt;= \c -&gt; replicateM (digitToInt c) digit
+:}
+parse counted "3123x"
 Just ("123","x")
-λ parse counted "20x"
+parse counted "20x"
 Nothing
-λ parse counted "0x"
+parse counted "0x"
 Just ("","x")</code></pre></figure>
 <p>Цифрата 3 избира парсер за три цифри, цифрата 2 иска две цифри и се проваля върху <code>x</code>, а цифрата 0 иска нула цифри и успява веднага, без да изяжда остатъка. Апликативно това не се записва, защото самият втори парсер - колко повторения на <code>digit</code> съдържа - се избира от стойността на първата цифра. Апликативният план е фиксиран, преди входът да е видян, а тук планът се ражда от прочетената стойност. За фиксиран брой <code>replicateM</code> е апликативен, но броят тук не е фиксиран.</p>
 <p>20.6.</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ :{
-λ pairs :: [(Int, Int)]
-λ pairs = do
-λ   x &lt;- [1, 2, 3]
-λ   y &lt;- [10, 20]
-λ   if x + y &gt; 12 then pure (x, y) else []
-λ pairsBind :: [(Int, Int)]
-λ pairsBind = [1, 2, 3] &gt;&gt;= \x -&gt;
-λ   [10, 20] &gt;&gt;= \y -&gt;
-λ   if x + y &gt; 12 then pure (x, y) else []
-λ :}
+pairs :: [(Int, Int)]
+pairs = do
+  x &lt;- [1, 2, 3]
+  y &lt;- [10, 20]
+  if x + y &gt; 12 then pure (x, y) else []
+pairsBind :: [(Int, Int)]
+pairsBind = [1, 2, 3] &gt;&gt;= \x -&gt;
+  [10, 20] &gt;&gt;= \y -&gt;
+  if x + y &gt; 12 then pure (x, y) else []
+:}
 λ pairs
 [(1,20),(2,20),(3,10),(3,20)]
 λ pairsBind
@@ -646,14 +646,14 @@ Just ("","x")</code></pre></figure>
 <p>Редът следва външния избор: за всяко <code>x</code> се обхождат двете стойности на <code>y</code>, а двойките със сума най-много 12 връщат празен списък и изчезват. Двете записи дават един и същ резултат, защото <code>do</code> блокът се превежда точно в свързванията с ламбди.</p>
 <p>20.7.</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ :{
-λ classify :: IO ()
-λ classify = do
-λ   line &lt;- getLine
-λ   putStrLn (if length line &gt; 3 then "long" else "short")
-λ classifyBind :: IO ()
-λ classifyBind = getLine &gt;&gt;= \line -&gt;
-λ   putStrLn (if length line &gt; 3 then "long" else "short")
-λ :}</code></pre></figure>
+classify :: IO ()
+classify = do
+  line &lt;- getLine
+  putStrLn (if length line &gt; 3 then "long" else "short")
+classifyBind :: IO ()
+classifyBind = getLine &gt;&gt;= \line -&gt;
+  putStrLn (if length line &gt; 3 then "long" else "short")
+:}</code></pre></figure>
 <p>Печатането зависи от прочетеното: кой низ ще се отпечата, се решава от дължината на реда, който <code>getLine</code> е дал при изпълнение. Апликативно двете действия трябва да са известни предварително, а тук второто действие се строи от резултата на първото. С <code>fmap</code> върху <code>getLine</code> можете да изчислите низа като стойност в <code>IO String</code>, но за да го отпечатате, трябва свързване, което подава низа на <code>putStrLn</code>.</p>
 <p>20.8. (а) При <code>Maybe</code> единицата <code>η</code> е <code>pure</code>, тоест <code>Just</code>, а умножението <code>μ</code> е <code>join</code>: <code>Just (Just x)</code> отива в <code>Just x</code>, а всеки слой с <code>Nothing</code> дава <code>Nothing</code>. При списъка <code>η</code> е <code>pure</code>, тоест едноелементният списък <code>[x]</code>, а <code>μ</code> е <code>join</code>, тоест <code>concat</code>, слепването на списък от списъци.</p>
 <p>(б) Моноидът иска единица и асоциативно умножение. Групата иска освен това обратен елемент за всеки елемент, а тук умножението <code>μ</code> по принцип няма обратна естествена трансформация, защото сплескването губи информация: <code>join (Just Nothing)</code> и <code>join Nothing</code> дават едно и също <code>Nothing</code>, а <code>concat [[1, 2], [3]]</code> и <code>concat [[1], [2, 3]]</code> дават един и същ списък <code>[1, 2, 3]</code>. От сплескания резултат слоевете не могат да се възстановят.</p>
