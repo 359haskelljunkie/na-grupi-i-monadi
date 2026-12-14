@@ -93,7 +93,7 @@ section{padding:2.6rem 0}
 .summary-box h3{margin-top:0;color:var(--purple-dark)}
 .goal-box{background:var(--pink-soft);border:1px solid #f5c6dd;border-radius:var(--radius);padding:1rem 1.2rem;margin:1.2rem 0}
 .book-figure{margin:1.6rem auto;text-align:center}
-.book-figure img{margin:0 auto;border:1px solid var(--line);border-radius:10px;background:#fff;padding:.5rem}
+.book-figure img{margin:0 auto;border:1px solid #453a62;border-radius:0;background:#241b33;padding:0}
 .book-figure figcaption,.caption{font-size:.92rem;color:var(--muted);margin-top:.55rem;text-align:center}
 .figure-placeholder{border:1px dashed var(--pink);background:var(--pink-soft);border-radius:var(--radius);padding:1rem 1.2rem;color:#7a1748}
 .table-wrap{overflow-x:auto;margin:1.2rem 0;border:1px solid var(--line);border-radius:12px}
