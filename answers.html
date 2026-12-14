@@ -346,20 +346,20 @@ True
 <p>На ръка сметката се разгъва до <code>3 * (3 * (3 * (3 * (3 * 1))))</code>, тоест 3 на пета степен. Началната стойност е 1, стъпката е умножение по 3. Забележете, че началото не е 0: при умножение неутралният елемент е 1, както при <code>Product</code> от главата.</p>
 <p>17.2. Умножението е повторно събиране: нула пъти дава <code>Zero</code>, а всяка стъпка добавя още едно <code>m</code> към натрупаното.</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ :{
-λ multNat :: Nat -&gt; Nat -&gt; Nat
-λ multNat m = recNat Zero (plusNat m)
-λ :}
+multNat :: Nat -&gt; Nat -&gt; Nat
+multNat m = recNat Zero (plusNat m)
+:}
 λ toInt (multNat four (Succ (Succ Zero)))
 8</code></pre></figure>
 <p>Рекурсията върви по второто число, защото <code>recNat</code> разглобява аргумента, който получава последен, а <code>plusNat m</code> е стъпката. Резултатът е <code>m</code>, добавено към себе си толкова пъти, колкото стъпки има второто число: тук 4 + 4 = 8.</p>
 <p>17.3.</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ :{
-λ countOdd :: [Int] -&gt; Int
-λ countOdd [] = 0
-λ countOdd (x : xs) = (if odd x then 1 else 0) + countOdd xs
-λ countOddFold :: [Int] -&gt; Int
-λ countOddFold = foldr (\x acc -&gt; (if odd x then 1 else 0) + acc) 0
-λ :}
+countOdd :: [Int] -&gt; Int
+countOdd [] = 0
+countOdd (x : xs) = (if odd x then 1 else 0) + countOdd xs
+countOddFold :: [Int] -&gt; Int
+countOddFold = foldr (\x acc -&gt; (if odd x then 1 else 0) + acc) 0
+:}
 λ countOdd [4, 7, 9, 10, 13]
 3
 λ countOddFold [4, 7, 9, 10, 13]
@@ -394,10 +394,10 @@ True</code></pre></figure>
 <p>Приложена с <code>id</code> вместо преобразуване, тя би трябвало да пази списъка по закона за идентичността, но го изтрива целия. Значи тя не е функториалното поведение на списъка, макар да е законно сгъване. Законите избират стъпката, не само типът.</p>
 <p>17.7.</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ :{
-λ algLength :: Algebra (ListF a) Int
-λ algLength NilF = 0
-λ algLength (ConsF _ acc) = 1 + acc
-λ :}
+algLength :: Algebra (ListF a) Int
+algLength NilF = 0
+algLength (ConsF _ acc) = 1 + acc
+:}
 λ cataList algLength [8, 9, 10, 11]
 4</code></pre></figure>
 <p>Носителят е <code>Int</code>. При <code>NilF</code> алгебрата връща 0, а при <code>ConsF</code> изхвърля главата и добавя 1 към готовия брой за опашката. Катаморфизмът повтаря тази една стъпка по цялата верига и получава дължината.</p>
