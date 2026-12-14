@@ -34,7 +34,7 @@ True    :: Bool
 isEven :: Int -&gt; Bool
 isEven n = n `mod` 2 == 0
 :}</code></pre></figure>
-<p>Първият ред в блока е типът на функцията. Той казва: <code>isEven</code> е функция от <code>Int</code> към <code>Bool</code>. Вторият ред описва как работи: взима числото <code>n</code>, дели го на 2 и проверява дали остатъкът е нула. Записът с обратни апострофи, `` <code>mod</code> ``, превръща функцията <code>mod</code> в оператор между две числа. Четете го като „остатъкът от <code>n</code>, разделено на 2“.</p>
+<p>Първият ред в блока е типът на функцията. Той казва: <code>isEven</code> е функция от <code>Int</code> към <code>Bool</code>. Вторият ред описва как работи: взима числото <code>n</code>, дели го на 2 и проверява дали остатъкът е нула. Записът с обратни апострофи, `<code>mod</code>`, превръща функцията <code>mod</code> в оператор между две числа. Четете го като „остатъкът от <code>n</code>, разделено на 2“.</p>
 <p>Функция се прилага към стойност, като стойността се напише след нея, без скоби:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi, след като сте дефинирали isEven
 isEven 4  -- True
