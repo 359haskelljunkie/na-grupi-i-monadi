@@ -114,89 +114,228 @@ doubleMeters = Meters . (* 2) . toMeters
 <p>11.6. Върху Left x: swapSum дава Right x, втори път Left x. Върху Right y аналогично. Значи композицията е идентичността върху всяка стойност, тоест swapSum е собствената си обратна функция и затова изоморфизъм.</p>
 <p>11.7. <code>bimap (*2) length</code> превръща Either Int String в Either Int Int. Етикетите се пазят: Left остава Left с удвоено число, Right остава Right с дължината на низа.</p>
 <p>11.8. Стрелка от (a + b) + c към x е двойка: стрелка от a + b към x и стрелка от c към x; първата самата е двойка от a и от b. Общо тройка (f, g, h). Стрелка от a + (b + c) към x е също тройка (f, g, h), с друго групиране. Биекцията е пренареждане на тройката и е естествена, защото посткомпозицията действа върху всяка съставка поотделно. Универсалното свойство се ползва на всяка стъпка, за да се превърне стрелка от сума в двойка.</p>
-<h2><strong>Глава 12 - Функтори</strong></h2>
-<p>12.1. <code>instance Functor Box where fmap g (Box x) = Box (g x)</code>. Проверка: <code>fmap id (Box x) = Box x</code>, а <code>fmap (h . g) (Box x) = Box (h (g x)) = fmap h (fmap g (Box x))</code>. Двата закона се изпълняват.</p>
-<p>12.2. <code>fmap g (Tagged s x) = Tagged s (g x)</code>. Типът е произведение на двата полюса: етикетът се държи като <code>Constant String</code> и не се пипа, а стойността се държи като <code>Identity</code> и се преобразува. Законите се изпълняват, защото етикетът не участва в преобразуването, а стойността се преобразува точно както при Identity.</p>
-<p>12.3. При Identity: <code>fmap id (Identity x) = Identity x</code> и двете страни на закона за композицията дават <code>Identity (h (g x))</code>. При Constant c: <code>fmap</code> изхвърля функцията и връща същия <code>Constant</code>, затова и двата закона се изпълняват тривиално - няма стойност от тип a, която да се промени, и няма какво да се обърка.</p>
-<p>12.4. <code>bimap g _ (Left x) = Left (g x)</code> и <code>bimap _ h (Right y) = Right (h y)</code>. Първата функция работи върху Left, втората върху Right. Ако сте внесли Data.Bifunctor без ограничение, тази инстанция вече съществува в библиотеката.</p>
-<p>12.5. <code>contramap length (Predicate (\n -&gt; n &gt; 100))</code>. Функцията е <code>length</code> и върви от новия тип към стария: от списък към число. Първо списъкът се превежда на число, после предикатът върху числа отговаря.</p>
-<p>12.6. В <code>(a -&gt; Int) -&gt; Int</code> a е на положителна позиция (аргумент на аргумент), значи Functor. В <code>Int -&gt; a -&gt; Int</code> a е на отрицателна позиция, значи Contravariant. В <code>((a -&gt; Bool) -&gt; a)</code> и двете срещания на a са положителни, значи също Functor: <code>fmap g t = \h -&gt; g (t (h . g))</code>. В <code>a -&gt; a</code> a е и на отрицателна, и на положителна позиция, затова типът е инвариантен - нито Functor, нито Contravariant.</p>
-<p>12.7. Например <code>Compose (Just [1, 2]) :: Compose Maybe [] Int</code>; <code>fmap (*2)</code> дава <code>Compose (Just [2, 4])</code> - една незадължителна стойност, която е списък. Обратният ред, <code>Compose [] Maybe Int</code>, е списък от незадължителни стойности, например <code>Compose [Just 1, Nothing]</code>. Смисълът се промени: кое е външната структура и кое вътрешната.</p>
-<p>12.8. Идентичността <code>id</code> на e затваря триъгълника, защото <code>p ∘ id = p</code>. Ако f : e -&gt; e' и g : e' -&gt; e'' затварят своите триъгълници, тоест <code>p' ∘ f = p</code> и <code>p'' ∘ g = p'</code>, тогава композицията им също затваря: <code>p'' ∘ (g ∘ f) = (p'' ∘ g) ∘ f = p' ∘ f = p</code>. Значи C/c има идентичности и композиция - наистина е категория.</p>
-<h2><strong>Глава 13 - Типове произведения</strong></h2>
-<p><em>13.1.</em></p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
-:{
-sumAndProduct :: (Int, Int) -&gt; (Int, Int)
-sumAndProduct (x, y) = (x + y, x * y)
-:}</code></pre></figure>
-<p><em>13.2.</em></p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
-:{
-data Book = Book
-  { bookTitle    :: String
-  , bookChapters :: Int
-  }
-:}
-:{
-myBook :: Book
-myBook = Book { bookTitle = &quot;На групи и монади&quot;, bookChapters = 20 }
-:}</code></pre></figure>
-<p>После bookTitle myBook дава заглавието, а bookChapters myBook дава броя на главите.</p>
-<p>13.3. Например (True, 5) след първото разменяне става (5, True), а след второто се връща в (True, 5). Същото става за всяка двойка.</p>
-<p>13.4. (Bool, Bool) има 4 стойности: (False, False), (False, True), (True, False) и (True, True). (Bool, RGB) има 6 стойности, защото 2 по 3 е 6.</p>
-<p>13.5. Защото втората съставка винаги е единствената стойност на () и не добавя избор. Обратната функция на dropUnit е addUnit x = (x, ()).</p>
+<h2><strong>Глава 12 - Типове произведения</strong></h2>
+<p>12.1. <code>(Bool, Ordering)</code> има 2 × 3 = 6 стойности (броене в Set, без ⊥):</p>
+<figure class="codeblock"><figcaption><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">(False, LT), (False, EQ), (False, GT),
+(True,  LT), (True,  EQ), (True,  GT)</code></pre></figure>
+<p><code>Either Bool Ordering</code> има 2 + 3 = 5 стойности: <code>Left False</code>, <code>Left True</code>, <code>Right LT</code>, <code>Right EQ</code>, <code>Right GT</code>. Разликата е самата аритметика: при произведението всяка стойност на първата съставка се съчетава с всяка на втората (умножение), при сумата се избира едната или другата страна (събиране).</p>
+<p>12.2.</p>
+<figure class="codeblock"><figcaption><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">lengthAndSum :: [Int] -&gt; (Int, Int)
+lengthAndSum = together length sum
+
+-- lengthAndSum [10, 20, 12]  ==  (3, 42)</code></pre></figure>
+<p>С едно минаване:</p>
+<figure class="codeblock"><figcaption><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">lengthAndSum' :: [Int] -&gt; (Int, Int)
+lengthAndSum' = foldr step (0, 0)
+  where
+    step x (n, s) = (n + 1, s + x)</code></pre></figure>
+<p>Версията с <code>together</code> е по-ясна: две независими задачи, слепени от универсалното свойство, всяка се чете и проверява поотделно. Цената е, че списъкът се обхожда два пъти. Версията с едно минаване обхожда веднъж, но двете задачи са преплетени в една стъпка и кодът се чете по-трудно. За крайни списъци резултатът е един и същ; при безкраен списък и двете версии не завършват, защото <code>length</code> и <code>sum</code> не завършват.</p>
+<p>12.3.</p>
+<figure class="codeblock"><figcaption><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">data ReaderCard = ReaderCard
+  { cardNumber :: Int
+  , cardHolder :: String
+  , cardYear   :: Int
+  } deriving (Show)
+
+myCard :: ReaderCard
+myCard = ReaderCard { cardNumber = 101, cardHolder = "Ivan", cardYear = 2024 }
+
+-- cardYear myCard                          ==  2024
+-- myCard { cardYear = 2026 }  -- нова карта, myCard остава с 2024</code></pre></figure>
+<p>Обновяването не променя старата стойност: Haskell стойностите са неизменяеми, записът <code>myCard { cardYear = 2026 }</code> строи нова стойност с копирани останали полета.</p>
+<p>12.4.</p>
+<figure class="codeblock"><figcaption><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">regroupBack :: (a, (b, c)) -&gt; ((a, b), c)
+regroupBack (x, (y, z)) = ((x, y), z)
+
+-- regroupBack (regroup ((7, 'A'), True))  ==  ((7, 'A'), True)
+-- regroup (regroupBack (7, ('A', True)))  ==  (7, ('A', True))</code></pre></figure>
+<p>В Set всяка стойност <code>p</code> на произведението е двойка от съставките си и <code>(fst p, snd p) = p</code> е точно. В Haskell при <code>p = undefined</code> дясната страна е самото дъно ⊥, а лявата е успешно построен конструктор на двойка, чиито съставки са ⊥. Програма, която проверява само дали двойката съществува, без да пипа съставките, различава двете страни. Затова η-равенството в Haskell важи за чистите стойности, но не и с точност до ⊥.</p>
+<p>12.5.</p>
+<figure class="codeblock"><figcaption><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">import Data.Bifunctor (bimap, first, second)
+
+-- bimap (+1) not (7, True)            ==  (8, False)
+-- second not (first (+1) (7, True))   ==  (8, False)
+-- first (+1) (second not (7, True))   ==  (8, False)</code></pre></figure>
+<p>Междинните резултати: <code>first (+1) (7, True)</code> е <code>(8, True)</code> от тип <code>(Int, Bool)</code>, а <code>second not (7, True)</code> е <code>(7, False)</code>, също <code>(Int, Bool)</code>. Редът няма значение, защото двете съставки се преобразуват независимо - това е функториалността на произведението.</p>
+<p>12.6.</p>
+<figure class="codeblock"><figcaption><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">distribute :: (Bool, Either Int Char) -&gt; Either (Bool, Int) (Bool, Char)
+distribute (flag, Left n)  = Left (flag, n)
+distribute (flag, Right c) = Right (flag, c)
+
+collect :: Either (Bool, Int) (Bool, Char) -&gt; (Bool, Either Int Char)
+collect (Left (flag, n))  = (flag, Left n)
+collect (Right (flag, c)) = (flag, Right c)</code></pre></figure>
+<p>Двете функции са взаимно обратни за чистите стойности (с уговорката за ⊥, както в 12.4). В аритметиката това е разпределителният закон: a × (b + c) ≅ a × b + a × c, умножението се разпределя върху събирането.</p>
+<p>12.7.</p>
+<figure class="codeblock"><figcaption><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">newtype Every = Every Bool deriving (Show)
+
+instance Semigroup Every where
+  Every x &lt;&gt; Every y = Every (x &amp;&amp; y)
+
+instance Monoid Every where
+  mempty = Every True</code></pre></figure>
+<p>Проверка на законите върху двете стойности: единицата е <code>Every True</code>, защото <code>True &amp;&amp; x = x</code> и <code>x &amp;&amp; True = x</code> и при <code>x = True</code>, и при <code>x = False</code>. Асоциативността следва от асоциативността на <code>&amp;&amp;</code>: и двете групирания на три стойности дават <code>True</code> точно когато и трите са <code>True</code>.</p>
+<p>Направо за <code>Bool</code> инстанцията би била сирашка (orphan): нито класът, нито типът са ваши, така че инстанцията може да се сблъска с чужда. Освен това <code>Bool</code> има два моноида, чрез <code>&amp;&amp;</code> и чрез <code>||</code>, а типът сам не казва кой имате предвид. Затова библиотеката ги различава с обвивките <code>All</code> и <code>Any</code> в <code>Data.Monoid</code>, както <code>Sum</code> и <code>Product</code> различават двата моноида на числата.</p>
+<p>12.8. Нека <code>P</code> има проекции <code>fst</code> и <code>snd</code>, а <code>P′</code> има проекции <code>fst′</code> и <code>snd′</code>, и двете изпълняват универсалното свойство за <code>a</code> и <code>b</code>.</p>
+<p>Стрелката от <code>P</code> към <code>P′</code> се строи от универсалното свойство на <code>P′</code>: трябва двойка стрелки от <code>P</code> към <code>a</code> и към <code>b</code>, а те са <code>fst</code> и <code>snd</code>. Получената единствена стрелка <code>u : P -&gt; P′</code> удовлетворява <code>fst′ ∘ u = fst</code> и <code>snd′ ∘ u = snd</code>. Симетрично универсалното свойство на <code>P</code> дава единствена стрелка <code>v : P′ -&gt; P</code> с <code>fst ∘ v = fst′</code> и <code>snd ∘ v = snd′</code>.</p>
+<p>Композицията <code>v ∘ u : P -&gt; P</code> удовлетворява <code>fst ∘ (v ∘ u) = fst′ ∘ u = fst</code> и <code>snd ∘ (v ∘ u) = snd</code>. Но и идентичността <code>id : P -&gt; P</code> удовлетворява същите две равенства. Универсалното свойство на <code>P</code> казва, че стрелката към <code>P</code> с дадени проекции е единствена, значи <code>v ∘ u = id</code>. Същото разсъждение в другата посока дава <code>u ∘ v = id</code>. Следователно <code>u</code> и <code>v</code> са взаимно обратни и <code>P ≅ P′</code>.</p>
+<p>Единствеността се ползва точно в стъпката „двете стрелки имат едни и същи проекции, значи са една и съща стрелка“. Без нея от договора щеше да следва само съществуване на стрелките, не и че композициите им са идентичностите.</p>
+<h2><strong>Глава 13 - Функтори</strong></h2>
+<p>13.1. <code>instance Functor Box where fmap g (Box x) = Box (g x)</code>. Проверка: <code>fmap id (Box x) = Box x</code>, а <code>fmap (h . g) (Box x) = Box (h (g x)) = fmap h (fmap g (Box x))</code>. Двата закона се изпълняват.</p>
+<p>13.2. <code>fmap g (Tagged s x) = Tagged s (g x)</code>. Типът е произведение на двата полюса: етикетът се държи като <code>Constant String</code> и не се пипа, а стойността се държи като <code>Identity</code> и се преобразува. Законите се изпълняват, защото етикетът не участва в преобразуването, а стойността се преобразува точно както при Identity.</p>
+<p>13.3. При Identity: <code>fmap id (Identity x) = Identity x</code> и двете страни на закона за композицията дават <code>Identity (h (g x))</code>. При Constant c: <code>fmap</code> изхвърля функцията и връща същия <code>Constant</code>, затова и двата закона се изпълняват тривиално - няма стойност от тип a, която да се промени, и няма какво да се обърка.</p>
+<p>13.4. <code>bimap g _ (Left x) = Left (g x)</code> и <code>bimap _ h (Right y) = Right (h y)</code>. Първата функция работи върху Left, втората върху Right. Ако сте внесли Data.Bifunctor без ограничение, тази инстанция вече съществува в библиотеката.</p>
+<p>13.5. <code>contramap length (Predicate (\n -&gt; n &gt; 100))</code>. Функцията е <code>length</code> и върви от новия тип към стария: от списък към число. Първо списъкът се превежда на число, после предикатът върху числа отговаря.</p>
+<p>13.6. В <code>(a -&gt; Int) -&gt; Int</code> a е на положителна позиция (аргумент на аргумент), значи Functor. В <code>Int -&gt; a -&gt; Int</code> a е на отрицателна позиция, значи Contravariant. В <code>((a -&gt; Bool) -&gt; a)</code> и двете срещания на a са положителни, значи също Functor: <code>fmap g t = \h -&gt; g (t (h . g))</code>. В <code>a -&gt; a</code> a е и на отрицателна, и на положителна позиция, затова типът е инвариантен - нито Functor, нито Contravariant.</p>
+<p>13.7. Например <code>Compose (Just [1, 2]) :: Compose Maybe [] Int</code>; <code>fmap (*2)</code> дава <code>Compose (Just [2, 4])</code> - една незадължителна стойност, която е списък. Обратният ред, <code>Compose [] Maybe Int</code>, е списък от незадължителни стойности, например <code>Compose [Just 1, Nothing]</code>. Смисълът се промени: кое е външната структура и кое вътрешната.</p>
+<p>13.8. Идентичността <code>id</code> на e затваря триъгълника, защото <code>p ∘ id = p</code>. Ако f : e -&gt; e' и g : e' -&gt; e'' затварят своите триъгълници, тоест <code>p' ∘ f = p</code> и <code>p'' ∘ g = p'</code>, тогава композицията им също затваря: <code>p'' ∘ (g ∘ f) = (p'' ∘ g) ∘ f = p' ∘ f = p</code>. Значи C/c има идентичности и композиция - наистина е категория.</p>
 <h2><strong>Глава 14 - Естествени трансформации</strong></h2>
-<p>14.1. headMaybe ["ябълка", "круша"] дава Just "ябълка". maybeToList (Just True) дава [True]. Последните два реда дават [3, 2, 1]. Редът няма значение, защото reverse променя само реда, а fmap length променя само елементите.</p>
-<p>14.2. Единият път: maybeToList Nothing дава [], после fmap f [] дава []. Другият път: fmap f Nothing дава Nothing, после maybeToList Nothing дава []. Двата пътя дават празен списък.</p>
-<p>14.3. Да, take 2 е естествена трансформация. Тя гледа само формата, тоест първите две места в списъка, а не стойностите. Затова fmap f (take 2 xs) и take 2 (fmap f xs) дават един и същ резултат.</p>
-<p>14.4. Първо, такава функция работи само за числа, а естествената трансформация [a] -&gt; [a] трябва да работи за всеки тип a. Второ, тя гледа стойностите и решава кои да остави. Например при f = (+1) и списък [1, 2] единият път дава [3], а другият дава [2].</p>
-<p>14.5. Единият път: flattenMaybe (Just (Just 4)) дава Just 4, после fmap isEven дава Just True. Другият път: fmap (fmap isEven) върху Just (Just 4) дава Just (Just True), после flattenMaybe дава Just True. Резултатите съвпадат.</p>
+<p>14.1. С <code>not</code> и <code>[True, False]</code> двата маршрута дават <code>Just False</code>:</p>
+<ul><li><code>fmap not (safeHead [True, False]) = fmap not (Just True) = Just False</code>;</li><li><code>safeHead (fmap not [True, False]) = safeHead [False, True] = Just False</code>.</li></ul>
+<p>С празния списък двата маршрута дават <code>Nothing</code>: <code>fmap not (safeHead []) = fmap not Nothing = Nothing</code> и <code>safeHead (fmap not []) = safeHead [] = Nothing</code>. Празният случай не е изключение, защото компонентата на <code>safeHead</code> е дефинирана и за празния списък - точно това я отличава от частичната <code>head</code>. Квадратът трябва да комутира за всеки вход, включително този без елементи.</p>
+<p>14.2. <code>length :: [a] -&gt; Int</code> сама по себе си не е естествена трансформация, защото целта ѝ <code>Int</code> не е от вида <code>g a</code> за функтор <code>g</code>: няма параметър <code>a</code>, върху който да действа <code>fmap</code> в целта, и квадратът не може дори да се запише. Като <code>lengthNat :: [a] -&gt; Const Int a</code> целта е константният функтор <code>Const Int</code>, чието <code>fmap</code> игнорира функцията и оставя числото непокътнато. Квадратът става: <code>fmap h (lengthNat xs) = Const (length xs)</code> и <code>lengthNat (fmap h xs) = Const (length (fmap h xs))</code>. Равенството между двете използва, че <code>fmap</code> върху списък пази дължината: <code>length (fmap h xs) = length xs</code> за краен списък.</p>
+<p>14.3. Вземете <code>h = (+1)</code> и списъка <code>[2, 4]</code>:</p>
+<ul><li><code>fmap (+1) (takeWhile even [2, 4]) = fmap (+1) [2, 4] = [3, 5]</code>;</li><li><code>takeWhile even (fmap (+1) [2, 4]) = takeWhile even [3, 5] = []</code>.</li></ul>
+<p>Двата маршрута се разминават. Двете причини: първо, <code>takeWhile even</code> работи само върху <code>[Int]</code>, а не за всеки тип <code>a</code>, така че не е семейство от компоненти за всички типове; второ, решението ѝ зависи от самите стойности - дали са четни - а не само от формата на списъка, затова преобразуване на стойностите преди нея променя резултата.</p>
+<p>14.4. За стрелка <code>f : x -&gt; y</code> смятаме:</p>
+<figure class="codeblock"><figcaption><span class="code-lang">Запис</span></figcaption><pre><code>(β ⋅ α)_y ∘ F f = (β_y ∘ α_y) ∘ F f
+                = β_y ∘ (α_y ∘ F f)
+                = β_y ∘ (G f ∘ α_x)      (естественост на α)
+                = (β_y ∘ G f) ∘ α_x
+                = (H f ∘ β_x) ∘ α_x      (естественост на β)
+                = H f ∘ (β_x ∘ α_x)
+                = H f ∘ (β ⋅ α)_x</code></pre></figure>
+<p>Проверка върху <code>firstOnly = maybeToList . safeHead</code> с функция <code>(+1)</code> и списък <code>[10, 20]</code>: <code>fmap (+1) (firstOnly [10, 20]) = fmap (+1) [10] = [11]</code> и <code>firstOnly (fmap (+1) [10, 20]) = firstOnly [11, 21] = [11]</code>.</p>
+<p>14.5. Вътрешната трансформация е <code>reverse :: [a] -&gt; [a]</code>, външната е <code>maybeToList :: Maybe b -&gt; [b]</code> с <code>b = [a]</code>. Хоризонталната композиция води от <code>Maybe [a]</code> към <code>[[a]]</code>. Двете построения:</p>
+<figure class="codeblock"><figcaption><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">v1, v2 :: Maybe [a] -&gt; [[a]]
+v1 = maybeToList . fmap reverse   -- първо вътрешната, после външната
+v2 = map reverse . maybeToList    -- първо външната, после вътрешната</code></pre></figure>
+<p>Върху <code>Just [1, 2]</code>: <code>v1</code> дава <code>maybeToList (Just [2, 1]) = [[2, 1]]</code>, а <code>v2</code> дава <code>map reverse [[1, 2]] = [[2, 1]]</code>. Върху <code>Nothing</code> и двете дават <code>[]</code>.</p>
+<p>14.6. <code>indexPair (tabulatePair g)</code> върху ключ <code>False</code> дава първата съставка на <code>Pair (g False) (g True)</code>, тоест <code>g False</code>; върху <code>True</code> дава <code>g True</code>. Значи индексираната функция съвпада с <code>g</code> върху двата ключа. Обратно, <code>tabulatePair (indexPair (Pair x y)) = Pair (indexPair (Pair x y) False) (indexPair (Pair x y) True) = Pair x y</code>.</p>
+<p>За тройката <code>(a, a, a)</code> ключовете са три, например тип <code>data Three = A | B | C</code> (или <code>Either Bool ()</code>). Функциите са <code>tabulate g = (g A, g B, g C)</code> и <code>index (x, y, z)</code> с <code>A -&gt; x</code>, <code>B -&gt; y</code>, <code>C -&gt; z</code>.</p>
+<p>За <code>Const ()</code> ключът е празният тип <code>Void</code>: функция <code>Void -&gt; a</code> има точно една (в тоталния свят), както и стойност на <code>Const () a</code> има точно една, <code>Const ()</code>. В Haskell дъната размиват това броене, затова твърдението е за идеалния тотален фрагмент.</p>
+<p>14.7. Еквалайзерът на <code>f n = n * n</code> и <code>g n = 2 * n</code> в Set е множеството от решенията на <code>n * n = 2 * n</code>, тоест <code>n = 0</code> и <code>n = 2</code>, заедно с включването му в <code>Int</code>.</p>
+<p>Коеквалайзерът на <code>fst, snd :: (Bool, Bool) -&gt; Bool</code>: двойката <code>(False, True)</code> принуждава <code>q False = q True</code>, така че <code>q</code> е константна и отъждествява двата елемента на <code>Bool</code>. Остава едноелементно множество, терминалният обект <code>1</code>, а <code>q</code> е единствената стрелка <code>Bool -&gt; 1</code>.</p>
+<p>14.8. Стойността <code>[10, 20] :: [Int]</code> съответства на функцията <code>fromYoneda [10, 20]</code>, която на <code>h :: Int -&gt; x</code> съпоставя <code>fmap h [10, 20]</code>. Върху <code>show</code> тя връща <code>["10", "20"]</code>.</p>
+<p>Обратно, полиморфната функция <code>\h -&gt; [h 1, h 2, h 3]</code> съответства на стойността, която се получава при <code>h = id</code>: <code>[id 1, id 2, id 3] = [1, 2, 3] :: [Int]</code>. Това е трикът с тъждествената стрелка от доказателството.</p>
 <h2><strong>Глава 15 - Функционални типове</strong></h2>
-<p><strong>15.1.</strong> Например:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
-:{
-twice :: (Int -&gt; Int) -&gt; Int -&gt; Int
-twice f n = f (f n)
-:}
+<p>15.1. В Set <code>Bool</code> има 2 стойности, а <code>Ordering</code> има 3 (<code>LT</code>, <code>EQ</code>, <code>GT</code>). Функциите <code>Bool -&gt; Ordering</code> са 3^2 = 9: за всеки от двата входа се избира един от три изхода. Функциите <code>Ordering -&gt; Bool</code> са 2^3 = 8: за всеки от трите входа се избира един от два изхода.</p>
+<p>Четирите функции <code>Bool -&gt; Bool</code> са: константата <code>const False</code>, константата <code>const True</code>, идентичността <code>id</code> и отрицанието <code>not</code>. Те се различават по двойката изходи върху <code>(False, True)</code>: съответно <code>(False, False)</code>, <code>(True, True)</code>, <code>(False, True)</code> и <code>(True, False)</code>.</p>
+<p>В Haskell броенето не е буквално, защото Haskell не е Set: <code>Bool</code> има и ⊥, самата функция може да бъде ⊥ или да не завършва върху част от входовете, а <code>seq</code> различава дефинираност, която в Set не съществува. Броенето описва тоталните функции в идеалния свят без ⊥.</p>
+<p>15.2.</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ hypotSq (x, y) = x * x + y * y
+λ curry hypotSq 3 4
+25
+λ leg3 = curry hypotSq 3
+λ leg3 4
+25
+λ uncurry (curry hypotSq) (3, 4)
+25</code></pre></figure>
+<p>Частичното прилагане <code>curry hypotSq 3</code> е функцията, която чака втория катет и връща сумата на квадратите; върху 4 дава 9 + 16 = 25. <code>uncurry</code> връща карираната форма към функция на двойка и стойността върху <code>(3, 4)</code> е същата, както изисква биекцията.</p>
+<p>15.3.</p>
+<figure class="codeblock"><figcaption><span class="code-lang">Запис</span></figcaption><pre><code>(\f x -&gt; f (x + 1) + f x) (* 2) 5
+= (\x -&gt; (* 2) (x + 1) + (* 2) x) 5     (заместване на f с (* 2))
+= (* 2) (5 + 1) + (* 2) 5               (заместване на x с 5)
+= 12 + 10
+= 22</code></pre></figure>
+<p><code>\x -&gt; even x</code> и <code>even</code> съвпадат върху всеки аргумент: за всяко <code>x</code> лявата страна се редуцира до <code>even x</code>. Това е ета конверсията. Но <code>\x -&gt; undefined x</code> е ламбда стойност, която чака аргумент, докато <code>undefined</code> е ⊥ още преди прилагане. Затова <code>seq (\x -&gt; undefined x) 1</code> дава 1, а <code>seq undefined 1</code> не завършва. Ета равенството е за поведението върху аргументи, не за дефинираността на самата функция.</p>
+<p>15.4.</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ label = either (\n -&gt; "L" ++ show n) (\n -&gt; "R" ++ show n)
+λ map label [Left 7, Right 7]
+["L7","R7"]</code></pre></figure>
+<p>Съставните функции се изваждат с композиция с инекциите:</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ leftPart = label . Left
+λ rightPart = label . Right
+λ leftPart 7
+"L7"
+λ rightPart 7
+"R7"</code></pre></figure>
+<p>Това показва двете посоки на биекцията при сумата: <code>either</code> строи стрелка от <code>Either Int Int</code> от двойка функции, а композицията с <code>Left</code> и <code>Right</code> възстановява същата двойка от построената стрелка.</p>
+<p>15.5.</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ oddLength = adapt length not even
+λ oddLength "abc"
+True
+λ oddLength "abcd"
+False</code></pre></figure>
+<p>Редът на прилагане е <code>not (even (length s))</code>. Предкомпозицията е <code>length</code>: тя превръща входа <code>String</code> в <code>Int</code>, преди да работи <code>even</code>. Посткомпозицията е <code>not</code>: тя превръща изхода <code>Bool</code> на <code>even</code> в противоположния. За низ с дължина 3 получавате <code>not False = True</code>, а за дължина 4 - <code>not True = False</code>.</p>
+<p>15.6. Разглеждате двата случая на етикета:</p>
+<figure class="codeblock"><figcaption><span class="code-lang">Запис</span></figcaption><pre><code>scatter (gather (Left (x, a)))  = scatter (Left x, a)  = Left (x, a)
+scatter (gather (Right (y, a))) = scatter (Right y, a) = Right (y, a)
+gather (scatter (Left x, a))    = gather (Left (x, a))  = (Left x, a)
+gather (scatter (Right y, a))   = gather (Right (y, a)) = (Right y, a)</code></pre></figure>
+<p>Значи двете композиции са идентичността и <code>gather</code> и <code>scatter</code> са обратни една на друга.</p>
+<p>С броене: ако трите типа имат 1, 4 и 3 стойности, лявата страна има (1 + 4) * 3 = 15, а дясната 1 * 3 + 4 * 3 = 3 + 12 = 15.</p>
+<p>В абстрактна категория посоката <code>gather</code> се строи само от договорите на сумата и произведението. Обратната посока трябва да реши според етикета, преди общата съставка да се върне вътре при избраната възможност; това решение се получава чрез експоненциала, тоест чрез кариране на стрелките, които вкарват етикета. В Haskell pattern matching прави решението вградено и затова изглежда безплатно.</p>
+<p>15.7.</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ f (c, a) = c + a
+λ u = (* 10)
+λ curry (f . \(c, a) -&gt; (u c, a)) 2 3
+23
+λ (curry f . u) 2 3
+23</code></pre></figure>
+<p>Първият маршрут: параметърът 2 първо се превръща от <code>u</code> в 20, после <code>f</code> дава 20 + 3 = 23 и резултатът се опакова с <code>curry</code>. Вторият маршрут: <code>f</code> първо се опакова с <code>curry</code>, после параметърът се сменя с <code>u</code>, и пак получавате 20 + 3 = 23.</p>
+<p>Общото равенство е <code>curry (f ∘ (u × id_a)) = curry f ∘ u</code> за произволни <code>f : c × a -&gt; b</code> и <code>u : c' -&gt; c</code>. Това е квадратът на естественост на карирането от главата: смяната на параметъра и опаковането могат да се разменят.</p>
+<p>15.8. Двете посоки, без готовите <code>curry</code> и <code>uncurry</code> в телата:</p>
+<figure class="codeblock"><figcaption><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">forth :: (c -&gt; a -&gt; b) -&gt; (c, a) -&gt; b
+forth h (c, a) = h c a
 
-twice (+1) 40
--- 42
-
-twice (*2) 3
--- 12</code></pre></figure>
-<p><strong>15.2.</strong> Типът е <code>map :: (a -&gt; b) -&gt; [a] -&gt; [b]</code>. С думи: <code>map</code> приема функция от <code>a</code> към <code>b</code> и списък от <code>a</code>, и връща списък от <code>b</code>. Точно този тип показва и GHCi при <code>:type map</code>.</p>
-<p><strong>15.3.</strong> Например <code>curry addPair 3 4</code> дава <code>7</code>, както <code>add 3 4</code>. И <code>uncurry add (3, 4)</code> дава <code>7</code>, както <code>addPair (3, 4)</code>. Двата записа носят една и съща информация: единият чака двойка, другият чака аргументите един по един.</p>
-<p><strong>15.4.</strong> Например:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
-:{
-makeMultiplier :: Int -&gt; (Int -&gt; Int)
-makeMultiplier n = \x -&gt; x * n
-:}
-
-:{
-triple :: Int -&gt; Int
-triple = makeMultiplier 3
-:}
-
-triple 14
--- 42</code></pre></figure>
-<p><strong>15.5.</strong> Заместването дава <code>(+3) ((+3) 10)</code>, после <code>(+3) 13</code>, и накрая <code>16</code>. Първо ламбдата приема <code>f = (+3)</code> и <code>x = 10</code>, после тялото <code>f (f x)</code> се пресмята отвътре навън.</p>
-<p><strong>15.6.</strong> Като стрелка <code>f :: Int -&gt; Int</code> е път от числа към числа; като стойност <code>f</code> е самото нещо, което можем да подадем на друга функция, да запазим и да приложим по-късно.</p>
+back :: ((c, a) -&gt; b) -&gt; c -&gt; a -&gt; b
+back g c a = g (c, a)</code></pre></figure>
+<p>Обратност в едната посока: за всеки <code>c</code> и <code>a</code>,</p>
+<figure class="codeblock"><figcaption><span class="code-lang">Запис</span></figcaption><pre><code>back (forth h) c a = forth h (c, a) = h c a</code></pre></figure>
+<p>тоест <code>back (forth h)</code> съвпада с <code>h</code> върху всеки вход и по ета е самата <code>h</code>. В другата посока: за всяка двойка <code>(c, a)</code>,</p>
+<figure class="codeblock"><figcaption><span class="code-lang">Запис</span></figcaption><pre><code>forth (back g) (c, a) = back g c a = g (c, a)</code></pre></figure>
+<p>тоест <code>forth (back g)</code> съвпада с <code>g</code> върху всяка двойка.</p>
+<p>Единствеността от универсалното свойство се използва там, където от съвпадение върху всички входове заключавате равенство на опакованите функции: функцията в експоненциала е определена от всичките си стойности, затова две опаковки с еднакво поведение след <code>eval</code> са една и съща стрелка към експоненциала.</p>
 <h2><strong>Глава 16 - Групи</strong></h2>
-<p><strong>16.1.</strong></p>
-<ul><li>Целите числа със събиране са група. Неутрален елемент е <code>0</code>, а обратният елемент на <code>a</code> е <code>-a</code>.</li><li>Естествените числа със събиране са само моноид. Неутрален елемент е <code>0</code>, но положителните числа нямат обратен елемент сред естествените числа.</li><li>Ненулевите рационални числа с умножение са група. Неутрален елемент е <code>1</code>, а обратният елемент на <code>a</code> е <code>1/a</code>.</li><li>Низовете със слепване са само моноид. Неутрален елемент е <code>""</code>, но непразен низ не може да се отмени чрез слепване с друг низ.</li><li>Целите числа с умножение са само моноид. Неутрален елемент е <code>1</code>, но например <code>2</code> няма обратен елемент сред целите числа, а <code>0</code> няма обратен елемент изобщо.</li></ul>
-<p><strong>16.2.</strong> Обратните елементи са: на <code>R0</code> е <code>R0</code>, на <code>R90</code> е <code>R270</code>, на <code>R180</code> е <code>R180</code>, на <code>R270</code> е <code>R90</code>. Освен това <code>composeRot R270 R180 = R90</code>, защото три четвърт завъртания плюс две четвърти правят пет четвърти, тоест пълен кръг и още една четвърт. <code>composeRot R180 R180 = R0</code>, защото две половин завъртания правят пълен кръг.</p>
-<p><strong>16.3.</strong> От A, B, C след размяна на първите две получаваме B, A, C, а след размяна на последните две получаваме B, C, A. В обратен ред от A, B, C след размяна на последните две получаваме A, C, B, а след размяна на първите две получаваме C, A, B. Резултатите са различни, значи размените не комутират: редът на действията има значение, макар че групата пак е асоциативна и всяко действие може да се отмени.</p>
-<p><strong>16.4.</strong> Елементът <code>a</code> отменя <code>a⁻¹</code> от двете страни, защото <code>a⁻¹ • a = e</code> и <code>a • a⁻¹ = e</code>. Значи <code>a</code> е обратен елемент на <code>a⁻¹</code>. Но обратният елемент е единствен, затова <code>(a⁻¹)⁻¹ = a</code>.</p>
-<p><strong>16.5.</strong> <code>inverseRot (inverseRot R90)</code> е <code>R90</code>, а <code>composeRot R270 R270</code> е <code>R180</code>. Една възможна дефиниция е:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi, след като сте дефинирали Rotation и composeRot
-:{
-rotateTwice :: Rotation -&gt; Rotation
-rotateTwice a = composeRot a a
-:}</code></pre></figure>
-<p>Тя дава <code>rotateTwice R0 = R0</code>, <code>rotateTwice R90 = R180</code>, <code>rotateTwice R180 = R0</code> и <code>rotateTwice R270 = R180</code>.</p>
-<p><strong>16.6.</strong> Обратимите функции от <code>Bool</code> към <code>Bool</code> са <code>id</code> и <code>not</code>. Таблицата на композицията е: <code>id</code> с <code>id</code> дава <code>id</code>, <code>id</code> с <code>not</code> дава <code>not</code>, <code>not</code> с <code>id</code> дава <code>not</code>, а <code>not</code> с <code>not</code> дава <code>id</code>. Постоянната функция, която винаги връща <code>True</code>, не е обратима, защото губи информация: от резултата <code>True</code> не може да се разбере дали входът е бил <code>True</code> или <code>False</code>. Получената група е групата с два елемента, като превключвателя от упражнение 7.5 и като размяната на две места, повторена два пъти.</p>
+<p>16.1. Четните цели числа със събиране образуват група. Сумата на две четни числа е четна, единицата е 0, а обратният елемент на четното число <code>a</code> е <code>-a</code>, което също е четно.</p>
+<p>Нечетните цели числа със събиране не образуват нито група, нито моноид, защото операцията не остава вътре в множеството: 1 + 1 = 2, а 2 не е нечетно. Няма и единица сред нечетните числа.</p>
+<p>Множеството {1, -1} с умножение е група. Единицата е 1, а всеки елемент е обратен на самия себе си: 1 · 1 = 1 и (-1) · (-1) = 1.</p>
+<p>Низовете със слепване са само моноид. Единицата е празният низ, но непразен низ няма обратен елемент, защото слепването никога не скъсява.</p>
+<p>Положителните рационални числа с умножение образуват група. Единицата е 1, а обратният елемент на положителното <code>a</code> е <code>1/a</code>, което също е положително рационално число. Нулата не участва и точно затова няма елемент без обратен.</p>
+<p>16.2. В <code>Z/12</code> обратният елемент на 5 е 7, защото 5 + 7 = 12, тоест 0 по модул 12. Обратният елемент на 9 е 3, защото 9 + 3 = 12.</p>
+<p>Уравнението <code>x + 7 = 3</code> по модул 12 се решава, като прибавите обратния елемент на 7, тоест 5, към двете страни: <code>x = 3 + 5 = 8</code> по модул 12. Проверка: 8 + 7 = 15, а 15 по модул 12 е 3.</p>
+<p>16.3. Първи ред на размените: A, B, C, D след размяна на първата с втората става B, A, C, D. После размяната на втората с четвъртата дава B, D, C, A.</p>
+<p>Обратен ред: A, B, C, D след размяна на втората с четвъртата става A, D, C, B. После размяната на първата с втората дава D, A, C, B.</p>
+<p>Резултатите B, D, C, A и D, A, C, B са различни. Значи композицията на пермутации не е комутативна: редът на действията има значение, макар скобите да нямат.</p>
+<p>16.4. Елементът <code>a</code> отменя <code>a⁻¹</code> от двете страни, защото <code>a • a⁻¹ = e</code> и <code>a⁻¹ • a = e</code> са точно законите за обратния елемент. Значи <code>a</code> е обратен елемент на <code>a⁻¹</code>, а обратният елемент е единствен, затова <code>(a⁻¹)⁻¹ = a</code>.</p>
+<p>За произведението пресметнете:</p>
+<figure class="codeblock"><figcaption><span class="code-lang">Запис</span></figcaption><pre><code>(a • b) • (b⁻¹ • a⁻¹) = a • (b • b⁻¹) • a⁻¹
+                      = a • e • a⁻¹
+                      = a • a⁻¹
+                      = e</code></pre></figure>
+<p>и в другия ред:</p>
+<figure class="codeblock"><figcaption><span class="code-lang">Запис</span></figcaption><pre><code>(b⁻¹ • a⁻¹) • (a • b) = b⁻¹ • (a⁻¹ • a) • b
+                      = b⁻¹ • e • b
+                      = b⁻¹ • b
+                      = e</code></pre></figure>
+<p>Значи <code>b⁻¹ • a⁻¹</code> отменя <code>a • b</code> от двете страни и по единствеността <code>(a • b)⁻¹ = b⁻¹ • a⁻¹</code>. Редът се обръща.</p>
+<p>16.5. На ръка: <code>T3 &lt;&gt; T3 &lt;&gt; T2</code> е 3 + 3 + 2 = 8 четвърти кръг, а 8 по модул 4 е 0, значи резултатът е <code>T0</code>. Обратният елемент на <code>T2</code> е самото <code>T2</code>, защото половин кръг, повторен два пъти, е пълен кръг. <code>T3 &lt;&gt; invert T3</code> е <code>T3 &lt;&gt; T1</code>, тоест 3 + 1 = 4 четвърти кръг, значи <code>T0</code>.</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ mconcat [T3, T3, T2]
+T0
+λ invert T2
+T2
+λ T3 &lt;&gt; invert T3
+T0
+λ twice t = t &lt;&gt; t
+λ map twice [T0, T1, T2, T3]
+[T0,T2,T0,T2]</code></pre></figure>
+<p>16.6. Обратимите функции <code>Bool -&gt; Bool</code> са <code>id</code> и <code>not</code>. Таблицата на композицията, в която редът е лявата функция, а колоната е дясната, тоест клетката е композицията на редовата след колонната, е:</p>
+<figure class="codeblock"><figcaption><span class="code-lang">Запис</span></figcaption><pre><code>      id    not
+id    id    not
+not   not   id</code></pre></figure>
+<p>Константната функция, която винаги връща <code>True</code>, не е обратима, защото слива двата входа в един изход: от резултата <code>True</code> не можете да възстановите дали входът е бил <code>True</code> или <code>False</code>. Информация се губи и обратна функция няма.</p>
+<p>Получената група е изоморфна на <code>Z/2</code>: съответствието праща <code>id</code> в 0 и <code>not</code> в 1. Композицията на <code>not</code> със самата себе си е <code>id</code>, както 1 + 1 = 0 по модул 2.</p>
+<p>16.7. Нека <code>φ(n)</code> е остатъкът на <code>n</code> при деление на 2. Тогава <code>φ(0) = 0</code>, а остатъкът на сума е сума на остатъците по модул 2, защото всяко число е остатъкът си плюс кратно на 2 и кратните на 2 не променят остатъка. Значи <code>φ(m + n) = φ(m) + φ(n)</code> в <code>Z/2</code> и <code>φ</code> е хомоморфизъм.</p>
+<p>Ядрото са числата с остатък 0, тоест четните цели числа. Те са подгрупа: 0 е четно, сумата на две четни числа е четна и противоположното на четно число е четно, както в Упражнение 1.</p>
+<p>16.8.</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ swapBool = Perm not not :: Perm Bool
+λ runPerm (composePerm swapBool swapBool) True
+True
+λ double = Perm (* 2) (/ 2) :: Perm Rational
+λ runPerm (composePerm double double) 3
+12 % 1</code></pre></figure>
+<p>Двойното обръщане на <code>Bool</code> връща входа, както трябва: композицията на <code>swapBool</code> със самото себе си е идентичността. Композицията на удвояването със самото себе си умножава по 4, затова 3 отива в 12, записано от Haskell като <code>12 % 1</code>. Обратната функция на композицията е деление на 4: обратните функции се композират в обратен ред, а тук двете са една и съща функция „деление на 2“, така че редът не се вижда в резултата, но формулата <code>k . g</code> от главата го пази.</p>
 <h2><strong>Глава 17 - Рекурсия, списъци и сгъване</strong></h2>
 <p><strong>17.1.</strong> Пет се записва с пет стъпки <code>Succ</code> пред <code>Zero</code>:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
