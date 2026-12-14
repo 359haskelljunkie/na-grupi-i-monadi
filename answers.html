@@ -337,67 +337,81 @@ True
 12 % 1</code></pre></figure>
 <p>Двойното обръщане на <code>Bool</code> връща входа, както трябва: композицията на <code>swapBool</code> със самото себе си е идентичността. Композицията на удвояването със самото себе си умножава по 4, затова 3 отива в 12, записано от Haskell като <code>12 % 1</code>. Обратната функция на композицията е деление на 4: обратните функции се композират в обратен ред, а тук двете са една и съща функция „деление на 2“, така че редът не се вижда в резултата, но формулата <code>k . g</code> от главата го пази.</p>
 <h2><strong>Глава 17 - Рекурсия, списъци и сгъване</strong></h2>
-<p><strong>17.1.</strong> Пет се записва с пет стъпки <code>Succ</code> пред <code>Zero</code>:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
-:{
-five :: Nat
-five = Succ (Succ (Succ (Succ (Succ Zero))))
-:}
-
-natToInt five
--- 5</code></pre></figure>
-<p>Всяка стъпка <code>Succ</code> добавя едно при превръщането към <code>Int</code>, а <code>Zero</code> дава дъното <code>0</code>.</p>
-<p><strong>17.2.</strong> Дъното трябва да бъде <code>1</code>, защото това е неутралният елемент за умножение. Ако празният списък даваше <code>0</code>, всяко произведение щеше да стане <code>0</code>.</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
-:{
-productNumbers :: [Int] -&gt; Int
-productNumbers [] = 1
-productNumbers (x : xs) = x * productNumbers xs
-:}
-
-productNumbers [2, 3, 4]
--- 24
-
-productNumbers []
--- 1</code></pre></figure>
-<p><strong>17.3.</strong> При празен списък нула няма, затова отговорът е <code>False</code>. Ако главата е нула, отговорът е <code>True</code>. Иначе продължаваме с опашката.</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
-:{
-containsZero :: [Int] -&gt; Bool
-containsZero [] = False
-containsZero (x : xs) = x == 0 || containsZero xs
-:}
-
-containsZero [3, 1, 0, 5]
--- True
-
-containsZero [3, 1, 5]
--- False</code></pre></figure>
-<p>Операторът <code>||</code> означава „или“. Достатъчно е главата да бъде нула или нулата да се намира в опашката.</p>
-<p><strong>17.4.</strong> Стъпката повдига главата на квадрат и добавя резултата към вече пресметнатата опашка. Дъното е <code>0</code>.</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
-foldr (\x acc -&gt; x * x + acc) 0 [2, 3, 4]
--- 29</code></pre></figure>
-<p>Разгънато сметката е:</p>
-<figure class="codeblock"><figcaption><span class="code-lang">Запис</span></figcaption><pre><code>2 * 2 + (3 * 3 + (4 * 4 + 0))
-= 4 + (9 + (16 + 0))
-= 29</code></pre></figure>
-<p>Дъното <code>0</code> стои най-вътре, на мястото на празния списък.</p>
-<p><strong>17.5.</strong> Резултатът е:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
-mapList length ["котка", "куче", "птица"]
--- [5,4,5]</code></pre></figure>
-<p>Запазили са се броят на елементите и техният ред: изходният списък също има три елемента. Променили са се само стойностите вътре, защото всяка дума е заменена с дължината си.</p>
-<p><strong>17.6.</strong> Резултатите са:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
-import Data.Monoid
-
-getProduct (foldMap Product [2, 3, 4])
--- 24
-
-getProduct (foldMap Product ([] :: [Int]))
--- 1</code></pre></figure>
-<p>Вторият резултат не е грешка. Когато няма елементи за комбиниране, <code>foldMap</code> връща неутралния елемент на моноида. За <code>Product</code> това е <code>1</code>, точно както произведението на празния списък в Упражнение 17.2.</p>
+<p>17.1. Пет е пет стъпки <code>Succ</code> върху <code>Zero</code>:</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ five = Succ (Succ (Succ (Succ (Succ Zero))))
+λ toInt five
+5
+λ recNat 1 (* 3) five
+243</code></pre></figure>
+<p>На ръка сметката се разгъва до <code>3 * (3 * (3 * (3 * (3 * 1))))</code>, тоест 3 на пета степен. Началната стойност е 1, стъпката е умножение по 3. Забележете, че началото не е 0: при умножение неутралният елемент е 1, както при <code>Product</code> от главата.</p>
+<p>17.2. Умножението е повторно събиране: нула пъти дава <code>Zero</code>, а всяка стъпка добавя още едно <code>m</code> към натрупаното.</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ :{
+λ multNat :: Nat -&gt; Nat -&gt; Nat
+λ multNat m = recNat Zero (plusNat m)
+λ :}
+λ toInt (multNat four (Succ (Succ Zero)))
+8</code></pre></figure>
+<p>Рекурсията върви по второто число, защото <code>recNat</code> разглобява аргумента, който получава последен, а <code>plusNat m</code> е стъпката. Резултатът е <code>m</code>, добавено към себе си толкова пъти, колкото стъпки има второто число: тук 4 + 4 = 8.</p>
+<p>17.3.</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ :{
+λ countOdd :: [Int] -&gt; Int
+λ countOdd [] = 0
+λ countOdd (x : xs) = (if odd x then 1 else 0) + countOdd xs
+λ countOddFold :: [Int] -&gt; Int
+λ countOddFold = foldr (\x acc -&gt; (if odd x then 1 else 0) + acc) 0
+λ :}
+λ countOdd [4, 7, 9, 10, 13]
+3
+λ countOddFold [4, 7, 9, 10, 13]
+3</code></pre></figure>
+<p>Нечетните са 7, 9 и 13. Двете версии съвпадат, защото втората е първата със скелета, изваден като <code>foldr</code>: началото е 0, а стъпката добавя едно при нечетна глава.</p>
+<p>17.4.</p>
+<figure class="codeblock"><figcaption><span class="code-lang">Запис</span></figcaption><pre><code>foldr (-) 0 [20, 5, 3] = 20 - (5 - (3 - 0)) = 20 - 2 = 18
+foldl (-) 0 [20, 5, 3] = ((0 - 20) - 5) - 3 = -28</code></pre></figure>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ foldr (-) 0 [20, 5, 3]
+18
+λ foldl (-) 0 [20, 5, 3]
+-28</code></pre></figure>
+<p>Обръщането използва ляво сгъване, защото акумулаторът е вече обърнатата част и всеки нов елемент се слага отпред на нея с <code>flip (:)</code>. При дясно сгъване отговорът за опашката идва готов от рекурсията и главата трябва да отиде в края му, което иска слепване при всяка стъпка и повтаря работа - точно затова лявата форма е естествената тук.</p>
+<p>17.5.</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ import Data.Monoid (Product(..), Any(..), getAny)
+λ foldMap Product [2, 3, 7]
+Product {getProduct = 42}
+λ foldMap Product ([] :: [Int])
+Product {getProduct = 1}
+λ getAny (foldMap (Any . odd) [4, 6, 9])
+True</code></pre></figure>
+<p>Празният списък дава неутралния елемент на моноида <code>Product</code>, тоест 1, а не 0 и не грешка. Това е смисълът на моноида при сгъване: празният случай е решен предварително от структурата. В третия ред 9 е нечетно, затова комбинирането с логическо „или“ дава <code>True</code>.</p>
+<p>17.6.</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ fmap (negate . abs) [-3, 4, -5]
+[-3,-4,-5]
+λ fmap negate (fmap abs [-3, 4, -5])
+[-3,-4,-5]</code></pre></figure>
+<p>Равенството е законът за композицията на функтора от Глава 13: <code>fmap (g . f)</code> е същото като <code>fmap g</code> след <code>fmap f</code>. Едно обхождане с композирана функция и две обхождания поотделно дават един и същ списък.</p>
+<p>Стъпката, която изхвърля главата, е <code>\x acc -&gt; acc</code>:</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ foldr (\x acc -&gt; acc) [] [1, 2]
+[]</code></pre></figure>
+<p>Приложена с <code>id</code> вместо преобразуване, тя би трябвало да пази списъка по закона за идентичността, но го изтрива целия. Значи тя не е функториалното поведение на списъка, макар да е законно сгъване. Законите избират стъпката, не само типът.</p>
+<p>17.7.</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ :{
+λ algLength :: Algebra (ListF a) Int
+λ algLength NilF = 0
+λ algLength (ConsF _ acc) = 1 + acc
+λ :}
+λ cataList algLength [8, 9, 10, 11]
+4</code></pre></figure>
+<p>Носителят е <code>Int</code>. При <code>NilF</code> алгебрата връща 0, а при <code>ConsF</code> изхвърля главата и добавя 1 към готовия брой за опашката. Катаморфизмът повтаря тази една стъпка по цялата верига и получава дължината.</p>
+<p>17.8. Първите четири израза завършват:</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ take 3 (foldr (:) [] [10..])
+[10,11,12]
+λ foldr (\x _ -&gt; x) 0 [10..]
+10
+λ length [undefined, undefined]
+2
+λ take 0 undefined
+[]</code></pre></figure>
+<p>Вторият резултат е самата първа глава на <code>[10..]</code>, тоест 10: стъпката я връща, без да иска отговора за опашката. Първият завършва, защото <code>take 3</code> иска само три клетки. Третият брои гръбнака и не докосва елементите. Четвъртият не поглежда списъка изобщо.</p>
+<p><code>foldl' (+) 0 [1..]</code> не завършва, защото лявото сгъване трябва да стигне края на списъка, за да върне акумулатора, а безкрайният списък няма край. Строгостта на <code>foldl'</code> пази от натрупване на отложени сметки при краен списък, но не създава край там, където няма. За безкрайни списъци ви трябва сметка, която може да спре рано, тоест <code>foldr</code> със стъпка, която не винаги иска отговора за опашката, или <code>take</code> пред нея.</p>
 <h2><strong>Глава 18 - Ефекти</strong></h2>
 <div class="exercise"><p><strong>Упражнение 18.1.</strong> Една възможна дефиниция е:</p></div>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
