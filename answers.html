@@ -571,79 +571,93 @@ Just ('?',"x")</code></pre></figure>
 <p>(в) Апликативно: двете четения са известни предварително и никое не зависи от написаното при другото. Изпълнението е последователно, но изборът на стъпките не е.</p>
 <p>(г) Зависимо: числото <code>n</code> от първата стъпка определя колко символа парсва втората. Различни стойности на <code>n</code> дават различни втори парсери, а апликативният договор работи само с готови, предварително известни стъпки.</p>
 <h2><strong>Глава 20 - Монади</strong></h2>
-<p><strong>20.1.</strong></p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
-Just 20 &gt;&gt;= divideBy 4 &gt;&gt;= safeSqrt
--- Just 2.23606797749979
-
-Just (-20) &gt;&gt;= divideBy 4 &gt;&gt;= safeSqrt
--- Nothing
-
-Nothing &gt;&gt;= safeSqrt
--- Nothing</code></pre></figure>
-<p>Първата верига успява: 20 се дели на 4 и после се взима корен от 5. Втората стига до корен от отрицателно число и спира с <code>Nothing</code>. Третата няма начална стойност, затова <code>safeSqrt</code> изобщо не получава число.</p>
-<p><strong>20.2.</strong></p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
-:{
-safeReciprocal :: Double -&gt; Maybe Double
-safeReciprocal number
-  | number == 0 = Nothing
-  | otherwise   = Just (1 / number)
-:}
-
-:{
-reciprocalRoot :: Double -&gt; Maybe Double
-reciprocalRoot number =
-  safeReciprocal number &gt;&gt;= safeSqrt
-:}</code></pre></figure>
-<p>Например <code>reciprocalRoot 4</code> дава <code>Just 0.5</code>, а <code>reciprocalRoot 0</code> и <code>reciprocalRoot (-4)</code> дават <code>Nothing</code>.</p>
-<p><strong>20.3.</strong></p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
-:{
-example :: Maybe Int
-example =
-  Just 6 &gt;&gt;= \x -&gt;
-  Just (x + 1) &gt;&gt;= \y -&gt;
-  pure (x * y)
-:}</code></pre></figure>
-<p>Резултатът е <code>Just 42</code>. Зависимостта се вижда в <code>Just (x + 1)</code>: втората стъпка използва <code>x</code>, който идва от първата стъпка.</p>
-<p><strong>20.4.</strong></p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
-:{
-increasingPairs :: [(Int, Int)]
-increasingPairs = do
-  x &lt;- [1, 2, 3]
-  y &lt;- [1, 2, 3]
-  if x &lt; y
-    then pure (x, y)
-    else []
-:}</code></pre></figure>
-<p>Резултатът е <code>[(1,2),(1,3),(2,3)]</code>. Двойките, които не изпълняват условието, дават празен списък и изчезват от крайния резултат.</p>
-<p><strong>20.5.</strong></p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
-:{
-askCity :: IO ()
-askCity = do
-  putStrLn &quot;Как се казвате?&quot;
-  name &lt;- getLine
-  putStrLn &quot;В кой град живеете?&quot;
-  city &lt;- getLine
-  putStrLn (name ++ &quot; живее в &quot; ++ city ++ &quot;.&quot;)
-:}</code></pre></figure>
-<p>Редът има значение, защото въпросите и отговорите са действия във външния свят. Не можем да използваме <code>name</code> и <code>city</code>, преди съответните <code>getLine</code> действия да са произвели текст. <code>do</code> блокът подрежда тези действия едно след друго чрез монадата <code>IO</code>.</p>
-<p><strong>20.6.</strong> При списъчната монада <code>pure</code> прави списък с една възможност, а <code>join</code> слепва списък от списъци в един списък.</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
-import Control.Monad (join)
-
-pure 5 :: [Int]
--- [5]
-
-join [[1], [2, 3], []]
--- [1,2,3]
-
-[1, 2, 3] &gt;&gt;= \x -&gt; [x, x * 10]
--- [1,10,2,20,3,30]</code></pre></figure>
-<p>Трите примера показват една идея от три страни: <code>pure</code> вкарва стойност като единствена възможност, <code>join</code> сплесква много слоеве възможности в един списък, а <code>&gt;&gt;=</code> прилага зависима стъпка към всяка възможност и събира резултатите.</p>
+<p>20.1. С <code>halve</code> и <code>nextStep</code> от главата в сесията:</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ Just 160 &gt;&gt;= halve &gt;&gt;= nextStep
+Just 40
+λ Just 12 &gt;&gt;= halve &gt;&gt;= nextStep
+Just 7
+λ Just 9 &gt;&gt;= halve &gt;&gt;= nextStep
+Nothing
+λ (halve &gt;=&gt; nextStep) 160
+Just 40
+λ (halve &gt;=&gt; nextStep) 9
+Nothing</code></pre></figure>
+<p>Първата верига минава през 80, което е по-голямо от 10, затова <code>nextStep</code> дели отново и дава 40. Втората стига до 6 и затова добавя единица. Третата се проваля още при <code>halve</code>, защото 9 е нечетно, и <code>nextStep</code> не получава стойност. Решението коя сметка е втората стъпка се взима вътре в <code>nextStep</code>, след като резултатът на <code>halve</code> е известен: свързването подава стойността на функцията и едва тогава се строи продължението.</p>
+<p>20.2.</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ pure 20 &gt;&gt;= halve
+Just 10
+λ halve 20
+Just 10
+λ Just 20 &gt;&gt;= pure
+Just 20
+λ ((Just 160 &gt;&gt;= halve) &gt;&gt;= nextStep) &gt;&gt;= halve
+Just 20
+λ (Just 160 &gt;&gt;= halve) &gt;&gt;= (\y -&gt; nextStep y &gt;&gt;= halve)
+Just 20</code></pre></figure>
+<p>Лявата идентичност пази вмъкването на готова стойност: <code>pure</code> преди стъпка не добавя ефект и може да се махне. Дясната идентичност пази края на веригата: стъпка, която само опакова резултата, не променя изчислението. Асоциативността пази прегрупирането: веригата минава през 80 и 40 до 20 при двете групирания, затова помощна функция може да се извади от средата на веригата, без смисълът да се промени.</p>
+<p>20.3.</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ import Control.Monad (join)
+λ join (Just (Just 7))
+Just 7
+λ join (Just Nothing)
+Nothing
+λ join Nothing
+Nothing
+λ join [[1, 2], [], [3]]
+[1,2,3]
+λ join (fmap (\x -&gt; [x, x * 10]) [1, 2, 3])
+[1,10,2,20,3,30]</code></pre></figure>
+<p>При <code>Maybe</code> сплескването дава стойност само ако и двата слоя я имат. При списъка то слепва вътрешните списъци в ред. В последния пример външният слой е списъкът от възможности <code>[1, 2, 3]</code>, а вътрешният слой е списъкът от резултати на стъпката за всяка възможност: след <code>fmap</code> имате <code>[[1, 10], [2, 20], [3, 30]]</code>, а <code>join</code> го сплесква в един списък. Това е точно <code>&gt;&gt;=</code> за списъка, разгънато по формулата <code>join (fmap f m)</code>.</p>
+<p>20.4. С инстанциите от главата в сесията:</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ runWriter (audit 20 &gt;&gt;= \n -&gt; audit (n * 2))
+(43,["inc","inc"])
+λ runState (tick &gt;&gt;= \x -&gt; pure (x * 10)) 7
+(70,8)</code></pre></figure>
+<p>Първата стъпка дава 21 и запис <code>"inc"</code>, втората се строи от удвоената стойност 42 и дава 43 с още един запис. Дневниците се слепват в ред на изпълнение, затова редът е първият запис, после вторият. При състоянието <code>tick</code> връща 7 и оставя 8, а <code>pure (x * 10)</code> само опакова 70, без да пипа състоянието: неутралният ефект на <code>State</code> оставя състоянието непроменено, затова крайното състояние е 8.</p>
+<p>20.5. С парсера и инстанцията на <code>Monad</code> от главата в сесията:</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ import Control.Monad (replicateM)
+λ :{
+λ counted :: Parser String
+λ counted = digit &gt;&gt;= \c -&gt; replicateM (digitToInt c) digit
+λ :}
+λ parse counted "3123x"
+Just ("123","x")
+λ parse counted "20x"
+Nothing
+λ parse counted "0x"
+Just ("","x")</code></pre></figure>
+<p>Цифрата 3 избира парсер за три цифри, цифрата 2 иска две цифри и се проваля върху <code>x</code>, а цифрата 0 иска нула цифри и успява веднага, без да изяжда остатъка. Апликативно това не се записва, защото самият втори парсер - колко повторения на <code>digit</code> съдържа - се избира от стойността на първата цифра. Апликативният план е фиксиран, преди входът да е видян, а тук планът се ражда от прочетената стойност. За фиксиран брой <code>replicateM</code> е апликативен, но броят тук не е фиксиран.</p>
+<p>20.6.</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ :{
+λ pairs :: [(Int, Int)]
+λ pairs = do
+λ   x &lt;- [1, 2, 3]
+λ   y &lt;- [10, 20]
+λ   if x + y &gt; 12 then pure (x, y) else []
+λ pairsBind :: [(Int, Int)]
+λ pairsBind = [1, 2, 3] &gt;&gt;= \x -&gt;
+λ   [10, 20] &gt;&gt;= \y -&gt;
+λ   if x + y &gt; 12 then pure (x, y) else []
+λ :}
+λ pairs
+[(1,20),(2,20),(3,10),(3,20)]
+λ pairsBind
+[(1,20),(2,20),(3,10),(3,20)]</code></pre></figure>
+<p>Редът следва външния избор: за всяко <code>x</code> се обхождат двете стойности на <code>y</code>, а двойките със сума най-много 12 връщат празен списък и изчезват. Двете записи дават един и същ резултат, защото <code>do</code> блокът се превежда точно в свързванията с ламбди.</p>
+<p>20.7.</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ :{
+λ classify :: IO ()
+λ classify = do
+λ   line &lt;- getLine
+λ   putStrLn (if length line &gt; 3 then "long" else "short")
+λ classifyBind :: IO ()
+λ classifyBind = getLine &gt;&gt;= \line -&gt;
+λ   putStrLn (if length line &gt; 3 then "long" else "short")
+λ :}</code></pre></figure>
+<p>Печатането зависи от прочетеното: кой низ ще се отпечата, се решава от дължината на реда, който <code>getLine</code> е дал при изпълнение. Апликативно двете действия трябва да са известни предварително, а тук второто действие се строи от резултата на първото. С <code>fmap</code> върху <code>getLine</code> можете да изчислите низа като стойност в <code>IO String</code>, но за да го отпечатате, трябва свързване, което подава низа на <code>putStrLn</code>.</p>
+<p>20.8. (а) При <code>Maybe</code> единицата <code>η</code> е <code>pure</code>, тоест <code>Just</code>, а умножението <code>μ</code> е <code>join</code>: <code>Just (Just x)</code> отива в <code>Just x</code>, а всеки слой с <code>Nothing</code> дава <code>Nothing</code>. При списъка <code>η</code> е <code>pure</code>, тоест едноелементният списък <code>[x]</code>, а <code>μ</code> е <code>join</code>, тоест <code>concat</code>, слепването на списък от списъци.</p>
+<p>(б) Моноидът иска единица и асоциативно умножение. Групата иска освен това обратен елемент за всеки елемент, а тук умножението <code>μ</code> по принцип няма обратна естествена трансформация, защото сплескването губи информация: <code>join (Just Nothing)</code> и <code>join Nothing</code> дават едно и също <code>Nothing</code>, а <code>concat [[1, 2], [3]]</code> и <code>concat [[1], [2, 3]]</code> дават един и същ списък <code>[1, 2, 3]</code>. От сплескания резултат слоевете не могат да се възстановят.</p>
+<p>(в) При <code>StateT s Maybe</code> изчислението е <code>s -&gt; Maybe (a, s)</code>: при провал резултатът е <code>Nothing</code> и ново състояние не се връща, затова промените до провала не се записват и извикващият запазва старото състояние. При <code>MaybeT (State s)</code> изчислението е <code>s -&gt; (Maybe a, s)</code>: при провал се връща двойката <code>(Nothing, s')</code> и промените до провала остават в новото състояние. За банкова сметка, при която неуспешно теглене не бива да променя баланса, верният ред е <code>StateT s Maybe</code>: провалът изхвърля и резултата, и новото състояние заедно.</p>
 
 <nav class="pager" aria-label="Навигация между страници"><a href="glossary.html"><small>Предишна</small>Речник и означения</a><a class="next" href="bibliography.html"><small>Следваща</small>Библиография и източници</a></nav>
 </article></main>
