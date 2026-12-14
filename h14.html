@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>H14. Малък финален проект | На групи и монади</title>
+<title>H14. Финален проект | На групи и монади</title>
 <meta name="description" content="На групи и монади - Haskell и теория на категориите за начинаещи.">
 <link rel="stylesheet" href="styles.css?v=footer2">
 </head>
@@ -12,7 +12,7 @@
 <a class="brand" href="index.html"><span class="hs-logo" aria-hidden="true">λ=</span> На групи и монади</a>
 </div></header>
 <main class="wrap"><article class="reading">
-<p class="chapter-kicker">Haskell урок H14</p><h1>Малък финален проект</h1>
+<p class="chapter-kicker">Haskell урок H14</p><h1>Финален проект</h1>
 <div class="goal-box"><strong>Цел:</strong> Да съберете вход, проверка с Maybe, списъци и печат в една малка програма, без да се изгубите.</div><div class="lesson-link"><span>Връзка с основната книга:</span><a href="conclusion.html">Заключение на Част I</a></div><p>Финалният проект е малък нарочно. Програмата пита за числа, разделени с интервал, проверява дали всички са числа и печата средната стойност. Ако входът е лош, казва го спокойно.</p><h2>Първо чистата част</h2><p>Започваме далеч от IO. Първо превръщаме текст в списък от числа, ако това е възможно. После смятаме средната стойност, ако списъкът не е празен.</p><figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">import Text.Read (readMaybe)
 let parseNumbers text = traverse readMaybe (words text) :: Maybe [Double]
 parseNumbers "10 20 30"
