@@ -17,10 +17,10 @@
 
 <p>Както казах, програмирането е изкуството на композицията. Не в метафоричен смисъл, а буквално: всяка програма е съединяване на по-малки части в по-голяма идея.</p>
 <p>Нека за целта да вземем функция f от a до b и функция g, съответно от b до c. Тяхната композиция е нова функция, която води директно от a до c. Когато краят на едната съвпада с началото на другата, можем да ги сглобим.</p>
-<figure class="book-figure"><img src="assets/figures/rId20.png" alt="Схема: стрелки f от a към b и g от b към c се композират в стрелка от a към c." loading="lazy"></figure>
+<figure class="book-figure"><img src="assets/figures/fig-composition.svg" alt="Схема: стрелки f от a към b и g от b към c се композират в стрелка от a към c." loading="lazy"></figure>
 <p>В математиката отбелязваме композицията с малко кръгче:</p>
 <p>-- Само за четене: това е формата, с конкретен пример по-долу</p>
-<figure class="book-figure"><img src="assets/figures/rId21.png" alt="Схема: композицията h = g след f, записана с кръгче." loading="lazy"></figure>
+<figure class="book-figure"><img src="assets/figures/fig-formula-h.svg" alt="Схема: композицията h = g след f, записана с кръгче." loading="lazy"></figure>
 <p>h = g . f</p>
 <p>В математиката същото се записва g ∘ f.</p>
 <p>Четем го както функциите от математиката за девети клас: „h <strong>е</strong> g <strong>след</strong> f“. Редът изглежда обърнат, но той просто следва начина, по който прилагаме функции: отдясно-наляво. Това е програмирането! За да постигнем h, го разлагаме на по-прости задачи - f и g. Те от своя страна могат да бъдат допълнително разложени и така нататък.</p>
@@ -72,18 +72,18 @@ pipeline = square . addOne . double
 <h3>Първи начин: посткомпозиция</h3>
 <p>Взимаме всяка функция h, която води към a, и я „удължаваме“ с f. Резултатът вече води към b.</p>
 <p></p>
-<figure class="book-figure"><img src="assets/figures/rId22.png" alt="Схема на посткомпозицията: стрелка h към a се удължава с f до стрелка към b." loading="lazy"></figure>
+<figure class="book-figure"><img src="assets/figures/fig-postcomp.svg" alt="Схема на посткомпозицията: стрелка h към a се удължава с f до стрелка към b." loading="lazy"></figure>
 <p>Казва се „пост“, защото f идва след h в реда на изпълнение, макар в записа да стои отляво.</p>
 <h3>Втори начин: предкомпозиция</h3>
 <p>Вземаме всяка функция h, която излиза от b, и добавяме f преди нея. Резултатът излиза от a. Посоката се обръща. Това се казва предкомпозиция.</p>
 <p></p>
-<figure class="book-figure"><img src="assets/figures/rId24.png" alt="Схема на предкомпозицията: стрелка h от b се предшества от f и става стрелка от a." loading="lazy"></figure>
+<figure class="book-figure"><img src="assets/figures/fig-precomp.svg" alt="Схема на предкомпозицията: стрелка h от b се предшества от f и става стрелка от a." loading="lazy"></figure>
 <p>h     : b -&gt; x</p>
 <p>h . f : a -&gt; x</p>
 <p>Пример: нека f е length :: String -&gt; Int, а h е isEven :: Int -&gt; Bool. Тогава h ∘ f е познатото isEven . length. Функцията h излизаше от Int, а след предкомпозицията с length излиза от String.</p>
 <p>Забележете обръщането. Стрелката f върви от a към b. Но предкомпозицията с f трансформира функциите в обратна посока: от „функции от b“ към „функции от a“. Това обръщане ще ни трябва по-късно, когато говорим за контравариантни функтори. Засега е достатъчно да го видите и да не се уплашите от него.</p>
 <p></p>
-<figure class="book-figure"><img src="assets/figures/rId26.jpg" alt="Схема на посткомпозицията (f . -) и предкомпозицията (- . f) с примерни типове String, Int и Bool." loading="lazy"><figcaption>Фигура 3.1. Посткомпозицията удължава функции към a до функции към b; предкомпозицията превръща функции от b във функции от a.</figcaption></figure>
+<figure class="book-figure"><img src="assets/figures/fig-post-pre.svg" alt="Схема на посткомпозицията (f . -) и предкомпозицията (- . f) с примерни типове String, Int и Bool." loading="lazy"><figcaption>Фигура 3.1. Посткомпозицията удължава функции към a до функции към b; предкомпозицията превръща функции от b във функции от a.</figcaption></figure>
 <p>В Haskell двете действия се пишат така:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
 :{
