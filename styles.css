@@ -215,3 +215,7 @@ footer.useful-links .byline{margin:1.4rem 0 0;color:#d8cbea;font-size:.78rem}
 
 /* Contents column headings: same size and font */
 #contents .toc h3{font-size:1rem;text-transform:uppercase;letter-spacing:.08em;color:#5e2b97;margin:.2rem 0 .8rem}
+
+/* PDF button top right */
+.topnav a.pdf-btn{background:#8f4e8b;color:#fff;padding:.45rem 1.1rem;border-radius:999px;font-weight:600;letter-spacing:.04em;box-shadow:0 2px 8px rgba(143,78,139,.35)}
+.topnav a.pdf-btn:hover{background:#5e5086;color:#fff;text-decoration:none}
