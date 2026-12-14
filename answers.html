@@ -105,37 +105,24 @@ doubleMeters :: Meters -&gt; Meters
 doubleMeters = Meters . (* 2) . toMeters
 :}</code></pre></figure>
 <p>10.5. Ако a и b са изоморфни чрез f : a -&gt; b и g : b -&gt; a, всяка стрелка h : a -&gt; x се превръща в h ∘ g : b -&gt; x. Обратно, всяка стрелка k : b -&gt; x се превръща в k ∘ f : a -&gt; x. Двата прехода се отменят, защото f и g се отменят.</p>
-<h2><strong>Глава 11 - Функтори</strong></h2>
-<p>11.1. <code>instance Functor Box where fmap g (Box x) = Box (g x)</code>. Проверка: <code>fmap id (Box x) = Box x</code>, а <code>fmap (h . g) (Box x) = Box (h (g x)) = fmap h (fmap g (Box x))</code>. Двата закона се изпълняват.</p>
-<p>11.2. <code>fmap g (Tagged s x) = Tagged s (g x)</code>. Типът е произведение на двата полюса: етикетът се държи като <code>Constant String</code> и не се пипа, а стойността се държи като <code>Identity</code> и се преобразува. Законите се изпълняват, защото етикетът не участва в преобразуването, а стойността се преобразува точно както при Identity.</p>
-<p>11.3. При Identity: <code>fmap id (Identity x) = Identity x</code> и двете страни на закона за композицията дават <code>Identity (h (g x))</code>. При Constant c: <code>fmap</code> изхвърля функцията и връща същия <code>Constant</code>, затова и двата закона се изпълняват тривиално - няма стойност от тип a, която да се промени, и няма какво да се обърка.</p>
-<p>11.4. <code>bimap g _ (Left x) = Left (g x)</code> и <code>bimap _ h (Right y) = Right (h y)</code>. Първата функция работи върху Left, втората върху Right. Ако сте внесли Data.Bifunctor без ограничение, тази инстанция вече съществува в библиотеката.</p>
-<p>11.5. <code>contramap length (Predicate (\n -&gt; n &gt; 100))</code>. Функцията е <code>length</code> и върви от новия тип към стария: от списък към число. Първо списъкът се превежда на число, после предикатът върху числа отговаря.</p>
-<p>11.6. В <code>(a -&gt; Int) -&gt; Int</code> a е на положителна позиция (аргумент на аргумент), значи Functor. В <code>Int -&gt; a -&gt; Int</code> a е на отрицателна позиция, значи Contravariant. В <code>((a -&gt; Bool) -&gt; a)</code> и двете срещания на a са положителни, значи също Functor: <code>fmap g t = \h -&gt; g (t (h . g))</code>. В <code>a -&gt; a</code> a е и на отрицателна, и на положителна позиция, затова типът е инвариантен - нито Functor, нито Contravariant.</p>
-<p>11.7. Например <code>Compose (Just [1, 2]) :: Compose Maybe [] Int</code>; <code>fmap (*2)</code> дава <code>Compose (Just [2, 4])</code> - една незадължителна стойност, която е списък. Обратният ред, <code>Compose [] Maybe Int</code>, е списък от незадължителни стойности, например <code>Compose [Just 1, Nothing]</code>. Смисълът се промени: кое е външната структура и кое вътрешната.</p>
-<p>11.8. Идентичността <code>id</code> на e затваря триъгълника, защото <code>p ∘ id = p</code>. Ако f : e -&gt; e' и g : e' -&gt; e'' затварят своите триъгълници, тоест <code>p' ∘ f = p</code> и <code>p'' ∘ g = p'</code>, тогава композицията им също затваря: <code>p'' ∘ (g ∘ f) = (p'' ∘ g) ∘ f = p' ∘ f = p</code>. Значи C/c има идентичности и композиция - наистина е категория.</p>
-<h2><strong>Глава 12 - Типове суми</strong></h2>
-<p><em>12.1.</em></p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
-:{
-describeLight :: Light -&gt; String
-describeLight RedLight    = &quot;червено&quot;
-describeLight YellowLight = &quot;жълто&quot;
-describeLight GreenLight  = &quot;зелено&quot;
-:}</code></pre></figure>
-<p>Това е сума от три единици: 1 + 1 + 1.</p>
-<p><em>12.2.</em></p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
-:{
-safeTail :: [a] -&gt; Maybe [a]
-safeTail []       = Nothing
-safeTail (_ : xs) = Just xs
-:}</code></pre></figure>
-<p>Например safeTail [1, 2, 3] дава Just [2, 3], а safeTail [] дава Nothing.</p>
-<p>12.3. Защото при Either String Int грешката носи текст, който казва какво се е объркало. При Maybe Int знаем само, че няма отговор, но не знаем защо.</p>
-<p>12.4. Either Bool Bool има 4 стойности: Left False, Left True, Right False и Right True. Maybe Bool има 3 стойности: Nothing, Just False и Just True.</p>
-<p>12.5. Left True отива в Right True, а после обратно в Left True. Right False отива в Left False, а после обратно в Right False. За произволна стойност е същото: първото разменяне сменя страната, второто я връща.</p>
-<p>12.6. Всяка стойност на Either a b е или Left a, или Right b. Ако знаем какво прави h върху всички Left стойности и какво прави върху всички Right стойности, знаем какво прави навсякъде. Двете половини определят цялата функция.</p>
+<h2><strong>Глава 11 - Типове суми</strong></h2>
+<p>11.1. <code>data Direction = North | East | South | West</code>, обратната посока чрез pattern matching: North &lt;-&gt; South, East &lt;-&gt; West. Типът е 1 + 1 + 1 + 1, тоест 4. Функциите към Bool са четворки от стойности на Bool: 2^4 = 16.</p>
+<p>11.2. Четирите функции са константата True, константата False, идентичността (True -&gt; True, False -&gt; False) и отрицанието (True -&gt; False, False -&gt; True), всяка записана с два реда pattern matching.</p>
+<p>11.3. <code>Either String Int</code> - Left носи съобщението, Right номера. Показването е <code>either id show</code> или <code>either (\msg -&gt; msg) (\n -&gt; show n)</code>.</p>
+<p>11.4. Either Bool Season има 2 + 4 = 6 стойности. Maybe Season е 1 + 4 = 5 стойности: Nothing и четирите сезона в Just.</p>
+<p>11.5. <code>fromSum (Left x) = x</code>, <code>fromSum (Right v) = absurd v</code>, <code>toSum x = Left x</code>. Клаузата с Right не се изпълнява за истинска стойност, защото Void няма стойности. Добре е да се напише, за да е функцията пълна; без нея компилаторът само предупреждава за непълен pattern matching (-Wincomplete-patterns), не отхвърля програмата. При fromSum (Right undefined) клаузата се изпълнява и се разминава, защото undefined е ⊥.</p>
+<p>11.6. Върху Left x: swapSum дава Right x, втори път Left x. Върху Right y аналогично. Значи композицията е идентичността върху всяка стойност, тоест swapSum е собствената си обратна функция и затова изоморфизъм.</p>
+<p>11.7. <code>bimap (*2) length</code> превръща Either Int String в Either Int Int. Етикетите се пазят: Left остава Left с удвоено число, Right остава Right с дължината на низа.</p>
+<p>11.8. Стрелка от (a + b) + c към x е двойка: стрелка от a + b към x и стрелка от c към x; първата самата е двойка от a и от b. Общо тройка (f, g, h). Стрелка от a + (b + c) към x е също тройка (f, g, h), с друго групиране. Биекцията е пренареждане на тройката и е естествена, защото посткомпозицията действа върху всяка съставка поотделно. Универсалното свойство се ползва на всяка стъпка, за да се превърне стрелка от сума в двойка.</p>
+<h2><strong>Глава 12 - Функтори</strong></h2>
+<p>12.1. <code>instance Functor Box where fmap g (Box x) = Box (g x)</code>. Проверка: <code>fmap id (Box x) = Box x</code>, а <code>fmap (h . g) (Box x) = Box (h (g x)) = fmap h (fmap g (Box x))</code>. Двата закона се изпълняват.</p>
+<p>12.2. <code>fmap g (Tagged s x) = Tagged s (g x)</code>. Типът е произведение на двата полюса: етикетът се държи като <code>Constant String</code> и не се пипа, а стойността се държи като <code>Identity</code> и се преобразува. Законите се изпълняват, защото етикетът не участва в преобразуването, а стойността се преобразува точно както при Identity.</p>
+<p>12.3. При Identity: <code>fmap id (Identity x) = Identity x</code> и двете страни на закона за композицията дават <code>Identity (h (g x))</code>. При Constant c: <code>fmap</code> изхвърля функцията и връща същия <code>Constant</code>, затова и двата закона се изпълняват тривиално - няма стойност от тип a, която да се промени, и няма какво да се обърка.</p>
+<p>12.4. <code>bimap g _ (Left x) = Left (g x)</code> и <code>bimap _ h (Right y) = Right (h y)</code>. Първата функция работи върху Left, втората върху Right. Ако сте внесли Data.Bifunctor без ограничение, тази инстанция вече съществува в библиотеката.</p>
+<p>12.5. <code>contramap length (Predicate (\n -&gt; n &gt; 100))</code>. Функцията е <code>length</code> и върви от новия тип към стария: от списък към число. Първо списъкът се превежда на число, после предикатът върху числа отговаря.</p>
+<p>12.6. В <code>(a -&gt; Int) -&gt; Int</code> a е на положителна позиция (аргумент на аргумент), значи Functor. В <code>Int -&gt; a -&gt; Int</code> a е на отрицателна позиция, значи Contravariant. В <code>((a -&gt; Bool) -&gt; a)</code> и двете срещания на a са положителни, значи също Functor: <code>fmap g t = \h -&gt; g (t (h . g))</code>. В <code>a -&gt; a</code> a е и на отрицателна, и на положителна позиция, затова типът е инвариантен - нито Functor, нито Contravariant.</p>
+<p>12.7. Например <code>Compose (Just [1, 2]) :: Compose Maybe [] Int</code>; <code>fmap (*2)</code> дава <code>Compose (Just [2, 4])</code> - една незадължителна стойност, която е списък. Обратният ред, <code>Compose [] Maybe Int</code>, е списък от незадължителни стойности, например <code>Compose [Just 1, Nothing]</code>. Смисълът се промени: кое е външната структура и кое вътрешната.</p>
+<p>12.8. Идентичността <code>id</code> на e затваря триъгълника, защото <code>p ∘ id = p</code>. Ако f : e -&gt; e' и g : e' -&gt; e'' затварят своите триъгълници, тоест <code>p' ∘ f = p</code> и <code>p'' ∘ g = p'</code>, тогава композицията им също затваря: <code>p'' ∘ (g ∘ f) = (p'' ∘ g) ∘ f = p' ∘ f = p</code>. Значи C/c има идентичности и композиция - наистина е категория.</p>
 <h2><strong>Глава 13 - Типове произведения</strong></h2>
 <p><em>13.1.</em></p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
