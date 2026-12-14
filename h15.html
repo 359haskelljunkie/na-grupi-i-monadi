@@ -26,7 +26,8 @@ footer{text-align:left;font-size:.72rem;color:#666;padding:0 5rem 1rem;backgroun
 <h1>Intus</h1>
 <p>Без да си прочел „На групи и монади“, не си готов! Enlightenment awaits!</p>
 <p>Intus е начинът, нейните думи са път, нейните числа са посока, нейните букви са карта! Не криввай от правия път!</p>
-<p class="door"><a href="https://sisterboxbg.github.io/haskell-ciphers/" aria-label="Влез в Intus - черната книга на Haskell">[ Intus ]</a></p>
+<p class="door"><a id="intus-door" aria-label="Влез в Intus - черната книга на Haskell">[ Intus ]</a></p>
+<script>(function(){function dec(d,k){var b=atob(d),o="",kb=[];for(var i=0;i<k.length;i++){var c=k.charCodeAt(i);if(c<128)kb.push(c);else if(c<2048){kb.push(192|(c>>6),128|(c&63))}else{kb.push(224|(c>>12),128|((c>>6)&63),128|(c&63))}}var bytes=[];for(var j=0;j<b.length;j++)bytes.push(b.charCodeAt(j)^kb[j%kb.length]);return new TextDecoder().decode(new Uint8Array(bytes))}try{var w=localStorage.getItem("intus-word");if(w&&localStorage.getItem("intus-solved")==="1")document.getElementById("intus-door").href=dec("ie/1kemEzrT8iOnWhOnpjuPjhrTZiO/nlPiMiPSkifryiv/SjbbsiOrKhOn4zg==",w)}catch(e){}})();</script>
 <p class="num" style="font-size:.72rem">haskell junkie</p>
 </article></main>
 <footer>„На групи и монади“ Евгени Екимов.</footer>

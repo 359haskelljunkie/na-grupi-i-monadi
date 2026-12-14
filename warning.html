@@ -30,7 +30,7 @@ footer{text-align:center;font-size:.72rem;color:#aaa;padding:0 1rem 1rem}
 <h1>Предупреждение</h1>
 <figure><img src="assets/liber-primus-warning.jpg" alt="Шифрована страница с руни, червени инициали и две цикади отстрани"></figure>
 <div class="puzzle" id="intus-puzzle" role="group" aria-label="Пет квадратчета с руни"></div>
-<p class="unlock" id="intus-unlock"><a href="h15.html" aria-label="Влез в Intus">[ Intus ]</a></p>
+<p class="unlock" id="intus-unlock"><a id="intus-door" aria-label="Влез в Intus">[ Intus ]</a></p>
 </article></main>
 <footer>„На групи и монади“ Евгени Екимов.</footer>
 <script>
@@ -41,12 +41,14 @@ footer{text-align:center;font-size:.72rem;color:#aaa;padding:0 1rem 1rem}
   var idx=[0,0,0,0,0];
   var box=document.getElementById("intus-puzzle");
   var unlock=document.getElementById("intus-unlock");
+  function dec(d,k){var b=atob(d),o="",kb=[];for(var i=0;i<k.length;i++){var c=k.charCodeAt(i);if(c<128)kb.push(c);else if(c<2048){kb.push(192|(c>>6),128|(c&63))}else{kb.push(224|(c>>12),128|((c>>6)&63),128|(c&63))}}var bytes=[];for(var j=0;j<b.length;j++)bytes.push(b.charCodeAt(j)^kb[j%kb.length]);return new TextDecoder().decode(new Uint8Array(bytes))}
   var buttons=[];
   function word(){return idx.map(function(v,i){return variants[i][v];}).join("");}
   function solved(){
     box.classList.add("solved");
+    document.getElementById("intus-door").href=dec("iaq0z/LKjPc=",word());
     unlock.classList.add("show");
-    try{localStorage.setItem("intus-solved","1");}catch(e){}
+    try{localStorage.setItem("intus-solved","1");localStorage.setItem("intus-word",word());}catch(e){}
   }
   function render(){
     buttons.forEach(function(b,i){b.textContent=variants[i][idx[i]];b.setAttribute("aria-label","Квадратче "+(i+1)+": "+variants[i][idx[i]]);});
