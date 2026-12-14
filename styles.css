@@ -212,3 +212,6 @@ footer.useful-links .byline{margin:1.4rem 0 0;color:#d8cbea;font-size:.78rem}
 /* Homepage title and subtitle on one small line under the logo */
 .hero .hs-lockup{margin-bottom:.65rem}
 .hero h1.hero-title-line{font-size:clamp(.9rem,2.5vw,1.28rem);font-weight:500;color:#333;white-space:nowrap;margin:.1rem auto .8rem;letter-spacing:.01em}
+
+/* Contents column headings: same size and font */
+#contents .toc h3{font-size:1rem;text-transform:uppercase;letter-spacing:.08em;color:#5e2b97;margin:.2rem 0 .8rem}
