@@ -491,29 +491,85 @@ Left NegativeArgument</code></pre></figure>
 42</code></pre></figure>
 <p><code>pureCont 7</code> обещава готовата стойност 7: каквото и продължение да получи, подава му 7. С продължение <code>(* 6)</code> резултатът е 42. При <code>fmap id</code> инстанцията увива продължението с <code>id</code>, тоест обработчикът става <code>(* 6) . id</code>, което е същата функция като <code>(* 6)</code>. Затова резултатът не се променя - това е законът за идентичността на функтора, проверен върху този пример.</p>
 <h2><strong>Глава 19 - Апликативни функтори</strong></h2>
-<div class="exercise"><p><strong>Упражнение 19.1.</strong> Резултатите са:</p></div>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
-(*) &lt;$&gt; Just 6 &lt;*&gt; Just 7
--- Just 42
-
-(*) &lt;$&gt; Just 6 &lt;*&gt; Nothing
--- Nothing</code></pre></figure>
-<p>Вторият резултат е <code>Nothing</code>, защото едното число липсва и умножението няма как да се извърши.</p>
-<div class="exercise"><p><strong>Упражнение 19.2.</strong> Например:</p></div>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
-(\x y z -&gt; x + y + z) &lt;$&gt; Right 10 &lt;*&gt; Right 20 &lt;*&gt; Right 12 :: Either String Int
--- Right 42
-
-(\x y z -&gt; x + y + z) &lt;$&gt; Right 10 &lt;*&gt; Left "липсва второто число" &lt;*&gt; Right 12 :: Either String Int
--- Left "липсва второто число"</code></pre></figure>
-<p>Анотацията на типа помага на GHCi да разбере, че работим с <code>Either String Int</code>.</p>
-<div class="exercise"><p><strong>Упражнение 19.3.</strong> Изразът е:</p></div>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
-(,) &lt;$&gt; ["ябълка", "круша"] &lt;*&gt; ["червен", "зелен"]
--- [("ябълка","червен"),("ябълка","зелен"),("круша","червен"),("круша","зелен")]</code></pre></figure>
-<p>Получават се всички комбинации от плод и цвят.</p>
-<div class="exercise"><p><strong>Упражнение 19.4.</strong> При две грешни полета <code>Either</code> обикновено запазва първата грешка и спира там. <code>Validation</code> събира грешките и може да покаже и двете наведнъж. За формуляр второто поведение обикновено е по-удобно, защото потребителят поправя всички проблеми с едно връщане, вместо да открива грешките една по една.</p></div>
-<div class="exercise"><p><strong>Упражнение 19.5.</strong> Пример: първо четем номер на поръчка от потребителя, после търсим тази поръчка в база данни. Второто действие не може да бъде избрано предварително, защото зависи от номера, получен в първата стъпка. Апликативният стил комбинира известни стъпки, но тук следващата стъпка се ражда от предишния резултат. За такава зависимост е нужна монада.</p></div>
+<p>19.1.</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ import Control.Applicative (liftA2)
+λ liftA2 (*) (Just 6) (Just 7)
+Just 42
+λ liftA2 (*) (Just 6) Nothing
+Nothing
+λ (*) &lt;$&gt; Just 6 &lt;*&gt; Just 7
+Just 42
+λ (\x y z -&gt; x + y + z) &lt;$&gt; Just 10 &lt;*&gt; Just 20 &lt;*&gt; Just 12
+Just 42</code></pre></figure>
+<p><code>liftA2 (*)</code> и записът с <code>&lt;$&gt;</code> и <code>&lt;*&gt;</code> са един и същ израз: <code>liftA2 g u v</code> е <code>g &lt;$&gt; u &lt;*&gt; v</code>. При <code>Nothing</code> резултатът е <code>Nothing</code>, защото едното число липсва и умножението няма двата си аргумента. Третият аргумент при триаргументната функция се подава с още едно <code>&lt;*&gt;</code>, защото карираната функция след два аргумента все още чака трети.</p>
+<p>19.2.</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ pure (+ 1) &lt;*&gt; pure 41 :: Maybe Int
+Just 42
+λ pure ((+ 1) 41) :: Maybe Int
+Just 42
+λ Just (* 2) &lt;*&gt; pure 21
+Just 42
+λ pure ($ 21) &lt;*&gt; Just (* 2)
+Just 42</code></pre></figure>
+<p>Хомоморфизмът казва, че две готови стойности без ефект се комбинират като чисти стойности: опаковката не добавя нищо от себе си и може да се сложи чак накрая. Размяната казва, че готовата стойност отдясно може да мине отляво като функцията <code>($ 21)</code>, която подава 21 на функцията, която получи. Ефектът на лявата страна - тук самата опаковка <code>Just</code> - остава непокътнат и на същото място.</p>
+<p>19.3. С <code>Validation</code> и инстанциите от главата в сесията:</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ :{
+λ checkName :: String -&gt; Validation [String] String
+λ checkName name = if null name then Failure ["name"] else Success name
+λ checkYear :: Int -&gt; Validation [String] Int
+λ checkYear year = if year &gt; 0 then Success year else Failure ["year"]
+λ makeRecord :: String -&gt; Int -&gt; Validation [String] (String, Int)
+λ makeRecord name year = (,) &lt;$&gt; checkName name &lt;*&gt; checkYear year
+λ :}
+λ makeRecord "" 0
+Failure ["name","year"]
+λ makeRecord "Ivan" 0
+Failure ["year"]
+λ makeRecord "Ivan" 2024
+Success ("Ivan",2024)</code></pre></figure>
+<p>Двете проверки са независими, затова инстанцията на <code>Validation</code> може да слепи грешките им с <code>&lt;&gt;</code> и да покаже и двете. С <code>Either</code> същият израз дава само първата грешка, <code>Left ["name"]</code>: инстанцията на <code>Either</code> спира при първия <code>Left</code> и втората проверка не се разглежда. Разликата не е в проверките, а в сливането, което инстанцията определя.</p>
+<p>19.4. С <code>Writer</code> и инстанцията от главата в сесията:</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ runWriter ((+) &lt;$&gt; Writer (20, ["left"]) &lt;*&gt; Writer (22, ["right"]))
+(42,["left","right"])
+λ runWriter ((+) &lt;$&gt; pure 20 &lt;*&gt; Writer (22, ["right"]))
+(42,["right"])</code></pre></figure>
+<p>Дневниците се слепват в ред на стъпките: първо левият, после десният. При <code>pure 20</code> дневникът е <code>mempty</code>, тоест <code>[]</code>, а <code>[] &lt;&gt; ["right"]</code> е <code>["right"]</code>, затова дневникът не се променя. Това е същата неутралност, която законът за идентичността изразява в крайната си форма <code>pure id &lt;*&gt; v = v</code>: ефектът на <code>pure</code> не добавя нищо към сливането.</p>
+<p>19.5.</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ runReader ((,) &lt;$&gt; Reader taxPercent &lt;*&gt; Reader discountPercent) (Config 20 5)
+(20,5)
+λ runState ((,) &lt;$&gt; tick &lt;*&gt; tick) 7
+((7,8),9)</code></pre></figure>
+<p>При <code>Reader</code> инстанцията подава една и съща среда на двете стъпки, защото средата не се изяжда и не се променя: първата изважда 20, втората изважда 5 от същата конфигурация. При <code>State</code> инстанцията нижи състоянието: първият <code>tick</code> вижда 7 и оставя 8, вторият вижда 8 и оставя 9. Апликативната форма <code>(,) &lt;$&gt; u &lt;*&gt; v</code> е една и съща; какво се случва с ефекта при сливането е записано в инстанцията, не във формата.</p>
+<p>19.6.</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ (+) &lt;$&gt; [1, 2, 3] &lt;*&gt; [10, 20]
+[11,21,12,22,13,23]
+λ import Control.Applicative (ZipList (..))
+λ getZipList ((+) &lt;$&gt; ZipList [1, 2, 3] &lt;*&gt; ZipList [10, 20])
+[11,22]</code></pre></figure>
+<p>Обикновеният списък дава всички комбинации: всяка функция се прилага към всеки аргумент. <code>ZipList</code> прилага по позиции и спира в края на по-късия списък, затова третото число отляво няма партньор и отпада.</p>
+<p>Ако <code>pure</code> при <code>ZipList</code> беше едноелементен списък, законът за идентичността щеше да падне: <code>pure id &lt;*&gt; ZipList [1, 2]</code> щеше да даде <code>ZipList [id 1]</code>, тоест само първия елемент, вместо целия списък. Затова <code>pure</code> е безкрайното повторение: при сливане по позиции неутралният ефект трябва да има елемент за всяка позиция.</p>
+<p>19.7. С парсера и инстанциите от главата в сесията:</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ import Control.Applicative (Alternative (..))
+λ :{
+λ threeDigits :: Parser Int
+λ threeDigits = (\a b c -&gt; digitToInt a * 100 + digitToInt b * 10 + digitToInt c)
+λ                 &lt;$&gt; digit &lt;*&gt; digit &lt;*&gt; digit
+λ digitOrMark :: Parser Char
+λ digitOrMark = digit &lt;|&gt; pure '?'
+λ :}
+λ parse threeDigits "407x"
+Just (407,"x")
+λ parse threeDigits "40x"
+Nothing
+λ parse digitOrMark "5x"
+Just ('5',"x")
+λ parse digitOrMark "x"
+Just ('?',"x")</code></pre></figure>
+<p>При <code>"40x"</code> третата цифра се търси върху <code>"x"</code> и парсването се проваля цялото: апликативното сливане на парсери проваля всичко при първия неуспех. При <code>digitOrMark</code> върху <code>"x"</code> първият парсер се проваля, без да изяде вход, и алтернативата <code>pure '?'</code> успява върху оригиналния вход, затова остатъкът е цялото <code>"x"</code>.</p>
+<p>19.8. (а) Апликативно: двете полета се проверяват независимо и грешките могат дори да се съберат с <code>Validation</code>.</p>
+<p>(б) Зависимо: името на файла, получено в първата стъпка, избира кое четене е втората стъпка. Преди първото четене втората стъпка не съществува като готов план.</p>
+<p>(в) Апликативно: двете четения са известни предварително и никое не зависи от написаното при другото. Изпълнението е последователно, но изборът на стъпките не е.</p>
+<p>(г) Зависимо: числото <code>n</code> от първата стъпка определя колко символа парсва втората. Различни стойности на <code>n</code> дават различни втори парсери, а апликативният договор работи само с готови, предварително известни стъпки.</p>
 <h2><strong>Глава 20 - Монади</strong></h2>
 <p><strong>20.1.</strong></p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
