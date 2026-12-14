@@ -208,3 +208,7 @@ footer.useful-links a{color:#ff8fd8;font-size:.78rem;text-decoration:underline;t
 footer.useful-links a:hover,footer.useful-links a:focus{color:#fff}
 footer.useful-links .byline{margin:1.4rem 0 0;color:#d8cbea;font-size:.78rem}
 @media (max-width:760px){footer.useful-links nav{grid-template-columns:1fr}}
+
+/* Homepage title and subtitle on one small line under the logo */
+.hero .hs-lockup{margin-bottom:.65rem}
+.hero h1.hero-title-line{font-size:clamp(.9rem,2.5vw,1.28rem);font-weight:500;color:#333;white-space:nowrap;margin:.1rem auto .8rem;letter-spacing:.01em}
