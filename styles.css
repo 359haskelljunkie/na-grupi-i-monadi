@@ -199,3 +199,12 @@ footer{text-align:center}
 .rune-table .r{font-size:1.3rem}
 .warning-text{border:1px solid var(--line);border-left:5px solid var(--purple);border-radius:var(--radius);padding:1rem 1.2rem;margin:1.2rem 0;background:var(--pink-soft)}
 .warning-text p{margin:.35rem 0;font-family:"Courier New",Courier,monospace;font-size:.98rem}
+/* Useful-links footer band */
+footer.useful-links{border-top:none;background:linear-gradient(135deg,#24103f 0%,#35165c 55%,#2a1249 100%);color:#fff;padding:2.4rem 1rem 2.6rem;text-align:left;font-family:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;font-size:.82rem;line-height:1.55}
+footer.useful-links .wrap{max-width:1100px;margin:0 auto}
+footer.useful-links h2{color:#fff;font-size:1.35rem;font-weight:700;margin:0 0 1rem}
+footer.useful-links nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem 2.5rem}
+footer.useful-links a{color:#e7a6ff;text-decoration:underline;text-underline-offset:2px}
+footer.useful-links a:hover,footer.useful-links a:focus{color:#fff}
+footer.useful-links .byline{margin:1.4rem 0 0;color:#d8cbea;font-size:.78rem}
+@media (max-width:760px){footer.useful-links nav{grid-template-columns:1fr}}

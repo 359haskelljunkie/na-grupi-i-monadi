@@ -23,6 +23,16 @@ figure img{max-width:min(92vw,620px);max-height:82vh;width:auto;height:auto;disp
 .unlock a{display:inline-block;color:#000;background:#fff;text-decoration:none;border:1px solid #000;padding:.45rem 1.1rem;font-family:"Courier New",Courier,monospace;font-size:.95rem;letter-spacing:.08em}
 .unlock a:hover,.unlock a:focus{color:#fff;background:#000;outline:none}
 footer{text-align:center;font-size:.72rem;color:#aaa;padding:0 1rem 1rem}
+
+/* Useful-links footer band */
+footer.useful-links{border-top:none;background:linear-gradient(135deg,#24103f 0%,#35165c 55%,#2a1249 100%);color:#fff;padding:2.4rem 1rem 2.6rem;text-align:left;font-family:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;font-size:.82rem;line-height:1.55}
+footer.useful-links .wrap{max-width:1100px;margin:0 auto}
+footer.useful-links h2{color:#fff;font-size:1.35rem;font-weight:700;margin:0 0 1rem}
+footer.useful-links nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem 2.5rem}
+footer.useful-links a{color:#e7a6ff;text-decoration:underline;text-underline-offset:2px}
+footer.useful-links a:hover,footer.useful-links a:focus{color:#fff}
+footer.useful-links .byline{margin:1.4rem 0 0;color:#d8cbea;font-size:.78rem}
+@media (max-width:760px){footer.useful-links nav{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -32,7 +42,7 @@ footer{text-align:center;font-size:.72rem;color:#aaa;padding:0 1rem 1rem}
 <div class="puzzle" id="intus-puzzle" role="group" aria-label="Пет квадратчета с руни"></div>
 <p class="unlock" id="intus-unlock"><a id="intus-door" aria-label="Влез в Intus">[ Intus ]</a></p>
 </article></main>
-<footer>„На групи и монади“ Евгени Екимов.</footer>
+<footer class="useful-links"><div class="wrap"><h2>Полезни линкове</h2><nav aria-label="Полезни линкове"><a href="https://haskell.org">Haskell.org</a><a href="http://learnyouahaskell.com">Learn You a Haskell for Great Good</a><a href="https://github.com/hmemcpy/milewski-ctfp-pdf">Category Theory for Programmers</a></nav><p class="byline">by haskell junkie</p></div></footer>
 <script>
 (function(){
   var runes=["ᚠ","ᚢ","ᚦ","ᚩ","ᚱ","ᚳ","ᚷ","ᚹ","ᚻ","ᚾ","ᛁ","ᛄ","ᛇ","ᛈ","ᛉ","ᛋ","ᛏ","ᛒ","ᛖ","ᛗ","ᛚ","ᛝ","ᛟ","ᛞ","ᚪ","ᚫ","ᚣ","ᛡ","ᛠ"];
