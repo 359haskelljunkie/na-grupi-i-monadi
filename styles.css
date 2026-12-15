@@ -1,4 +1,4 @@
-
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&display=swap");
 :root{
   --white:#ffffff; --ink:#241f2e; --muted:#665d75; --line:#e7def2;
   --purple:#5e2b97; --purple-dark:#3f1d6e; --purple-soft:#f3edfb;
@@ -200,13 +200,14 @@ footer{text-align:center}
 .warning-text{border:1px solid var(--line);border-left:5px solid var(--purple);border-radius:var(--radius);padding:1rem 1.2rem;margin:1.2rem 0;background:var(--pink-soft)}
 .warning-text p{margin:.35rem 0;font-family:"Courier New",Courier,monospace;font-size:.98rem}
 /* Useful-links footer band */
-footer.useful-links{border-top:none;background:#2e1a47 url(assets/footer-bg.jpeg) center/cover no-repeat;color:#fff;padding:2.4rem 1rem 2.6rem;text-align:left;font-family:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;font-size:.82rem;line-height:1.55}
+footer.useful-links{position:relative;border-top:none;background:#2e1a47 url(assets/footer-bg.jpeg) center/cover no-repeat;color:#ff8fd8;padding:.65rem 1rem .75rem;text-align:left;font-family:Caveat,cursive;font-size:.92rem;line-height:1.35}
 footer.useful-links .wrap{max-width:1100px;margin:0 auto}
-footer.useful-links h2{color:#fff;font-size:.95rem;font-weight:700;margin:0 0 1rem}
-footer.useful-links nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem 2.5rem}
-footer.useful-links a{color:#ff8fd8;font-size:.78rem;text-decoration:underline;text-underline-offset:2px}
-footer.useful-links a:hover,footer.useful-links a:focus{color:#fff}
-footer.useful-links .byline{margin:1.4rem 0 0;color:#d8cbea;font-size:.78rem}
+footer.useful-links h2{color:#ff8fd8;font-family:Caveat,cursive;font-size:1.05rem;font-weight:700;margin:0 0 .4rem}
+footer.useful-links nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.3rem 2rem}
+footer.useful-links p{color:#ff8fd8;font-family:Caveat,cursive;font-size:.92rem;margin:0}
+footer.useful-links a{color:#fff;font-family:Caveat,cursive;font-size:.92rem;text-decoration:underline;text-underline-offset:2px;transition:color .25s}
+footer.useful-links a:hover,footer.useful-links a:focus{color:#8cff00}
+footer.useful-links .byline{position:absolute;right:1rem;bottom:.55rem;margin:0;color:#ff8fd8;font-size:.92rem}
 @media (max-width:760px){footer.useful-links nav{grid-template-columns:1fr}}
 
 /* Homepage title and subtitle on one small line under the logo */
