@@ -27,8 +27,8 @@
 <p><strong>Примери от ежедневието</strong></p>
 <p><strong>Слепване на текст.</strong> Имаме думите „добър“, „ден“ и „приятели“. Ако ги слепим, асоциативността означава, че двата начина да групираме дават един и същ резултат:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
-(&quot;добър&quot; ++ &quot;ден&quot;) ++ &quot;приятели&quot; = &quot;добърденприятели&quot;
-&quot;добър&quot; ++ (&quot;ден&quot; ++ &quot;приятели&quot;) = &quot;добърденприятели&quot;</code></pre></figure>
+λ (&quot;добър&quot; ++ &quot;ден&quot;) ++ &quot;приятели&quot;  -- &quot;добърденприятели&quot;
+λ &quot;добър&quot; ++ (&quot;ден&quot; ++ &quot;приятели&quot;)  -- &quot;добърденприятели&quot;</code></pre></figure>
 <p>Неутрален елемент е празният текст <code>""</code>. Слепен с произволен текст, той не го променя: <code>"добър" ++ "" = "добър"</code> и <code>"" ++ "добър" = "добър"</code>. Внимавайте: <code>""</code> е празен текст, без нито един знак. Текстът <code>" "</code> съдържа интервал и не е неутрален елемент. Слепен с „добър“, той дава „ добър“ или „добър “, което е различно.</p>
 <p>Значи слепването на текст е моноид.</p>
 <p><strong>Събиране на числа.</strong> Асоциативност: <code>(3 + 5) + 7 = 8 + 7 = 15</code> и <code>3 + (5 + 7) = 3 + 12 = 15</code>. Неутрален елемент е нулата: <code>3 + 0 = 3</code> и <code>0 + 3 = 3</code>.</p>
@@ -45,12 +45,12 @@
 <p><strong>Какво не е моноид</strong></p>
 <p>Изваждането не е асоциативно:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
-(5 - 3) - 2 = 0
-5 - (3 - 2) = 4</code></pre></figure>
+λ (5 - 3) - 2  -- 0
+λ 5 - (3 - 2)  -- 4</code></pre></figure>
 <p>Делението също не е асоциативно:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
-(12 / 3) / 2 = 2
-12 / (3 / 2) = 8</code></pre></figure>
+λ (12 / 3) / 2  -- 2.0
+λ 12 / (3 / 2)  -- 8.0</code></pre></figure>
 <p>Освен това делението няма истински неутрален елемент. <code>12 / 1 = 12</code>, но <code>1 / 12</code> не е <code>12</code>. Единицата работи само от едната страна, а моноидът изисква неутралният елемент да работи и от двете.</p>
 <p>Това е добра проверка за всеки кандидат за моноид: първо скобите, после неутралният елемент отляво и отдясно. Ако едно от двете падне, моноид няма.</p>
 <p><strong>Формална дефиниция</strong></p>
