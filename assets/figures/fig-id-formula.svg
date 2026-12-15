@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 150" width="520" height="150" font-family="Georgia, 'Times New Roman', serif">
 <defs>
-<marker id="ah" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 10,3.5 0,7" fill="#d42a1e"/></marker>
-<marker id="ahp" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 10,3.5 0,7" fill="#111111"/></marker>
-<marker id="aht" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 10,3.5 0,7" fill="#2456c8"/></marker>
-<marker id="ahg" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 10,3.5 0,7" fill="#666666"/></marker>
+<marker id="ah" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,3.5 L0,7" fill="none" stroke="#d42a1e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="ahp" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,3.5 L0,7" fill="none" stroke="#111111" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="aht" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,3.5 L0,7" fill="none" stroke="#2456c8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="ahg" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,3.5 L0,7" fill="none" stroke="#666666" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></marker>
 </defs>
 <rect x="60" y="30" width="400" height="90" rx="0" fill="#ffffff" stroke="#111111" stroke-width="1.1"/><text x="260.0" y="82.0" font-size="40" fill="#2b2135" text-anchor="middle" font-weight="bold" >f = f ∘ id</text></svg>
