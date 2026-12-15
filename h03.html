@@ -21,7 +21,7 @@ addOne num = num + 1
 timesTwo num = num * 2
 squared num = num * num
 minusFive num = num - 5</code></pre></figure>
-<p>След като дефинирахме функциите, които ще използваме, нека ги заредим в GHCi и генерираме крайна стойност:</p>
+<p>След като дефинирахме функциите, които ще използваме, нека ги заредим в GHCi и получим крайна стойност:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ :load NaMonadi1.hs
 [1 of 1] Compiling NaMonadi1 ( NaMonadi1.hs, interpreted )
 Ok, one module loaded.
@@ -30,7 +30,7 @@ Ok, one module loaded.
 λ result3 = squared result2
 λ minusFive result3
 11</code></pre></figure>
-<p>В този пример комбинираме, като създаваме междинни стойности и ги предаваме нататък. Този подход работи, но е тромав и предразполага към грешки - лесно е по невнимание да подадем грешна междинна променлива, а ако по-късно решим да променим кода, може да се наложи да преименуваме няколко междинни променливи. Вместо това можем да използваме скоби, за да извикаме една функция директно с изходния резултат от друга. Това значително улеснява повторното използване на конкретна поредица от функции, извиквани по определен начин. Нека например добавим функцията <code>findResult</code> в <code>NaMonadi1.hs</code>, която комбинира функциите по следния начин:</p>
+<p>В този пример комбинираме, като създаваме междинни стойности и ги предаваме нататък. Този подход работи, но е тромав и създава предпоставки за грешки - лесно е по невнимание да подадем грешна междинна променлива, а ако по-късно решим да променим кода, може да се наложи да преименуваме няколко междинни променливи. Вместо това можем да използваме скоби, за да извикаме една функция директно с изходния резултат от друга. Това значително улеснява повторното използване на конкретна поредица от функции, извиквани по определен начин. Нека например добавим функцията <code>findResult</code> в <code>NaMonadi1.hs</code>, която комбинира функциите по следния начин:</p>
 <figure class="codeblock"><figcaption><span class="code-label">Само за четене</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">module NaMonadi1 where
 
 addOne num = num + 1
@@ -62,7 +62,7 @@ hasEvenLength &quot;category&quot;</code></pre></figure><p>Четем отдяс
       (Use FlexibleContexts to permit this)
     • When checking the inferred type
         it :: forall {a}. (Num a, Num (a -&gt; a)) =&gt; a</code></pre></figure>
-<p>Макар ние да знаем, че искаме да подадем резултата от <code>timesTwo 1</code> на <code>addOne</code>, GHCi интерпретира, че даваме два аргумента на <code>addOne</code> - първият е функцията <code>timesTwo</code>, а вторият числото 1. Haskell е език за функционално програмиране, който често използва предаването на функции като „първокласни обекти“ (first-class functions); следователно това е напълно логично действие, което понякога може да ни потрябва, но в случая то води до съобщение за грешка.</p>
+<p>Макар ние да знаем, че искаме да подадем резултата от <code>timesTwo 1</code> на <code>addOne</code>, GHCi интерпретира израза така, сякаш подаваме два аргумента на <code>addOne</code> - първият е функцията <code>timesTwo</code>, а вторият числото 1. Haskell е език за функционално програмиране, който често използва предаването на функции като „първокласни обекти“ (first-class functions); следователно това е напълно логично действие, което понякога може да ни потрябва, но в случая то води до съобщение за грешка.</p>
 <p>Един от начините да поправим тази грешка е като добавим скоби:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ addOne (timesTwo 1)
 3</code></pre></figure>
@@ -70,7 +70,8 @@ hasEvenLength &quot;category&quot;</code></pre></figure><p>Четем отдяс
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ addOne $ timesTwo 1
 3</code></pre></figure>
 <p>Нека разгледаме оператора за композиция на функции - <code>(.)</code>. Този оператор представлява функция от по-висок ред (higher-order function) - термин, който ще срещате от време на време за описание на функции, които приемат друга функция като аргумент или връщат функция като резултат.</p>
-<p>Операторът <code>(.)</code> изпълнява и двете действия. Той обединява две функции, създавайки нова функция, която приема аргумент за функцията, намираща се отдясно, и предава изхода на тази функция като вход на функцията отляво. (Вижте <a href="chapter-03.html">посткомпозиция и предкомпозиция</a> в книгата „На групи и монади“.)</p>
+<p>Операторът <code>(.)</code> приема две функции и връща нова функция. Тя приема аргумент, подава го на функцията отдясно и предава получения резултат на функцията отляво. (Вижте <a href="chapter-03.html">посткомпозиция и предкомпозиция</a> в книгата „На групи и монади“.)</p>
+<figure class="codeblock"><figcaption><span class="code-label">Само за четене</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">(.) :: (b -&gt; c) -&gt; (a -&gt; b) -&gt; a -&gt; c</code></pre></figure>
 <p>Когато знаем малко теория на категориите, нещата стават толкова лесни, че на практика можем да си напишем собствена функция за това:</p>
 <figure class="codeblock"><figcaption><span class="code-label">Само за четене</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">(.) func1 func2 = \arg -&gt; func1 (func2 arg)</code></pre></figure>
 <p>Използвате <code>(.)</code> като всеки друг оператор, с изключение на това, че неговите операнди са функции. Нека видим пример:</p>
