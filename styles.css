@@ -83,7 +83,7 @@ section{padding:2.6rem 0}
 .tok-com{color:#7a7288;font-style:italic}
 .tok-op{color:#a61e63;font-weight:700}
 .tok-fn{color:#1f5fa8}
-.exercise{background:#fff;border:1px solid var(--line);border-left:5px solid var(--purple);border-radius:var(--radius);padding:1rem 1.2rem;margin:1rem 0}
+.exercise{background:#fff;border:1px solid var(--line);border-left:4px solid var(--purple);border-radius:var(--radius);padding:.55rem .8rem;margin:.6rem 0;font-size:.92em;line-height:1.45}
 .exercise h4{margin:.1rem 0 .5rem}
 .exercise details{margin-top:.6rem}
 .exercise summary{cursor:pointer;font-family:"Segoe UI",system-ui,Arial,sans-serif;font-size:.92rem;font-weight:700;color:var(--purple)}
