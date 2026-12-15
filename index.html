@@ -13,6 +13,11 @@
 .intus-note .note-text{display:block;font-family:Caveat,cursive;font-size:1.55rem;font-weight:600;transform:rotate(-3deg);margin:-.35rem 0 0 2.6rem;white-space:nowrap}
 .intus-note .lam{color:#e66e14}
 @media (max-width:900px){.intus-note{display:none}}
+.cover-green-left{position:absolute;inset:0;width:100%;height:100%;border-radius:6px;opacity:0;transition:opacity .35s;pointer-events:none;clip-path:inset(0 50% 0 0)}
+.book-choice:has(.white-note:hover) .cover-green-left,.book-choice:has(.book-half.left:hover) .cover-green-left{opacity:1}
+.book-half.left .go{transition:color .25s}
+.book-choice:has(.white-note:hover) .book-half.left .go,.book-half.left:hover .go{color:#8cff00}
+
 .pdf-btn:hover{color:#8cff00 !important}
 footer.useful-links,footer.useful-links p,footer.useful-links h2{font-family:Caveat,cursive !important;color:#ff8fd8 !important}
 footer.useful-links p{font-size:.92rem !important}
@@ -63,7 +68,7 @@ footer.useful-links{margin-top:auto}
 <div class="hs-lockup" aria-label="Haskell"><img class="hs-logo-img" src="assets/haskell-logo.png" alt="Haskell logo"><span>Haskell</span></div>
 <h1 class="hero-title-line">Теория на категориите и Haskell</h1>
 <div class="book-choice">
-<img class="book-cover" src="assets/cover-intus.jpg?v=stoyanov1" alt="Обложка: На групи и монади и Intus"><img class="cover-green" src="assets/cover-intus-green.jpg" alt="" aria-hidden="true">
+<img class="book-cover" src="assets/cover-intus.jpg?v=stoyanov1" alt="Обложка: На групи и монади и Intus"><img class="cover-green-left" src="assets/cover-grupi-green.jpg" alt="" aria-hidden="true"><img class="cover-green" src="assets/cover-intus-green.jpg" alt="" aria-hidden="true">
 <a class="book-half left" href="contents.html" aria-label="На групи и монади - започни оттук"><span class="go">Започни оттук</span></a>
 <a class="book-half right" href="https://359haskelljunkie.github.io/haskell-ciphers/" aria-label="Влез в Intus"></a>
 <a class="white-note" href="contents.html" aria-label="На групи и монади"><svg viewBox="0 0 130 64" fill="none" aria-hidden="true"><path d="M6 52 C 46 18, 86 8, 122 20" stroke="#222" stroke-width="1.8" stroke-linecap="round"/><path d="M6 56 C 44 24, 84 13, 118 24" stroke="#a8a8a8" stroke-width="1.1" stroke-linecap="round"/><path d="M122 20 L 100 15 M122 20 L 108 36" stroke="#222" stroke-width="1.8" stroke-linecap="round"/></svg><span class="note-text">На групи и монади <span class="lam">λ</span></span></a>
