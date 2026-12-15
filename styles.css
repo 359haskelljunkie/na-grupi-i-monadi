@@ -63,7 +63,8 @@ section{padding:2.6rem 0}
 .chapter-kicker{font-family:"Segoe UI",system-ui,Arial,sans-serif;color:var(--pink);font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:.8rem;margin:0}
 .lesson-link{display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--purple-soft);border:1px solid var(--line);border-left:5px solid var(--pink);border-radius:var(--radius);padding:1rem 1.2rem;margin:1.6rem 0;font-family:"Segoe UI",system-ui,Arial,sans-serif;font-size:.96rem}
 .lesson-link a{font-weight:700}
-.pager{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:2.4rem;padding-top:1.1rem;font-family:"Segoe UI",system-ui,Arial,sans-serif;font-size:.95rem}
+.pager{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:2.4rem;padding-top:1.1rem;font-family:Caveat,cursive;font-size:1.35rem}
+.pager a::before{content:"λ ";color:#e66e14}
 .pager a{text-decoration:none}.pager small{display:block;color:var(--muted)}
 .pager .next{text-align:right;margin-left:auto}
 .codeblock{margin:1.2rem 0;border:1px solid var(--code-border);border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 4px 16px rgba(94,43,151,.07);max-width:100%}
