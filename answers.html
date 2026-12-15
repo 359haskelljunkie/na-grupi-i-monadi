@@ -149,7 +149,7 @@ regroupBack (x, (y, z)) = ((x, y), z)
 
 -- regroupBack (regroup ((7, 'A'), True))  ==  ((7, 'A'), True)
 -- regroup (regroupBack (7, ('A', True)))  ==  (7, ('A', True))</code></pre></figure>
-<p>В Set всяка стойност <code>p</code> на произведението е двойка от съставките си и <code>(fst p, snd p) = p</code> е точно. В Haskell при <code>p = undefined</code> дясната страна е самото дъно ⊥, а лявата е успешно построен конструктор на двойка, чиито съставки са ⊥. Програма, която проверява само дали двойката съществува, без да пипа съставките, различава двете страни. Затова η-равенството в Haskell важи за чистите стойности, но не и с точност до ⊥.</p>
+<p>В Set всяка стойност <code>p</code> на произведението е двойка от съставките си и <code>(fst p, snd p) = p</code> е точно. В Haskell при <code>p = undefined</code> дясната страна е самото дъно ⊥, а лявата е успешно построен конструктор на двойка, чиито съставки са ⊥. Програма, която само съпоставя двойката с образеца <code>(_, _)</code>, без да пипа съставките, различава двете страни. Затова η-равенството в Haskell важи за чистите стойности, но не и с точност до ⊥.</p>
 <p>12.5.</p>
 <figure class="codeblock"><figcaption><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">import Data.Bifunctor (bimap, first, second)
 
