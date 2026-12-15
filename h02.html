@@ -90,6 +90,38 @@ lambdaTriple' = \a -&gt; \b -&gt; \c -&gt; (a, b, c)</code></pre></figure>
 "Good Afternoon Georgi"</code></pre></figure>
 <p>Може би ще забележите, че при израза <code>flip firstSalute "Georgi"</code> функцията <code>flip</code> първо се прилага към <code>firstSalute</code>, а след това <code>"Georgi"</code> се подава на получената функция. Това се дължи на приоритета при прилагането на функции.</p>
 <p>В Haskell прилагането на функции е с висок приоритет и е лявоасоциативно. Следователно <code>flip firstSalute "Georgi"</code> е еквивалентно на <code>(flip firstSalute) "Georgi"</code>. Понякога приоритетът при прилагането на функции налага използването на скоби.</p>
+<h2>Дефиниране на функции без именувани параметри</h2>
+<p>Програмирането без именувани параметри (pointfree programming), понякога наричано и мълчаливо програмиране (tacit programming), довежда идеите за ета-редукция и композиция на функции до тяхното логично продължение, като дефинира функции, които изобщо не използват именувани параметри.</p>
+<p>Нека разгледаме отново нашата първоначална функция <code>firstSalute</code>:</p>
+<figure class="codeblock"><figcaption><span class="code-label">Само за четене</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">firstSalute salute human = salute &lt;&gt; " " &lt;&gt; human</code></pre></figure>
+<p>Можем лесно да приложим ета-редукция веднъж, за да премахнем последния именуван параметър:</p>
+<figure class="codeblock"><figcaption><span class="code-label">Само за четене</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">firstSalute' salute = ((salute &lt;&gt; " ") &lt;&gt;)</code></pre></figure>
+<p>За да направим още една крачка и да напишем версия на функцията без именувани параметри, трябва малко да преосмислим структурата на нейната дефиниция. Нека пренапишем <code>firstSalute'</code>, като запазим <code>salute</code> като първи параметър:</p>
+<figure class="codeblock"><figcaption><span class="code-label">Само за четене</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">firstSalute' salute = (&lt;&gt;) (salute &lt;&gt; " ")</code></pre></figure>
+<p>В тази версия операторът <code>(&lt;&gt;)</code> е записан като префиксна функция. Първият ѝ аргумент е първата част от нашия низ, която обединява <code>salute</code> с интервал след него. Вторият аргумент на функцията, който тук не обвързваме с име на променлива, е низът, който ще представлява последната част от получения поздрав.</p>
+<p>Като следваща стъпка нека заменим именувания параметър <code>salute</code> с анонимна функция, дефинирана директно на мястото, където го използваме:</p>
+<figure class="codeblock"><figcaption><span class="code-label">Само за четене</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">firstSalute' = (&lt;&gt;) . (\salute -&gt; salute &lt;&gt; " ")</code></pre></figure>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ firstSalute' "hello" "georgi"
+"hello georgi"</code></pre></figure>
+<p>Вече се доближаваме до напълно неявна дефиниция на функцията. Вече не обвързваме никакви променливи в дефиницията на функцията на най-горно ниво, но вероятно вече забелязвате, че можем лесно да премахнем и изрично зададеното име на параметъра във вътрешната анонимна функция.</p>
+<p>Знаем, че можем да преработим и този вътрешен израз. Например нека си представим, че разделяме кода на две отделни функции:</p>
+<figure class="codeblock"><figcaption><span class="code-label">Само за четене</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">firstPart salute = salute &lt;&gt; " "
+
+firstSalute' = (&lt;&gt;) . firstPart</code></pre></figure>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ firstSalute' "hello" "georgi"
+"hello georgi"</code></pre></figure>
+<p>Можем да преработим <code>firstPart</code> в дефиниция без именувани параметри, като я запишем по следния начин:</p>
+<figure class="codeblock"><figcaption><span class="code-label">Само за четене</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">firstPart = (&lt;&gt; " ")
+
+firstSalute' = (&lt;&gt;) . firstPart</code></pre></figure>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ firstSalute' "hello" "georgi"
+"hello georgi"</code></pre></figure>
+<p>Сега можем да заместим дефиницията на <code>firstPart</code> обратно в дефиницията на <code>firstSalute'</code>, което ни оставя с напълно неявна дефиниция:</p>
+<figure class="codeblock"><figcaption><span class="code-label">Само за четене</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">firstSalute' = (&lt;&gt;) . (&lt;&gt; " ")</code></pre></figure>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ firstSalute' "hello" "georgi"
+"hello georgi"</code></pre></figure>
+<p>Функциите, дефинирани без именувани параметри, понякога могат да направят кода в Haskell значително по-изчистен и по-лесен за четене, както и да предложат по-последователен начин за изразяване на логиката. В други случаи обаче те могат сериозно да затруднят четливостта и поддръжката на кода.</p>
+<p>В общността на Haskell все още се обсъжда докъде е разумно да се стига с този стил на програмиране. Опитайте да пишете функции и по двата начина и преценете кой подход предпочитате.</p>
 <h2>Упражнения</h2><div class="exercise"><h4>Упражнение H2.1</h4><p>Какъв е типът на isEven?</p><details><summary>Покажи отговора</summary><p>GHCi показва Integral a =&gt; a -&gt; Bool: работи за всеки цял тип. За Int това е стрелката Int -&gt; Bool.</p></details></div><div class="exercise"><h4>Упражнение H2.2</h4><p>Кое е тип и кое е стойност в True :: Bool?</p><details><summary>Покажи отговора</summary><p>True е стойност, Bool е тип.</p></details></div><div class="exercise"><h4>Упражнение H2.3</h4><p>Защо не дефинираме length сами в GHCi?</p><details><summary>Покажи отговора</summary><p>Защото length вече съществува в Prelude; пробваме я, вместо да я предефинираме.</p></details></div>
 <nav class="pager" aria-label="Навигация между страници"><a href="h01.html"><small>Предишна</small>H1. GHCi</a><a class="next" href="h03.html"><small>Следваща</small>H3. Композиция и частично прилагане</a></nav>
 </article></main>
