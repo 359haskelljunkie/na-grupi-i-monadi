@@ -219,3 +219,15 @@ footer.useful-links .byline{margin:1.4rem 0 0;color:#d8cbea;font-size:.78rem}
 /* PDF button top right */
 .topnav a.pdf-btn{background:#8f4e8b;color:#fff;padding:.45rem 1.1rem;border-radius:999px;font-weight:600;letter-spacing:.04em;box-shadow:0 2px 8px rgba(143,78,139,.35)}
 .topnav a.pdf-btn:hover{background:#5e5086;color:#fff;text-decoration:none}
+
+/* Elegant small purple headings */
+h1,h2,h3,h4{color:#5e5086;font-weight:500}
+h1 strong,h2 strong,h3 strong,h4 strong{font-weight:500}
+.reading h1{font-size:1.55rem;line-height:1.3;margin:.3rem 0 .8rem;color:#5e5086}
+.reading h2{font-size:1.22rem;line-height:1.35;margin:1.9rem 0 .55rem;color:#5e5086}
+.reading h3{font-size:1.05rem;line-height:1.4;margin:1.5rem 0 .45rem;color:#5e5086}
+.reading h4{font-size:.98rem;color:#5e5086}
+.section-title{font-size:1.4rem;color:#5e5086}
+.toc h3,.toc.haskell-track h3{color:#5e5086;font-weight:600}
+.hero h1.hero-title-line{color:#5e5086}
+@media (max-width:760px){.reading h1{font-size:1.35rem}.reading h2{font-size:1.12rem}}
