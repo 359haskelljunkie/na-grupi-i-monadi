@@ -233,3 +233,15 @@ h1 strong,h2 strong,h3 strong,h4 strong{font-weight:500}
 .toc h3,.toc.haskell-track h3{color:#5e5086;font-weight:600}
 .hero h1.hero-title-line{color:#5e5086}
 @media (max-width:760px){.reading h1{font-size:1.35rem}.reading h2{font-size:1.12rem}}
+
+/* Caveat headings with orange lambda */
+h1,h2,h3{font-family:Caveat,cursive;color:#5e5086;font-weight:600}
+h1::before,h2::before,h3::before{content:"λ ";color:#e66e14;font-weight:600}
+.reading h1{font-size:2.15rem;line-height:1.15}
+.reading h2{font-size:1.7rem;line-height:1.2}
+.reading h3{font-size:1.45rem;line-height:1.25}
+.section-title{font-family:Caveat,cursive;font-size:1.9rem}
+.toc h3,.toc.haskell-track h3,#contents .toc h3{font-size:1.4rem;text-transform:none;letter-spacing:0}
+.hero h1.hero-title-line{font-size:clamp(1.35rem,3.4vw,1.75rem)}
+footer.useful-links h2::before{content:none}
+@media (max-width:760px){.reading h1{font-size:1.85rem}.reading h2{font-size:1.55rem}.reading h3{font-size:1.35rem}}
