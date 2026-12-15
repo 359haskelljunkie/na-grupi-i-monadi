@@ -245,3 +245,8 @@ h1::before,h2::before,h3::before{content:"λ ";color:#e66e14;font-weight:600}
 .hero h1.hero-title-line{font-size:clamp(1.35rem,3.4vw,1.75rem)}
 footer.useful-links h2::before{content:none}
 @media (max-width:760px){.reading h1{font-size:1.85rem}.reading h2{font-size:1.55rem}.reading h3{font-size:1.35rem}}
+
+/* Contents in Caveat with orange lambda */
+.toc li{font-family:Caveat,cursive;font-size:1.4rem;line-height:1.35;margin:.28rem 0}
+.toc li a::before{content:"λ ";color:#e66e14;font-weight:600}
+.contents-title{font-family:Caveat,cursive !important}
