@@ -12,11 +12,11 @@
 .book-half{position:absolute;top:0;bottom:0;width:50%;text-decoration:none}
 .book-half.left{left:0}
 .book-half.right{right:0}
-.book-half .go{position:absolute;bottom:6%;left:50%;transform:translateX(-50%);white-space:nowrap;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:600;font-size:.82rem;padding:.38rem .75rem;border-radius:999px;transition:background .15s,color .15s}
-.book-half.left .go{background:rgba(143,78,139,.88);color:#fff}
+.book-half .go{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:600;font-size:.82rem;padding:.38rem .75rem;border-radius:999px;transition:background .25s,color .25s,box-shadow .25s}
+.book-half.left .go{top:6%;background:rgba(143,78,139,.88);color:#fff}
 .book-half.left:hover .go{background:#5e5086}
-.book-half.right .go{background:rgba(255,255,255,.9);color:#111}
-.book-half.right:hover .go{background:#ff8fd8}
+.book-half.right .go{top:50%;transform:translate(-50%,-50%);background:#ff8fd8;color:#2e1a47;box-shadow:0 0 10px rgba(255,143,216,.45)}
+.book-half.right:hover .go{background:#ffb3e6;box-shadow:0 0 22px rgba(255,143,216,.95),0 0 44px rgba(255,143,216,.55)}
 @media (max-width:480px){.book-half .go{font-size:.72rem;padding:.32rem .55rem}}
 </style>
 </head>
