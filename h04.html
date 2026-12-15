@@ -24,7 +24,7 @@ let grade n
 :}
 putStrLn (grade 95)
 putStrLn (grade 72)
-putStrLn (grade 40)</code></pre></figure><p>В GHCi многоредовата дефиниция се въвежда като един блок, между :{ и :}, както е показано. Въведена ред по ред, тя се чупи. Другият вариант е да напишете функцията във файл и да го заредите с :load.</p><h2>Съпоставяне с образец: гледаме формата</h2><p>При Maybe и списъците въпросът не е само колко е стойността, а каква е формата ѝ. Има ли стойност, или няма? Списъкът празен ли е, или има глава и опашка?</p><figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">:{
+putStrLn (grade 40)</code></pre></figure><p>В GHCi многоредовата дефиниция се въвежда като един блок, между :{ и :}, както е показано. Въведена ред по ред, тя се чупи. Другият вариант е да напишете функцията във файл и да го заредите с :load. Visual Studio Code с инсталирано разширение Haskell е удобна и популярна алтернатива.</p><h2>Съпоставяне с образец: гледаме формата</h2><p>При Maybe и списъците въпросът не е само колко е стойността, а каква е формата ѝ. Има ли стойност, или няма? Списъкът празен ли е, или има глава и опашка?</p><figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">:{
 let describe maybeNumber =
       case maybeNumber of
         Nothing -&gt; &quot;няма число&quot;
