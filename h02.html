@@ -60,7 +60,9 @@ lambdaTriple' = \a -&gt; \b -&gt; \c -&gt; (a, b, c)</code></pre></figure>
 <p>Можете също да добавите допълнителен параметър към <code>detailedSalute</code>, само за да го предадете на <code>firstSalute</code>:</p>
 <figure class="codeblock"><figcaption><span class="code-label">Само за четене</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">detailedSalute salute =
     firstSalute (salute &lt;&gt; "!")</code></pre></figure>
-<p>Процесите на добавяне или премахване на такива допълнителни параметри имат свои имена. Премахването на излишен параметър, който просто се предава на друга функция, се нарича „ета редукция“.</p>
+<p>Процесите на добавяне или премахване на такива допълнителни параметри имат свои имена.</p>
+<p>Премахването на излишен параметър, който просто се предава на друга функция, се нарича „ета-редукция“ (eta reduction или η-reduction).</p>
+<p>Добавянето на параметър и предаването му директно на друга функция се нарича „ета-експанзия“ (eta expansion или η-expansion).</p>
 <h2>Упражнения</h2><div class="exercise"><h4>Упражнение H2.1</h4><p>Какъв е типът на isEven?</p><details><summary>Покажи отговора</summary><p>GHCi показва Integral a =&gt; a -&gt; Bool: работи за всеки цял тип. За Int това е стрелката Int -&gt; Bool.</p></details></div><div class="exercise"><h4>Упражнение H2.2</h4><p>Кое е тип и кое е стойност в True :: Bool?</p><details><summary>Покажи отговора</summary><p>True е стойност, Bool е тип.</p></details></div><div class="exercise"><h4>Упражнение H2.3</h4><p>Защо не дефинираме length сами в GHCi?</p><details><summary>Покажи отговора</summary><p>Защото length вече съществува в Prelude; пробваме я, вместо да я предефинираме.</p></details></div>
 <nav class="pager" aria-label="Навигация между страници"><a href="h01.html"><small>Предишна</small>H1. GHCi</a><a class="next" href="h03.html"><small>Следваща</small>H3. Композиция и частично прилагане</a></nav>
 </article></main>
