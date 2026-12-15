@@ -64,6 +64,32 @@ lambdaTriple' = \a -&gt; \b -&gt; \c -&gt; (a, b, c)</code></pre></figure>
 <p>Процесите на добавяне или премахване на такива допълнителни параметри имат свои имена.</p>
 <p>Премахването на излишен параметър, който просто се предава на друга функция, се нарича „ета-редукция“ (eta reduction или η-reduction).</p>
 <p>Добавянето на параметър и предаването му директно на друга функция се нарича „ета-експанзия“ (eta expansion или η-expansion).</p>
+<h3>Оператори и частично прилагане</h3>
+<p><strong>Операторите</strong>, като <code>(*)</code> и <code>(&lt;&gt;)</code>, всъщност са функции, които по подразбиране са инфиксни (записват се между аргументите). Можете да прилагате частично тези оператори точно както всяка друга функция, с тази разлика, че трябва да поставите израза в скоби. Всъщност можете да извършите частично прилагане както спрямо левия, така и спрямо десния операнд. Опитайте да изпълните следните примери в GHCi, за да придобиете представа как работи частичното прилагане:</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ half = (/2)
+λ twoOver = (2/)
+λ half 10
+5.0
+λ half 20
+10.0
+λ twoOver 2
+1.0
+λ twoOver 8
+0.25</code></pre></figure>
+<p>Можете също така да превърнете обикновените функции в инфиксни, като поставите името на функцията между обратни кавички (backticks). Това често прави кода по-четлив и е особено полезно, когато искате да приложите частично първия аргумент на дадена функция. Ето няколко примера - опитайте да ги въведете в GHCi:</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ greetGeorgi = (`firstSalute` "Georgi")
+λ greetGeorgi "Hello"
+"Hello Georgi"
+λ greetGeorgi "Good Evening"
+"Good Evening Georgi"</code></pre></figure>
+<p>Функцията <code>flip</code> е друг удобен начин за частично прилагане на втория аргумент на функция. Можете лесно да дефинирате <code>flip</code> сами:</p>
+<figure class="codeblock"><figcaption><span class="code-label">Само за четене</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">flip someFunction arg1 arg2 = someFunction arg2 arg1</code></pre></figure>
+<p>Можете да използвате <code>flip</code> в същите ситуации, в които бихте използвали обратни кавички:</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ greetGeorgi = flip firstSalute "Georgi"
+λ greetGeorgi "Good Afternoon"
+"Good Afternoon Georgi"</code></pre></figure>
+<p>Може би ще забележите, че при израза <code>flip firstSalute "Georgi"</code> функцията <code>flip</code> първо се прилага към <code>firstSalute</code>, а след това <code>"Georgi"</code> се подава на получената функция. Това се дължи на приоритета при прилагането на функции.</p>
+<p>В Haskell прилагането на функции е с висок приоритет и е лявоасоциативно. Следователно <code>flip firstSalute "Georgi"</code> е еквивалентно на <code>(flip firstSalute) "Georgi"</code>. Понякога приоритетът при прилагането на функции налага използването на скоби.</p>
 <h2>Упражнения</h2><div class="exercise"><h4>Упражнение H2.1</h4><p>Какъв е типът на isEven?</p><details><summary>Покажи отговора</summary><p>GHCi показва Integral a =&gt; a -&gt; Bool: работи за всеки цял тип. За Int това е стрелката Int -&gt; Bool.</p></details></div><div class="exercise"><h4>Упражнение H2.2</h4><p>Кое е тип и кое е стойност в True :: Bool?</p><details><summary>Покажи отговора</summary><p>True е стойност, Bool е тип.</p></details></div><div class="exercise"><h4>Упражнение H2.3</h4><p>Защо не дефинираме length сами в GHCi?</p><details><summary>Покажи отговора</summary><p>Защото length вече съществува в Prelude; пробваме я, вместо да я предефинираме.</p></details></div>
 <nav class="pager" aria-label="Навигация между страници"><a href="h01.html"><small>Предишна</small>H1. GHCi</a><a class="next" href="h03.html"><small>Следваща</small>H3. Композиция и частично прилагане</a></nav>
 </article></main>
