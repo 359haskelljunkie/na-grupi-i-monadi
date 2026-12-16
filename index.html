@@ -13,8 +13,15 @@
 .intus-note .note-text{display:block;font-family:Caveat,cursive;font-size:1.55rem;font-weight:600;transform:rotate(-3deg);margin:-.35rem 0 0 2.6rem;white-space:nowrap}
 .intus-note .lam{color:#e66e14}
 @media (max-width:900px){.intus-note{display:none}}
-.cover-green-left{position:absolute;inset:0;width:100%;height:100%;border-radius:6px;opacity:0;transition:opacity .35s;pointer-events:none;clip-path:inset(0 50% 0 0)}
-.book-choice:has(.white-note:hover) .cover-green-left,.book-choice:has(.book-half.left:hover) .cover-green-left{opacity:1}
+.cover-green-left,.cover-green{display:none}
+.book-choice::before,.book-choice::after{content:"";position:absolute;top:0;bottom:0;width:50%;background:rgba(255,143,216,.30);box-shadow:inset 0 0 34px rgba(255,143,216,.55);opacity:0;transition:opacity .35s;pointer-events:none;z-index:2}
+.book-choice::before{left:0;border-radius:6px 0 0 6px}
+.book-choice::after{right:0;border-radius:0 6px 6px 0}
+.book-choice:has(.white-note:hover)::before,.book-choice:has(.book-half.left:hover)::before{opacity:1}
+.book-choice:has(.intus-note:hover)::after,.book-choice:has(.book-half.right:hover)::after{opacity:1}
+.white-note:hover,.intus-note:hover{color:#ff8fd8;text-shadow:0 0 3px #fff,0 0 8px rgba(255,143,216,.95),0 0 18px rgba(255,143,216,.75);-webkit-text-stroke:.35px #c2187a}
+.white-note:hover .lam,.intus-note:hover .lam{color:#ff8fd8}
+.white-note,.intus-note{z-index:4}
 .book-half.left .go{transition:color .25s}
 .book-choice:has(.white-note:hover) .book-half.left .go,.book-half.left:hover .go{color:#ff8fd8}
 
@@ -26,8 +33,6 @@ footer.useful-links a{font-family:Caveat,cursive !important;font-size:.92rem !im
 footer.useful-links a:hover{color:#ff8fd8 !important}
 footer.useful-links .byline{position:absolute;right:1rem;bottom:.55rem;margin:0 !important}
 footer.useful-links{position:relative}
-.cover-green{position:absolute;inset:0;width:100%;height:100%;border-radius:6px;opacity:0;transition:opacity .35s;pointer-events:none;clip-path:inset(0 0 0 50%)}
-.book-choice:has(.intus-note:hover) .cover-green,.book-choice:has(.book-half.right:hover) .cover-green{opacity:1}
 
 .white-note{position:absolute;right:104%;top:26%;width:210px;text-align:right;text-decoration:none;color:#222}
 .white-note svg{display:block;width:130px;height:64px;overflow:visible;margin-left:auto}
@@ -46,7 +51,7 @@ footer.useful-links{margin-top:auto}
 .hero h1.hero-title-line{margin:.05rem auto .55rem}
 .book-choice{position:relative;width:min(400px,88vw,44vh);margin:.65rem auto 0}
 .book-cover{width:100%;height:auto;border-radius:6px;box-shadow:0 18px 44px rgba(46,26,71,.28);display:block}
-.book-half{position:absolute;top:0;bottom:0;width:50%;text-decoration:none}
+.book-half{position:absolute;top:0;bottom:0;width:50%;text-decoration:none;z-index:3}
 .book-half.left{left:0}
 .book-half.right{right:0}
 .book-half .go{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:600;font-size:.82rem;padding:.38rem .75rem;border-radius:999px;transition:background .25s,color .25s,box-shadow .25s}
