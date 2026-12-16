@@ -14,24 +14,95 @@
 </div></header>
 <main class="wrap"><article class="reading">
 <p class="chapter-kicker">Haskell урок H4</p><h1>Условия и съпоставяне с образец</h1>
-<div class="goal-box"><strong>Цел:</strong> Да избирате път според стойността с if, guards и case, без да превръщате кода в лабиринт.</div><div class="lesson-link"><span>Връзка с основната книга:</span><a href="chapter-08.html">Глава 8. Инективни функции</a></div><p>Много функции трябва да вземат решение. Ако числото е положително, кажи едно. Ако не е, кажи друго. Haskell има няколко начина за това и всеки има своето място.</p><h2>if за два пътя</h2><figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">let signWord n = if n &gt;= 0 then "не е отрицателно" else "отрицателно"
-putStrLn (signWord 5)
-putStrLn (signWord (-3))</code></pre></figure><p>В Haskell if винаги има else.<sup class="notepad-letter" style="color:#e91e63;font-weight:700">E🪶</sup> Функцията трябва да върне нещо и в двата случая, защото стрелката трябва да стигне някъде.</p><h2>Guards за няколко условия</h2><p>Когато условията са повече, guards се четат като списък от случаи. Всяка черта | е нов въпрос. otherwise означава „във всички останали случаи“.</p><figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">:{
+<div class="goal-box"><strong>Цел:</strong> Да избирате път според стойността с if, гардове и case и да четете формата на стойност със съпоставяне с образец.</div><div class="lesson-link"><span>Връзка с основната книга:</span><a href="https://359haskelljunkie.github.io/haskell-ciphers/chapter-11.html">Глава 2. Типове суми: или това, или онова (в Intus)</a></div>
+<h2>Решение като израз</h2>
+<p>Много функции трябва да вземат решение: ако числото не е отрицателно, върни един резултат, иначе друг. В Haskell това решение не е команда, а е израз: всяка конструкция в този урок връща стойност и затова трябва да върне нещо във всеки един случай. Стрелката винаги трябва да стигне някъде.</p>
+<h2>if</h2>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ let signWord n = if n &gt;= 0 then "не е отрицателно" else "отрицателно"
+λ putStrLn (signWord 5)
+не е отрицателно
+λ putStrLn (signWord (-3))
+отрицателно</code></pre></figure>
+<p>else не може да бъде пропуснат:<sup class="notepad-letter" style="color:#e91e63;font-weight:700" aria-hidden="true">E🪶</sup> ако условието е невярно, функцията пак трябва да върне стойност. Забележете и скобите в (-3): без тях Haskell би разбрал signWord -3 като изваждане.</p>
+<p>if е удобен, когато се работи с едно условие. Щом условията станат повече, започва лабиринт и потенциал за оплитане в логиката:</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ let gradeIf n = if n &gt;= 90 then "отличен" else if n &gt;= 70 then "добър" else "още работа"
+λ putStrLn (gradeIf 72)
+добър</code></pre></figure>
+<p>Работи, но всяко ново условие добавя още един else if и редът, респективно целият код, се чете все по-трудно.</p>
+<h2>Гардове: списък от случаи</h2>
+<p>Гардовете казват същото по-прегледно: всеки случай е на отделен ред.</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ :{
 let grade n
-      | n &gt;= 90 = "отличен"
-      | n &gt;= 70 = "добър"
+      | n &gt;= 90   = "отличен"
+      | n &gt;= 70   = "добър"
       | otherwise = "още работа"
 :}
-putStrLn (grade 95)
-putStrLn (grade 72)
-putStrLn (grade 40)</code></pre></figure><p>В GHCi многоредовата дефиниция се въвежда като един блок, между :{ и :}, както е показано. Въведена ред по ред, тя се чупи. Другият вариант е да напишете функцията във файл и да го заредите с :load. Visual Studio Code с инсталирано разширение Haskell е удобна и популярна алтернатива.</p><h2>Съпоставяне с образец: гледаме формата</h2><p>При Maybe и списъците въпросът не е само колко е стойността, а каква е формата ѝ. Има ли стойност, или няма? Списъкът празен ли е, или има глава и опашка?</p><figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">:{
+λ putStrLn (grade 95)
+отличен
+λ putStrLn (grade 72)
+добър
+λ putStrLn (grade 40)
+още работа</code></pre></figure>
+<p>Многоредовата дефиниция в GHCi се въвежда като един блок между :{ и :}. Въведена ред по ред, тя се чупи. Във файл (:load) let се пропуска.</p>
+<p>Всяка вертикална черта | е нов въпрос. Haskell ги разглежда отгоре надолу и взема първия, на който отговорът е „да“. otherwise е друго име за True, тоест се разбира и третира като „във всички останали случаи“.</p>
+<p>Редът има значение. В горния пример, ако n &gt;= 70 стои пред n &gt;= 90, числото 95 ще получи „добър“, защото първият въпрос, който върне True, печели.</p>
+<h2>Съпоставяне с образец</h2>
+<p>Гардовете питат за стойността: дали тя е по-голяма, по-малка или равна. Понякога важна е формата ѝ: Bool е True или False, Maybe е Nothing или Just нещо, списъкът е празен или има глава и опашка. Съпоставянето с образец (pattern matching) изброява формите и казва какво да се прави с всяка една от тях.</p>
+<p>Най-простият вид е едно уравнение за всяка форма:</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ :{
+let yesNo True  = "да"
+    yesNo False = "не"
+:}
+λ putStrLn (yesNo True)
+да
+λ putStrLn (yesNo False)
+не</code></pre></figure>
+<p>Уравненията се тестват отгоре надолу и печели първото, което пасне.</p>
+<p>Maybe е стойност, която може да липсва: Nothing (няма) или Just x (има x). В H5 ще я разгледаме подробно, засега ни трябват само двете форми. Същото може да се напише с case, което се ползва вътре в израз:</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ :{
 let describe maybeNumber =
       case maybeNumber of
-        Nothing -&gt; &quot;няма число&quot;
-        Just n  -&gt; &quot;има число&quot;
+        Nothing -&gt; "няма число"
+        Just n  -&gt; "числото е " &lt;&gt; show n
 :}
-putStrLn (describe Nothing)
-putStrLn (describe (Just 42))</code></pre></figure><p>Чрез „съпоставянето с образец“ или „pattern matching“, изброяваме формите и казваме какво да се прави с всяка от тях. Компилаторът може да ни предупреди, ако сме забравили някоя форма.</p><div class="summary-box"><h3>Обобщение</h3><p>if избира между два пътя, guards подреждат няколко условия, а case и съпоставянето с образец гледат формата на стойността.</p></div><h2>Упражнения</h2><div class="exercise"><h4>Упражнение H4.1</h4><p>Какво връща signWord 0?</p><details><summary>Покажи отговора</summary><p>"не е отрицателно", защото условието е n &gt;= 0.</p></details></div><div class="exercise"><h4>Упражнение H4.2</h4><p>Кога се стига до otherwise в grade?</p><details><summary>Покажи отговора</summary><p>Когато никое предишно условие не е вярно.</p></details></div><div class="exercise"><h4>Упражнение H4.3</h4><p>Какви са двете форми на Maybe a?</p><details><summary>Покажи отговора</summary><p>Nothing и Just x, където x е стойност от тип a.</p></details></div>
+λ putStrLn (describe Nothing)
+няма число
+λ putStrLn (describe (Just 42))
+числото е 42</code></pre></figure>
+<p>Образецът Just n прави две неща: проверява, че формата е Just, и дава име n на стойността вътре. В това е силата на съпоставянето: не питате „има ли нещо“, а веднага получавате онова, което е вътре.</p>
+<p>Същото важи и за списъците. Списъкът е или празен ([]), или има глава и опашка (x : xs). Символът _ значи „все едно какво“: тук опашката не ни трябва и не ѝ даваме име.</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ :{
+let listInfo [] = "празен списък"
+    listInfo (x : _) = "започва с " &lt;&gt; show x
+:}
+λ putStrLn (listInfo [])
+празен списък
+λ putStrLn (listInfo [7, 8, 9])
+започва с 7</code></pre></figure>
+<p>Тази форма ще е в основата на Глава 17. Правилото за реда е същото като при гардовете: общото _ се слага последно.</p>
+<h2>Когато забравите случай</h2>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ let onlyJust (Just n) = n
+λ onlyJust (Just 5)
+5
+λ onlyJust Nothing
+*** Exception: ...: Non-exhaustive patterns in function onlyJust</code></pre></figure>
+<p>Забравихме Nothing. Haskell не ни спря при писането на кода: програмата гърми едва когато срещне пропуснатата форма. Компилаторът може да ни предупреди, ако го помолим: въведете :set -Wall преди дефиницията (във файл - компилирайте с ghc -Wall). Тогава ще съобщи, че Nothing не е покрит. Точният текст на съобщенията зависи от версията на GHC.</p>
+<p>Това е същата идея като в книгата за сумите: за да използвате стойност от сума, трябва да сте готови за всеки конструктор. Тук „сумата“ е Maybe, а „случаите“ са уравненията.</p>
+<h2>Кое да изберете</h2>
+<ul>
+<li>if - когато се касае за едно условие и два изхода.</li>
+<li>Гардове - когато имаме няколко условия върху стойността (сравнения).</li>
+<li>Съпоставяне с образец - когато важи формата: True/False, Nothing/Just x, []/x : xs.</li>
+</ul>
+<p>Ако сте написали втори else if, преминете на гардове.</p>
+<div class="summary-box"><h3>Обобщение</h3><p>if избира между два пътя и винаги има else. Гардовете подреждат няколко условия отгоре надолу. Съпоставянето с образец, с case или с няколко уравнения, гледа формата на стойността и дава имена на частите ѝ. Забравената форма не е грешка при писане, а при изпълнение - освен ако компилаторът не е помолен да предупреди.</p></div>
+<h2>Упражнения</h2>
+<div class="exercise"><h4>Упражнение H4.1</h4><p>Какво връща signWord 0?</p><details><summary>Покажи отговора</summary><p>"не е отрицателно", защото 0 &gt;= 0.</p></details></div>
+<div class="exercise"><h4>Упражнение H4.2</h4><p>Кога се стига до otherwise в grade?</p><details><summary>Покажи отговора</summary><p>Когато никое предишно условие не е вярно.</p></details></div>
+<div class="exercise"><h4>Упражнение H4.3</h4><p>Напишете функция isEmpty, която казва дали списък е празен, със съпоставяне с образец. (В Prelude има готова null; тук я пишем само за упражнение.)</p><details><summary>Покажи отговора</summary><pre><code class="language-haskell">isEmpty [] = True
+isEmpty _  = False</code></pre></details></div>
+<div class="exercise"><h4>Упражнение H4.4</h4><p>Какво се случва при onlyJust Nothing и как да получите предупреждение още при дефинирането?</p><details><summary>Покажи отговора</summary><p>Програмата гърми с „Non-exhaustive patterns in function onlyJust“.</p></details></div>
+<div class="exercise"><h4>Упражнение H4.5</h4><p>Сменете местата на първите два гарда в grade. Какво връща grade 95 и защо?</p><details><summary>Покажи отговора</summary><p>„добър“: първият True гард печели, а 95 &gt;= 70 е вярно.</p></details></div>
 <nav class="pager" aria-label="Навигация между страници"><a href="h03.html"><small>Предишна</small>H3. Композиция и частично прилагане</a><a class="next" href="h05.html"><small>Следваща</small>H5. Maybe и Either на практика</a></nav>
 </article></main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
