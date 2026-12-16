@@ -27,3 +27,28 @@ footer{border-top:1px solid #e6def5;padding:20px;font-size:.88em;color:#555;max-
 .contents .num{color:#e66e14;font-weight:bold;margin-right:8px}
 .attrib{background:#faf7ff;border:1px solid #d9d0f2;border-radius:8px;padding:14px 18px;margin:24px 0}
 @media(max-width:640px){img.left,img.right{float:none;display:block;margin:12px auto}}
+/* Тъмна тема като в оригинала (repo/static/assets/css/dark-mode.css),
+   адаптирана към нашите класове. Включва се с клас dark-mode на body. */
+body.dark-mode{background-color:#1a1a1a;color:#e0e0e0}
+body.dark-mode header.top{border-bottom-color:#404040}
+body.dark-mode header.top a{color:#b7a8e0}
+body.dark-mode h1,body.dark-mode h2,body.dark-mode h3,body.dark-mode h4{color:#e0e0e0}
+body.dark-mode a{color:#66b3ff}
+body.dark-mode a:visited{color:#9999ff}
+body.dark-mode a:hover{color:#ff6666}
+body.dark-mode :not(pre)>code{background-color:#2d2d2d;color:#e0e0e0}
+body.dark-mode pre{background-color:#0d0d0d;color:#90ee90}
+body.dark-mode .hintbox{background-color:#2d2d1a;color:#f0f0f0;border:1px solid #5a5a3a;border-left:4px solid #5a5a3a}
+body.dark-mode .attrib{background-color:#2d2d1a;color:#f0f0f0;border-color:#5a5a3a}
+body.dark-mode th,body.dark-mode td{border-color:#404040}
+body.dark-mode nav.pager{border-top-color:#404040}
+body.dark-mode footer{border-top-color:#404040;color:#b0b0b0}
+body.dark-mode .contents li a{color:#e0e0e0}
+body.dark-mode .contents li a:visited{color:#b0b0b0}
+body.dark-mode .contents li a:hover{color:#ff6666}
+body.dark-mode img{opacity:.9}
+.dark-mode-toggle{position:fixed;top:40px;right:20px;z-index:10000;background-color:#333;color:white;border:2px solid #555;border-radius:50%;width:50px;height:50px;cursor:pointer;font-size:24px;display:flex;align-items:center;justify-content:center;transition:all .3s ease;box-shadow:0 2px 5px rgba(0,0,0,.3)}
+.dark-mode-toggle:hover{background-color:#444;transform:scale(1.1)}
+body.dark-mode .dark-mode-toggle{background-color:#f0f0f0;color:#333;border-color:#ccc}
+body.dark-mode .dark-mode-toggle:hover{background-color:#e0e0e0}
+@media screen and (max-width:600px){.dark-mode-toggle{width:45px;height:45px;font-size:20px;top:40px;right:10px}}
