@@ -69,27 +69,6 @@ f ∘ g = id_b</code></pre></figure>
 <div class="exercise"><p><strong>Упражнение 4.4.</strong> В примера с числата и отношението <code>≤</code> от Глава 1: коя е идентичната стрелка при числото 3? Защо там не може да има втора, различна идентична стрелка при същото число?</p></div>
 <p class="hint">Упътване: колко стрелки има изобщо от 3 към 3 в тази категория?</p>
 <div class="lesson-link"><span>Haskell пътечка към тази глава: </span><span><a href="h03.html">H3. Композиция и частично прилагане</a></span></div>
-<h2>Haskell в тази глава</h2>
-<p class="chapter-kicker">Haskell урок H4</p><h1>Условия и съпоставяне с образец</h1>
-<div class="goal-box"><strong>Цел:</strong> Да избирате път според стойността с if, guards и case, без да превръщате кода в лабиринт.</div><div class="lesson-link"><span>Връзка с основната книга:</span><a href="chapter-08.html">Глава 8. Инективни функции</a></div><p>Много функции трябва да вземат решение. Ако числото е положително, кажи едно. Ако не е, кажи друго. Haskell има няколко начина за това и всеки има своето място.</p><h2>if за два пътя</h2><figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">let signWord n = if n &gt;= 0 then "не е отрицателно" else "отрицателно"
-putStrLn (signWord 5)
-putStrLn (signWord (-3))</code></pre></figure><p>В Haskell if винаги има else.<sup class="notepad-letter" style="color:#e91e63;font-weight:700">E🪶</sup> Функцията трябва да върне нещо и в двата случая, защото стрелката трябва да стигне някъде.</p><h2>Guards за няколко условия</h2><p>Когато условията са повече, guards се четат като списък от случаи. Всяка черта | е нов въпрос. otherwise означава „във всички останали случаи“.</p><figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">:{
-let grade n
-      | n &gt;= 90 = "отличен"
-      | n &gt;= 70 = "добър"
-      | otherwise = "още работа"
-:}
-putStrLn (grade 95)
-putStrLn (grade 72)
-putStrLn (grade 40)</code></pre></figure><p>В GHCi многоредовата дефиниция се въвежда като един блок, между :{ и :}, както е показано. Въведена ред по ред, тя се чупи. Другият вариант е да напишете функцията във файл и да го заредите с :load. Visual Studio Code с инсталирано разширение Haskell е удобна и популярна алтернатива.</p><h2>Съпоставяне с образец: гледаме формата</h2><p>При Maybe и списъците въпросът не е само колко е стойността, а каква е формата ѝ. Има ли стойност, или няма? Списъкът празен ли е, или има глава и опашка?</p><figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">:{
-let describe maybeNumber =
-      case maybeNumber of
-        Nothing -&gt; &quot;няма число&quot;
-        Just n  -&gt; &quot;има число&quot;
-:}
-putStrLn (describe Nothing)
-putStrLn (describe (Just 42))</code></pre></figure><p>Чрез „съпоставянето с образец“ или „pattern matching“, изброяваме формите и казваме какво да се прави с всяка от тях. Компилаторът може да ни предупреди, ако сме забравили някоя форма.</p><div class="summary-box"><h3>Обобщение</h3><p>if избира между два пътя, guards подреждат няколко условия, а case и съпоставянето с образец гледат формата на стойността.</p></div><h2>Упражнения</h2><div class="exercise"><h4>Упражнение H4.1</h4><p>Какво връща signWord 0?</p><details><summary>Покажи отговора</summary><p>"не е отрицателно", защото условието е n &gt;= 0.</p></details></div><div class="exercise"><h4>Упражнение H4.2</h4><p>Кога се стига до otherwise в grade?</p><details><summary>Покажи отговора</summary><p>Когато никое предишно условие не е вярно.</p></details></div><div class="exercise"><h4>Упражнение H4.3</h4><p>Какви са двете форми на Maybe a?</p><details><summary>Покажи отговора</summary><p>Nothing и Just x, където x е стойност от тип a.</p></details></div>
-<nav class="pager" aria-label="Навигация между страници"><a href="h03.html"><small>Предишна</small>H3. Композиция и частично прилагане</a><a class="next" href="h05.html"><small>Следваща</small>H5. Maybe и Either на практика</a></nav>
 <nav class="pager" aria-label="Навигация между страници"><a href="chapter-03.html"><small>Предишна</small>Композиция</a><a class="next" href="chapter-05.html"><small>Следваща</small>Какво е обект? Начален и терминален обект</a></nav>
 </article></main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
