@@ -14,12 +14,84 @@
 </div></header>
 <main class="wrap"><article class="reading">
 <p class="chapter-kicker">Haskell урок H8</p><h1>Сгъване: foldr, foldl и foldMap</h1>
-<div class="goal-box"><strong>Цел:</strong> Да събирате списък в един резултат с една машина, вместо всеки път да пишете същата рекурсия.</div><div class="lesson-link"><span>Връзка с основната книга:</span>Глава 8. Рекурсия, списъци и сгъване (в Intus)</div><p>Много задачи върху списък имат една форма: тръгваме от дъно, минаваме през елементите и комбинираме. Сума, произведение, слепване на текст и броене са братовчеди. foldr е машината, която вижда родството.</p><figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">foldr (+) 0 [1,2,3,4]
-foldr (*) 1 [1,2,3,4]
-putStrLn (foldr (++) "" ["групи", " и ", "монади"])</code></pre></figure><p>Първият аргумент е операцията, вторият е дъното, третият е списъкът. При сумата дъното е 0, при произведението е 1, при текста е празният низ. Това са неутралните елементи на моноиди.</p><h2>foldl върви отляво</h2><figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">foldl (+) 0 [1,2,3,4]
-foldl (\acc x -&gt; acc ++ [x]) [] [1,2,3]</code></pre></figure><p>За събиране резултатът е същият, но редът на комбиниране може да има значение при други операции. За начало запомнете: foldr гледа списъка като глава и вече сгъната опашка, foldl носи натрупан резултат отляво надясно.</p><h2>foldMap: първо превърни, после комбинирай</h2><p>Понякога всеки елемент първо трябва да стане нещо комбинируемо. foldMap прави двете стъпки заедно: превръща всеки елемент и комбинира резултатите с моноидна операция.</p><figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">import Data.Monoid (Sum(..))
-foldMap Sum [1,2,3,4]
-foldMap (\word -&gt; [length word]) ["групи", "монади"]</code></pre></figure><p>Sum увива число така, че комбинирането му да е събиране. Списъкът също е моноид чрез слепване. Тук Глава 7 и Глава 8 се срещат съвсем практично.</p><div class="summary-box"><h3>Обобщение</h3><p>Сгъването е рекурсия, превърната в машина. Операцията казва как се комбинира, дъното казва откъде се тръгва, а моноидът обяснява защо машината работи.</p></div><h2>Упражнения</h2><div class="exercise"><h4>Упражнение H8.1</h4><p>Какво е foldr (+) 0 [5,6,7]?</p><details><summary>Покажи отговора</summary><p>18.</p></details></div><div class="exercise"><h4>Упражнение H8.2</h4><p>Кое е дъното при foldr (*) 1 xs и защо?</p><details><summary>Покажи отговора</summary><p>1, защото е неутралният елемент за умножение.</p></details></div><div class="exercise"><h4>Упражнение H8.3</h4><p>Какво прави foldMap Sum [2,3]?</p><details><summary>Покажи отговора</summary><p>Дава Sum {getSum = 5}: числата са превърнати в Sum и комбинирани със събиране, а GHCi показва обвивката заедно с полето ѝ getSum.</p></details></div>
+<div class="goal-box"><strong>Цел:</strong> Да събирате списък в един резултат с една машина, вместо всеки път да пишете същата рекурсия.</div>
+<div class="lesson-link"><span>Връзка с основната книга:</span>Глава 8. Рекурсия, списъци и сгъване (в Intus)</div>
+<p>Много задачи върху списък имат една обща форма: започваме от някаква начална стойност, преминаваме през елементите и ги комбинираме. Сума, произведение, слепване на текст и броене са различни задачи, но споделят една структура. Сгъването ни позволява да изразим тази структура с една обща функция.</p>
+<h2>foldr: сгъване отдясно</h2>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ foldr (+) 0 [1,2,3,4]
+10
+λ foldr (*) 1 [1,2,3,4]
+24
+λ putStrLn (foldr (++) "" ["групи", " и ", "монади"])
+групи и монади</code></pre></figure>
+<p>Първият аргумент е операцията за комбиниране, вторият е началната стойност (дъното), а третият е списъкът.</p>
+<p>При сумата дъното е 0, при произведението е 1, а при текста е празният низ. Това са неутралните елементи на съответните операции.</p>
+<p>Нека видим какво всъщност прави foldr:</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ foldr (+) 0 [1,2,3]
+6</code></pre></figure>
+<p>Това е еквивалентно на:</p>
+<figure class="codeblock"><figcaption><span class="code-label">Само за четене</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">1 + (2 + (3 + 0))</code></pre></figure>
+<p>foldr разглежда списъка като глава и опашка. Комбинира главата с резултата от сгъването на опашката. Когато стигне до празния списък, използва началната стойност.</p>
+<p>Типът му показва общия модел:</p>
+<figure class="codeblock"><figcaption><span class="code-label">Само за четене</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">foldr :: (a -&gt; b -&gt; b) -&gt; b -&gt; [a] -&gt; b</code></pre></figure>
+<p>Функцията за комбиниране получава един елемент от списъка и резултата от останалата част. Така резултатът може да бъде от различен тип от елементите на списъка.</p>
+<h2>foldl: сгъване отляво</h2>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ foldl (+) 0 [1,2,3,4]
+10
+λ foldl (\acc x -&gt; acc ++ [x]) [] [1,2,3]
+[1,2,3]</code></pre></figure>
+<p>При foldl началната стойност се превръща в натрупан резултат. При всяка стъпка функцията получава натрупаното досега и следващия елемент.</p>
+<p>Например:</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ foldl (-) 0 [1,2,3]
+-6</code></pre></figure>
+<p>Концептуално това означава:</p>
+<figure class="codeblock"><figcaption><span class="code-label">Само за четене</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">((0 - 1) - 2) - 3</code></pre></figure>
+<p>Резултатът е -6.</p>
+<p>За сравнение:</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ foldr (-) 0 [1,2,3]
+2</code></pre></figure>
+<p>се разгъва като:</p>
+<figure class="codeblock"><figcaption><span class="code-label">Само за четене</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">1 - (2 - (3 - 0))</code></pre></figure>
+<p>Резултатът е 2.</p>
+<p>При събиране двата начина дават еднакъв резултат, но при операции, при които редът има значение, резултатите могат да се различават.</p>
+<p><strong>Запомнете:</strong> foldr комбинира всеки елемент с резултата от сгънатата опашка, докато foldl носи натрупан резултат отляво надясно.</p>
+<p>В практиката за строго ляво сгъване често се използва foldl' от Data.List. Той избягва натрупването на дълга верига от неизчислени междинни резултати.</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ import Data.List (foldl')
+λ foldl' (+) 0 [1,2,3,4]
+10</code></pre></figure>
+<h2>foldMap: първо превърни, после комбинирай</h2>
+<p>Понякога всеки елемент трябва първо да бъде преобразуван в стойност, която може да се комбинира. foldMap извършва двете операции заедно: преобразува всеки елемент и комбинира получените резултати чрез моноидната операция.</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ import Data.Monoid (Sum(..), Product(..))
+λ foldMap Sum [1,2,3,4]
+Sum {getSum = 10}
+λ foldMap Product [1,2,3,4]
+Product {getProduct = 24}</code></pre></figure>
+<p>Sum и Product са обвивки около числа. Те определят различни операции за комбиниране:</p>
+<ul>
+<li>Sum използва събиране и има за неутрален елемент 0.</li>
+<li>Product използва умножение и има за неутрален елемент 1.</li>
+</ul>
+<p>Така една и съща поредица от числа може да бъде сгъната по два различни начина.</p>
+<p>Списъците също образуват моноид чрез конкатенация:</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ foldMap (\word -&gt; [length word]) ["групи", "монади"]
+[5,6]</code></pre></figure>
+<p>Резултатът е:</p>
+<figure class="codeblock"><figcaption><span class="code-label">Само за четене</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">[5,6]</code></pre></figure>
+<p>Всяка дума се превръща в списък с дължината ѝ, а получените списъци се слепват.</p>
+<p>Типът на foldMap показва тази идея:</p>
+<figure class="codeblock"><figcaption><span class="code-label">Само за четене</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">foldMap :: Monoid m =&gt; (a -&gt; m) -&gt; [a] -&gt; m</code></pre></figure>
+<p>Получаваме функция, която превръща елемент от тип <code>a</code> в моноид от тип <code>m</code>. След това комбинираме всички получени стойности.</p>
+<p>Тук Глава 7 и Глава 8 се срещат съвсем практично: списъкът предоставя елементите, функцията ги преобразува, а моноидът определя как да бъдат комбинирани.</p>
+<div class="summary-box"><h3>Обобщение</h3>
+<p>foldr и foldl обобщават рекурсивното обработване на списък. Операцията казва как се комбинират стойностите, а началната стойност определя дъното на изчислението.</p>
+<p>foldMap прави още една стъпка: първо преобразува всеки елемент в моноидна стойност, а после комбинира резултатите според законите на моноида.</p>
+<p>Сгъването е рекурсия, превърната в общ модел.</p></div>
+<h2>Упражнения</h2>
+<div class="exercise"><h4>Упражнение H8.1</h4><p>Какво е:</p><figure class="codeblock"><figcaption><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">foldr (+) 0 [5,6,7]</code></pre></figure><details><summary>Покажи отговора</summary><p>18.</p></details></div>
+<div class="exercise"><h4>Упражнение H8.2</h4><p>Кое е дъното при <code>foldr (*) 1 xs</code> и защо?</p><details><summary>Покажи отговора</summary><p>1, защото умножението по 1 не променя стойността. Това е неутралният елемент на умножението.</p></details></div>
+<div class="exercise"><h4>Упражнение H8.3</h4><p>Какво прави <code>foldMap Sum [2,3]</code>?</p><details><summary>Покажи отговора</summary><p>Преобразува числата в Sum и ги комбинира чрез събиране. Резултатът е <code>Sum {getSum = 5}</code>.</p></details></div>
+<div class="exercise"><h4>Упражнение H8.4</h4><p>Каква е разликата между следните два израза?</p><figure class="codeblock"><figcaption><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">foldr (-) 0 [1,2,3]
+foldl (-) 0 [1,2,3]</code></pre></figure><details><summary>Покажи отговора</summary><p>Първият връща 2, защото се разгъва като <code>1 - (2 - (3 - 0))</code>.</p><p>Вторият връща -6, защото се разгъва като <code>((0 - 1) - 2) - 3</code>.</p><p>Редът на комбиниране има значение при изваждането.</p></details></div>
 <nav class="pager" aria-label="Навигация между страници"><a href="h07.html"><small>Предишна</small>H7. Списъци: map, filter и рекурсия</a><a class="next" href="h09.html"><small>Следваща</small>H9. Типови класове без магия</a></nav>
 </article></main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
