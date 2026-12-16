@@ -79,6 +79,8 @@ footer.useful-links{z-index:6}
 @media (max-width:1100px){.rozetta-note{display:none}}
 .composition{position:relative;width:min(350px,92vw,44vh);margin:0 auto}
 .composition svg.comp{display:block;width:100%;height:auto;overflow:visible}
+.composition .h-label{transition:fill .25s ease,filter .25s ease;pointer-events:all}
+.composition .h-label:hover{fill:#ff8fd8;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 8px rgba(255,143,216,.9))}
 .pdf-arrow{position:absolute;left:calc(100% - 24px);top:-20px;width:252px;height:78px;overflow:visible;pointer-events:none;z-index:8}
 header.topbar{background:transparent;box-shadow:none}
 @media (max-width:1100px){.pdf-arrow{display:none}}
@@ -136,7 +138,7 @@ header.topbar{background:transparent;box-shadow:none}
 <svg class="comp" viewBox="0 0 470 128" fill="none">
 <path d="M74 62 C165 30,305 30,396 60" stroke="#e66e14" stroke-width="2" stroke-linecap="round"/>
 <path d="M396 60 L379 53 M396 60 L383 72" stroke="#e66e14" stroke-width="2.1" stroke-linecap="round"/>
-<text x="235" y="20" font-family="Caveat,cursive" font-size="27" font-weight="600" text-anchor="middle" fill="#e66e14">h = g ∘ f</text>
+<text class="h-label" x="235" y="20" font-family="Caveat,cursive" font-size="27" font-weight="600" text-anchor="middle" fill="#e66e14">h = g ∘ f</text>
 <path d="M100 84 C135 76,170 76,203 83" stroke="#2b2b2b" stroke-width="1.9" stroke-linecap="round"/>
 <path d="M100 88 C135 81,170 81,201 87" stroke="#a8a8a8" stroke-width="1" stroke-linecap="round"/>
 <path d="M203 83 L190 76 M203 83 L191 92" stroke="#2b2b2b" stroke-width="2" stroke-linecap="round"/>
