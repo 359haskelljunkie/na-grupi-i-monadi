@@ -4,17 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Глава 1. Въведение - Научи Haskell за голямо добро</title>
-<link rel="stylesheet" href="style.css?v=dark3">
-<style>.dark-mode-toggle{position:fixed;top:10px;right:14px;z-index:10000;background:#333;color:#fff;border:2px solid #e66e14;border-radius:999px;min-width:132px;height:46px;padding:0 16px;cursor:pointer;font:700 17px Georgia,serif;box-shadow:0 3px 10px rgba(0,0,0,.35)}body.dark-mode .dark-mode-toggle{background:#f0f0f0;color:#222}</style>
+<title>Въведение - Научи Haskell за голямо добро!</title>
+<link rel="next" href="starting-out.html">
+<link rel="stylesheet" href="style.css?v=auth1">
+<link rel="shortcut icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAOCAMAAAAR8Wy4AAAAVFBMVEUAAAD/u1X/vVL/uFH/ulH/u1H/uVP/ulP/u1L/ulL/rTT/uVP/ulP/ulP/uVL/tUf/ulL/mQD/mwX/nQr/oRT/qSn/qy7/rTP/s0P/tUj/t03/ulMrUzK5AAAAEXRSTlMADx8vP09fb3+fr6+/z9/v7zyV9RsAAACBSURBVAgdRcGLEoIgEEDRuyzPAAvT1Pr//wzMmc6BzgpSCAFVTjZjPFnNQ+mCIUgs2RGVwSdJn2Gy4Bjy/hn2yeZMmZxfhmdrmxPAyq1dXg6QoGlup/mwteCdMfelDVvkx2s51nV9ByN0UhNojNFSC5040AhFkMhl8lADfwFwyvAFSa0Gh+dlHzYAAAAASUVORK5CYII=" type="image/png">
 </head>
-<body>
+<body class="introcontent">
 <script>try{if(localStorage.getItem('lyah-bg-theme')==='dark')document.body.classList.add('dark-mode')}catch(e){}</script>
-<header class="top"><a class="brand" href="index.html">Научи Haskell за голямо добро!</a>
-<a href="chapters.html">Съдържание</a></header>
-<button type="button" class="dark-mode-toggle" title="Превключи към тъмна тема" aria-label="Превключи към тъмна тема">🌙 Тъмна</button>
-<main>
-<h1><span class="lam">λ</span> Глава 1. Въведение</h1><h2 id="about-this-tutorial">За този урок</h2>
+<button type="button" class="dark-mode-toggle" title="Превключи към тъмна тема" aria-label="Превключи към тъмна тема" style="position:fixed;top:40px;right:20px;z-index:10000;background:#333;color:#fff;border:2px solid #555;border-radius:50%;width:50px;height:50px;cursor:pointer;font-size:24px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 5px rgba(0,0,0,.3)">🌙</button>
+<div class="bgwrapper">
+<div id="content">
+<div class="footdiv" style="margin-bottom:25px">
+<ul>
+<li style="text-align:left"></li>
+<li style="text-align:center"><a href="chapters.html">Съдържание</a></li>
+<li style="text-align:right"><a href="starting-out.html" class="nxtlink">Първи стъпки</a></li>
+</ul>
+</div>
+<h1>Въведение</h1>
+<h2 id="about-this-tutorial">За този урок</h2>
 <p>Добре дошли в <strong>Learn You a Haskell for Great Good</strong>!
 Ако четете това, най-вероятно искате да научите Haskell.
 Е, дошли сте на правилното място, но нека първо поговорим малко за този урок.</p>
@@ -98,13 +106,24 @@ Haskell използва много добра система за типове,
 Ако промените файла .hs, просто изпълнете <code>:l myfunctions</code> отново или направете <code>:r</code>, което е еквивалентно, защото презарежда текущия файл.
 Обичайният ми работен процес, когато си играя с разни неща, е да дефинирам някои функции във файл .hs, да го заредя и да се занимавам с тях, после да променя файла .hs, да го заредя отново и така нататък.
 Това ще правим и тук.</p>
-<nav class="pager"><span></span><a href="starting-out.html">Първи стъпки &rarr;</a></nav>
-</main>
-<footer>Български превод на <b>Learn You a Haskell for Great Good!</b> от <b>Miran Lipovača</b>.
-Оригинал: <a href="https://learnyouahaskell.github.io/">learnyouahaskell.github.io</a>.
-Лиценз: <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">Creative Commons
-Attribution-NonCommercial-ShareAlike 3.0 (CC BY-NC-SA 3.0)</a> - преводът се разпространява
-под същия лиценз, само за некомерсиална употреба.</footer>
-<script src="dark-mode.js?v=dark3"></script>
+<div class="footdiv" style="margin-bottom:25px">
+<ul>
+<li style="text-align:left"></li>
+<li style="text-align:center"><a href="chapters.html">Съдържание</a></li>
+<li style="text-align:right"><a href="starting-out.html" class="nxtlink">Първи стъпки</a></li>
+</ul>
+</div>
+<a class="our-ad" href="https://haskelljunkie.xyz/">λ На групи и монади
+<small>Теория на категориите и Haskell - нашата книга на haskelljunkie.xyz</small></a>
+<div class="attrib">Български превод на <b>Learn You a Haskell for Great Good!</b>
+от <b>Miran Lipovača</b>. Оригинал:
+<a href="https://learnyouahaskell.github.io/">learnyouahaskell.github.io</a>.
+Това произведение е лицензирано под
+<a href="https://creativecommons.org/licenses/by-nc-sa/3.0/" rel="license">Creative Commons
+Attribution-Noncommercial-Share Alike 3.0 Unported License</a> - преводът се разпространява
+под същия лиценз, само за некомерсиална употреба.</div>
+</div>
+</div>
+<script src="dark-mode.js?v=auth1"></script>
 </body>
 </html>

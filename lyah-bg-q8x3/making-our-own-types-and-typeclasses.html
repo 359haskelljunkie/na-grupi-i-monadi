@@ -4,17 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Глава 8. Създаване на собствени типове и типови класове - Научи Haskell за голямо добро</title>
-<link rel="stylesheet" href="style.css?v=dark3">
-<style>.dark-mode-toggle{position:fixed;top:10px;right:14px;z-index:10000;background:#333;color:#fff;border:2px solid #e66e14;border-radius:999px;min-width:132px;height:46px;padding:0 16px;cursor:pointer;font:700 17px Georgia,serif;box-shadow:0 3px 10px rgba(0,0,0,.35)}body.dark-mode .dark-mode-toggle{background:#f0f0f0;color:#222}</style>
+<title>Създаване на собствени типове и типови класове - Научи Haskell за голямо добро!</title>
+<link rel="prev" href="modules.html"><link rel="next" href="input-and-output.html">
+<link rel="stylesheet" href="style.css?v=auth1">
+<link rel="shortcut icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAOCAMAAAAR8Wy4AAAAVFBMVEUAAAD/u1X/vVL/uFH/ulH/u1H/uVP/ulP/u1L/ulL/rTT/uVP/ulP/ulP/uVL/tUf/ulL/mQD/mwX/nQr/oRT/qSn/qy7/rTP/s0P/tUj/t03/ulMrUzK5AAAAEXRSTlMADx8vP09fb3+fr6+/z9/v7zyV9RsAAACBSURBVAgdRcGLEoIgEEDRuyzPAAvT1Pr//wzMmc6BzgpSCAFVTjZjPFnNQ+mCIUgs2RGVwSdJn2Gy4Bjy/hn2yeZMmZxfhmdrmxPAyq1dXg6QoGlup/mwteCdMfelDVvkx2s51nV9ByN0UhNojNFSC5040AhFkMhl8lADfwFwyvAFSa0Gh+dlHzYAAAAASUVORK5CYII=" type="image/png">
 </head>
-<body>
+<body class="introcontent">
 <script>try{if(localStorage.getItem('lyah-bg-theme')==='dark')document.body.classList.add('dark-mode')}catch(e){}</script>
-<header class="top"><a class="brand" href="index.html">Научи Haskell за голямо добро!</a>
-<a href="chapters.html">Съдържание</a></header>
-<button type="button" class="dark-mode-toggle" title="Превключи към тъмна тема" aria-label="Превключи към тъмна тема">🌙 Тъмна</button>
-<main>
-<h1><span class="lam">λ</span> Глава 8. Създаване на собствени типове и типови класове</h1><p>В предишните глави разгледахме някои съществуващи типове и типови класове в Haskell.
+<button type="button" class="dark-mode-toggle" title="Превключи към тъмна тема" aria-label="Превключи към тъмна тема" style="position:fixed;top:40px;right:20px;z-index:10000;background:#333;color:#fff;border:2px solid #555;border-radius:50%;width:50px;height:50px;cursor:pointer;font-size:24px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 5px rgba(0,0,0,.3)">🌙</button>
+<div class="bgwrapper">
+<div id="content">
+<div class="footdiv" style="margin-bottom:25px">
+<ul>
+<li style="text-align:left"><a href="modules.html" class="prevlink">Модули</a></li>
+<li style="text-align:center"><a href="chapters.html">Съдържание</a></li>
+<li style="text-align:right"><a href="input-and-output.html" class="nxtlink">Вход и изход</a></li>
+</ul>
+</div>
+<h1>Създаване на собствени типове и типови класове</h1>
+<p>В предишните глави разгледахме някои съществуващи типове и типови класове в Haskell.
 В тази глава ще научим как да създаваме собствени и как да ги накараме да работят!</p>
 <h2 id="algebraic-data-types">Въведение в алгебричните типове данни</h2>
 <p>Досега се натъкнахме на много типове данни.
@@ -1178,7 +1186,7 @@ ghci&gt; yesnoIf Nothing &quot;YEAH!&quot; &quot;NO!&quot;
 Приятелствахме с <code>Eq</code>, който е за неща, които могат да се приравняват.
 Видяхме <code>Show</code>, който представя интерфейс за типове, чиито стойности могат да се показват като низове.
 Нашият добър приятел <code>Read</code> е там всеки път, когато трябва да преобразуваме низ в стойност от някакъв тип.
-А сега ще разгледаме типовия клас <code>Functor</code>, който е основно за неща, върху които може да се прилага <code>map</code>.
+А сега ще разгледаме типовия клас <code class="label class">Functor</code>, който е основно за неща, върху които може да се прилага <code>map</code>.
 Вероятно сега мислите за списъци, тъй като прилагането на <code>map</code> върху списъци е толкова доминиращ идиом в Haskell.
 И сте прави, типът списък е част от типовия клас <code>Functor</code>.</p>
 <p>Какъв по-добър начин да опознаем типовия клас <code>Functor</code> от това да видим как е реализиран?
@@ -1450,13 +1458,24 @@ Barry :: (* -&gt; *) -&gt; * -&gt; * -&gt; *
 Обикновено просто ще трябва да приложите частично собствения си тип до <code>* -&gt; *</code> или <code>*</code>, когато го правите екземпляр на един от стандартните типови класове, но е добре да знаете как и защо това всъщност работи.
 Интересно е и да се види, че типовете имат свои малки типове.
 Отново, всъщност не е нужно да разбирате всичко, което направихме тук, за да продължите да четете, но ако разбирате как работят видовете, шансовете са, че имате много солидно разбиране на типовата система на Haskell.</p>
-<nav class="pager"><a href="modules.html">&larr; Модули</a><a href="input-and-output.html">Вход и изход &rarr;</a></nav>
-</main>
-<footer>Български превод на <b>Learn You a Haskell for Great Good!</b> от <b>Miran Lipovača</b>.
-Оригинал: <a href="https://learnyouahaskell.github.io/">learnyouahaskell.github.io</a>.
-Лиценз: <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">Creative Commons
-Attribution-NonCommercial-ShareAlike 3.0 (CC BY-NC-SA 3.0)</a> - преводът се разпространява
-под същия лиценз, само за некомерсиална употреба.</footer>
-<script src="dark-mode.js?v=dark3"></script>
+<div class="footdiv" style="margin-bottom:25px">
+<ul>
+<li style="text-align:left"><a href="modules.html" class="prevlink">Модули</a></li>
+<li style="text-align:center"><a href="chapters.html">Съдържание</a></li>
+<li style="text-align:right"><a href="input-and-output.html" class="nxtlink">Вход и изход</a></li>
+</ul>
+</div>
+<a class="our-ad" href="https://haskelljunkie.xyz/">λ На групи и монади
+<small>Теория на категориите и Haskell - нашата книга на haskelljunkie.xyz</small></a>
+<div class="attrib">Български превод на <b>Learn You a Haskell for Great Good!</b>
+от <b>Miran Lipovača</b>. Оригинал:
+<a href="https://learnyouahaskell.github.io/">learnyouahaskell.github.io</a>.
+Това произведение е лицензирано под
+<a href="https://creativecommons.org/licenses/by-nc-sa/3.0/" rel="license">Creative Commons
+Attribution-Noncommercial-Share Alike 3.0 Unported License</a> - преводът се разпространява
+под същия лиценз, само за некомерсиална употреба.</div>
+</div>
+</div>
+<script src="dark-mode.js?v=auth1"></script>
 </body>
 </html>

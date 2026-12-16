@@ -4,17 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Глава 2. Първи стъпки - Научи Haskell за голямо добро</title>
-<link rel="stylesheet" href="style.css?v=dark3">
-<style>.dark-mode-toggle{position:fixed;top:10px;right:14px;z-index:10000;background:#333;color:#fff;border:2px solid #e66e14;border-radius:999px;min-width:132px;height:46px;padding:0 16px;cursor:pointer;font:700 17px Georgia,serif;box-shadow:0 3px 10px rgba(0,0,0,.35)}body.dark-mode .dark-mode-toggle{background:#f0f0f0;color:#222}</style>
+<title>Първи стъпки - Научи Haskell за голямо добро!</title>
+<link rel="prev" href="introduction.html"><link rel="next" href="types-and-typeclasses.html">
+<link rel="stylesheet" href="style.css?v=auth1">
+<link rel="shortcut icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAOCAMAAAAR8Wy4AAAAVFBMVEUAAAD/u1X/vVL/uFH/ulH/u1H/uVP/ulP/u1L/ulL/rTT/uVP/ulP/ulP/uVL/tUf/ulL/mQD/mwX/nQr/oRT/qSn/qy7/rTP/s0P/tUj/t03/ulMrUzK5AAAAEXRSTlMADx8vP09fb3+fr6+/z9/v7zyV9RsAAACBSURBVAgdRcGLEoIgEEDRuyzPAAvT1Pr//wzMmc6BzgpSCAFVTjZjPFnNQ+mCIUgs2RGVwSdJn2Gy4Bjy/hn2yeZMmZxfhmdrmxPAyq1dXg6QoGlup/mwteCdMfelDVvkx2s51nV9ByN0UhNojNFSC5040AhFkMhl8lADfwFwyvAFSa0Gh+dlHzYAAAAASUVORK5CYII=" type="image/png">
 </head>
-<body>
+<body class="introcontent">
 <script>try{if(localStorage.getItem('lyah-bg-theme')==='dark')document.body.classList.add('dark-mode')}catch(e){}</script>
-<header class="top"><a class="brand" href="index.html">Научи Haskell за голямо добро!</a>
-<a href="chapters.html">Съдържание</a></header>
-<button type="button" class="dark-mode-toggle" title="Превключи към тъмна тема" aria-label="Превключи към тъмна тема">🌙 Тъмна</button>
-<main>
-<h1><span class="lam">λ</span> Глава 2. Първи стъпки</h1><h2 id="ready-set-go">На старт, внимание, старт!</h2>
+<button type="button" class="dark-mode-toggle" title="Превключи към тъмна тема" aria-label="Превключи към тъмна тема" style="position:fixed;top:40px;right:20px;z-index:10000;background:#333;color:#fff;border:2px solid #555;border-radius:50%;width:50px;height:50px;cursor:pointer;font-size:24px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 5px rgba(0,0,0,.3)">🌙</button>
+<div class="bgwrapper">
+<div id="content">
+<div class="footdiv" style="margin-bottom:25px">
+<ul>
+<li style="text-align:left"><a href="introduction.html" class="prevlink">Въведение</a></li>
+<li style="text-align:center"><a href="chapters.html">Съдържание</a></li>
+<li style="text-align:right"><a href="types-and-typeclasses.html" class="nxtlink">Типове и типови класове</a></li>
+</ul>
+</div>
+<h1>Първи стъпки</h1>
+<h2 id="ready-set-go">На старт, внимание, старт!</h2>
 <p><img alt="яйце" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANYAAAC7CAMAAAAuV5CYAAAABGdBTUEAAK/INwWK6QAAABl0RVh0U29mdHdhcmUAQWRvYmUgSW1hZ2VSZWFkeXHJZTwAAAMAUExURQAAAP+ZAOviyz48Nry1og8PDR8eG315bJyXh8vEsF5aUS8tKOvbfdvTvRAQEI2IevDw8A8OCF5XMvvqi9vMdU5LQ8u+bD46IdDQ0G1pXryvZPz14n11Q6ymlR8dEP357P/++2BgYPz356CgoDAwMPvrjYCAgP/++C8rGf///fvy2/zvpJySU+Dg4FBQUPvx00BAQA8MA/vz3SAgIPvwyf31w+nQQ/vunHBwcP789puKLf768U5JKS4pDcDAwPvvuf730l1TG/7785CQkP764fvrldnCP//98B8bCcq0Om1mOv/76f/9+LCwsI2DS/zwrD43EqygXP32yn9MAPvsn/vslYx8KP3zu/vwxPvvv/zys/vxzvvsmvvtpf357rqmNvnhV/346vz25fv04PnfUWxhH01FFvvutPrpgquYMfvrkP752fvur49WAProfu+PAPruvfrndnxvJPniXx8TAPrkai8cAE8vAPrqoj47LW9CAD89OPrkZ/njY/nhW/neS/nfT/vtqvrlfrupRT8mAPngU9+FAPrrq/rlbp9fAPnhY93ZydvOmX9+e01GH725q7y3punTXl85AM/PzJ+ckerWZ+zn125nQ76BGT46JO23Q4x/M313Xe3p2/nkdf6jEE5KOvzQXF1UI/6tIYyCQ/rvxtrDRvvabPnjbKydTJyNPPrpmV1WKt7b0pyPQuvhwu2tMvrwz66CKf2yKU5MRu/u6MvDoOvjzcvDp7+/vezl0ox9LOnQR6udSK54GdvNkMq3Sn12Uqynl11XNq9pAJ9kCJyQSG1mP86LGdy9XE9NSE4/GY2JfD48MXxxNvvfderblczAfOnRS52DOt2pOtzVwn5lKa2WS4+NiOnTU+7r4+rfsOzHXPrmcq2RQ+rUWn5bGbqnOYyEXuvWdT81GX56Yd2uQ4yBP/3BQ15IGc3JvLyyc8zFsi8sI/rnevnmh96VGZ+em8q4Vf6eCNvKaY6Lg+2oKfrokP6oGZyTbOzio82kQ/neSPvqhvvy2f///6Ha2f8AAAEAdFJOU////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wBT9wclAAASKklEQVR42tSddXzbWLbHb2SGmGI7dmO2kzjkOPY0jYMNtUmatE1fcdpmtjCdDnVmOsyzAzs7O8vM9Hbf8u7bx8z8Fh/sPmZmRkvae68kW7YkW7Ilw/kjn3xiOdLX55zfORckA7q15lpczaRANjPE2Uw26wDZmeSEqqcBrWQKrGYc2fhOQPDCYjKeyseT3Yg1Ec+n4jWc4oLM8cXuwpqYcTiGAnUjNJl3JF3dgoWY4jJzZzHuGHJ1A1Yg64gHFAWrY7XTsVyrDseM0k8/kEotdjJWIAOyO1V/G15bu3s/306srR2ufmPSMdSxWDD/Zyb4PCfOjJ0ixe3U2JkTa3wvZ7OuTsSaGHLky3Xo7v1jg2R9O3CmjDbjCHQc1kQcZLj0OHJmjFRgYweHOWcnOwvLNQNYPR8+eIxUbgcYsoBjsZOwVh2ZQONM2AbPHEE1zJHsGCxXJr/IxN4g2YwdW0P+SnYIViCfQRLWuKN4sXgE+svVEVhJB6pTJwZJVWzscCbTCVhx6KrhMypBoRz7P9tQ27FcWdjM7T9Fqml+906bsQL5wPDBQVJl222oLKuHtZhy3X2AVN9CKVcbsZKZHxwjNbH+9xxpG9bQzH5SI/O69x1sD5Yr/s4DpGY27rbf2g4sV/bvSS1t3kMeG245lutJv6ZUKAzJA8MtxppIeUmN7WiEVMbVPNaiY4vU3CJHlXE1jZU0jmtPRe5z2xVxNYs1BMO+FQZVQwlXc1iuTMTbEirSC7xKuEBzYjFvJ1tkHuQu8tYWYLVELCrdRZ7QHGvIPU620Bh3kWvaYrmyaX8rqTh3DR7WEmvR4bGTrTXWXbJko0GsGRyA46GQ3Dj0eiIAmjtkb9ZdsmSjIaxAKg3P4E/jC5Wl8H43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" />
 Добре, да започваме!
 Ако сте от онези ужасни хора, които не четат въведенията към нещата, и сте го прескочили, може би все пак е добре да прочетете последния раздел от въведението, защото там се обяснява какво ви е нужно, за да следвате този урок, и как ще зареждаме функции.
@@ -314,21 +322,21 @@ True
 </code></pre>
 <p>Какво друго можете да правите със списъци?
 Ето някои основни функции, които работят върху списъци.</p>
-<p><code>head</code> взема списък и връща главата му.
+<p><code class="label function">head</code> взема списък и връща главата му.
 Главата на списъка е по същество първият му елемент.</p>
 <pre><code>ghci&gt; head [5,4,3,2,1]
 5
 </code></pre>
-<p><code>tail</code> взема списък и връща опашката му.
+<p><code class="label function">tail</code> взема списък и връща опашката му.
 С други думи, отрязва главата на списъка.</p>
 <pre><code>ghci&gt; tail [5,4,3,2,1]
 [4,3,2,1]
 </code></pre>
-<p><code>last</code> взема списък и връща последния му елемент.</p>
+<p><code class="label function">last</code> взема списък и връща последния му елемент.</p>
 <pre><code>ghci&gt; last [5,4,3,2,1]
 1
 </code></pre>
-<p><code>init</code> взема списък и връща всичко освен последния му елемент.</p>
+<p><code class="label function">init</code> взема списък и връща всичко освен последния му елемент.</p>
 <pre><code>ghci&gt; init [5,4,3,2,1]
 [5,4,3,2]
 </code></pre>
@@ -343,11 +351,11 @@ True
 Ако няма чудовище, то няма глава.
 Когато използвате <code>head</code>, <code>tail</code>, <code>last</code> и <code>init</code>, внимавайте да не ги използвате върху празни списъци.
 Тази грешка не може да се хване по време на компилиране, така че винаги е добра практика да вземате предпазни мерки срещу това случайно да кажете на Haskell да ви даде някакви елементи от празен списък.</p>
-<p><code>length</code> взема списък и връща дължината му, очевидно.</p>
+<p><code class="label function">length</code> взема списък и връща дължината му, очевидно.</p>
 <pre><code>ghci&gt; length [5,4,3,2,1]
 5
 </code></pre>
-<p><code>null</code> проверява дали даден списък е празен.
+<p><code class="label function">null</code> проверява дали даден списък е празен.
 Ако е празен, връща <code>True</code>, в противен случай връща <code>False</code>.
 Използвайте тази функция вместо <code>xs == []</code> (ако имате списък, наречен <code>xs</code>).</p>
 <pre><code>ghci&gt; null [1,2,3]
@@ -355,11 +363,11 @@ False
 ghci&gt; null []
 True
 </code></pre>
-<p><code>reverse</code> обръща списък наобратно.</p>
+<p><code class="label function">reverse</code> обръща списък наобратно.</p>
 <pre><code>ghci&gt; reverse [5,4,3,2,1]
 [1,2,3,4,5]
 </code></pre>
-<p><code>take</code> взема число и списък.
+<p><code class="label function">take</code> взема число и списък.
 Тя извлича толкова елементи от началото на списъка.
 Гледайте.</p>
 <pre><code>ghci&gt; take 3 [5,4,3,2,1]
@@ -373,7 +381,7 @@ ghci&gt; take 0 [6,6,6]
 </code></pre>
 <p>Вижте как, ако се опитаме да вземем повече елементи, отколкото има в списъка, тя просто връща списъка.
 Ако се опитаме да вземем 0 елемента, получаваме празен списък.</p>
-<p><code>drop</code> работи по подобен начин, само че изпуска посочения брой елементи от началото на списъка.</p>
+<p><code class="label function">drop</code> работи по подобен начин, само че изпуска посочения брой елементи от началото на списъка.</p>
 <pre><code>ghci&gt; drop 3 [8,4,2,1,5,6]
 [1,5,6]
 ghci&gt; drop 0 [1,2,3,4]
@@ -381,15 +389,15 @@ ghci&gt; drop 0 [1,2,3,4]
 ghci&gt; drop 100 [1,2,3,4]
 []
 </code></pre>
-<p><code>maximum</code> взема списък от неща, които могат да се поставят в някакъв ред, и връща най-големия елемент.</p>
-<p><code>minimum</code> връща най-малкия.</p>
+<p><code class="label function">maximum</code> взема списък от неща, които могат да се поставят в някакъв ред, и връща най-големия елемент.</p>
+<p><code class="label function">minimum</code> връща най-малкия.</p>
 <pre><code>ghci&gt; minimum [8,4,2,1,5,6]
 1
 ghci&gt; maximum [1,9,2,3,4]
 9
 </code></pre>
-<p><code>sum</code> взема списък от числа и връща сумата им.</p>
-<p><code>product</code> взема списък от числа и връща произведението им.</p>
+<p><code class="label function">sum</code> взема списък от числа и връща сумата им.</p>
+<p><code class="label function">product</code> взема списък от числа и връща произведението им.</p>
 <pre><code>ghci&gt; sum [5,2,1,6,3,2,5,7]
 31
 ghci&gt; product [6,2,1,2]
@@ -397,7 +405,7 @@ ghci&gt; product [6,2,1,2]
 ghci&gt; product [1,2,5,6,7,9,2,0]
 0
 </code></pre>
-<p><code>elem</code> взема нещо и списък от неща и ни казва дали това нещо е елемент на списъка.
+<p><code class="label function">elem</code> взема нещо и списък от неща и ни казва дали това нещо е елемент на списъка.
 Обикновено се извиква като инфиксна функция, защото така се чете по-лесно.</p>
 <pre><code>ghci&gt; 4 `elem` [3,4,5,6]
 True
@@ -457,19 +465,19 @@ ghci&gt; [3,6..20]
 Ще изчака, за да види какво искате да извадите от този безкраен списък.
 А тук вижда, че искате само първите 24 елемента, и с радост се съгласява.</p>
 <p>Няколко функции, които произвеждат безкрайни списъци:</p>
-<p><code>cycle</code> взема списък и го завърта в безкраен списък.
+<p><code class="label function">cycle</code> взема списък и го завърта в безкраен списък.
 Ако просто се опитате да покажете резултата, той ще продължи завинаги, така че трябва да го отрежете някъде.</p>
 <pre><code>ghci&gt; take 10 (cycle [1,2,3])
 [1,2,3,1,2,3,1,2,3,1]
 ghci&gt; take 12 (cycle &quot;LOL &quot;)
 &quot;LOL LOL LOL &quot;
 </code></pre>
-<p><code>repeat</code> взема елемент и произвежда безкраен списък само от този елемент.
+<p><code class="label function">repeat</code> взема елемент и произвежда безкраен списък само от този елемент.
 Това е като да завъртите списък само с един елемент.</p>
 <pre><code>ghci&gt; take 10 (repeat 5)
 [5,5,5,5,5,5,5,5,5,5]
 </code></pre>
-<p>Макар че е по-просто да използвате функцията <code>replicate</code>, ако искате някакъв брой еднакви елементи в списък.
+<p>Макар че е по-просто да използвате функцията <code class="label function">replicate</code>, ако искате някакъв брой еднакви елементи в списък.
 <code>replicate 3 10</code> връща <code>[10,10,10]</code>.</p>
 <h2 id="im-a-list-comprehension">Аз съм списъчна нотация</h2>
 <p><img alt="жаба" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAACcCAMAAADh7HFbAAAABGdBTUEAAK/INwWK6QAAABl0RVh0U29mdHdhcmUAQWRvYmUgSW1hZ2VSZWFkeXHJZTwAAAMAUExURU92MGm5AFW1CJOwVJFPaGmTUMemrLjfoGGZP3OTYCZmABxMAENiL7D1IFDABGUUOUuJALd3liIGFFlpUFinKGqeAHcXRabJkEinAVGJMBg/ADFpEChKFLWkrJjpAEQPJwkZAC5OBTlqAJvicDYKHyxUABUEDAAAABMzADmZAAQMAEi/AEBAQA4mADSMAEOyAHzkAD8/P8DAwD6lADB/AHdGOSFZACo/AIC9AGlzJr+/v/Dw8FufExUfAOr/wCtyABAQEKDtAICAgAoPAPT88CAgINDQ0O/v72BgYFV+AIrNANPzwH9/fw8PD5PwAN720KCgoJXdAFBQULzsoEpuAODg4GPSIH4wQ2COAHBwcJDfYCAvAJCQkOn54FLPADAwMHnZQHRRNJnzAG9vb19fX0BeAF6UGIIlSKX5AKbmgB8fH3k7P1jSAGrbALCwsM/Pz2V+IW7VMFeqDq+vr2KJHN/f35+fn1jPEDVPAMjvsHFdMk9PTy8vL21nK17VAITcULHpkI3tAB42EHbhAJ/2AIfqAGTYANLyv4HnAHnYP6blf0mpEHDeAI+PjwgBBHWtAGPSH/X/4Lzrn8D9QLD9EDxsIFjHADQ8MITbT27VL1wRNFjPD+D+oF7FIIvSYKxhhDpbAMX9UHR8cMfvr2l5YI0oWPjx9LC/kIDPUI7kAMPjsM7mwNnp0NX+gKzckEaGIGCvMFCuAECPEHC/QBkpEM/ZuWnJMCghJDsjHDZ2EBQpANnEzrS8r0k0PoTUALXtQOXv0IG5YOj432DBAD5yAPDj6XjOAG5RO2RsYDkkLmmsQL+MpCxcEKSsoJzoUI/fX5iRlF+GQJU2Y0pPQN31z+HG05HJcFPCD5C+MDo/MEuSIIbGYE61DzuCEEN1AFm4HzA/EISMfyk5IEKcCM3lv2lUXnq6AJl4iEm1APD/0IrSX6J5jLPToDF1AH/PT6Ssn6q/gFPCEF7FHy1fABQcEPr/8GS8L2S8MHWjIK7GoElZP6v9AIYaTf///03MAP///7r5dWsAAAEAdFJOU////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wBT9wclAAANwUlEQVR42sydd3zTZhrHgbZ3h3QtlGtSzqWN2tC8kmzZxHbsOI4vjkeWHRKyyN4BEiAhQFhhllEoUHpt6d77usftvUd7i9t77+P2XT+9S/L6XsmOI9uSLMmW7d9fAcfSl0fP87zv877PKxaFNFaVx2OIqKk7TddcpC1xjXt/MFgW0Y4hYOhuzXFoZxMAY8XF09VzUe0YBjXmHIZ2drhBWGVzPFUH65tyFrrKP71jLAw9MRej6v01OQo9Ds4iPBbZ3Tc3l2ZqjaCrwC4WbwgUAz8YTqAe685FaEMUdKJsqH64Oo56wl2Ve9CN9XzMqeld8bYO9jlzDropWM3m5eBQMV/1vJ/BeK5BO2lAkySpwyoovvS8nzGCxLFrXn+tv3D0cKAhm9ANgdHRzv7TOI3rYTJZKCtmI9l/HWalTHCyf/RwQ4ahA3tHO9sQismKEzRugfJlojAdSQDShhlNsO3Q6N6eTEAH9hZOoltTGLo5TeswJcRR6dHX0bdJzKiHbZ3NPRpC+/YWvkZhOMkAgiQx7jGnJJPRRgLAkreNBjSBDlx9wcYax4aiDaZRiJwBjM2yuzCQXuiei0+EH6YJaiK90UYTuPHBw750QfdcvMAA3KoRb1QUMrjO2BlIA7Rv72Uk0FXAjMiEETT2TEOK0IHvXUMTFfo0sxkxko1jzIjGnwR7k8D2Y18K0IHXdUBHpd2aunfuQmN+MBicRiM9SkMosvmuZ8HpV5vVQjf/iKBtaXdkK/mO7/BnUlNlZWeHiscYElsgN9JffVEVdPN5gtDAk20Vt8wJaWLHELI6bgy7i4lknvEphm5eRDBGDSLNit8zJ66J4H6UP7hfxImXG5RBP3eeJrRAhhbyTd+cpKaC7lU/YX8Vo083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" />
@@ -612,13 +620,13 @@ ghci&gt; [ [ x | x &lt;- xs, even x ] | xs &lt;- xxs]
 <p>Подобно на списъците, кортежите могат да се сравняват помежду си, ако компонентите им могат да се сравняват.
 Само че не можете да сравнявате два кортежа с различни размери, докато можете да сравнявате два списъка с различни размери.
 Две полезни функции, които работят върху двойки:</p>
-<p><code>fst</code> взема двойка и връща първия ѝ компонент.</p>
+<p><code class="label function">fst</code> взема двойка и връща първия ѝ компонент.</p>
 <pre><code>ghci&gt; fst (8,11)
 8
 ghci&gt; fst (&quot;Wow&quot;, False)
 &quot;Wow&quot;
 </code></pre>
-<p><code>snd</code> взема двойка и връща втория ѝ компонент.
+<p><code class="label function">snd</code> взема двойка и връща втория ѝ компонент.
 Изненада!</p>
 <pre><code>ghci&gt; snd (8,11)
 11
@@ -630,7 +638,7 @@ False
 Няма да работят върху тройки, 4-кортежи, 5-кортежи и т.н.
 След малко ще разгледаме извличането на данни от кортежи по различни начини.</p>
 </div>
-<p>Една яка функция, която произвежда списък от двойки: <code>zip</code>.
+<p>Една яка функция, която произвежда списък от двойки: <code class="label function">zip</code>.
 Тя взема два списъка и след това ги съединява като цип в един списък, като свързва съответстващите елементи в двойки.
 Това е наистина проста функция, но има купища приложения.
 Особено полезна е, когато искате да комбинирате два списъка по някакъв начин или да обхождате два списъка едновременно.
@@ -672,13 +680,24 @@ ghci&gt; rightTriangles'
 <p>И ето го нашия отговор!
 Това е често срещан модел във функционалното програмиране.
 Взимате начален набор от решения и след това прилагате трансформации върху тези решения и ги филтрирате, докато получите правилните.</p>
-<nav class="pager"><a href="introduction.html">&larr; Въведение</a><a href="types-and-typeclasses.html">Типове и типови класове &rarr;</a></nav>
-</main>
-<footer>Български превод на <b>Learn You a Haskell for Great Good!</b> от <b>Miran Lipovača</b>.
-Оригинал: <a href="https://learnyouahaskell.github.io/">learnyouahaskell.github.io</a>.
-Лиценз: <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">Creative Commons
-Attribution-NonCommercial-ShareAlike 3.0 (CC BY-NC-SA 3.0)</a> - преводът се разпространява
-под същия лиценз, само за некомерсиална употреба.</footer>
-<script src="dark-mode.js?v=dark3"></script>
+<div class="footdiv" style="margin-bottom:25px">
+<ul>
+<li style="text-align:left"><a href="introduction.html" class="prevlink">Въведение</a></li>
+<li style="text-align:center"><a href="chapters.html">Съдържание</a></li>
+<li style="text-align:right"><a href="types-and-typeclasses.html" class="nxtlink">Типове и типови класове</a></li>
+</ul>
+</div>
+<a class="our-ad" href="https://haskelljunkie.xyz/">λ На групи и монади
+<small>Теория на категориите и Haskell - нашата книга на haskelljunkie.xyz</small></a>
+<div class="attrib">Български превод на <b>Learn You a Haskell for Great Good!</b>
+от <b>Miran Lipovača</b>. Оригинал:
+<a href="https://learnyouahaskell.github.io/">learnyouahaskell.github.io</a>.
+Това произведение е лицензирано под
+<a href="https://creativecommons.org/licenses/by-nc-sa/3.0/" rel="license">Creative Commons
+Attribution-Noncommercial-Share Alike 3.0 Unported License</a> - преводът се разпространява
+под същия лиценз, само за некомерсиална употреба.</div>
+</div>
+</div>
+<script src="dark-mode.js?v=auth1"></script>
 </body>
 </html>

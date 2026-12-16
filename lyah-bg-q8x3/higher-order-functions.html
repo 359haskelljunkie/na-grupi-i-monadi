@@ -4,17 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Глава 6. Функции от по-висок ред - Научи Haskell за голямо добро</title>
-<link rel="stylesheet" href="style.css?v=dark3">
-<style>.dark-mode-toggle{position:fixed;top:10px;right:14px;z-index:10000;background:#333;color:#fff;border:2px solid #e66e14;border-radius:999px;min-width:132px;height:46px;padding:0 16px;cursor:pointer;font:700 17px Georgia,serif;box-shadow:0 3px 10px rgba(0,0,0,.35)}body.dark-mode .dark-mode-toggle{background:#f0f0f0;color:#222}</style>
+<title>Функции от по-висок ред - Научи Haskell за голямо добро!</title>
+<link rel="prev" href="recursion.html"><link rel="next" href="modules.html">
+<link rel="stylesheet" href="style.css?v=auth1">
+<link rel="shortcut icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAOCAMAAAAR8Wy4AAAAVFBMVEUAAAD/u1X/vVL/uFH/ulH/u1H/uVP/ulP/u1L/ulL/rTT/uVP/ulP/ulP/uVL/tUf/ulL/mQD/mwX/nQr/oRT/qSn/qy7/rTP/s0P/tUj/t03/ulMrUzK5AAAAEXRSTlMADx8vP09fb3+fr6+/z9/v7zyV9RsAAACBSURBVAgdRcGLEoIgEEDRuyzPAAvT1Pr//wzMmc6BzgpSCAFVTjZjPFnNQ+mCIUgs2RGVwSdJn2Gy4Bjy/hn2yeZMmZxfhmdrmxPAyq1dXg6QoGlup/mwteCdMfelDVvkx2s51nV9ByN0UhNojNFSC5040AhFkMhl8lADfwFwyvAFSa0Gh+dlHzYAAAAASUVORK5CYII=" type="image/png">
 </head>
-<body>
+<body class="introcontent">
 <script>try{if(localStorage.getItem('lyah-bg-theme')==='dark')document.body.classList.add('dark-mode')}catch(e){}</script>
-<header class="top"><a class="brand" href="index.html">Научи Haskell за голямо добро!</a>
-<a href="chapters.html">Съдържание</a></header>
-<button type="button" class="dark-mode-toggle" title="Превключи към тъмна тема" aria-label="Превключи към тъмна тема">🌙 Тъмна</button>
-<main>
-<h1><span class="lam">λ</span> Глава 6. Функции от по-висок ред</h1><p><img alt="sun" src="data:image/png;base64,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" /></p>
+<button type="button" class="dark-mode-toggle" title="Превключи към тъмна тема" aria-label="Превключи към тъмна тема" style="position:fixed;top:40px;right:20px;z-index:10000;background:#333;color:#fff;border:2px solid #555;border-radius:50%;width:50px;height:50px;cursor:pointer;font-size:24px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 5px rgba(0,0,0,.3)">🌙</button>
+<div class="bgwrapper">
+<div id="content">
+<div class="footdiv" style="margin-bottom:25px">
+<ul>
+<li style="text-align:left"><a href="recursion.html" class="prevlink">Рекурсия</a></li>
+<li style="text-align:center"><a href="chapters.html">Съдържание</a></li>
+<li style="text-align:right"><a href="modules.html" class="nxtlink">Модули</a></li>
+</ul>
+</div>
+<h1>Функции от по-висок ред</h1>
+<p><img alt="sun" src="data:image/png;base64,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" /></p>
 <p>Функциите в Haskell могат да приемат функции като параметри и да връщат функции като резултат.
 Функция, която прави едно от тези две неща, се нарича функция от по-висок ред.
 Функциите от по-висок ред не са просто част от работата с Haskell - те до голяма степен <em>са</em> самата работа с Haskell.
@@ -221,7 +229,7 @@ ghci&gt; zipWith (flip' div) [2,2..] [10,8,6,4,2]
 [5,4,3,2,1]
 </code></pre>
 <h2 id="maps-and-filters"><code>map</code> и <code>filter</code></h2>
-<p><code>map</code> приема функция и списък и прилага тази функция към всеки елемент в списъка, като дава нов списък.
+<p><code class="function label">map</code> приема функция и списък и прилага тази функция към всеки елемент в списъка, като дава нов списък.
 Нека видим каква е типовата ѝ сигнатура и как е дефинирана.</p>
 <pre><code>map :: (a -&gt; b) -&gt; [a] -&gt; [b]
 map _ [] = []
@@ -245,7 +253,7 @@ ghci&gt; map fst [(1,2),(3,5),(6,3),(2,6),(2,5)]
 <p>Вероятно сте забелязали, че всяко от тези неща би могло да се постигне със списъчна нотация.
 <code>map (+3) [1,5,3,1,6]</code> е същото като да напишете <code>[x+3 | x &lt;- [1,5,3,1,6]]</code>.
 Използването на <code>map</code> обаче е много по-четливо в случаите, в които просто прилагате някаква функция към елементите на списък, особено щом имате работа с <code>map</code> върху <code>map</code> и тогава цялото нещо с многото скоби може да стане малко объркано.</p>
-<p><code>filter</code> е функция, която приема предикат (предикатът е функция, която казва дали нещо е вярно или не, така че в нашия случай функция, която връща булева стойност) и списък и после връща списъка от елементите, които удовлетворяват предиката.
+<p><code class="label function">filter</code> е функция, която приема предикат (предикатът е функция, която казва дали нещо е вярно или не, така че в нашия случай функция, която връща булева стойност) и списък и после връща списъка от елементите, които удовлетворяват предиката.
 Типовата сигнатура и реализацията изглеждат така:</p>
 <pre><code>filter :: (a -&gt; Bool) -&gt; [a] -&gt; [a]
 filter _ [] = []
@@ -307,7 +315,7 @@ largestDivisible = head (filter p [100000,99999..])
 Тъй като накрая използваме само главата на филтрирания списък, няма значение дали филтрираният списък е краен или безкраен.
 Оценяването спира, когато се намери първото подходящо решение.</p>
 <p>След това ще <strong>намерим сумата на всички нечетни квадрати, които са по-малки от 10 000</strong>.
-Първо обаче, тъй като ще я използваме в решението си, ще представим функцията <code>takeWhile</code>.
+Първо обаче, тъй като ще я използваме в решението си, ще представим функцията <code class="label function">takeWhile</code>.
 Тя приема предикат и списък, тръгва от началото на списъка и връща елементите му, докато предикатът връща <code>True</code>.
 Щом се намери елемент, за който предикатът връща <code>False</code>, тя спира.
 Ако искахме да вземем първата дума от низа <code>"elephants know how to party"</code>, бихме могли да направим <code>takeWhile (/=' ') "elephants know how to party"</code> и щяхме да получим <code>"elephants"</code>.
@@ -447,7 +455,7 @@ flip' f = \x y -&gt; f y x
 Бинарната функция се извиква с акумулатора и първия (или последния) елемент и дава нов акумулатор.
 После бинарната функция се извиква отново с новия акумулатор и новия първи (или последен) елемент и така нататък.
 Щом преминем през целия списък, остава само акумулаторът, което е това, до което сме свели списъка.</p>
-<p>Първо нека погледнем функцията <code>foldl</code>, наричана още ляво сгъване.
+<p>Първо нека погледнем функцията <code class="label function">foldl</code>, наричана още ляво сгъване.
 Тя сгъва списъка от лявата страна.
 Бинарната функция се прилага между началната стойност и главата на списъка.
 Това дава нова стойност на акумулатора и бинарната функция се извиква с тази стойност и следващия елемент и т.н.</p>
@@ -499,7 +507,7 @@ elem' y ys = foldl (\acc x -&gt; if x == y then True else acc) False ys
 Ако не е, просто оставяме акумулатора непроменен.
 Ако преди е бил <code>False</code>, остава така, защото този текущ елемент не е той.
 Ако е бил <code>True</code>, го оставяме така.</p>
-<p>Дясното сгъване, <code>foldr</code>, работи по подобен начин на лявото сгъване, само че акумулаторът изяжда стойностите отдясно.
+<p>Дясното сгъване, <code class="function label">foldr</code>, работи по подобен начин на лявото сгъване, само че акумулаторът изяжда стойностите отдясно.
 Също така бинарната функция на лявото сгъване има акумулатора като първи параметър и текущата стойност като втори (тоест <code>\acc x -&gt; ...</code>), а бинарната функция на дясното сгъване има текущата стойност като първи параметър и акумулатора като втори (тоест <code>\x acc -&gt; ...</code>).
 Някак си има смисъл дясното сгъване да има акумулатора отдясно, защото то сгъва от дясната страна.</p>
 <p>Стойността на акумулатора (и следователно резултатът) на сгъване може да бъде от всякакъв тип.
@@ -572,7 +580,7 @@ containsThreeFoldl = foldl (\acc x -&gt; if x == 3 then True else acc) False
 Затова <code>foldr</code> често е по-подходяща за работа с безкрайни списъци.
 Само помнете: <strong>функцията <code>f</code> трябва да бъде мързелива спрямо втория си аргумент, за да завърши <code>foldr</code> рано с резултат</strong>.</p>
 <h3>Други сгъвания</h3>
-<p>Функциите <code>foldl1</code> и <code>foldr1</code> работят много като <code>foldl</code> и <code>foldr</code>, само че не трябва да им подавате изрична начална стойност.
+<p>Функциите <code class="label function">foldl1</code> и <code class="label function">foldr1</code> работят много като <code>foldl</code> и <code>foldr</code>, само че не трябва да им подавате изрична начална стойност.
 Те приемат първия (или последния) елемент на списъка за начална стойност и после започват сгъването с елемента до него.
 Като имаме това предвид, функцията <code>sum</code> може да се реализира така: <code>sum = foldl1 (+)</code>.
 Тъй като те зависят от това списъците, които сгъват, да имат поне един елемент, те предизвикват грешки по време на изпълнение, ако бъдат извикани с празни списъци.
@@ -612,7 +620,7 @@ last' = foldl1 (\_ x -&gt; x)
 По подобен начин правенето на ляво сгъване върху този списък с <code>g</code> като бинарна функция и <code>z</code> като акумулатор е еквивалентно на <code>g (g (g (g z 3) 4) 5) 6</code>.
 Ако използваме <code>flip (:)</code> като бинарна функция и <code>[]</code> като акумулатор (така че обръщаме списъка), тогава това е еквивалентно на <code>flip (:) (flip (:) (flip (:) (flip (:) [] 3) 4) 5) 6</code>.
 И разбира се, ако оцените този израз, получавате <code>[6,5,4,3]</code>.</p>
-<p><code>scanl</code> и <code>scanr</code> са като <code>foldl</code> и <code>foldr</code>, само че връщат списък с всички междинни състояния на акумулатора.
+<p><code class="function label">scanl</code> и <code class="function label">scanr</code> са като <code>foldl</code> и <code>foldr</code>, само че връщат списък с всички междинни състояния на акумулатора.
 Има също <code>scanl1</code> и <code>scanr1</code>, които са аналогични на <code>foldl1</code> и <code>foldr1</code>.</p>
 <pre><code>ghci&gt; scanl (+) 0 [3,5,2,1]
 [0,3,8,10,11]
@@ -761,13 +769,24 @@ oddSquareSum =
     in  sum belowLimit
 </code></pre>
 <p>Няма да спечели никакво състезание по code golf, но някой, който чете функцията, вероятно ще я намери за по-лесна за четене от верига от композиции.</p>
-<nav class="pager"><a href="recursion.html">&larr; Рекурсия</a><a href="modules.html">Модули &rarr;</a></nav>
-</main>
-<footer>Български превод на <b>Learn You a Haskell for Great Good!</b> от <b>Miran Lipovača</b>.
-Оригинал: <a href="https://learnyouahaskell.github.io/">learnyouahaskell.github.io</a>.
-Лиценз: <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">Creative Commons
-Attribution-NonCommercial-ShareAlike 3.0 (CC BY-NC-SA 3.0)</a> - преводът се разпространява
-под същия лиценз, само за некомерсиална употреба.</footer>
-<script src="dark-mode.js?v=dark3"></script>
+<div class="footdiv" style="margin-bottom:25px">
+<ul>
+<li style="text-align:left"><a href="recursion.html" class="prevlink">Рекурсия</a></li>
+<li style="text-align:center"><a href="chapters.html">Съдържание</a></li>
+<li style="text-align:right"><a href="modules.html" class="nxtlink">Модули</a></li>
+</ul>
+</div>
+<a class="our-ad" href="https://haskelljunkie.xyz/">λ На групи и монади
+<small>Теория на категориите и Haskell - нашата книга на haskelljunkie.xyz</small></a>
+<div class="attrib">Български превод на <b>Learn You a Haskell for Great Good!</b>
+от <b>Miran Lipovača</b>. Оригинал:
+<a href="https://learnyouahaskell.github.io/">learnyouahaskell.github.io</a>.
+Това произведение е лицензирано под
+<a href="https://creativecommons.org/licenses/by-nc-sa/3.0/" rel="license">Creative Commons
+Attribution-Noncommercial-Share Alike 3.0 Unported License</a> - преводът се разпространява
+под същия лиценз, само за некомерсиална употреба.</div>
+</div>
+</div>
+<script src="dark-mode.js?v=auth1"></script>
 </body>
 </html>

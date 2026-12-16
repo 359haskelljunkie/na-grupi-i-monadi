@@ -4,17 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Глава 3. Типове и типови класове - Научи Haskell за голямо добро</title>
-<link rel="stylesheet" href="style.css?v=dark3">
-<style>.dark-mode-toggle{position:fixed;top:10px;right:14px;z-index:10000;background:#333;color:#fff;border:2px solid #e66e14;border-radius:999px;min-width:132px;height:46px;padding:0 16px;cursor:pointer;font:700 17px Georgia,serif;box-shadow:0 3px 10px rgba(0,0,0,.35)}body.dark-mode .dark-mode-toggle{background:#f0f0f0;color:#222}</style>
+<title>Типове и типови класове - Научи Haskell за голямо добро!</title>
+<link rel="prev" href="starting-out.html"><link rel="next" href="syntax-in-functions.html">
+<link rel="stylesheet" href="style.css?v=auth1">
+<link rel="shortcut icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAOCAMAAAAR8Wy4AAAAVFBMVEUAAAD/u1X/vVL/uFH/ulH/u1H/uVP/ulP/u1L/ulL/rTT/uVP/ulP/ulP/uVL/tUf/ulL/mQD/mwX/nQr/oRT/qSn/qy7/rTP/s0P/tUj/t03/ulMrUzK5AAAAEXRSTlMADx8vP09fb3+fr6+/z9/v7zyV9RsAAACBSURBVAgdRcGLEoIgEEDRuyzPAAvT1Pr//wzMmc6BzgpSCAFVTjZjPFnNQ+mCIUgs2RGVwSdJn2Gy4Bjy/hn2yeZMmZxfhmdrmxPAyq1dXg6QoGlup/mwteCdMfelDVvkx2s51nV9ByN0UhNojNFSC5040AhFkMhl8lADfwFwyvAFSa0Gh+dlHzYAAAAASUVORK5CYII=" type="image/png">
 </head>
-<body>
+<body class="introcontent">
 <script>try{if(localStorage.getItem('lyah-bg-theme')==='dark')document.body.classList.add('dark-mode')}catch(e){}</script>
-<header class="top"><a class="brand" href="index.html">Научи Haskell за голямо добро!</a>
-<a href="chapters.html">Съдържание</a></header>
-<button type="button" class="dark-mode-toggle" title="Превключи към тъмна тема" aria-label="Превключи към тъмна тема">🌙 Тъмна</button>
-<main>
-<h1><span class="lam">λ</span> Глава 3. Типове и типови класове</h1><h2 id="believe-the-type">Повярвайте на типа</h2>
+<button type="button" class="dark-mode-toggle" title="Превключи към тъмна тема" aria-label="Превключи към тъмна тема" style="position:fixed;top:40px;right:20px;z-index:10000;background:#333;color:#fff;border:2px solid #555;border-radius:50%;width:50px;height:50px;cursor:pointer;font-size:24px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 5px rgba(0,0,0,.3)">🌙</button>
+<div class="bgwrapper">
+<div id="content">
+<div class="footdiv" style="margin-bottom:25px">
+<ul>
+<li style="text-align:left"><a href="starting-out.html" class="prevlink">Първи стъпки</a></li>
+<li style="text-align:center"><a href="chapters.html">Съдържание</a></li>
+<li style="text-align:right"><a href="syntax-in-functions.html" class="nxtlink">Синтаксис във функциите</a></li>
+</ul>
+</div>
+<h1>Типове и типови класове</h1>
+<h2 id="believe-the-type">Повярвайте на типа</h2>
 <p><img alt="муу" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAB/CAMAAABxPBh3AAAABGdBTUEAAK/INwWK6QAAABl0RVh0U29mdHdhcmUAQWRvYmUgSW1hZ2VSZWFkeXHJZTwAAAHpUExURf+uXr+/v4CAgEBAQH9/f8DAwO/v7z8/P/Dw8BAQEF9fXzAwMN/f39DQ0M/Pzw8PD6CgoJCQkCAgIJ+fnx8fHy8vL2BgYI+Pj39mTE9PT3BwcK+vr+Dg4FBQUG9vbw8MCZm/mbCwsD8zJr/vv59/X6XPpQwPDO+/j2Z/Zh8ZE/+1bDM/My8mHLLfsv+9e//fv7+Zct+yhY9yVhkfGc+lfF9MOT9PP//Pn0xfTCYvJk8/L//EinKPcn+ff6+Maf/58//Agm9ZQv/s2f/SpYyvjP/Klf/v3/+vYf/Gjf/p0v/lzP/Ysv/8+VlvWf+zaf/7+P/Ikf+5dP/o0v/VrDw/PP/48v/Zsv+xZf/z5v/y5RwfHP/16//Chv+3cP/r2P/ixTY/Nv/buIKCgv+7d2ZmZiYmJr+mjP/ixv/mzPb29t/MuVlZWUxMTOzs7Pv7+9/Cpe/Cle/s6I92XDMzM7+pkl9WTI98ad/Pv/++f8zMzIyMjH9sWX9pUjw8PNLS0nNzc/Pz89+1jL+zpj85M9/Cpqamps+ylr+ceR8cGenp6dXV1f/27N/VzK+Sda+fj3JychkZGZ+ZkywvLC8sKT82LAwMDJ+Mee/Zwk9JQ+/Str+ff8/Dtnl5eUlJScz/zP/MmQAAAP///////xgVe3oAAACjdFJOU////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wACCrcBAAANtElEQVR42tSc9X/cRhbAV0xL0jKD7bU3trNmhtqOHYY21zRluPbaa3vMzMzM3pH+0hPzSiM5ctL3Q5Y+0X736c2jeeOUlIBkKqKUpKSe0HWatPWcLuWynwRoAmAWM5Vl2+InABr7HmZjFpHcJwC6x/z3I9M2sqIo5rLiMwtNNLVH4Z13f6Cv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" /></p>
 <p>По-рано споменахме, че Haskell има статична типова система.
 Типът на всеки израз е известен по време на компилация, което води до по-безопасен код.
@@ -82,12 +90,12 @@ addThree x y z = x + y + z
 <p>Ако искате да дадете на функцията си типова декларация, но не сте сигурни каква трябва да бъде тя, винаги можете просто да напишете функцията без нея и после да я проверите с <code>:t</code>.
 Функциите също са изрази, така че <code>:t</code> работи и върху тях без проблем.</p>
 <p>Ето преглед на някои често срещани типове.</p>
-<p><code>Int</code> означава цяло число.
+<p><code class="label type">Int</code> означава цяло число.
 Използва се за цели числа.
 <code>7</code> може да бъде <code>Int</code>, но <code>7.2</code> не може.
 <code>Int</code> е ограничен, което означава, че има минимална и максимална стойност.
 Обикновено при 32-битовите машини максималният възможен <code>Int</code> е 2147483647, а минималният е -2147483648.</p>
-<p><code>Integer</code> означава, хм... също цяло число.
+<p><code class="label type">Integer</code> означава, хм... също цяло число.
 Основната разлика е, че той не е ограничен, така че може да се използва за представяне на наистина, наистина големи числа.
 Имам предвид наистина големи.
 <code>Int</code> обаче е по-ефективен.</p>
@@ -97,27 +105,27 @@ factorial n = product [1..n]
 <pre><code>ghci&gt; factorial 50
 30414093201713378043612608166064768844377641568960512000000000000
 </code></pre>
-<p><code>Float</code> е реално число с плаваща запетая и единична точност.</p>
+<p><code class="label type">Float</code> е реално число с плаваща запетая и единична точност.</p>
 <pre><code>circumference :: Float -&gt; Float
 circumference r = 2 * pi * r
 </code></pre>
 <pre><code>ghci&gt; circumference 4.0
 25.132742
 </code></pre>
-<p><code>Double</code> е реално число с плаваща запетая и двойна точност!</p>
+<p><code class="label type">Double</code> е реално число с плаваща запетая и двойна точност!</p>
 <pre><code>circumference' :: Double -&gt; Double
 circumference' r = 2 * pi * r
 </code></pre>
 <pre><code>ghci&gt; circumference' 4.0
 25.132741228718345
 </code></pre>
-<p><code>Bool</code> е булев тип.
+<p><code class="label type">Bool</code> е булев тип.
 Той може да има само две стойности: <code>True</code> и <code>False</code>.</p>
-<p><code>Char</code> представя символ.
+<p><code class="label type">Char</code> представя символ.
 Означава се с единични кавички.
 Списък от символи е низ.</p>
 <p>Кортежите са типове, но зависят както от дължината си, така и от типовете на компонентите си, така че теоретично има безкраен брой типове кортежи, което е твърде много за разглеждане в този урок.
-Забележете, че празният кортеж <code>()</code> също е тип, който може да има само една стойност: <code>()</code></p>
+Забележете, че празният кортеж <code class="label type">()</code> също е тип, който може да има само една стойност: <code>()</code></p>
 <h2 id="type-variables">Типови променливи</h2>
 <p>Как според вас е типът на функцията <code>head</code>?
 Тъй като <code>head</code> приема списък от произволен тип и връща първия елемент, какъв би могъл да бъде той?
@@ -173,7 +181,7 @@ fst :: (a, b) -&gt; a
 Всички стандартни типове в Haskell, с изключение на IO (типът за работа с вход и изход) и функциите, са част от типовия клас <code>Eq</code>.</p>
 <p>Функцията <code>elem</code> има тип <code>(Eq a) =&gt; a -&gt; [a] -&gt; Bool</code>, защото използва <code>==</code> върху списък, за да провери дали някаква стойност, която търсим, е в него.</p>
 <p>Някои основни типови класове:</p>
-<p><code>Eq</code> се използва за типове, които поддържат проверка за равенство.
+<p><code class="label class">Eq</code> се използва за типове, които поддържат проверка за равенство.
 Функциите, които членовете му реализират, са <code>==</code> и <code>/=</code>.
 Така че, ако за типова променлива във функция има класово ограничение <code>Eq</code>, тя използва <code>==</code> или <code>/=</code> някъде в дефиницията си.
 Всички типове, които споменахме по-рано, с изключение на функциите, са част от <code>Eq</code>, така че при тях може да се проверява равенство.</p>
@@ -188,14 +196,14 @@ True
 ghci&gt; 3.432 == 3.432
 True
 </code></pre>
-<p><code>Ord</code> е за типове, които имат подредба.</p>
+<p><code class="label class">Ord</code> е за типове, които имат подредба.</p>
 <pre><code>ghci&gt; :t (&gt;)
 (&gt;) :: (Ord a) =&gt; a -&gt; a -&gt; Bool
 </code></pre>
 <p>Всички типове, които разгледахме досега, с изключение на функциите, са част от <code>Ord</code>.
 <code>Ord</code> обхваща всички стандартни функции за сравнение, като <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code> и <code>&lt;=</code>.
 Функцията <code>compare</code> приема два члена на <code>Ord</code> от един и същи тип и връща подредба.
-<code>Ordering</code> е тип, който може да бъде <code>GT</code>, <code>LT</code> или <code>EQ</code>, което означава съответно <em>по-голямо от</em>, <em>по-малко от</em> и <em>равно</em>.</p>
+<code class="label type">Ordering</code> е тип, който може да бъде <code>GT</code>, <code>LT</code> или <code>EQ</code>, което означава съответно <em>по-голямо от</em>, <em>по-малко от</em> и <em>равно</em>.</p>
 <p>За да бъде член на <code>Ord</code>, един тип първо трябва да има членство в престижния и ексклузивен клуб <code>Eq</code>.</p>
 <pre><code>ghci&gt; &quot;Abrakadabra&quot; &lt; &quot;Zebra&quot;
 True
@@ -206,7 +214,7 @@ True
 ghci&gt; 5 `compare` 3
 GT
 </code></pre>
-<p>Членовете на <code>Show</code> могат да бъдат представяни като низове.
+<p>Членовете на <code class="label class">Show</code> могат да бъдат представяни като низове.
 Всички типове, разгледани досега, с изключение на функциите, са част от <code>Show</code>.
 Най-използваната функция, която работи с типовия клас <code>Show</code>, е <code>show</code>.
 Тя приема стойност, чийто тип е член на <code>Show</code>, и ни я представя като низ.</p>
@@ -217,7 +225,7 @@ ghci&gt; show 5.334
 ghci&gt; show True
 &quot;True&quot;
 </code></pre>
-<p><code>Read</code> е донякъде противоположният типов клас на <code>Show</code>.
+<p><code class="label class">Read</code> е донякъде противоположният типов клас на <code>Show</code>.
 Функцията <code>read</code> приема низ и връща тип, който е член на <code>Read</code>.</p>
 <pre><code>ghci&gt; read &quot;True&quot; || False
 True
@@ -268,7 +276,7 @@ ghci&gt; read &quot;(3, 'a')&quot; :: (Int, Char)
 За да види какъв е типът, Haskell би трябвало всъщност да оцени <code>read "5"</code>.
 Но тъй като Haskell е статично типизиран език, той трябва да знае всички типове, преди кодът да бъде компилиран (или, в случая на GHCi, оценен).
 Така че трябва да кажем на Haskell: „Хей, този израз трябва да има този тип, в случай че не знаеш!“.</p>
-<p>Членовете на <code>Enum</code> са последователно подредени типове - те могат да бъдат изброявани.
+<p>Членовете на <code class="label class">Enum</code> са последователно подредени типове - те могат да бъдат изброявани.
 Основното предимство на типовия клас <code>Enum</code> е, че можем да използваме типовете му в списъчни диапазони.
 Те също имат дефинирани наследници и предшественици, които можете да получите с функциите <code>succ</code> и <code>pred</code>.
 Типове в този клас: <code>()</code>, <code>Bool</code>, <code>Char</code>, <code>Ordering</code>, <code>Int</code>, <code>Integer</code>, <code>Float</code> и <code>Double</code>.</p>
@@ -281,7 +289,7 @@ ghci&gt; [3 .. 5]
 ghci&gt; succ 'B'
 'C'
 </code></pre>
-<p>Членовете на <code>Bounded</code> имат горна и долна граница.</p>
+<p>Членовете на <code class="label class">Bounded</code> имат горна и долна граница.</p>
 <pre><code>ghci&gt; minBound :: Int
 -2147483648
 ghci&gt; maxBound :: Char
@@ -297,7 +305,7 @@ False
 <pre><code>ghci&gt; maxBound :: (Bool, Int, Char)
 (True,2147483647,'\1114111')
 </code></pre>
-<p><code>Num</code> е числов типов клас.
+<p><code class="label class">Num</code> е числов типов клас.
 Членовете му имат свойството да могат да се държат като числа.
 Да разгледаме типа на едно число.</p>
 <pre><code>ghci&gt; :t 20
@@ -322,11 +330,11 @@ ghci&gt; 20 :: Double
 <p>Тя приема две числа от един и същи тип и връща число от този тип.
 Затова <code>(5 :: Int) * (6 :: Integer)</code> ще доведе до типова грешка, докато <code>5 * (6 :: Integer)</code> ще работи съвсем добре и ще произведе <code>Integer</code>, защото <code>5</code> може да се държи като <code>Integer</code> или като <code>Int</code>.</p>
 <p>За да се присъедини към <code>Num</code>, един тип вече трябва да е приятел с <code>Show</code> и <code>Eq</code>.</p>
-<p><code>Integral</code> също е числов типов клас.
+<p><code class="class label">Integral</code> също е числов типов клас.
 <code>Num</code> включва всички числа, включително реалните числа и целите числа, а <code>Integral</code> включва само целите числа.
 В този типов клас са <code>Int</code> и <code>Integer</code>.</p>
-<p><code>Floating</code> включва само числа с плаваща запетая, тоест <code>Float</code> и <code>Double</code>.</p>
-<p>Много полезна функция за работа с числа е <code>fromIntegral</code>.
+<p><code class="class label">Floating</code> включва само числа с плаваща запетая, тоест <code>Float</code> и <code>Double</code>.</p>
+<p>Много полезна функция за работа с числа е <code class="label function">fromIntegral</code>.
 Тя има типова декларация <code>fromIntegral :: (Num b, Integral a) =&gt; a -&gt; b</code>.
 От типовата ѝ сигнатура виждаме, че тя приема цяло число и го превръща в по-общо число.
 Това е полезно, когато искате целите типове и типовете с плаваща запетая да работят добре заедно.
@@ -335,13 +343,24 @@ ghci&gt; 20 :: Double
 Така че, за да заобиколим това, правим <code>fromIntegral (length [1,2,3,4]) + 3.2</code> и всичко се получава.</p>
 <p>Забележете, че <code>fromIntegral</code> има няколко класови ограничения в типовата си сигнатура.
 Това е напълно валидно и, както виждате, класовите ограничения са разделени със запетаи в скобите.</p>
-<nav class="pager"><a href="starting-out.html">&larr; Първи стъпки</a><a href="syntax-in-functions.html">Синтаксис във функциите &rarr;</a></nav>
-</main>
-<footer>Български превод на <b>Learn You a Haskell for Great Good!</b> от <b>Miran Lipovača</b>.
-Оригинал: <a href="https://learnyouahaskell.github.io/">learnyouahaskell.github.io</a>.
-Лиценз: <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">Creative Commons
-Attribution-NonCommercial-ShareAlike 3.0 (CC BY-NC-SA 3.0)</a> - преводът се разпространява
-под същия лиценз, само за некомерсиална употреба.</footer>
-<script src="dark-mode.js?v=dark3"></script>
+<div class="footdiv" style="margin-bottom:25px">
+<ul>
+<li style="text-align:left"><a href="starting-out.html" class="prevlink">Първи стъпки</a></li>
+<li style="text-align:center"><a href="chapters.html">Съдържание</a></li>
+<li style="text-align:right"><a href="syntax-in-functions.html" class="nxtlink">Синтаксис във функциите</a></li>
+</ul>
+</div>
+<a class="our-ad" href="https://haskelljunkie.xyz/">λ На групи и монади
+<small>Теория на категориите и Haskell - нашата книга на haskelljunkie.xyz</small></a>
+<div class="attrib">Български превод на <b>Learn You a Haskell for Great Good!</b>
+от <b>Miran Lipovača</b>. Оригинал:
+<a href="https://learnyouahaskell.github.io/">learnyouahaskell.github.io</a>.
+Това произведение е лицензирано под
+<a href="https://creativecommons.org/licenses/by-nc-sa/3.0/" rel="license">Creative Commons
+Attribution-Noncommercial-Share Alike 3.0 Unported License</a> - преводът се разпространява
+под същия лиценз, само за некомерсиална употреба.</div>
+</div>
+</div>
+<script src="dark-mode.js?v=auth1"></script>
 </body>
 </html>

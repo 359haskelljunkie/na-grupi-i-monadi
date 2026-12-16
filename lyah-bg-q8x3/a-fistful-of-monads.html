@@ -4,17 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Глава 12. За шепа монади - Научи Haskell за голямо добро</title>
-<link rel="stylesheet" href="style.css?v=dark3">
-<style>.dark-mode-toggle{position:fixed;top:10px;right:14px;z-index:10000;background:#333;color:#fff;border:2px solid #e66e14;border-radius:999px;min-width:132px;height:46px;padding:0 16px;cursor:pointer;font:700 17px Georgia,serif;box-shadow:0 3px 10px rgba(0,0,0,.35)}body.dark-mode .dark-mode-toggle{background:#f0f0f0;color:#222}</style>
+<title>За шепа монади - Научи Haskell за голямо добро!</title>
+<link rel="prev" href="functors-applicative-functors-and-monoids.html"><link rel="next" href="for-a-few-monads-more.html">
+<link rel="stylesheet" href="style.css?v=auth1">
+<link rel="shortcut icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAOCAMAAAAR8Wy4AAAAVFBMVEUAAAD/u1X/vVL/uFH/ulH/u1H/uVP/ulP/u1L/ulL/rTT/uVP/ulP/ulP/uVL/tUf/ulL/mQD/mwX/nQr/oRT/qSn/qy7/rTP/s0P/tUj/t03/ulMrUzK5AAAAEXRSTlMADx8vP09fb3+fr6+/z9/v7zyV9RsAAACBSURBVAgdRcGLEoIgEEDRuyzPAAvT1Pr//wzMmc6BzgpSCAFVTjZjPFnNQ+mCIUgs2RGVwSdJn2Gy4Bjy/hn2yeZMmZxfhmdrmxPAyq1dXg6QoGlup/mwteCdMfelDVvkx2s51nV9ByN0UhNojNFSC5040AhFkMhl8lADfwFwyvAFSa0Gh+dlHzYAAAAASUVORK5CYII=" type="image/png">
 </head>
-<body>
+<body class="introcontent">
 <script>try{if(localStorage.getItem('lyah-bg-theme')==='dark')document.body.classList.add('dark-mode')}catch(e){}</script>
-<header class="top"><a class="brand" href="index.html">Научи Haskell за голямо добро!</a>
-<a href="chapters.html">Съдържание</a></header>
-<button type="button" class="dark-mode-toggle" title="Превключи към тъмна тема" aria-label="Превключи към тъмна тема">🌙 Тъмна</button>
-<main>
-<h1><span class="lam">λ</span> Глава 12. За шепа монади</h1><p>Когато за първи път говорихме за функторите, видяхме, че те са полезно понятие за стойности, върху които може да се прилага функция с <code>fmap</code>.
+<button type="button" class="dark-mode-toggle" title="Превключи към тъмна тема" aria-label="Превключи към тъмна тема" style="position:fixed;top:40px;right:20px;z-index:10000;background:#333;color:#fff;border:2px solid #555;border-radius:50%;width:50px;height:50px;cursor:pointer;font-size:24px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 5px rgba(0,0,0,.3)">🌙</button>
+<div class="bgwrapper">
+<div id="content">
+<div class="footdiv" style="margin-bottom:25px">
+<ul>
+<li style="text-align:left"><a href="functors-applicative-functors-and-monoids.html" class="prevlink">Функтори, апликативни функтори и моноиди</a></li>
+<li style="text-align:center"><a href="chapters.html">Съдържание</a></li>
+<li style="text-align:right"><a href="for-a-few-monads-more.html" class="nxtlink">За няколко монади повече</a></li>
+</ul>
+</div>
+<h1>За шепа монади</h1>
+<p>Когато за първи път говорихме за функторите, видяхме, че те са полезно понятие за стойности, върху които може да се прилага функция с <code>fmap</code>.
 После направихме още една крачка напред с това понятие, като въведохме апликативните функтори, които ни позволяват да гледаме на стойностите от определени типове данни като на стойности с контекст и да използваме обикновени функции върху тези стойности, като същевременно запазваме смисъла на тези контексти.</p>
 <p>В тази глава ще научим за монадите, които са просто напомпани апликативни функтори, точно както апликативните функтори са само напомпани функтори.</p>
 <p><img alt="по-готин от вас" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAATMAAACoCAMAAAC7UPlYAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAI3UExURf///wAAAICAgEBAQPDw8KCgoFBQUDAwMMDAwNDQ0JCQkC8sLI9/f9/Gxs+vr395eWBgYBAQELCwsCAgIA8MDE8/P59/f9+ysv/MzP/f3//z8//5+S8mJn9mZr+Zmf/Z2f/i4v/m5v/s7L+zs7+2tnBwcO/p6V9MTO+/v//v78/Dw7+5uf/8/M/MzK+pqV9cXD88PD8zM6+MjM+lpf/Pz7+8vODg4P/V1R8ZGW9ZWf/S0s+/v4+MjJ+Tk7+iou/Fxf/29o9ycv/p6b+srL+mpn9vb7+cnC8pKR8WFo9jY7+Hh09MTE83N695ef+wsH9YWN+aml9CQj8sLM+Pj59ubm9NTe+lpb+EhM+pqa+cnO/S0n9zc8+5uQ8LC+/Cwv/c3J+Cgr+pqU9JSe/W1u/JyW9jY19NTf/Y2M/Jya+jo8+yss+srP+6ut+8vH98fP/ExH9paf/Ozi8hIa+Pj9/Cwv+/vx8cHO/Pz//T02s7NgsGBhcNDL9pYHdBPF80MD82NjsgHptVTv+1tYNIQn9sbKdbVP/JyY92do9OSP/n5//7+y8aGEcnJEstKlMtKv/d3f/x8f+zs/++vv/Kyo9qat+bm//IyD8vL/+3t//FxW9XV09DQ9/Z2Z+JiX9nZz8tLb+np+/h4f/Bwc+jo7+YmH9dXZ+Zmc/Ly392du+6ul9ZWV9WVu/NzT87O7+7u7+xsY9oaL+dne/c3E88PO/m5o98fJ94eL+fn29UVM+ZmZ+RkU9GRv///wB7Fg4AAAABdFJOUwBA5thmAAAAAWJLR0QAiAUdSAAAAAd0SU1FB+oDBQ8fAM1zUQUAAAAldEVYdGRhdGU6Y3JlYXRlADIwMjYtMDMtMDVUMTU6MjY6MzArMDA6MDD8v/vNAAAAJXRFWHRkYXRlOm1vZGlmeQAyMDI2LTAzLTA1VDE1OjI2OjMwKzAwOjAwjeJDcQAAACh0RVh0ZGF0ZTp0aW1lc3RhbXAAMjAyNi0wMy0wNVQxNTozMTowMCswMDowMHcqofQAAAAZdEVYdFNvZnR3YXJlAEFkb2JlIEltYWdlUmVhZHlxyWU8AAAUR0lEQVR42uWdiZ/j5lnH/VrjY52G2mPZ0uxIniMZpG22ZGUPXnlK6DhJYQxjeUYztoFgGmjLcizdZsrSa1MgbAPdttlNKDTLTQm9OVpu+Od4X12WZB2P5EOa5Pf5JDszPvTqq/d4nud93vfNZOYVylJzf8d7SWu5PEKokM1mc8Vi8UrSxUm/rpQo9MT7nvyx92Nk2TJFUQWEKlQe/1IsJl22VGq9XKVrdYbF2rhqaXOtuI6ZURRCFJXNrhfXki5nOnQll6UqiOMbrI+2tra2d3afejqbzeM3Fqi99zK6Hy/m8gXECXxDZEHC8K594JkSRqeRS7r8K9X1D/5E9tkbNC0JzRaMll37W1s7H/hJTA631/cCt3axlKWqiKvxdWjl8tHNrY3dp4uY2976u7SlrhVzuDsqIFnq8A1mLljOKncVN9VK4V3G7co6thsquBnyfLMxP6VZHWzsfOin3iXc1vRmWMhnn/vpDy8DlgOcwS3XJoadp/LETCZqexZ382qYDpfPrELtZYvt67sb+8sGZqnV5RCq1RueagqSLhkRkZ94LPKSCL8ENnx2dnaublq3WcgumNvzWyvjZWKr17CtBxiNCSvCjLCjMUNawl2txhDW3W7p9HZeuFFdzOCNfERrD7e+wFHAQ2JdoOVOVCNGbDS6OkOtHsq8Jlxnw75o/8Un9hbUk/oVDD9cAReLw4NCPbQ8sdXE2LrzPBlGZ4bbM6c9aoH81p1p73xNqrP7HyksJJywjoLL1GrUcYE43K0I3TktNR+RRlpfzDfjR10nzDqSSzVsC5An8zM/u74AZlkeVhxcmg7uT2SJXzw6sc4hYandwPRSUml+ZhTYFmO6HCdJXZ6gI2bcQhssIyCpKzVXQK1TXhWzZo1GUhN3v3RXe1y4DUgcIbcw+7eJn8QqmLH1/AqYMV0JD09GrRLRtHoRcjUJm1D83H5WsyYLDE/XVwGt+eycwycKu0IDyUKTEBF5jvzD12bfgkd+GcUfJBhePur93FIcNm9oPz8ftFBmpuq0pN2V6PcJbZCgpU5Ucs0aOu4rygA4GC1CrRtzQQMya0qyWQ8CPyE2upHIkSo2OFGU1TJjW8/OgawoQS5R52Trjhg6/P1AckxXr2LKypmx9fJSmYkdWpr2zdjkhpbLRs5rhKgL6LR3oiiJMGP5+NDCmInYSne4hDQd0SzTyMmuDl7E46Q6mAJbPTO2theXWZa+6futTJOXUW1Bbk3L9nAaAq32zhSnVs1M5OIGh7LIX9hPCq5TXBSjzKhqDWzsqecnyoxWzYwV5Zi+J9Td9FSHE+FvFjqkkSJ12B8pXlo5M7ZRiRflyM/lrghgaNhbOFKHvbHiq9UzY+uVdhxmKEi0JAX7kyLHgUeE7lAJVALM2E7hegxmhV/AH20GktPCjj7+pCjoPnuAGMNOaajBzNTV+U5TcR/xgbYZMB2DtIkAGQHkPT3cpaXgkaDbSTGzFv2Ls0yubU9nR/Y3ZrHpjhAPYWaSc4WiGQnxYkCx5GaKmbFN+pdcFWzD/ZYNV1W8UtDvG85M7+eEru0OGzLtT60hmz+kkhkexjZmiIkNQZviQrIWPd6/6mBWpPRP1qJB07u5mpUnVJd8qcmm25VSZizX2bVw7ODfGWwQSYafzHRpgfyw62B2w7ihGMyMKod7OfIFEqp5mS2CZf6nlRlDNw0kmzfJhA6tRwsNYWe74app2ZeM16QInGbfiz2G+i9nq1zXbXnwtHX9tDLDXVrrGmFxeJMRaHnG9WmSiPvBpgezKBXNZ8SoFKoICXX7QxLoKYgw+2wiJsSM5bl9PDhu/krHiKq61CLQPjplVn7OfCVCj9YKflnuNLV5WNzJSbaHxg+CmYEDxosXJ+wfXn/ZJHbw0R1NG2b0okWmQKYVjfpV83MMDUUms8A3Vn+NZLGY9S7FzES5e/A+pBvnGwTOWqlcJXfA6QMYz7Hs1pTZi9YHwTYaD2Wm5/Qgwyeq9VPLDNekjt6LkEaayZVRuaR5ousFSSR/5jBPaxiofGz6QQ7GgRbBzGh9aNEdAWmcXmZsF2k16iY2X3NVqjSdYSk/QVLyWjIzrWjIZvUCWyeuNtBm7IiChzA745JkxtbIDOTB5lq2UnVG1fYKH8evkIC+0aOtVex5Z3VgNQMbJo5hGwVXszFHMkLAnSqa5q90eEPNBjQnbVa4S2PZD2crswnmVJmMBXKD3TbdAEeuXgdQVlKHgWOsc6ohjNlEVU97IwWqsaXewNCxqqpHWiqJSVCEQ8ODI8N5peSvVZ7ZJ7Yue2AyO3DWUBgH4HDhSCRgjkIYqDBWoRqNzy2CE0QiWSSVylTDVwJNf8IzLJSlrpGKxhiNM1d21dCwcUA362EGsOz46jA3YGHM3DrDVbFvVsWB6qsJ+vVbnszWqkXcGvkOe01HmHU3ayEYmeFSgph1IzEbDGAIlqYhQi97MsvkSEVrceyOzuz9M31hYE0zWxukQ6OdnUmYSZs4sx46nfgkKVd/g9QTg1n+N9ko0KyIPWSEdYX3U89sOBn/ls88VKm8QZjpFhr1lMcI4gvN1tjCg+GuahbqBgx7CTNTkLLrYnV9F3udW1tbH69cszF70YOZ37Bo75/CK5o7QhDmBqhj2J0tTXgQOnQiu2YtMpGKBxYztONpqzQ8TEtXmoYUgmwmYVE+CS5y4sx6Q8VVzX4bkRROLU8xu0FSyHRm257MWJF3U3OHroPHCo8czxCTNnlmx/3bLma/I7NMs0a8Gf6TOyYzp+vkT432SERnAqB5TBSLk5AiT+AuwHJ0dHLHxWyD06P2Ist/6nmTmct1cqnJ6/6c4JMZ1PUZCGSv94eZZ0pYPVy2RhPlFRez3brm9bQksVPfx8xu6szmWkrH1Gd7NVrwTgBJPTM8BMy4AQf63GxDlkUybm54uU4xsDV4wbZApu6bvRFmnp1dJMwM24fbbmaHnyawsH/Oacy0qGP2k/MyAyuM2dLcTaiO+zPmWSaz+Qk9BMjj+oZ0U8OadVq+wsyz/nHCzC7O3OaZ7p9bVinSUxCms05uASIXUqTwXhizxF0n3J96uU1F+ne18t98ycgknc46RRcjoE4EamFdfNLMcN9w19PX3MPV4/cq+H/Gejxv1wmqloA4cJZkGLPjPujWlqbzU+VOBqLKZ/xvErLmWazTwOTEVtiwmLQbgOv5Z0HMUIBJC5s6ayFY+ww1z45OQLe2NOFndgvGzH9tQMuYOhPk4NSTWlhqqK6wZI3ETVr8zHYhyMzkM8+bNDI66c99XuIDllXUayxEYebZKMwdXbbwM5ubmbHMmfnCvXuvftFsp8Qtl5zOUQM2lSucBxc5aZOWuCGgpln8ff+bRHrVav7BPSyTGcI//+HnPu/o92H9Xoh5NkrapMXP7DUQswA3wKw+/BfdzO7d+yPHXC+MWXDEsT85Stg8w8MmzNTI3ve9x47RnQmvzjL7kmMBJ4xZYBc/nJwnPRtweq68DmK298e+92gaq9KfzDK758AEYhY0iT46xq5e0uYZ2NTwdwMYozsLZ9YCjQEB5tno4mKUvHk2GSlfhjHzNb0sCyKUWQO2Nvs0GFni5hnU1AhgJpiW6oKY+ZpnBrI0mBoPQMyqvn6PNTEXyqwOWp3uZ54ZyIiHnKjIMwMh898moiVbSL6CGX3V/NVgJtveyoOcdB/zzESWuHpDoKnhz6w7rTz1r73xBavWEWZfevUNe3OEMfMxz9SUIIObZ/7M7KtwGvz0F/TGV5As8PYmDWPm3cUPJwmPlpaweQYzNdqy7y2K3n+vd2dGDQmy4sY7enaOzqLe27KEzbOHIGa+W2sA/W44M0/z7AydR763ZQkaCfJnBmtvEZh5Rc9GSbuYduG+49F8zGpWym44EF9moq1P9DLP1KQn51zMYENAzs+0alpZzhKSQrYglP1svI7t2z1MjeFRSoZMImye3YYxg2xHwpAtCGWp0/RD4zf2inaYs8z66en/dWZAUwO8hQvT6NZkc0EwkJlgnyeYMTVOJj3MLemMM0vYpH1lwcz0ikOyWWip42qqPswcbuhs7plKfKXzpFM0LGGTFmaexdkqSGx0SVO1de/ezBjHnjgzpsZA68xOkg5m2JnBIkGxt1diGrblAd6b7kmOyth0DZHjid6ZJR00s4RNWph5Nt+WVIESnOm0LlNjdNSzipoO4YLAIkHLY9ZxZSC7IkFDs6kmnddiZwZDlnlpSczqHdcfnKbG2PLMe2GT66sSgpoay2I2G4V0RIJGE6vWJR2djcEM5CpGljD7JBzjozoNyaaIGdDUWAozkZtdTeGIBPVsPlNamHmlbHvrsBOc0hNnw3ZG8thk3G6enU3GjrKmQrgcQFPjakjIpyvLnYjY6pKXP283NS4GzrKmQnBmz4eGyRq8LAvwPTJFqeP59840r2B44SprKjS7OsxPO5DQYqsr0Y5tk/yJdTifWjk1NcbOCYC02BrYTgQy2wCGY8W6IGt7OQa9ieE53632LFPDcgCmZU2FBgOoqbEVJYTd1IIa5CQPjx5LbApywAETlqlxqrrLmjQtsxywnKBM5iAKMw2NdpIHRzas4G0SpOCxwsoJ6iNXwtRpSiZRjvtQ82zrPk9OIIrGjailn4Vm7TgTkhRvmhqjSd8FKS0+ujqGTdRlyOYamQxFIb3JiSBccWROOhEH4OLUWdakaZnlAJoalsgppXly8Kbf2Qi4g+/OcayOYZ4NLkZvnqBjexeW+NJgi9mjiMwsdMXSHlVFsiS4j/Zj+A45T4+WzI4sUoPWTY0zdPbWn379WLmw9WlpidMiqKnhp3YxV8boaIzHNdkkNsyOLBIzjgRlRxeD2xjf17G9YfVpiS9ztZjBUrYB1S6bzVcRkjrznsGs1aah+pqWcbpx92xiztKlxQ1QENQ8A6pYKlMVfU+xeOfTaabGGfqzP2fZ56hM5sHtgZlAlRY3QEFQ8yxirctls1RBYxfxINPGN26/rVwMH5NWmsNf9eg1M4KWFpN2rELNs9jsSG/HSR0oO5L/15yQfdNaFW1ryW0zHpQWU2PJzExdKZY0dnKNHKkayKzTZUX6038hsaxQ1j/8ek/3DNIyVTdWo5pnc6m9nt3DZjFHzlH16e2kBiv95fXP0E0G/ZX+oUMjipYWU2PFzKxqlyMnrJPN8Wfaq8zw3NXM9b+Wa4K5K+5DLSaUGlNjMEgAmalibg+PsaTO2cihFv0Ufu36DcSYzEqnZIozNaZGosw0tQk5RNeMQGVL5u5rG1O0P/S8xVYlkbT0MPubpJnpulIi3LottkGXN90vFv+WRGzHKRk2lcH9pGnZueUrtFyZPR00J7ytnKYnNVT9u6RJubgVUKHkPqwryz8m0bSkWVnMXkiakkuFYi6PCjkXM/ZtpZ+WSJCiPp00JJcQ/m8tV63aqZXr7GNFOU54XdiUWTHuzS1H7bL+b65qOyGUrIF8UxmlxA1QJn+fNCUfrdk6NcLsm0mTmgol4QZElbZu9E1FIfuv98eJ2xyXgpmWt/xNnRnZsZ7k5ZKd1fGvPYxw1SsHLg8zUtFsIocnYGZDjO4CkfNNVfUU/36O/7zk8XU0uQTMPsh5MHMJewna0QmnxsEJFwZDUg8X3JaTCWtE1DNSODO7bt+5c+cf3nnnnZfv3/9HUg+1tmxCHIznrYlnw0vA7Ft6wu3boDs6907dP/x2sUji7dkshVUxWvOxCTEaxkvA7Dt6nsh3QX39QAVOPrYxxHUToo5RB6mNLXrPOD65rMy+p+cQhW69p+loEnMi7fvk0ydjY2zRe0b1yByiT+1mziVgZmyFAmI2VtEPYl2k6L9D0dgYXwwz50L9p3jHpK9SFVFj1oREgwaDi3+OdZE905sN2XjtTDkb/8tarEusUsZSvLDtCg1mMT3oqhlqCp6p0YLFl6BtRmF2fj7IxrlG20L1rmBWlFixBWWGa1osZiWr4Qcz0+byHwIX1SXIjNJXEYcdxDMXs7yVsgVgptxNO7QidaAxC9u13NC/7sW4xhqyLLFgZurlsDba1a0ozN6hYlyjNJ1vDmZ2oRvWaa9nGfSxKMx+GIPZGprafsHMjFeTRhIq6gWNGTBd44UYzNp5ZD6Q4JlnI/8BuCFJgtp7SVuZAGT2o0qca1gVLZiZ8eqC8xyXoHUqCrNDFItZ5QzCzEgbBG5IkqDa6FMRmGXiMSufQpgZizxWkrM3nwrkAEBYWAMzo+I4T+iKMeUczMwwNYAbkiSpPXJQw3KZUZnCub31+cio64dJEwnXOk0WWi2VGTbR1HBmZtpg0kAAWquILAKFgsj97JXiXUR3BQKZGTvwp3/YxMp3WQR00RVtKVusi2guZ+B5PgZQ2OExCSvHwZk9iMus9G+PH7/11jeCvA1j2NxOmgdEa4gBM9uNy6yt7Rgb6KEZw2bqvU1N+S4CupvKbsz+DJs0ZK6GDpq004fN9HtOmr7FwZnFHDdx46zplrPvhYzDfi5Fd5bJ/Dviws5ktphV2zEvojVOFBDZMOzdR0nTAKrWha5CeRjLd9JEGmcQM31h3yVpmpnMf9SgzGLFHHWVpGBmuqlxSZpmJvMkgmbT/mc59kXw8EyY+Toc+rB5mDQLqHY56N4aw5imBlGen0ZPxuPewFRfT9zQAtuXwgnQtNmFrqmYJ6t6XcbMRuP+UFWRqg4tZsfq0dHxYKAFcy9BTMPUf03M3KeBmYrnPZAexR02sSiS0jJRj3uzeX4n/cFwomWypSzTPUBPyoPxuG8yG1pJO16KfZFcRb5/B+uufzVOf4h2qmv/DRsEzi4O57lM1UxfefTwzm2v75/r21et/4GduDlntmu5bPvlwZdvve76+rtxvzgRvTKB5TkOtue5Sts9a/Vg21HdwJsrpUKPjmePQnztjiWzCxqPFz7BsX1rqsOkMUTT//6fXuyHu7veze/RZ7UqcXkMqJTo8OGtFE2k/T/ILzFzGvUQFQAAAABJRU5ErkJggg==" /></p>
@@ -844,7 +852,7 @@ False
 <p>Първият закон на монадите гласи, че ако вземем стойност, сложим я в контекст по подразбиране с <code>return</code> и после я подадем на функция, като използваме <code>&gt;&gt;=</code>, това е същото като просто да вземем стойността и да приложим функцията към нея.
 Казано формално:</p>
 <ul>
-<li><code>return x &gt;&gt;= f</code> е проклетото същото нещо като <code>f x</code></li>
+<li><code class="label law">return x &gt;&gt;= f</code> е проклетото същото нещо като <code class="label law">f x</code></li>
 </ul>
 <p>Ако гледате на монадичните стойности като на стойности с контекст, а на <code>return</code> като на вземане на стойност и слагането ѝ в минимален контекст по подразбиране, който все още представя тази стойност като свой резултат, това има смисъл, защото ако този контекст е наистина минимален, подаването на тази монадична стойност на функция не би трябвало да се различава много от просто прилагането на функцията към обикновената стойност и наистина изобщо не се различава.</p>
 <p>За монадата <code>Maybe</code> <code>return</code> е дефинирана като <code>Just</code>.
@@ -868,7 +876,7 @@ ghci&gt; (\x -&gt; [x,x,x]) &quot;WoM&quot;
 <p>Вторият закон гласи, че ако имаме монадична стойност и използваме <code>&gt;&gt;=</code>, за да я подадем на <code>return</code>, резултатът е първоначалната ни монадична стойност.
 Формално:</p>
 <ul>
-<li><code>m &gt;&gt;= return</code> не се различава от просто <code>m</code></li>
+<li><code class="label law">m &gt;&gt;= return</code> не се различава от просто <code class="label law">m</code></li>
 </ul>
 <p>Този може да е малко по-малко очевиден от първия, но нека погледнем защо би трябвало да важи.
 Когато подаваме монадични стойности на функции, като използваме <code>&gt;&gt;=</code>, тези функции вземат обикновени стойности и връщат монадични.
@@ -893,7 +901,7 @@ Wah!
 <p>Последният закон на монадите казва, че когато имаме верига от монадични прилагания на функции с <code>&gt;&gt;=</code>, не би трябвало да има значение как са вложени те.
 Написано формално:</p>
 <ul>
-<li>Правенето на <code>(m &gt;&gt;= f) &gt;&gt;= g</code> е точно като правенето на <code>m &gt;&gt;= (\x -&gt; f x &gt;&gt;= g)</code></li>
+<li>Правенето на <code class="label law">(m &gt;&gt;= f) &gt;&gt;= g</code> е точно като правенето на <code class="label law">m &gt;&gt;= (\x -&gt; f x &gt;&gt;= g)</code></li>
 </ul>
 <p>Хммм, сега какво се случва тук?
 Имаме една монадична стойност, <code>m</code>, и две монадични функции <code>f</code> и <code>g</code>.
@@ -945,19 +953,30 @@ ghci&gt; h 3
 </code></pre>
 <p>Готино.
 Така че какво общо има това със закона за асоциативността?
-Ами, когато гледаме на закона като на закон за композициите, той гласи, че <code>f &lt;=&lt; (g &lt;=&lt; h)</code> би трябвало да бъде същото като <code>(f &lt;=&lt; g) &lt;=&lt; h</code>.
+Ами, когато гледаме на закона като на закон за композициите, той гласи, че <code class="label law">f &lt;=&lt; (g &lt;=&lt; h)</code> би трябвало да бъде същото като <code class="label law">(f &lt;=&lt; g) &lt;=&lt; h</code>.
 Това е просто друг начин да се каже, че за монадите влагането на операциите не би трябвало да има значение.</p>
-<p>Ако преведем първите два закона да използват <code>&lt;=&lt;</code>, тогава законът за лявата идентичност гласи, че за всяка монадична функция <code>f</code>, <code>f &lt;=&lt; return</code> е същото като писането просто на <code>f</code>, а законът за дясната идентичност казва, че <code>return &lt;=&lt; f</code> също не се различава от <code>f</code>.</p>
+<p>Ако преведем първите два закона да използват <code>&lt;=&lt;</code>, тогава законът за лявата идентичност гласи, че за всяка монадична функция <code>f</code>, <code class="label law">f &lt;=&lt; return</code> е същото като писането просто на <code class="label law">f</code>, а законът за дясната идентичност казва, че <code class="label law">return &lt;=&lt; f</code> също не се различава от <code class="label law">f</code>.</p>
 <p>Това е много подобно на това как, ако <code>f</code> е обикновена функция, <code>(f . g) . h</code> е същото като <code>f . (g . h)</code>, <code>f . id</code> винаги е същото като <code>f</code>, а <code>id . f</code> също е просто <code>f</code>.</p>
 <p>В тази глава погледнахме основите на монадите и научихме как работят монадата <code>Maybe</code> и монадата на списъците.
 В следващата глава ще погледнем цяла купчина други готини монади и ще научим и как да правим собствените си.</p>
-<nav class="pager"><a href="functors-applicative-functors-and-monoids.html">&larr; Функтори, апликативни функтори и моноиди</a><a href="for-a-few-monads-more.html">За няколко монади повече &rarr;</a></nav>
-</main>
-<footer>Български превод на <b>Learn You a Haskell for Great Good!</b> от <b>Miran Lipovača</b>.
-Оригинал: <a href="https://learnyouahaskell.github.io/">learnyouahaskell.github.io</a>.
-Лиценз: <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">Creative Commons
-Attribution-NonCommercial-ShareAlike 3.0 (CC BY-NC-SA 3.0)</a> - преводът се разпространява
-под същия лиценз, само за некомерсиална употреба.</footer>
-<script src="dark-mode.js?v=dark3"></script>
+<div class="footdiv" style="margin-bottom:25px">
+<ul>
+<li style="text-align:left"><a href="functors-applicative-functors-and-monoids.html" class="prevlink">Функтори, апликативни функтори и моноиди</a></li>
+<li style="text-align:center"><a href="chapters.html">Съдържание</a></li>
+<li style="text-align:right"><a href="for-a-few-monads-more.html" class="nxtlink">За няколко монади повече</a></li>
+</ul>
+</div>
+<a class="our-ad" href="https://haskelljunkie.xyz/">λ На групи и монади
+<small>Теория на категориите и Haskell - нашата книга на haskelljunkie.xyz</small></a>
+<div class="attrib">Български превод на <b>Learn You a Haskell for Great Good!</b>
+от <b>Miran Lipovača</b>. Оригинал:
+<a href="https://learnyouahaskell.github.io/">learnyouahaskell.github.io</a>.
+Това произведение е лицензирано под
+<a href="https://creativecommons.org/licenses/by-nc-sa/3.0/" rel="license">Creative Commons
+Attribution-Noncommercial-Share Alike 3.0 Unported License</a> - преводът се разпространява
+под същия лиценз, само за некомерсиална употреба.</div>
+</div>
+</div>
+<script src="dark-mode.js?v=auth1"></script>
 </body>
 </html>
