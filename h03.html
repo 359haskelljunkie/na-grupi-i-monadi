@@ -14,6 +14,7 @@
 </div></header>
 <main class="wrap"><article class="reading">
 <p class="chapter-kicker">Haskell урок H3</p><h1>Композиция и частично прилагане</h1>
+<div class="goal-box"><p><strong>Цел:</strong> да композирате функции с (.), да ползвате ($) и частичното прилагане.</p></div>
 <p>Нека разгледаме пример за код, който бихме могли да напишем без използване на композиция на функции. Ще започнем, като дефинираме няколко нови функции, които извършват основни аритметични операции върху дадено число. Можете да ги напишете в GHCi или да следвате примера, като създадете файл <code>NaMonadi1.hs</code> и ги добавите в него.</p>
 <figure class="codeblock"><figcaption><span class="code-label">Само за четене</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">module NaMonadi1 where
 
@@ -22,7 +23,8 @@ timesTwo num = num * 2
 squared num = num * num
 minusFive num = num - 5</code></pre></figure>
 <p>След като дефинирахме функциите, които ще използваме, нека ги заредим в GHCi и получим резултат:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ :load NaMonadi1.hs
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ :cd папката-на-файла
+λ :load NaMonadi1.hs
 [1 of 1] Compiling NaMonadi1 ( NaMonadi1.hs, interpreted )
 Ok, one module loaded.
 λ result1 = addOne 1
@@ -48,7 +50,7 @@ Ok, one module loaded.
 λ findResult 7
 251</code></pre></figure>
 <p>Както виждате, новата версия на функцията е не само по-лесна за четене, но и по-лесна за извикване с различни стойности.</p>
-<p>Тъй като композицията е нещо, което използваме много често в програмите на Haskell, разполагаме с няколко инструмента, които правят това още по-лесно:</p>
+<p>Тъй като композицията е нещо, което използваме много често в програмите на Haskell, разполагаме с няколко инструмента, които правят това още по-лесно.</p>
 
 <div class="goal-box"><strong>Цел:</strong> Да слепвате функции с точка, да разбирате частичното прилагане и да не се плашите от оператора $.</div><div class="lesson-link"><span>Връзка с основната книга:</span><a href="chapter-03.html">Глава 3. Композиция</a></div><p>Композицията е сърцето на книгата. Ако една функция води от String към Int, а друга от Int към Bool, двете заедно водят от String към Bool. Средният тип е вътрешна спирка.</p><figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">let isEven n = n `mod` 2 == 0
 let hasEvenLength = isEven . length
@@ -203,6 +205,7 @@ firstSalute' = (&lt;&gt;) . firstPart</code></pre></figure>
 <p>В общността на Haskell все още се обсъжда докъде е разумно да се стига с този стил на програмиране. Опитайте да пишете функции и по двата начина и преценете кой подход предпочитате.</p>
 <h2>Упражнения</h2><div class="exercise"><h4>Упражнение H3.1</h4><p>Какъв е типът на isEven . length за текст?</p><details><summary>Покажи отговора</summary><p>String -&gt; Bool.</p></details></div><div class="exercise"><h4>Упражнение H3.2</h4><p>Ако add е както в урока, какво е add 2 3?</p><details><summary>Покажи отговора</summary><p>5.</p></details></div><div class="exercise"><h4>Упражнение H3.3</h4><p>Пренапишете length ("a" ++ "bc") със $.</p><details><summary>Покажи отговора</summary><p>length $ "a" ++ "bc".</p></details></div>
 <p>Всички примери от урока можете да свалите от <a href="lab.html">лабораторията</a>.</p>
+<div class="exercise"><h4>Упражнение H3.4</h4><p>Напишете addOneThenDouble с (.) и го пробвайте с 4.</p></div><div class="exercise"><h4>Упражнение H3.5</h4><p>Дефинирайте half със секция.</p></div><div class="exercise"><h4>Упражнение H3.6</h4><p>Ета-редуцирайте f x = g (h x).</p></div>
 <nav class="pager" aria-label="Навигация между страници"><a href="h02.html"><small>Предишна</small>H2. Стойности, типове и функции</a><a class="next" href="h04.html"><small>Следваща</small>H4. Условия и съпоставяне с образец</a></nav>
 </article></main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
