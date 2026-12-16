@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Глава 7. Модули - Научи Haskell за голямо добро</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="index.html">Научи Haskell за голямо добро!</a>
+<a href="chapters.html">Съдържание</a></header>
+<main>
+<h1><span class="lam">λ</span> Глава 7. Модули</h1><h2 id="loading-modules">Зареждане на модули</h2>
+<p><img alt="modules" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOYAAACiCAMAAABifUHzAAAABGdBTUEAAK/INwWK6QAAABl0RVh0U29mdHdhcmUAQWRvYmUgSW1hZ2VSZWFkeXHJZTwAAAMAUExURfjBwXOzs54AANDS0G7PyKq+mEa2tj16eneEallpTICBf5+goCJnZxwdEylTU7fMpcQAAN9AQLs2NrwAAP7j4xdDQ46Pj2+LVqTOfkFAQP3+h5ktLMaAgOPz1lJTTzoAAKvjqf7x8f//lDEwMCwuHY4AAO8AAP5DQ52xi34AAK4AAP3++BU0NIKSc04AACAkHQwmJnBwcGsAAP8mJiwAALdubqvZ2dfqx9Pt7VjCwn0lJf//o51TU///0ukkJJthYUyZmf+Bgf//sv9nZ/0CAv//wONRT+9FRf8VFX9/QI24uN4AAP+RkbCwr3OQkGl1XqxJR///8IOkZpChgb3hm7bclTKWlsLmpYbWu5+fUF8bGyl1dUhtZvD56XpHR/90dDdFLITUyB0BAf8yMoLHx/+lpV9fMN4REUeNjP9TU/I1NYWbmwkXF7q9pl+/v2BgYA4PClc2NjoREV0AADNmZpbT0+UAAFSXl1yZiY7Gqs0iIooZESk3JfQAAOZwcFOlpUqurlOMjE5XRmd1dVGDe/8KCjWFhbXej//S0s88PKq1oez34qsODmFpWQ4AAOEZGdYAAOX02QQKCmkQDvX78J8UFNowMM3pte6goBQmJqnQhq/chwAAAD8/IL+/YO/veM/PaN/fcE9PKK+vWPDw8MDAwCqBgTWhoY+PSMTcsBxVVTU7MS6Li+mAf29vON/g3/+7u0JJPI6ybef19f88PJvAd0xgPFuyssbUu//d3UFSMmN7TDuurvP6+v//4OL1jv2wsHJ6bNcJCUwYGOiQkM/vl0Gxsc8ODtKwjb0PD56mlPfQ0NoNDfY8PI6Ug+j13ciTk7Xg4HnS0tJ6Yi04MHnSwuHq6pjLy9/fiO/vgO8JCaO2tu4vL9/fsO7v5s+trafZiX9/TD1WVF9fSHWhnMd4eG/Bv6jHjWt3YYi1nbvBd+/vsLzYo6+vcP//6JO1dYiedJrdstlfX9hvOFG2tk68vL/RsInCmjmsrNLrvP//gNIAAP9KSmbMzP8AAP///0Zgp74AAAEAdFJOU////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wBT9wclAAAXb0lEQVR42tydC3wTVb7Hu0EpLZ0SiSkUbMfSJDAhJCHM+sBVWQRKN2IRFSzoisNSUSOMDVvXFa5uFaUoYw34YHuS9AV9QREREKhvRVdd1113vS/vvbvurnev97GPe92bZtLMPTN5zSRnkplM8Fp+n4+x8qG13/z/5////c85SYo4eVVU1pZO+s2wCdTPWsyNbxXJQzqq97+yOBwO93SZGmcl/vTwPV90hsMzFs89NzBXOKonXDkrzMs03D8sRPOfV/wWw/x+k78Lgr5yDmDudzhWxCHD4aAJa3yFe+W9Srq7v4v/g4A/AB+vHO+YvVvoFUsTkDwVaPzQAfw9XYk/CXb3wMel4xtzBV357zOSkJ1++je/BQKXSE094yueGZi9lfR/piB7/PRwMAyGw+ny84Xov8Yt5gq66e+TudmI0f1BGDp/BmU4yHPOmjs+MeGqTGVnI2Zq5P/dTwfDCE4T/NMrxiVmb6UpUWaC9TTWGFucdGMYpQAf41fGIeaE2u5gAhITmoZA2RRGq74epu34w5yQBAokIYP9spThIN01brpKCrO3Ng7U1Z1coD20qScsq3qYtjPmjjPM6u4EZH8idbvpLJB8OAPjJZxJzF5g4sPXjfXHIbqGQXcwnFX1/LdcP76i+QWA6k5U1Z5uukkM2RUIIJjHTTiTmPv9NJZI1p4mGqvvEvP0wKcACyLDOS5WZwKzgq4PBvz1UE0m4B/uTOfhQ92PDueV4wdz8haOz0wesz+AWoU8Zj262J4FK7Qf6ixg3tM0a27WYhOQwRSKbaGz9mQzIPFaQFfOLy0ULY859+9gTJZmxQxiELNHpncWOGtvszJ2SzQavUr/wEJIW1tdOnl/ATCvnyVMVdl7R2e3f1iudxZ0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" /></p>
+<p>Модулът в Haskell е колекция от свързани функции, типове и типови класове.
+Програмата на Haskell е колекция от модули, в която главният модул зарежда останалите модули и после използва дефинираните в тях функции, за да направи нещо.
+Разделянето на кода на няколко модула има доста предимства.
+Ако един модул е достатъчно общ, функциите, които експортира, могат да се използват в множество различни програми.
+Ако собственият ви код е разделен на самостоятелни модули, които не зависят твърде много един от друг (казваме също, че са слабо свързани), можете да ги използвате повторно по-късно.
+Така цялата работа по писането на код става по-управляема, като е разделена на няколко части, всяка от които има някакво предназначение.</p>
+<p>Стандартната библиотека на Haskell е разделена на модули, всеки от които съдържа функции и типове, които по някакъв начин са свързани и служат на обща цел.
+Има модул за манипулиране на списъци, модул за конкурентно програмиране, модул за работа с комплексни числа и т.н.
+Всички функции, типове и типови класове, с които сме се занимавали досега, бяха част от модула <code>Prelude</code>, който се импортира по подразбиране.
+В тази глава ще разгледаме няколко полезни модула и функциите, които имат.
+Но първо ще видим как се импортират модули.</p>
+<p>Синтаксисът за импортиране на модули в скрипт на Haskell е <code>import &lt;module name&gt;</code>.
+Това трябва да се направи, преди да се дефинират каквито и да е функции, затова импортите обикновено се правят в началото на файла.
+Един скрипт, разбира се, може да импортира няколко модула.
+Просто поставете всяка декларация за импорт на отделен ред.
+Нека импортираме модула <code>Data.List</code>, който има куп полезни функции за работа със списъци, и да използваме функция, която той експортира, за да създадем функция, която ни казва колко уникални елемента има един списък.</p>
+<pre><code>import Data.List
+
+numUniques :: (Eq a) =&gt; [a] -&gt; Int
+numUniques = length . nub
+</code></pre>
+<p>Когато направите <code>import Data.List</code>, всички функции, които <code>Data.List</code> експортира, стават достъпни в глобалното пространство от имена, което означава, че можете да ги извиквате отвсякъде в скрипта.
+<code>nub</code> е функция, дефинирана в <code>Data.List</code>, която взема списък и изчиства дублиращите се елементи.
+Композирането на <code>length</code> и <code>nub</code> чрез <code>length . nub</code> създава функция, която е еквивалентна на <code>\xs -&gt; length (nub xs)</code>.</p>
+<p>Можете също да поставите функциите на модулите в глобалното пространство от имена, когато използвате GHCi.
+Ако сте в GHCi и искате да можете да извиквате функциите, експортирани от <code>Data.List</code>, направете това:</p>
+<pre><code>ghci&gt; :m + Data.List
+</code></pre>
+<p>Ако искаме да заредим имената от няколко модула в GHCi, не е нужно да правим <code>:m +</code> няколко пъти, можем просто да заредим няколко модула наведнъж.</p>
+<pre><code>ghci&gt; :m + Data.List Data.Map Data.Set
+</code></pre>
+<p>Ако обаче сте заредили скрипт, който вече импортира даден модул, не е нужно да използвате <code>:m +</code>, за да получите достъп до него.</p>
+<p>Ако ви трябват само няколко функции от даден модул, можете избирателно да импортирате само тези функции.
+Ако искахме да импортираме само функциите <code>nub</code> и <code>sort</code> от <code>Data.List</code>, щяхме да направим това:</p>
+<pre><code>import Data.List (nub, sort)
+</code></pre>
+<p>Можете също да изберете да импортирате всички функции на модул с изключение на няколко избрани.
+Това често е полезно, когато няколко модула експортират функции с едно и също име и искате да се отървете от конфликтните.
+Да кажем, че вече имаме собствена функция, която се нарича <code>nub</code>, и искаме да импортираме всички функции от <code>Data.List</code> с изключение на функцията <code>nub</code>:</p>
+<pre><code>import Data.List hiding (nub)
+</code></pre>
+<p>Друг начин за справяне със сблъсъци на имена е да се правят квалифицирани импорти.
+Модулът <code>Data.Map</code>, който предлага структура от данни за търсене на стойности по ключ, експортира куп функции със същото име като функции от <code>Prelude</code>, като <code>filter</code> или <code>null</code>.
+Така че, когато импортираме <code>Data.Map</code> и после извикаме <code>filter</code>, Haskell няма да знае коя функция да използва.
+Ето как решаваме това:</p>
+<pre><code>import qualified Data.Map
+</code></pre>
+<p>Това прави така, че ако искаме да се позовем на функцията <code>filter</code> на <code>Data.Map</code>, трябва да напишем <code>Data.Map.filter</code>, докато просто <code>filter</code> все още се отнася за нормалната <code>filter</code>, която всички познаваме и обичаме.
+Но изписването на <code>Data.Map</code> пред всяка функция от този модул е малко досадно.
+Затова можем да преименуваме квалифицирания импорт на нещо по-кратко:</p>
+<pre><code>import qualified Data.Map as M
+</code></pre>
+<p>Сега, за да се позовем на функцията <code>filter</code> на <code>Data.Map</code>, просто използваме <code>M.filter</code>.</p>
+<p>Използвайте <a href="https://downloads.haskell.org/~ghc/latest/docs/html/libraries/">този удобен справочник</a>, за да видите кои модули са в стандартната библиотека.
+Страхотен начин да придобиете нови знания за Haskell е просто да преглеждате справочника на стандартната библиотека и да изследвате модулите и техните функции.
+Можете също да видите изходния код на Haskell за всеки модул.
+Четенето на изходния код на някои модули е наистина добър начин да научите Haskell и да добиете солидно усещане за него.</p>
+<p>За да търсите функции или да разберете къде се намират, използвайте <a href="https://hoogle.haskell.org/">Hoogle</a>.
+Това е наистина страхотна търсачка за Haskell, можете да търсите по име, име на модул или дори по типова сигнатура.</p>
+<h2 id="data-list">Data.List</h2>
+<p>Модулът <code>Data.List</code> е изцяло за списъци, очевидно.
+Той предоставя някои много полезни функции за работа с тях.
+Вече сме срещали някои от неговите функции (като <code>map</code> и <code>filter</code>), защото модулът <code>Prelude</code> експортира някои функции от <code>Data.List</code> за удобство.
+Не е нужно да импортирате <code>Data.List</code> чрез квалифициран импорт, защото той не се сблъсква с никакви имена от <code>Prelude</code>, освен с тези, които <code>Prelude</code> вече краде от <code>Data.List</code>.
+Нека разгледаме някои от функциите, които още не сме срещали.</p>
+<p><code>intersperse</code> взема елемент и списък и после поставя този елемент между всяка двойка елементи в списъка.
+Ето демонстрация:</p>
+<pre><code>ghci&gt; intersperse '.' &quot;MONKEY&quot;
+&quot;M.O.N.K.E.Y&quot;
+ghci&gt; intersperse 0 [1,2,3,4,5,6]
+[1,0,2,0,3,0,4,0,5,0,6]
+</code></pre>
+<p><code>intercalate</code> взема списък и списък от списъци.
+После вмъква този списък между всички онези списъци и накрая изравнява резултата.</p>
+<pre><code>ghci&gt; intercalate &quot; &quot; [&quot;hey&quot;,&quot;there&quot;,&quot;folks&quot;]
+&quot;hey there folks&quot;
+ghci&gt; intercalate [0,0,0] [[1,2,3],[4,5,6],[7,8,9]]
+[1,2,3,0,0,0,4,5,6,0,0,0,7,8,9]
+</code></pre>
+<p><code>transpose</code> транспонира списък от списъци.
+Ако гледате на списък от списъци като на двумерна матрица, колоните стават редове и обратно.</p>
+<pre><code>ghci&gt; transpose [[1,2,3],[4,5,6],[7,8,9]]
+[[1,4,7],[2,5,8],[3,6,9]]
+ghci&gt; transpose [&quot;hey&quot;,&quot;there&quot;,&quot;folks&quot;]
+[&quot;htf&quot;,&quot;eho&quot;,&quot;yel&quot;,&quot;rk&quot;,&quot;es&quot;]
+</code></pre>
+<p>Да кажем, че имаме полиномите <em>3x^2^ + 5x + 9</em>, <em>10x^3^ + 9</em> и <em>8x^3^ + 5x^2^ + x - 1</em> и искаме да ги съберем.
+Можем да използваме списъците <code>[0,3,5,9]</code>, <code>[10,0,0,9]</code> и <code>[8,5,1,-1]</code>, за да ги представим в Haskell.
+Сега, за да ги съберем, всичко, което трябва да направим, е това:</p>
+<pre><code>ghci&gt; map sum $ transpose [[0,3,5,9],[10,0,0,9],[8,5,1,-1]]
+[18,8,6,17]
+</code></pre>
+<p>Когато транспонираме тези три списъка, коефициентите пред третите степени попадат в първия ред, тези пред вторите степени - във втория и така нататък.
+Прилагането на <code>sum</code> върху всеки ред дава желания от нас резултат.</p>
+<p><img alt="shopping lists" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOYAAADUCAMAAAC/Bq8vAAAABGdBTUEAAK/INwWK6QAAABl0RVh0U29mdHdhcmUAQWRvYmUgSW1hZ2VSZWFkeXHJZTwAAAMAUExURcbbr8zolEBAQKe9kz8/IF1vS2ZmZlAAAHOLkvr9hDRIUL+/YHWJYsfq94GBgLjiyHOaT+Dg4DQAALPUlf//orzm9Y9FRe/vePv9l1l7iPOHh1JSUrrhr5jZ8eymprjOpWl5Wtra2uX2/Ck3Pdzckn9/QOrq6v//wtbW1qurq7q6ug0OCp2wjS0wGOX02sRERP//8Oz346TEh6fVfJS4xtXjyOQAAMHjo5+fUJCQkLCwr4SUeDdFK3Jycjk5OY+hgFBsNl9dXOz4vLnj4fDw8DIyMv//tKnU5J2dnZm2fpzSargrKtmCgv//0vMpKWugtGoAAFpxerCIiOz4nIgAAOvAwF9fMLPEy77S2tUAAKzGlfH6/hscG9BtbSoqKoaVnJkAAMYAAKLd8sfpyG14fR8fEI+PSaYAAMPn2P7/+Zmxuvf9/+f2y/3+/p7G1fJNTcjIxyAgIPP67Z/S5LcAAENVW0BJOv7w8MDAwFtnbHl5eWtsak9jao2odN3ytKCgoM7s+FmFlkdreI2NjRQbHoXI4fng4BkAAExMTPX19Q8PD35YU9Xw+s/qvpPFZarg805YRfn5+WBgYKurfHyFc93y+9DQ0IOaaqK1u6nJwHJ4bXoAAOHvjM9JNTY8PsnmrmN0aMPe6Zalq5IwML7inLW8vhooLfMQECUrIDw+NSwuJK3M2Nzvy8sRES0gIBccEyEqLY7W8Nrx+vQAAM/PaIeqt9/fcE9PKG9vOK+vWDE5KUZUOnOtw3270v//4Hycp8zh6lFaXT9daWGTpfr++H6qVv//6ERLTvlwcBMaDd/y6P3AwOP0q0RbLoi3XPH5h7APD+Pqntzx8h0nE+3Q0FtQUN3n0/f885mbmFEwMOTEqmUaF9rn7FZAQNvyo1NiRJPN4uXr4OTr7uDkf6+vaK2zmLW/c7G5qpnAdruwsLvApXd3X4+ZnY6jqpGtuFlZWFxmU5aum9jbz9Tvqtjd346ybrXQ2kdHR7zhm9LrvOXl5bAAAP//gLXj9AAAAP///4I3EjYAAAEAdFJOU////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wBT9wclAAAdM0lEQVR42tydC3wT15WHiRCSsYwSy1DbKAaDIpA9iABJHQmQeMQKBkKQU0fBQRE2QXYIgUjEBgfjGKipyCRNiEoMrVI3TdzETWlBfsk2b/IgSR9JH9t2t7vL7qbtdrvZku12V0KWrvbOSxqNZqSRkewhJ7+ALOHRfDrnnvO/594ZTYoI0fL1cpEIBaQ5RSJ5e+cNHXCS4BAr292o3aKWyQpDoVDR9Pkbzne2tMtFTiC6AVShYba4UZ9uMMSw6fPnb6/Ui1BT5xcBE5LY1QmMpEHHVsrR9psfs9wk1oWSWtHv7aLOmxpz0SQx0lAYSmWFavSODdtvVswNd1iQodSQmKlPhUL3LboZMTd8OgQsgyGeZtfJbkbMDYUWYOnnCylTI8iZmy9oF91hQX38PNnfYBEDsRr0n7/pMJfy8+SgTO0D2iGdDLoTue/my7STgC955imUqdU+xC5WD5NPWHyOmw/zvN1u13HFbKFuSIuI1eph2icxqNYS2arovvdvFsx8uRvp12EDbrif4cOGIS1ALA0JAT3oQ8QI4muQYRrwvPAxF83/1IcM6RAofAaH1WIEaMWU2QEiHmrgGLJiNfwFncUOh2p/aL7QMc+H+u1D8KyHkWHKgVFLlnh1diqChy2Ib3i6sDHPhwrthIAd5it/iKJip8newga7eLqQMbcXwYwZG20pa0o/7mWd2oI0MELYt0HAmBtCg0gsNPuH7Ha8JsbrHWgN6iExHLbkuLWoE6ZphYjsfeFiFoWGhuLdpfbZgT2ahLQAAOzvIXUD0UbgHqu+6cLFDIWQfjatQxlviRsqBKHzQsVcBFNJKEOmlU0XKub5kHooU5g+XWiRYDF9w5nCVKt5iISJwhTLMog5XbCYCJE+Cy2ZwCwSKOb8EKCkW+x8h7AKMjgWzJDQMX0xUTOIYAsJbLGshq/4mKUnWkyx8BcqpkxMnCOtevoAByYmFQBD4+m0UW5tv+AxCwFNneKYLD0u7GmEqYQGo9GO/YrAMSmn4g7C5pliDszEbjyg895EmPg5F7Jialm0H1WR8EMIHJOXFmIXuJS+wBKtYAsKdnLkOY7Rhhpif0//4mJSgYwF7xcXsxAhH2A5eP4XFlNnoWXcLy6mRUdLtOcFjqnzjRUT0L0aETimTDxGymFLKJ16MsGYg8hYWwbDNJVwn1AxN1CD0t5/Y3kWrysbhIp5nsK0NIx1Kh0bo1MjgsfUacfkTDs1++7X8orZCcJ8P+oORHYjRRPPYQLuukcx1eKxOLMwrUaQADAL7Q03MDIxlXCfgDG/EXXiMJJusu2POROrJ4sEjPnnWKwO2QvTDNl+uhjiFbMThklrXFrsaXUt6TUI1s/5QsZcRO9tWdJJtxZ6Axsm2u1Cxow46SOyAbEUjoUy1DAk8L0HyrgE2y9G1IXpU8Kcu0HYmO2MeinDNgelGqOD2iFme2+7sDHzAZNpcNgHfDpZsh3DduZqof2OiKAxO/WoNjFKBxvEdsSiZu1Y9lvsCXHdD/6QL1zMHd8ToVc+U7LvSexXD4nxzRYWNc18iI9lh7jYd8UKRPKlAsTcPPdEF7rtYu/cyqvawWT7gBromKyxPIz8vLe398S2K8BpaK8UEOaOua+8bsMgob2yG9aRwdDYbRhpeLKXsE05NtT9bzuFgbn5lYtbbM7XL5Ln1vuLn6sRi65wjJQ6RD21N2YPX0Kf+cedE465E0LmWLte76Xbk4U6H9Ayd5ny2vKuRXSh1XEHu3gJfX3zxGLunPvKpkvolYd7GfbR6qkhmdqnhTlH3cB701OhTowMDYaKmEd72PrZjgnE3DG3F0Ju29TLYh89WURuZh8SawEiFg/pku9ekzXAAIBpt2h14sEunv5swjB3frZpk82Zc7GXyz56cnVRdFe0rMGC7UWEwBb1sEwWl311aosY2H0Ng1OLVj/JeqiL6N8mCvNAbtcTYFNvMvtF70cLV68uKorbBq5T+8RiEDPoabVONv0rq59c+AvOI21xTxDmC1sGQHhA9cSBXh720UKIy25PLlz4UeoDXAQThPmSqrljV3jN/txdMw680Jt1QycKE2xtzgmHwwOnVRfCM7KNummivFkCtlZXhzEbyAWq/QO7wtOyiHplosbmRlXJhdwwYWsG9qsAqlJV5/zl4aygXkL/1infMQGYcw/mlgyowjTbNTBQvV91GoCurkvboJ04cWJThiK2y3l3NTjk9W59ZbwxXzh0qGQNGmazgYGcamhdXV1WgHZ1bdv2+sUbgby4DbgfPn36rBezV8YZM6zaWBIG4aQ2Y8a07544sW3bFRRYoYe3jMW7UGaJWqqQy4dxSu+MccYsQQ6nxCRhp007cGDTiS3bLnVZnV3PbDvxMH/ILV2g63sv7Eff8QLQkVt82PvS+GJuPtfh5YlJ8+20/3siZ1uXDUDnQt+mwD2x5RLa8cwPwiW5HXjAbjyY++bhkvHFPPBObrqYNN4ZP/hLdTPMVtjA3fZfT0xLtCcgoqr47nB4qxfCeUl70+sdX8ytl4vHjElPVjBV5apgPFZXXxhYQ2bsC9WngRVDhPYSndKr2ji+mJu9b57NAGa0Fl3AaMl7snSoqi9EX/FeplFimHPHE3MGHJoZxOS0lzYi57wTh1lyMBdi3n0625j/0lHszQTmvN+6W+X5aWsDb+47EDNeBWXBl95DKm8GMOftQ2ytrSYEKJe+/HJLJX9nYjGbfcyth5GNN45Z7kdN7Rpoc8oMTtRv3cffmcWXxwOzhOHMMWBWftWItJZhkPn5weC8oENvtPIN3hJvx7nxwGQ60wsOp4fZuQ817XNgjoSMlKGgiqczsQQEMcn5ZtaGJtOZXuBNB7NdiYiIaI0xagxW1DaPV9uyxKs6Nx6YTzOdiWFu5olZKXdaWx2aeE+WK1FjlQY4dvLAnOZ9B3dm1jGL32RQbuQt9lrcwKTXxENq9DZUWR7UO5SS53jMp72HOwhhUtKMZhWz4x0mpsrLR7pX6p3IqnJNfLiWKVGbXgMfGMuqrDxqyla8ZuKYF7Kqgi50MCi9hy57wykxOw3AJJ8T50lNmdKGSsrLMMqgrTxobU8t8w7jxQTHzK7Yyz3ExMwt9k5LjlmpNyFKvH7EIKskqE2JISol2I8gGJQoU2bZs29G01+WMcE5JmZC2WRgdhpQk9wRB6lXAqukjIxbq4bALEfnpaJELnvHB/MCs5rgZTNJy6sdOrJdQ4PU6I3AanDEqomtCrIasQdxUfv++fPxG1cOnEUOescJM7eYSXm2g9kjiWF2uoGVciRUPEEod/ww50BGBzEkcdf6YQjD/4NyEfV7i+ZPn4ot7dBuUrQjfDYu+WUVcw04zMSEouQAKyY+Iss1MUgNZDTKywk2mz9aUlBN0GDAHgBc8MlF348tWLmJLR07ppWcJZoy44I5cNrLkoE2s2AuVQJTzJEQUu8HNpIRH5LG6EO/HuYhzLn+hul/VAIxbcm1Xz30tmhpGL7NOVUcZXYxqy8nYHac3ZrQdS93o9bWmCM1+eUSFEZvkGYaEH0II9ZoQ/1VQb3dAoYSbvcie7UEo2SkvqxisgxNJCFmI5PAqjINDVJvRJVlQYZZCc9qlEZIjGo0cps+iLLu6vkfr/cww5dZxlQx9ay3ONebsIoyyWlqlRPOLG+F9cQq19ABy/F4lchxT1qh0rOVoWTSZd2LfyscGQnvm1VMNLFqHgwnLhXpkVYjQmYR1Bh1ZFkZGa8OHBAC+23YU8pr5EB1ADZvlniLEzQJjrkma+KA+W6HweHeRMxKlAraOX4yo2pshqAVEDg23JFWpdGKPwgarEoqG7FccvAVOP4Ps2EOdORkqZ4gCeXkzRK2hT+3khqY5QjpKCUarLIRXHIr7ltDFRXFBioD6+1smBsTNYl36xqAFmernqgSy8kBNsxOhMKcY6VggKHMWIY68EopD3IYyrJb6dazCDMBeZ/+rAPsCo8X5jlwjn0Z1ymnON3XKExglAQlNtydwMGBqWS7lPaxYrrMw4ZKNWrLyV4KSsA8lDuNfVFeb6QwWwCZZoEVwHxjMwSTmZ71MrZ/PojQcvy5y4ioJRIeR8yOgzvYMWNJSAPrIYGJ559yTkeSyo91j51MdQhBiJp97hDibsGWcrOHWcwQQe8g07i2WMSS0D6yWqBEcSTCltOUrPegEMvnvnRWheYeOpQLlC34m+zqyJ7WY9Qv1aEdXJidCCVoHaT/lGT0ypNiliFTsWrLqJ+gMhLpfenpC3J5FdXPzWKfloF5Dvwf94YZUSvlTj8BVgbKgjzM+g3s0pD4TCQTJb5JTm72JG18uyu3eQc3ZkvUnXIyTG3lfDAlyvnYjbnjMI/JE98kiw3MeEl7Dnwv2UZT0z4qalFefEFK8AWLLLR8i90wlu1rEZqLs4b5ZlyZbr6SdHf0UisVtURXK7kPY5+E/T/fpl9Ooh4KdTpZ3kT1l6w13EG8nP1b8k3gUYnQjqYekRTmX3V2uzr+fpR3uFlidnP2RFBxXNk8JEqxpb896s6o4OOwchtVZQyolnnZQb8MZWlUP5y9pnvHwbiR2ZnqyoWoO1cpuQsIln4NSqLWOGxaGcuVsizOjGzJWj2Jb7jnulNehxJVfGWohgsTb3bJrX7c33K2W5L62NrUO5uzlmhVh+KcmZ8SsxJtZwg+FtWDa9yyKqPfgUm9hFs+N2hNbGsrczsGskS5K655mcSZsT6t3MQQfIlmozRDlbEcaynYGwZplyWq7SY961tkb2g259Kn08h3eWBWIu3xgi9epmNdSxANZwfGGazyo7HrCkQGruWjrGmgXWgxvZ83MI3PNWL7KHeKEudfGptfgy+exJ4gHywVpVy0Pp2l/kg4B8S0weEOOD3ggzmPcqfempBiUT25FBY16nFZSsy5IFvtruZY0SxRdaj4YUYMJpbSiSUbCSkICDQ/QG2aNDAPZG2yqYrGbEnz6er94Rm8MPMBOb1u9cdqiF9jQCSaqAfLDEpgM9gMUcxyW6ptCNMyiLlmPy0bAEDK9pKnc0+vgdODA7wwd7pFVK/EQZZJDUBRiYMWqGUGvw1LsoZoAIPk6/Pv7r4XVcVs/8DA2KvLvSdUPtlXSHv28XCOilotUq0J514Iz+WFGZkDyLUUv4FSA0RXutwQC1q8rKL+6ITbWJbUnQtnX5+9IGbHRowjAFhVqurigTSF7mNFuvibIzwbru6oHhi40Ixi8kM1kCRm4zCfU5Ldkt/iSUhOTVbKiQyEYzrwqmKI1VaJIak7/x25nmizF/z3a8+orKCjuTqHL+1PQjrmvWh+El5T3AU/MfwIHbvm8sSMtJDuJBq21HpfGWqIZVeDn+h2xVYhbMGXuQ//G1vpdS77+mPfXFbdrOroaC6GoZwiHT+bSIlx0hYZklHGY1ZS7sRhCMxyY6xJDcON5JPHkjHq4N6HsP3Y29dT2GOPfzNnP/QJiu933l+N7fJOdPC9oX62+7O8fXe0J5Q848dh7iwn3YknIYc1qJEbrXEStzyxCSaRBDk3Q30ZWXGdh339sccfvxeTNQPF+J72DgAw4JxYtrpeqGVrfutQkrMazeePGQmS7pyDJyFgQ5VVtBTEMQGFE3GOLLT76J7rvA1nvTfaZobAuafB6dwc3LXPDok5Lpe/G7vwDHWm+ILDeMyd1OjEp2OAahMYk3ZOoL/Zs9DOR8Ds6+lYaWkgELj91lujsGsGtuWCXOix2YDjDgk6gHk+5ZZQxvanl0l35mMLflRtlHNPQYktGBzuPJkk/7DZ7FNrA6TdfvutlGfX7AfN4Wc47+Z/3I9NyP41PUyqds7B3Ikv6pYZbCm6fdhSL1sWWlzakw7kpFJwPBBvpGPXqAY6hrm/D+XecFvP4jQxKWUbNBogpkOOWpV6TYoeGNYNTMxC705CF6RBuQwZ6WFi4nbP7bcu24PSJraMm0GAQKBtZGG6mJUovr80vwrV6G3AX8WjXYttR5iXELYn96SRfyaPnDreXXo1wGFtIx8T34Pns59avvyUZSod8xb48sl0MSNLkXJ8gynU5w4Nv7Y0VnSYWWjxCmQS73j9HEwpCASWnOLCXILdDQD7HrzjSwKB7gAIxDgHwceBAPhO2pgRQsEHy1AN3+47loTmMUOWX8nEbMGpkSU4TSwFJdgfZbL+j18lHnd/uLY7yqn2hW6Bv7g4bUwibPOx0cnTMO03b6whO2kPUtpNnD931AZuCU29JfoDuOXVj6M3gOqfGghcnfKdtDEj7TY8astQvpjlNisQjTFkJ/fsKYjGJmfUQk7sj1c//vT3V8WIjyYPdBj+2lOB62ljEsvXUBXo+SDKjXCiDarmMbLsCr5VpJTGMnI8kNS6p/rsDdGvACwcFtuHP8b5l0/pvp4uJrF8nR90oI4UKdYAESVLKytfXhXfIz3JU+VNto5MpmPkLeckbIO2NvBqQ1T0yYYQrfpTMpKXIGsD199NExNvl8wJBv1JVqsdVRJgay1/jpiF5cfdNmzxAoSXyssDeffEsRQgS9gzbWkPYrVaEWTEQn4PnhZoLX+8pbu7m/qAIOc9u9PDJDQCzKBcnWm90gqUeq75NMyyy3jlHuvkbgbPlDPxPxdMXnHs2DUb0uOXYHZN5DS2GgyGa9F20KmRKUSg52HZemF6mBqrHMN0ALbBCCPVJG9JMhBOGo/yKSPWPQVMykABoLvzkWWtkM0ETNckHHbsWN6UEdBz9XgBTENtgcDutDDn7YNZKB+bMjMiVe+3om598i7X4mOneGTZUiTvnu7E8DwzhUaJQV5DUaUkmbUem9w2pQecaVuL5AXueTcdzJc1SqR9TjBopO+0KJPYgEjfkqovu/0RMDl1wPbY/sw+CmOjE6c8AkySlPYtbPSCM2thAb6eDmYkqGlFbVUapTzmRtTpXsrnAtUv85h+TUaOTuLIqGdIf3YXYJQ2RCThYd/69u/gOG1be+pM4DfpYO58LlLZfgQFOGa5BFZ/fSe/azZ3fz6SknJFVPckWh4gpdAyePpW9JqEn63vq3O51n9b8fw/pINJNDTLjPMqg0fg4GiJ8LWdK1LXkjw4iLjsjPP7RLItkEjcKOqWkBnWZqX12xGrSeRmcP6wrx4ARV1f3wNPzZw5a28amDvnOeExDZ2RNKwztWI/iqzl8mVBj7/yr0SyXSFZhdoIgiNWMDKlrS32S215VwFi8sdhPt/XByqgRyEoZg98MPPHX8vaDQF293yekrKHcx4CcyXMlG7cnQaJ00oAKD8sZYiG48uBwmNWAKvTBE1JhS2AeBDUU0uQNjX19f04K5jbP387NWUBF+XxngXv4hpsCRazRoSISyWY0h0vCBGSpLapzuPxSMlP4/kKF0EnBdL6vr6KvjpptjB/i84eO+WUniVEdTeMBAKT3eAIcfooXRgdv3pKUVPfR7cmElPyiYJ8ptYMpHWuulrXWzOzErSdyILUlN2claRgNzVDagusMDmJk7f1dNOUrcvc2MewKObvzLHnXADUVbgefOihLGBWmkpTSp9HOJPPlJNRBWNYHliBkCoWtJH/IK8H+qiiL9EAiWnyUM/UAXNtncIllY6OZgFTuSdl944rx64dOb6QPuFtO0aevG2EeH05oiAZ64mi4mpkYlqb6vEhW69wNWEeHfW4Mou5VCSS652gZ1Iq7cNVL9f+cnKc6JaPkJhu3JmlIy5PdEBimQWa2cPERFwAG501wAM/j4qm0dFRUJdBzBYRsmzB53uOWqPl27qndEWirp1kvcrZn5y9ndG/uIbiGUjU073kDKKoqY3FqIfgkypglm3EnneRSgm4zFLMldgHUj+KmcKcMUylCTm1jOHG2StK9/SAnj2lyxbQXvl8hEvfLf9yQjKTG3FtgPb04OWhTwGoPKrAIrLCDFwKqVQB0foUR8jCY1aYPS7sQ8BdCc3syhimfOWHQIv0fL6i4DvMGF1RenQEBT0jpa8tgBl4AVjCUUiOsnQfn7oE3FjMKhqprAMozPq+Co9L4QJSjKRO0agg1P0qhcKlwD+DWpJytBHUPZSpoD25buWH7723cjnyy5/m3RW4556vM2kXlJZiGw6QUo5CUso2F35qvRWevV+B+6apqTaG6XKZXQpPHawYJIyUmKqth/DYqCQDlozajGFCzvc+fG/dunUE6sqVt/0pECA9O2nBghWlr8H/Sl87ClhnJQXLl7Gups2CVQFPqLAGKhTSuhimhxj/UjjwyNDsWIWJoHqFtIkWsMRLisxhQs6faW9bh9t7K1eu1H4Ym0potcunEIZOKWAtl39gP6a+sc9VV0+IN3rQYpqVQMDKBR6ZMH5tRyS/wxNsX+0o3epABjEjJ+96caR0XXJDekoTOZf0ONiFhlsazaz1ZIWEmDAsXZQP4cAj/nbB9GqGtQT/TOpH483Vnkl5sPiuF5en4HwxbwScYSShtT2sy697Z/7ITFM5dS4ifGs9QFFDR8B/kCrwQK7B/mXFKNPMysyqoO51I7el8OddS87Eg7ax7jLeO/OHLnOipIMTjzhICGjGa0YtrJXsrsSjNsNi79kXl6fiXHfXn84gV6Ohm7eKhXLvB2/VgLoEyBqXS1rH9JQCG6D18DVcMMTlnpjLl2ZY0y6+S5uSc91d/ztCKb4pbjZPvtUndTEnIbVm2pCMWY1itAZOtwgFy+ZK3OXuTEv339yu/dm61JYHRjCdepXlGodZD/RVKFy1cYwVjQnRShlodNXVuMwVnK6E9iVn5uebv/7+bSygtxEGS83Kn2qxIrMSWd52JnHL+N6nsLSqiM21apvMCrxESj2snFDWEq6s4HAltPvRzsx3D1ritrtSu+AJk0PTtyzE7NduU2LE7n2gr68RmPtq+5qw34KRW6cwN0IFVOfxQPEKoISVeuLGJ1R8yV2JYSr1WWh5jd0wSjjU+qRS+jyEFrxNNRDXhUkiygDexkviSgyz3SQoTBixZlCPdSFj8xAWqxhtghMwT42nBs5ZKrhTD2V3VuL7moWC+QFMPvhpA1Lz0NshkNmskMY1SKAgqmMVBEzMiKldOJg/hslHSlZIfEAr4ro90GlNcf6txRVBRf1oaky9UjCYLXdC6dbHaYCcZ8bUAjC/9cFbtaOjPDA7UcFgPghd6JJ6mmqTYIJYwEpdj34wc2bTKC/MiLNFIJhfa4QCoA6WDReQehrrWTFrXbEmrHTm3gd4QY6Oro9EsCtnheHNv49qOZxVgcFWYBbDbKJGq8dV88DMT0b5WiQil0cqBYGZ72KoVTMOq5DWQDnQVF+LJyVzNPfUNo2OpoFpUoqcgsDs/BHbCdaQnpXW1EQHLZRJaUHCsdniROXC8GYEvZPzPDHP4lLPU9/3hhR4RtOyO/9DBCGFMjaPfCnV+ULXugDLpDO5vUFACgWz/e94nbUHpIVZJyUhhYJZmSRq4+Yk5nQggTs/S4vyY16ieJ7XqZtdfCEb6ZCCweQZtY2gjiekS9TJdyfJeEYtWM/r/BW8otYMRIwtPkKZiF15I2NRa3Y5E74tVyiY7fYMRW2dy5nYZhIMZiVal4mohenVwHZ4wTRJ3NIbj1pGehUiZovrhqPWzEivQsSMOPmVfimX12tYMo8AMeU3FLV1ClSe5ODCwcwHjbw42aKWe1AKDjNiGnPUJhmUwsPUK/hNU1wJ8cpWKQWLmQ/4qXJQw4hXQ+ot+ALCjJg86UdtTcp4FRymXppu1DZKk+ZXYWJ28pxNumpiruT5JVhCwoy4+OlaKZmrpKie75EFhflP/EpKDe71NxQm/tdUCArzQQXPqPWMrn/+Qzn/L+ETFuavWEvKJ4/OegjarPvvjHpTOsuAOtI5sqAwI6aErRTr7/8VUVRbWvTyfc/jrWmXyGkypfftkcLCNMQNzvWPPvS1/JZ2uVskQp0ikUEul3/1QU/jnb+qBMo0DywszNelNMS9+XIRioqU8vYW2ndhPjorEllqurkxW0T3fzI6euf9s56LtChR1N3OkUvz0ZsaM0LuJMT8KO/M4HGFhtkCDTK6W/Izetz/F2AAtbg1hOXPyCAAAAAASUVORK5CYII=" /></p>
+<p><code>foldl'</code> и <code>foldl1'</code> са по-строги версии на съответните си мързеливи въплъщения.
+Когато използвате мързеливи сгъвания върху наистина големи списъци, често може да получите грешка за препълване на стека.
+Виновникът за това е, че поради мързеливата природа на сгъванията стойността на акумулатора всъщност не се актуализира, докато се случва сгъването.
+Това, което всъщност се случва, е, че акумулаторът някак си обещава, че ще изчисли стойността си, когато бъде помолен наистина да даде резултата (такова отложено изчисление се нарича thunk).
+Това се случва за всеки междинен акумулатор и всички тези thunk-ове препълват стека ви.
+Строгите сгъвания не са мързеливи мръсници и всъщност изчисляват междинните стойности в хода на сгъването, вместо да пълнят стека ви с thunk-ове.
+Така че, ако някога получите грешки за препълване на стека, когато правите мързеливи сгъвания, опитайте да преминете към строгите им версии.</p>
+<p><code>concat</code> изравнява списък от списъци до просто списък от елементи.</p>
+<pre><code>ghci&gt; concat [&quot;foo&quot;,&quot;bar&quot;,&quot;car&quot;]
+&quot;foobarcar&quot;
+ghci&gt; concat [[3,4,5],[2,3,4],[2,1,1]]
+[3,4,5,2,3,4,2,1,1]
+</code></pre>
+<p>Тя ще премахне само едно ниво на влагане.
+Така че, ако искате напълно да изравните <code>[[[2,3],[3,4,5],[2]],[[2,3],[3,4]]]</code>, което е списък от списъци от списъци, трябва да го конкатенирате два пъти.</p>
+<p><code>concatMap</code> прави същото като първо да приложите функция върху списък и после да конкатенирате получения списък с <code>concat</code>.</p>
+<pre><code>ghci&gt; concatMap (replicate 4) [1..3]
+[1,1,1,1,2,2,2,2,3,3,3,3]
+</code></pre>
+<p><code>and</code> взема списък от булеви стойности и връща <code>True</code> само ако всички стойности в списъка са <code>True</code>.</p>
+<pre><code>ghci&gt; and $ map (&gt;4) [5,6,7,8]
+True
+ghci&gt; and $ map (==4) [4,4,4,3,4]
+False
+</code></pre>
+<p><code>or</code> е като <code>and</code>, само че връща <code>True</code>, ако някоя от булевите стойности в списъка е <code>True</code>.</p>
+<pre><code>ghci&gt; or $ map (==4) [2,3,4,5,6,1]
+True
+ghci&gt; or $ map (&gt;4) [1,2,3]
+False
+</code></pre>
+<p><code>any</code> и <code>all</code> вземат предикат и после проверяват дали някой или всички елементи в списъка удовлетворяват предиката, съответно.
+Обикновено използваме тези две функции, вместо да прилагаме върху списък и после да правим <code>and</code> или <code>or</code>.</p>
+<pre><code>ghci&gt; any (==4) [2,3,5,6,1,4]
+True
+ghci&gt; all (&gt;4) [6,9,10]
+True
+ghci&gt; all (`elem` ['A'..'Z']) &quot;HEYGUYSwhatsup&quot;
+False
+ghci&gt; any (`elem` ['A'..'Z']) &quot;HEYGUYSwhatsup&quot;
+True
+</code></pre>
+<p><code>iterate</code> взема функция и начална стойност.
+Тя прилага функцията върху началната стойност, после прилага тази функция върху резултата, после прилага функцията върху този резултат отново и т.н.
+Тя връща всички резултати под формата на безкраен списък.</p>
+<pre><code>ghci&gt; take 10 $ iterate (*2) 1
+[1,2,4,8,16,32,64,128,256,512]
+ghci&gt; take 3 $ iterate (++ &quot;haha&quot;) &quot;haha&quot;
+[&quot;haha&quot;,&quot;hahahaha&quot;,&quot;hahahahahaha&quot;]
+</code></pre>
+<p><code>splitAt</code> взема число и списък.
+После разделя списъка при толкова елемента, връщайки получените два списъка в кортеж.</p>
+<pre><code>ghci&gt; splitAt 3 &quot;heyman&quot;
+(&quot;hey&quot;,&quot;man&quot;)
+ghci&gt; splitAt 100 &quot;heyman&quot;
+(&quot;heyman&quot;,&quot;&quot;)
+ghci&gt; splitAt (-3) &quot;heyman&quot;
+(&quot;&quot;,&quot;heyman&quot;)
+ghci&gt; let (a,b) = splitAt 3 &quot;foobar&quot; in b ++ a
+&quot;barfoo&quot;
+</code></pre>
+<p><code>takeWhile</code> е наистина полезна малка функция.
+Тя взема елементи от списък, докато предикатът е в сила, и щом се срещне елемент, който не удовлетворява предиката, списъкът се отрязва там.
+Оказва се, че това е много полезно.</p>
+<pre><code>ghci&gt; takeWhile (&gt;3) [6,5,4,3,2,1,2,3,4,5,4,3,2,1]
+[6,5,4]
+ghci&gt; takeWhile (/=' ') &quot;This is a sentence&quot;
+&quot;This&quot;
+</code></pre>
+<p>Да кажем, че искаме да знаем сумата на всички трети степени, които са под 10 000.
+Не можем да приложим <code>(^3)</code> върху <code>[1..]</code>, да приложим филтър и после да се опитаме да сумираме това, защото филтрирането на безкраен списък никога не приключва.
+Може да знаете, че всички елементи тук са възходящи, но Haskell не го знае.
+Затова можем да направим това:</p>
+<pre><code>ghci&gt; sum $ takeWhile (&lt;10000) $ map (^3) [1..]
+53361
+</code></pre>
+<p>Прилагаме <code>(^3)</code> върху безкраен списък и после, щом срещнем елемент над 10 000, списъкът се отрязва.
+Сега лесно можем да го сумираме.</p>
+<p><code>dropWhile</code> е подобна, само че изхвърля всички елементи, докато предикатът е истина.
+Щом предикатът стане равен на <code>False</code>, тя връща остатъка от списъка.
+Изключително полезна и прекрасна функция!</p>
+<pre><code>ghci&gt; dropWhile (/=' ') &quot;This is a sentence&quot;
+&quot; is a sentence&quot;
+ghci&gt; dropWhile (&lt;3) [1,2,2,2,3,4,5,4,3,2,1]
+[3,4,5,4,3,2,1]
+</code></pre>
+<p>Даден ни е списък, който представя стойността на акция по дата.
+Списъкът е съставен от кортежи, чиято първа компонента е стойността на акцията, втората е годината, третата е месецът, а четвъртата е датата.
+Искаме да знаем кога стойността на акцията за първи път е надхвърлила хиляда долара!</p>
+<pre><code>ghci&gt; let stock = [(994.4,2008,9,1),(995.2,2008,9,2),(999.2,2008,9,3),(1001.4,2008,9,4),(998.3,2008,9,5)]
+ghci&gt; head (dropWhile (\(val,y,m,d) -&gt; val &lt; 1000) stock)
+(1001.4,2008,9,4)
+</code></pre>
+<p><code>span</code> е нещо като <code>takeWhile</code>, само че връща двойка списъци.
+Първият списък съдържа всичко, което полученият списък от <code>takeWhile</code> би съдържал, ако беше извикана със същия предикат и същия списък.
+Вторият списък съдържа частта от списъка, която би била изхвърлена.</p>
+<pre><code>ghci&gt; let (fw, rest) = span (/=' ') &quot;This is a sentence&quot; in &quot;First word: &quot; ++ fw ++ &quot;, the rest:&quot; ++ rest
+&quot;First word: This, the rest: is a sentence&quot;
+</code></pre>
+<p>Докато <code>span</code> взема от списъка, докато предикатът е истина, <code>break</code> го прекъсва там, където предикатът за първи път стане истина.
+<code>break p</code> е еквивалентно на <code>span (not . p)</code>.</p>
+<pre><code>ghci&gt; break (==4) [1,2,3,4,5,6,7]
+([1,2,3],[4,5,6,7])
+ghci&gt; span (/=4) [1,2,3,4,5,6,7]
+([1,2,3],[4,5,6,7])
+</code></pre>
+<p>Когато използвате <code>break</code>, вторият списък в резултата ще започва с първия елемент, който удовлетворява предиката.</p>
+<p><code>sort</code> просто сортира списък.
+Типът на елементите в списъка трябва да е част от типовия клас <code>Ord</code>, защото ако елементите на списъка не могат да бъдат поставени в някакъв ред, тогава списъкът не може да бъде сортиран.</p>
+<pre><code>ghci&gt; sort [8,5,3,2,1,6,4,2]
+[1,2,2,3,4,5,6,8]
+ghci&gt; sort &quot;This will be sorted soon&quot;
+&quot;    Tbdeehiillnooorssstw&quot;
+</code></pre>
+<p><code>group</code> взема списък и групира съседни елементи в подсписъци, ако са равни.</p>
+<pre><code>ghci&gt; group [1,1,1,1,2,2,2,2,3,3,2,2,2,5,6,7]
+[[1,1,1,1],[2,2,2,2],[3,3],[2,2,2],[5],[6],[7]]
+</code></pre>
+<p>Ако сортираме списък, преди да го групираме, можем да разберем колко пъти се среща всеки елемент в списъка.</p>
+<pre><code>ghci&gt; map (\l@(x:xs) -&gt; (x,length l)) . group . sort $ [1,1,1,1,2,2,2,2,3,3,2,2,2,5,6,7]
+[(1,4),(2,7),(3,2),(5,1),(6,1),(7,1)]
+</code></pre>
+<p><code>inits</code> и <code>tails</code> са като <code>init</code> и <code>tail</code>, само че ги прилагат рекурсивно върху списък, докато не остане нищо.
+Наблюдавайте.</p>
+<pre><code>ghci&gt; inits &quot;w00t&quot;
+[&quot;&quot;,&quot;w&quot;,&quot;w0&quot;,&quot;w00&quot;,&quot;w00t&quot;]
+ghci&gt; tails &quot;w00t&quot;
+[&quot;w00t&quot;,&quot;00t&quot;,&quot;0t&quot;,&quot;t&quot;,&quot;&quot;]
+ghci&gt; let w = &quot;w00t&quot; in zip (inits w) (tails w)
+[(&quot;&quot;,&quot;w00t&quot;),(&quot;w&quot;,&quot;00t&quot;),(&quot;w0&quot;,&quot;0t&quot;),(&quot;w00&quot;,&quot;t&quot;),(&quot;w00t&quot;,&quot;&quot;)]
+</code></pre>
+<p>Нека използваме сгъване, за да реализираме търсене на подсписък в списък.</p>
+<pre><code>search :: (Eq a) =&gt; [a] -&gt; [a] -&gt; Bool
+search needle haystack =
+    let nlen = length needle
+    in  foldl (\acc x -&gt; if take nlen x == needle then True else acc) False (tails haystack)
+</code></pre>
+<p>Първо извикваме <code>tails</code> със списъка, в който търсим.
+После минаваме през всяка опашка и виждаме дали започва с това, което търсим.</p>
+<p>С това всъщност току-що направихме функция, която се държи като <code>isInfixOf</code>.
+<code>isInfixOf</code> търси подсписък в списък и връща <code>True</code>, ако подсписъкът, който търсим, е някъде вътре в целевия списък.</p>
+<pre><code>ghci&gt; &quot;cat&quot; `isInfixOf` &quot;im a cat burglar&quot;
+True
+ghci&gt; &quot;Cat&quot; `isInfixOf` &quot;im a cat burglar&quot;
+False
+ghci&gt; &quot;cats&quot; `isInfixOf` &quot;im a cat burglar&quot;
+False
+</code></pre>
+<p><code>isPrefixOf</code> и <code>isSuffixOf</code> търсят подсписък съответно в началото и в края на списък.</p>
+<pre><code>ghci&gt; &quot;hey&quot; `isPrefixOf` &quot;hey there!&quot;
+True
+ghci&gt; &quot;hey&quot; `isPrefixOf` &quot;oh hey there!&quot;
+False
+ghci&gt; &quot;there!&quot; `isSuffixOf` &quot;oh hey there!&quot;
+True
+ghci&gt; &quot;there!&quot; `isSuffixOf` &quot;oh hey there&quot;
+False
+</code></pre>
+<p><code>elem</code> и <code>notElem</code> проверяват дали елемент е или не е в списък.</p>
+<p><code>partition</code> взема списък и предикат и връща двойка списъци.
+Първият списък в резултата съдържа всички елементи, които удовлетворяват предиката, вторият съдържа всички, които не го удовлетворяват.</p>
+<pre><code>ghci&gt; partition (`elem` ['A'..'Z']) &quot;BOBsidneyMORGANeddy&quot;
+(&quot;BOBMORGAN&quot;,&quot;sidneyeddy&quot;)
+ghci&gt; partition (&gt;3) [1,3,5,6,3,2,1,0,3,7]
+([5,6,7],[1,3,3,2,1,0,3])
+</code></pre>
+<p>Важно е да разберете как това се различава от <code>span</code> и <code>break</code>:</p>
+<pre><code>ghci&gt; span (`elem` ['A'..'Z']) &quot;BOBsidneyMORGANeddy&quot;
+(&quot;BOB&quot;,&quot;sidneyMORGANeddy&quot;)
+</code></pre>
+<p>Докато <code>span</code> и <code>break</code> приключват, щом срещнат първия елемент, който съответно не удовлетворява и удовлетворява предиката, <code>partition</code> минава през целия списък и го разделя според предиката.</p>
+<p><code>find</code> взема списък и предикат и връща първия елемент, който удовлетворява предиката.
+Но връща този елемент, опакован в стойност <code>Maybe</code>.
+Ще разгледаме алгебричните типове данни по-задълбочено в следващата глава, но засега ето какво трябва да знаете: стойността <code>Maybe</code> може да бъде или <code>Just something</code>, или <code>Nothing</code>.
+Подобно на това как списъкът може да бъде или празен списък, или списък с някои елементи, стойността <code>Maybe</code> може да бъде или без елементи, или с един елемент.
+И както типът на списък от, да кажем, цели числа е <code>[Int]</code>, типът на стойност, която може би съдържа цяло число, е <code>Maybe Int</code>.
+Както и да е, нека изпробваме нашата функция <code>find</code>.</p>
+<pre><code>ghci&gt; find (&gt;4) [1,2,3,4,5,6]
+Just 5
+ghci&gt; find (&gt;9) [1,2,3,4,5,6]
+Nothing
+ghci&gt; :t find
+find :: (a -&gt; Bool) -&gt; [a] -&gt; Maybe a
+</code></pre>
+<p>Забележете типа на <code>find</code>.
+Резултатът ѝ е <code>Maybe a</code>.
+Това е нещо като да имате типа <code>[a]</code>, само че стойността от типа <code>Maybe</code> може да съдържа или никакви елементи, или един елемент, докато списъкът може да съдържа никакви елементи, един елемент или няколко елемента.</p>
+<p>Спомнете си, когато търсехме първия път, когато акцията ни надхвърли 1000 долара.
+Направихме <code>head (dropWhile (\(val,y,m,d) -&gt; val &lt; 1000) stock)</code>.
+Спомнете си, че <code>head</code> не е наистина безопасна.
+Какво би се случило, ако акцията ни никога не надхвърли 1000 долара?
+Приложението ни на <code>dropWhile</code> би върнало празен списък и вземането на главата на празен списък би довело до грешка.
+Ако обаче пренапишем това като <code>find (\(val,y,m,d) -&gt; val &gt; 1000) stock</code>, ще бъдем много по-сигурни.
+Ако акцията ни никога не надхвърли 1000 долара (тоест ако никой елемент не удовлетворява предиката), ще получим обратно <code>Nothing</code>.
+Но ако има валиден отговор в този списък, ще получим, да кажем, <code>Just (1001.4,2008,9,4)</code>.</p>
+<p><code>elemIndex</code> е нещо като <code>elem</code>, само че не връща булева стойност.
+Тя може би връща индекса на елемента, който търсим.
+Ако този елемент не е в списъка ни, връща <code>Nothing</code>.</p>
+<pre><code>ghci&gt; :t elemIndex
+elemIndex :: (Eq a) =&gt; a -&gt; [a] -&gt; Maybe Int
+ghci&gt; 4 `elemIndex` [1,2,3,4,5,6]
+Just 3
+ghci&gt; 10 `elemIndex` [1,2,3,4,5,6]
+Nothing
+</code></pre>
+<p><code>elemIndices</code> е като <code>elemIndex</code>, само че връща списък от индекси, в случай че елементът, който търсим, се появява в списъка ни няколко пъти.
+Тъй като използваме списък, за да представим индексите, не ни трябва типът <code>Maybe</code>, защото неуспехът може да се представи като празния списък, което на практика означава същото като <code>Nothing</code>.</p>
+<pre><code>ghci&gt; ' ' `elemIndices` &quot;Where are the spaces?&quot;
+[5,9,13]
+</code></pre>
+<p><code>findIndex</code> е като find, но може би връща индекса на първия елемент, който удовлетворява предиката.
+<code>findIndices</code> връща индексите на всички елементи, които удовлетворяват предиката, под формата на списък.</p>
+<pre><code>ghci&gt; findIndex (==4) [5,3,2,1,6,4]
+Just 5
+ghci&gt; findIndex (==7) [5,3,2,1,6,4]
+Nothing
+ghci&gt; findIndices (`elem` ['A'..'Z']) &quot;Where Are The Caps?&quot;
+[0,6,10,14]
+</code></pre>
+<p>Вече разгледахме <code>zip</code> и <code>zipWith</code>.
+Отбелязахме, че те съединяват като цип два списъка, или в кортеж, или с бинарна функция (което означава такава функция, която взема два параметъра).
+Но какво, ако искаме да съединим като цип три списъка?
+Или да съединим като цип три списъка с функция, която взема три параметъра?
+Е, за това имаме <code>zip3</code>, <code>zip4</code> и т.н. и <code>zipWith3</code>, <code>zipWith4</code> и т.н.
+Тези варианти стигат до 7.
+Макар това да изглежда като хак, то работи доста добре, защото няма много случаи, в които искате да съедините като цип 8 списъка.
+Има и много умен начин за съединяване като цип на безкраен брой списъци, но още не сме достатъчно напреднали, за да го разгледаме.</p>
+<pre><code>ghci&gt; zipWith3 (\x y z -&gt; x + y + z) [1,2,3] [4,5,2,2] [2,2,3]
+[7,9,8]
+ghci&gt; zip4 [2,3,3] [2,2,2] [5,5,3] [2,2,2]
+[(2,2,5,2),(3,2,5,2),(3,2,3,2)]
+</code></pre>
+<p>Точно както при нормалното съединяване като цип, списъците, които са по-дълги от най-късия от съединяваните списъци, се отрязват до неговия размер.</p>
+<p><code>lines</code> е полезна функция, когато работите с файлове или вход отнякъде.
+Тя взема низ и връща всеки ред на този низ като отделен елемент на списък.</p>
+<pre><code>ghci&gt; lines &quot;first line\nsecond line\nthird line&quot;
+[&quot;first line&quot;,&quot;second line&quot;,&quot;third line&quot;]
+</code></pre>
+<p><code>'\n'</code> е символът за нов ред в Unix.
+Обратните наклонени черти имат специално значение в низовете и символите в Haskell.</p>
+<p><code>unlines</code> е обратната функция на <code>lines</code>.
+Тя взема списък от низове и ги съединява, използвайки <code>'\n'</code>.</p>
+<pre><code>ghci&gt; unlines [&quot;first line&quot;, &quot;second line&quot;, &quot;third line&quot;]
+&quot;first line\nsecond line\nthird line\n&quot;
+</code></pre>
+<p><code>words</code> и <code>unwords</code> служат за разделяне на ред текст на думи или за съединяване на списък от думи в текст.
+Много полезно.</p>
+<pre><code>ghci&gt; words &quot;hey these are the words in this sentence&quot;
+[&quot;hey&quot;,&quot;these&quot;,&quot;are&quot;,&quot;the&quot;,&quot;words&quot;,&quot;in&quot;,&quot;this&quot;,&quot;sentence&quot;]
+ghci&gt; words &quot;hey these           are    the words in this\nsentence&quot;
+[&quot;hey&quot;,&quot;these&quot;,&quot;are&quot;,&quot;the&quot;,&quot;words&quot;,&quot;in&quot;,&quot;this&quot;,&quot;sentence&quot;]
+ghci&gt; unwords [&quot;hey&quot;,&quot;there&quot;,&quot;mate&quot;]
+&quot;hey there mate&quot;
+</code></pre>
+<p>Вече споменахме <code>nub</code>.
+Тя взема списък и изчиства дублиращите се елементи, връщайки списък, чийто всеки елемент е уникална снежинка!
+Функцията наистина има малко странно име.
+Оказва се, че "nub" означава малка бучка или съществена част от нещо.
+По мое мнение, те трябва да използват истински думи за имената на функциите вместо старчески думи.</p>
+<pre><code>ghci&gt; nub [1,2,3,4,3,2,1,2,3,4,3,2,1]
+[1,2,3,4]
+ghci&gt; nub &quot;Lots of words and stuff&quot;
+&quot;Lots fwrdanu&quot;
+</code></pre>
+<p><code>delete</code> взема елемент и списък и изтрива първото срещане на този елемент в списъка.</p>
+<pre><code>ghci&gt; delete 'h' &quot;hey there ghang!&quot;
+&quot;ey there ghang!&quot;
+ghci&gt; delete 'h' . delete 'h' $ &quot;hey there ghang!&quot;
+&quot;ey tere ghang!&quot;
+ghci&gt; delete 'h' . delete 'h' . delete 'h' $ &quot;hey there ghang!&quot;
+&quot;ey tere gang!&quot;
+</code></pre>
+<p><code>\\</code> е функцията за разлика на списъци.
+Тя действа като разлика на множества, общо взето.
+За всеки елемент в десния списък тя премахва съответстващ елемент в левия.</p>
+<pre><code>ghci&gt; [1..10] \\ [2,5,9]
+[1,3,4,6,7,8,10]
+ghci&gt; &quot;Im a big baby&quot; \\ &quot;big&quot;
+&quot;Im a  baby&quot;
+</code></pre>
+<p><code>[1..10] \\ [2,5,9]</code> е същото като <code>delete 2 . delete 5 . delete 9 $ [1..10]</code>.</p>
+<p><code>union</code> също действа като функция върху множества.
+Тя връща обединението на два списъка.
+Общо взето минава през всеки елемент във втория списък и го добавя към първия, ако още не е в него.
+Внимавайте обаче, дубликатите се премахват от втория списък!</p>
+<pre><code>ghci&gt; &quot;hey man&quot; `union` &quot;man what's up&quot;
+&quot;hey manwt'sup&quot;
+ghci&gt; [1..7] `union` [5..10]
+[1,2,3,4,5,6,7,8,9,10]
+</code></pre>
+<p><code>intersect</code> работи като сечение на множества.
+Тя връща само елементите, които се намират и в двата списъка.</p>
+<pre><code>ghci&gt; [1..7] `intersect` [5..10]
+[5,6,7]
+</code></pre>
+<p><code>insert</code> взема елемент и списък от елементи, които могат да се сортират, и го вмъква на последната позиция, където все още е по-малък или равен на следващия елемент.
+С други думи, <code>insert</code> ще започне от началото на списъка и после ще продължи, докато намери елемент, който е равен или по-голям от елемента, който вмъкваме, и ще го вмъкне точно преди този елемент.</p>
+<pre><code>ghci&gt; insert 4 [3,5,1,2,8,2]
+[3,4,5,1,2,8,2]
+ghci&gt; insert 4 [1,3,4,4,1]
+[1,3,4,4,4,1]
+</code></pre>
+<p><code>4</code> се вмъква точно след <code>3</code> и преди <code>5</code> в първия пример и между <code>3</code> и <code>4</code> във втория пример.</p>
+<p>Ако използваме <code>insert</code>, за да вмъкнем в сортиран списък, полученият списък ще се запази сортиран.</p>
+<pre><code>ghci&gt; insert 4 [1,2,3,5,6,7]
+[1,2,3,4,5,6,7]
+ghci&gt; insert 'g' $ ['a'..'f'] ++ ['h'..'z']
+&quot;abcdefghijklmnopqrstuvwxyz&quot;
+ghci&gt; insert 3 [1,2,4,3,2,1]
+[1,2,3,4,3,2,1]
+</code></pre>
+<p>Това, което <code>length</code>, <code>take</code>, <code>drop</code>, <code>splitAt</code>, <code>!!</code> и <code>replicate</code> имат общо, е, че вземат <code>Int</code> като един от параметрите си (или връщат <code>Int</code>), въпреки че биха могли да бъдат по-общи и използваеми, ако просто вземаха всеки тип, който е част от типовите класове <code>Integral</code> или <code>Num</code> (в зависимост от функциите).
+Те го правят по исторически причини.
+Поправянето на това обаче вероятно би счупило много съществуващ код.
+Затова <code>Data.List</code> има техните по-общи еквиваленти, наречени <code>genericLength</code>, <code>genericTake</code>, <code>genericDrop</code>, <code>genericSplitAt</code>, <code>genericIndex</code> и <code>genericReplicate</code>.
+Например <code>length</code> има типова сигнатура <code>length :: [a] -&gt; Int</code>.
+Ако се опитаме да получим средната стойност на списък от числа, като направим <code>let xs = [1..6] in sum xs / length xs</code>, получаваме типова грешка, защото не можете да използвате <code>/</code> с <code>Int</code>.
+<code>genericLength</code>, от друга страна, има типова сигнатура <code>genericLength :: (Num a) =&gt; [b] -&gt; a</code>.
+Тъй като резултатът може да бъде и число с плаваща запетая, получаването на средната стойност чрез <code>let xs = [1..6] in sum xs / genericLength xs</code> работи съвсем добре.</p>
+<p>Функциите <code>nub</code>, <code>delete</code>, <code>union</code>, <code>intersect</code> и <code>group</code> всички имат своите по-общи съответствия, наречени <code>nubBy</code>, <code>deleteBy</code>, <code>unionBy</code>, <code>intersectBy</code> и <code>groupBy</code>.
+Разликата между тях е, че първият набор от функции използва <code>==</code>, за да тества за равенство, докато <em>By</em> функциите също вземат функция за равенство и после ги сравняват, използвайки тази функция за равенство.
+<code>group</code> е същото като <code>groupBy (==)</code>.</p>
+<p>Например, да кажем, че имаме списък, който описва стойността на функция за всяка секунда.
+Искаме да го сегментираме в подсписъци въз основа на това кога стойността е била под нулата и кога се е качила над нея.
+Ако просто направим нормално <code>group</code>, то просто ще групира равните съседни стойности заедно.
+Но това, което искаме, е да ги групираме по това дали са отрицателни или не.
+Тук се намесва <code>groupBy</code>!
+Функцията за равенство, подадена на <em>By</em> функциите, трябва да взема два елемента от един и същи тип и да връща <code>True</code>, ако ги смята за равни според нейния критерий.</p>
+<pre><code>ghci&gt; let values = [-4.3, -2.4, -1.2, 0.4, 2.3, 5.9, 10.5, 29.1, 5.3, -2.4, -14.5, 2.9, 2.3]
+ghci&gt; groupBy (\x y -&gt; (x &gt; 0) == (y &gt; 0)) values
+[[-4.3,-2.4,-1.2],[0.4,2.3,5.9,10.5,29.1,5.3],[-2.4,-14.5],[2.9,2.3]]
+</code></pre>
+<p>От това ясно виждаме кои секции са положителни и кои са отрицателни.
+Подадената функция за равенство взема два елемента и после връща <code>True</code> само ако и двата са отрицателни или ако и двата са положителни.
+Тази функция за равенство може да се напише и като <code>\x y -&gt; (x &gt; 0) &amp;&amp; (y &gt; 0) || (x &lt;= 0) &amp;&amp; (y &lt;= 0)</code>, въпреки че мисля, че първият начин е по-четлив.
+Още по-ясен начин за писане на функции за равенство за <em>By</em> функциите е, ако импортирате функцията <code>on</code> от <code>Data.Function</code>.
+<code>on</code> е дефинирана така:</p>
+<pre><code>on :: (b -&gt; b -&gt; c) -&gt; (a -&gt; b) -&gt; a -&gt; a -&gt; c
+f `on` g = \x y -&gt; f (g x) (g y)
+</code></pre>
+<p>Така че правенето на <code>(==) `on` (&gt; 0)</code> връща функция за равенство, която изглежда като <code>\x y -&gt; (x &gt; 0) == (y &gt; 0)</code>.
+<code>on</code> се използва много с <em>By</em> функциите, защото с нея можем да направим:</p>
+<pre><code>ghci&gt; groupBy ((==) `on` (&gt; 0)) values
+[[-4.3,-2.4,-1.2],[0.4,2.3,5.9,10.5,29.1,5.3],[-2.4,-14.5],[2.9,2.3]]
+</code></pre>
+<p>Наистина много четливо!
+Можете да го прочетете на глас: Групирайте това по равенство по това дали елементите са по-големи от нула.</p>
+<p>По същия начин <code>sort</code>, <code>insert</code>, <code>maximum</code> и <code>minimum</code> също имат своите по-общи еквиваленти.
+Функции като <code>groupBy</code> вземат функция, която определя кога два елемента са равни.
+<code>sortBy</code>, <code>insertBy</code>, <code>maximumBy</code> и <code>minimumBy</code> вземат функция, която определя дали един елемент е по-голям, по-малък или равен на другия.
+Типовата сигнатура на <code>sortBy</code> е <code>sortBy :: (a -&gt; a -&gt; Ordering) -&gt; [a] -&gt; [a]</code>.
+Ако си спомняте отпреди, типът <code>Ordering</code> може да има стойност <code>LT</code>, <code>EQ</code> или <code>GT</code>.
+<code>sort</code> е еквивалентът на <code>sortBy compare</code>, защото compare просто взема два елемента, чийто тип е в типовия клас <code>Ord</code>, и връща отношението на подреждането им.</p>
+<p>Списъците могат да се сравняват, но когато се сравняват, те се сравняват лексикографски.
+Какво, ако имаме списък от списъци и искаме да го сортираме не въз основа на съдържанието на вътрешните списъци, а на техните дължини?
+Е, както вероятно сте се досетили, ще използваме функцията <code>sortBy</code>.</p>
+<pre><code>ghci&gt; let xs = [[5,4,5,4,4],[1,2,3],[3,5,4,3],[],[2],[2,2]]
+ghci&gt; sortBy (compare `on` length) xs
+[[],[2],[2,2],[1,2,3],[3,5,4,3],[5,4,5,4,4]]
+</code></pre>
+<p>Страхотно!
+<code>compare `on` length</code> ... човече, това се чете почти като истински английски!
+Ако не сте сигурни как точно работи <code>on</code> тук, <code>compare `on` length</code> е еквивалентът на <code>\x y -&gt; length x `compare` length y</code>.
+Когато работите с <em>By</em> функции, които вземат функция за равенство, обикновено правите <code>(==) `on` something</code>, а когато работите с <em>By</em> функции, които вземат функция за подреждане, обикновено правите <code>compare `on` something</code>.</p>
+<h2 id="data-char">Data.Char</h2>
+<p><img alt="lego char" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOYAAAFDCAMAAAAZEoJgAAAABGdBTUEAAK/INwWK6QAAABl0RVh0U29mdHdhcmUAQWRvYmUgSW1hZ2VSZWFkeXHJZTwAAAMAUExURdnZ2aCgoAAAAJj2phcXF2C/YN/fhUBAQJDWcsaXA3WVd7SHABkzGZeXl2rUbz9/P+/vjyIiIvbRRbz5xfXHJnFxccDAwN784ozZjHlbAFdyV0SKStj12vDw8FlZWWjPaX9/TDgqAPvtdH9/f//+6V9fX+n764Pzk9byjXHje/X7lbCwsFBQUP//utm4SNehAOuxALjouWzZcoCAgDk5OTExMWi0allDAGHFcODg4P//2BUqFiVLKVq2Z8HtiG9vbkxMTP//qc7PfOPLgv788kw5ANWsHP34jO3bpXSwUItoAPnXcJrfm0uXVszuzJ+feZlyAIWri4V1RuOsAJi1mG9vQlKlUk9PLzRqPHOlc4rml7y8gph/NP//y/jqwDx5RS8vHOHIUu/vyZOwNqV8AH3TcXVtVrOMGF9fOb++pJj1jKCELHxlGcX5zBoUAKblq9KkF06ATJTJmn27g+r5kz8/JlKoXnh4eHiMKzNLM5+bkO/v7tDQ0L+QA7LNth49IYSYhWurb1myWmZMAIT0i7qkHVxVPWZ/Z7u6tUtaSy0iAWaaZiU8JzpcKTVKG72uTD8/DDlyOgsNCTc3N/S4ADNmM0yZTHPpgXDjgW/fd5+fX7+/cg4cD4+PVmnUeHXuhSxZLC1bM6+vaXTrg3bwhyUcAff/+P//+e/+8c3706L3rmtRAPC2Aav3tvS8CV19YJCQkPb69jc+OFChVbP4vfvloDdqNy4/L7+/v9m7Ez4zDqyJH/rgV/rfi4DWg6+vgPTx2/W/Em7He+/vqfzpsC5MMpyJUIl/E29vY63ifp3Lo1CNUX3siqmtpoG+S2zIX/X1lcO2kOvp5EZHRnu5a2xpX+OuEOO4Ds/PxmfSdmZgSs7s0l6TWNzu3ldkWO7+yvbs0Lv5q568ok5iT7evIt7XwM/PvIVsH3lzYIJ2EJBsAI/Pj3GCcoSMhY+Nfpx5EDxJKea1IF1qHI+ekWprajNnOj9mP0RsRL/OwR8fE3jziv//mWZmZsyZAGbMZv///ysMOBUAAAEAdFJOU////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wBT9wclAAAiRElEQVR42uydC1xb1334zbHMnYMKUggCIgNSsOwwZBMjXwOWKJiYJaNRx+LxyFZHakMWmrY03SbcLXhq8bo2tGvHMRICCQw4xE7sJqSP1E0zN+2eXZbuwbZufe3x/++VLfv/12XrhJDuzr1Xj/s49+pK3Cskb7/PJzFCfOB+9fud3+93fud3ztlD3aJy6NnqlLwJXthTwiQNJpOp1eGwEwQBAUcgQXzO7/d7PJPdoa2trdXIZKgEMadMDoZNh3AIu8PRimgb0Pev1j5b/dm9h7e2Qt2MeDwuP4z4I07EuqeUFFdDGJGySMLBsD3JvnW1tra6+jkaDyeTwAmdo517il1zZQ4bQQJWcRumrvTQq639QPUX9krRpcQM3PT/PMWJiXS3QdslJAmbo8w0lWY7UI3sMsV2aWGh5ZIcZMgf6aT/9XfvKS64MmSYBABIdzW0XdJDjnpGwipbmhKJRFOLNGVnZDXEfOE/sacYxp2DMUwazoYM05R+p/bZL0hb5WWaEomkPt3QnPwK/vSeXXQqG7TqIBp3Do5hpgCrsw27SpYyIaHO0CjsTn0N9hYcswvhITojpO1yI2mXGbwP0GNvS4G0JCkTC9i3l53+5fQLUL2nsMoDwIjwEF0X/20U8wR4C5WMtM9nUSYecxKOcl5pj9lF5ymMZTLKE70vFfMWUhTtEpip9xO4z2EUTnJdkbN2j5Z0CM9I5ykCy2RjQ3W1nHU2JeSHXvpzWMDFEecy93W3X2XMLhMTzo1JOgwenZE9l827cJTVJOlIUdREcln8RjdMxpEM5tU9KuE5mEzMSDDhvAvzI1eRd0mpr4V+QPnIvpBFmdIyCt1Cbj+1I8yuVpoO0n7Fwc3E+KPvAFIfzzwvNSkguMwo61KukMtOvsEymF/KCxN5TZSJoXhutNN0DfifusrwSTvJyi0NxM3zsEnxvKAUs+HYZ69OIbdiQxGP9pooE5uSmM4e+M6xB+rq6v5A8lHmWcqn1YcMuTIpARfz48owG+zGCADOL9nRuJMwTTr1PIBme6moXXlJfti1aKDKzogrhPu+x6EMcwqYmU+p+ipWf3TmkvyNTycDQdNlmce5JD3mLrXnb9BmYMa/oRTTFvGzH9Ph6me46ntWNPhaFFBKytMt7SlbwGV3KCVaWKhsQqkRLiNYTk668scsgxlboEEP0YPvZot0HJCinG/Zenp+/ulsyTgWcz6RkEt8kO8Jbe0Ic0owrlOGKZlQS1FeRm814bMzAWa7TPaHpphPy01HxOI3KcEkPNg/iB0/l2S8TzJcSmOmJx04B5XCrMS81x3xL2/tENPmxj9tzr4ypSxJH/x05XAwGAwEAit+JE7Ak4ielsCoubtbiOSBZtk/rASzzIMdJE05U17m5NqddIHR7aHFRSP5IyyLE305O+ox028LHMpysig5yvywky7DssSdTmfn1k4xy1axKXOL8iwsxD6eZxapya/XO1M4/lUGc5J5/OVcQ2SS2L1lhp5sP5wd07Saf7DuRs+BPnjoZyrgHs9LgYA5+Pnpdma6nJCUpsqUtC9wpGWeEe7Hu8yEke6sTwKoLJhTnwop52qhn4yx5U6zyw+dfmRVaS3Nzy8sNCXUE/S3zPqFz8P/UPCA2TBxlPQkCusr2dA+7PYjmxxlVy9otzLfstBemdBCVlb80Dy/tWPMhs+FRGlKk1T5pT0RnPXr0ajr5kylKpsS2ol+NrAvsXPMhs/xPdi8TJUpNOmPOFeqgslwqpkGuQKn5YIwJ6qSspj2r/MdbCZHucT3pGZXBLqqhlPhW1MVcgQkFGIScpiCtKA9gdHlcrfHD/yjk8tM+lNYCUYUYp6Qw7Tdhg3unLzAvRqBfk+3KOcsFKZeIeZrNmnMjdsE+XFyZCYn/YwWzZ0Z11RZcG1W+RVivtAsiVn21GFMEaqJSWSXJ10RFDJSXvhSS+ERaQkEFGL+dpkUZuv39z4tkbmNOoHfk3bBl3eJMRdM0iSBOUVgK3LLHidwrqbVeFndvCZXcc0qwzwMGvCYU8QHxYiTLghW3el8YX5XEZnsIKgM8+uQwmI2EMeEFYjVCN9S23ebMQfMSQKL2UD8Mk+NZheMpMMGylEXigAxF8xRBxaT+K+0kw25XRHgSseNS7sRN6SToH3KMJ2tYkyHw/Z60v1MjkaA05xU4+X5hcqmRFEJSCjCDNEeSIh5J/zQzfaF+b90I0sdnWSLjgvFpMOcMSdJSoyJgtF01YoT6meHE0UuCjFXazCYn4qAiCsQTBS/DEcUYYbgFAbzzkSpCJu5Z8V0MzYrxCSHbzFM/5s4TFvVLYYJvoPDdARuNcxDOEyTvlQwZ1eUYVI4zCdhqWCy87AmeTcrhUkZp0sKc0G21hVxb4GrWEy7uaQwZZZyQqP0Qhk4gMUsGR/EYFbKqZJZ8wTPYTFb/aWEKb36yKx57v1s9d+y3RJCzK5IiWD6q2QcUKfT+fUv1HKwRPNNuK80MOlZtVQTqgd8vJZPJcL8XLB0MC9LqJIUdaCJML8/WzKYeAdkhg5xfUuE+RFXyWC2YLugjDcoBZg/pS8ZTHHF/PBtsAbbECrCfCcoFUyRAzp8zK67gV8sEWEecJbGlDMyLXBAh6tbof1JSiEm5SqNKScQOKDnvlcDWyUXa8WYyRlO0WPyHNDeAzeMRBeVA+ZDpeGDAMcB7a2leuCGXE+MGPOB0vBBIDMon6WmSLKLyg3zWGS6lDDpBl8HcGTpycNg+kthytmUxESQXQQ5ReWMeSBQClPOdpAclNSGREaQBbM2WAo+6BJgIRsIo0lBHztmGTdRAj6ofQsc/gBdBYC2BipPzBLIgy5tgWfo/TEyGUE2zLriz4Pa99YCijIZ7Q1U/phFnwc1IXs1TtXIZwTZMI8VvQ86RvcOQKKL2hFmsfugmwjSDsty2aSIwXxnkfugpkM37EDxqJTEPJAoFh80bA649EAspGOKonaKeSix+z5oXzDgcgKnP1AlKjS+M599w7hmtoRGPmia3jGEZDYYlBwV01WBFaRAqA9U4X8mL0o85j71l/+CAb8zomcxV/R6J9TrA2YO7b5gVcCvh3SDx2wwjSwelwco1TDrEmrOxVj7Q1DD/O8icD36/gqz2QhCvQth8yv+w06Rj32RUhNTpbkYIvRHpO2P1TLwi/jSc0r+y0e/k/eefhzmA4mdz8WCVSt6mtCczS7MQPpv8dZzbuYPicc8ljDnufx3s66u7sQsMkKgd80GFVm+PhKQKzmnfvEHa3d0/gQeczqn5b+6ugeOHTtwiD7Lgj7Joqb5u7ksN8lYDjt2Hn3g2KGdHrOBwzwgMBepbCRJxx7WQRD0WRbscQF1CXUwAz984NiBFykVRAJTL6uP4aDnh3c+RbBCAuawDs7ZVDlhNs2+JNjnyGxpbKG3MHoclEqCwzyUSKzgl/+mzSjm0Sfd2ehzqVgR511duhzSi0qPR3bbk3aYVCJRJVr+C87Se04J7Ok4AnnyhRwwm3YTkx+ZO6tceq9tQ3G+nFPh3jwqibkXaIp5kxOZH33tzl+EtjJTLhOfnDCn/buF+cG6lad+HoXAf/7knQS0N7fm+ktzwpyUwSRMWmKi2XmNyeQgEaKpIY9fWjKYDTaCyHnumh/m52UwHQ5tMXcm/4uJSfJlME3E/2LeMpiHKVDMmHfmMl3dB6W7RSnYcKtgcpbXxZhqRZQix7S3/o/AVCuiFDnmRs1uYjaY6DPjJRNBlTC7XZRaESUfzCkbmlgThM8H4cjie7TCXHZBM9UAdwmzYYOAtq6DJ0/FkJQvAVzfUW6Y+KO4PPQpsxRFTu0GZqsdEhuvHmEYkYS93rXf3Cmmvhvbk09/l1IrouSC2VVjNDb/xdlYSsp90IL+UR8ztArYygmllqvdo9xYSWB7/eypNGTfCBgyxFTAXBGektftdCXPACs0ZpcDEmXvOZJmjC364FA5a7itN4QVvtwwAx7hpqf0N2rRKCkcZoMD2m8cOcWBjEaXDMmvLcDHiBeQtmTOEtgB5iTkHPRYq1ZEUXaiKfFejiLLh2B0MfPSYkmb8VIUOq7sCDO0yjuRvZbqMhYIs4uA780o0rDoA+PhGEcWxzkvwr7oVw/mj5kZlSlMlaZiWTE3ko6G1ddQ1LtkiPEk7OO9XIuOH3kpT0xPRFCaLhRmmTHal1GkF46vxYQiwIyVe0fKv5sPZoiNlQJMdQKnLOarv5cZhOFx6F2K4QQIXhu84z/6I8GUDCvFdEPxeZsFwLxychH6yjPOZagvhhcosOJYOVw0/H99UthjZiH7YiXdSsLBZzBDq5HJLRymOjNOKczTR/p80bWU10EpekxSfGHhd9ag4W5hFwIjs+lWEn36lN1IhD7vNAIxlDSmOvkBHvPKkdgisDBaWhuB3sVyaUgUQy1i8qXYo4rXUFyAPd0Vg/msppinY4YRSKuy3BKNWvpkGMstKIYaxOje2N2KXVCVEzoljl+tplRKg/DaPOL1GpCxRsG4jLEimhEwEsa9YQDlytUZBJJn/SJMddIgPOYUM2q8soxr4zC6JGXN40uxt6tQqNUYkyIc1EkZRMMiYhySseZFX+wX1MFUp34ggWmC75FE6FvyAa/siEVjFgXTR1XBVCcNkgoocFxCjRa6AFQeyybRcOwbSrtmnbuG+SoAIhRDeCgKx7OoMSUjS8p9LZDFNHZphvn3UQj46lwc8kHfUnlMqViGYj+qDqYq2R4W83W4FIYZpPCQF4wvhWO5CJ3QN+0Y8zktMf+VTg3YmYkhbPEB31JfLFfpi8ZiP7JjzL0aYtqitCLHFxGiF/os8lrsM0i8gVytUh8ELsth1mxogfkk4WWe3BJFiNm0aBgCUYmfAQblmPNymKoktULMBnI85VezIS6N++hcyYJ/2xtWnAcVHvMKOa509C0lJ1JLktOzu4sW89tLykNGEjO8Y0xnd4Ex3+uL5YwpEUvRRFxpVquflMNUZSbGwzztW8sZE0q9jcasKpiqTFF4mCdBLGdMX+lhStjsmsWCsUzDCIM5pCXmVgExF6EMjbSyc8D8fDFgMtERLO4S5oZRdcyzQBoTZgUzRPPGlDz8sIswOtTH9OGCIDsGs3unRW++mMEWyUMBaxrUN9qDFtwQLF/ySic73I/DIsBUGjddVRK9JH6nSYuxebA8GstbDKBPgKk0CwrMStynORrSxAUdjEX78sbk2yydBX1jJ5ghF32fpiaYVMwylDdmdFGY0yqdVgdewpw6D5kLYLXJaWP5W+2iwBXDPsW1oEBAbLDJ9TFtMI/EvGv5KtMiGKnKy+4izM70zX1aYS6N50e5JFjlXPTFHjXTa33TuWO6oSe1dHRIE8yzsXJgyMvNwkXh0p/h1yasSNYB0Ovp7e/Bfcowke+ZVH2Bk495kKkj5yEjgjRx3Gt4fv+ZOVYqKgbrr1mtEOj3SWBekrp8ulaTyt4VUVxQ6n/KhZS3z4nky1V+Ccx5zgm6Zi2aDwRFklPI/PIoyvITewOifGUOI1/WYxsuqlzzmcbLzq0CYJ5FmhjnPbGCodoHLfxOkhHDXc/jMOd+F3vYSVA/n/Y9GrWSCDDR4AzzAmCfL6tyy6M879znHYrdh6ec+9aEDGbIL758ulajFbFTzJodVzfZOPv4a4RrcCl239fmJKTDjMVsYfKe1dBWoTCR1Q7xEz6DT3ZGbYFD/JdrMQmLpWXMxR5SwrYJ0cd0oMAa1C/Q7aUSHTOaYF6hO7sFJEPSA9Qw4g3zPhJvuRzl3BykT1kJVLFtQmb6hucIiEC31D3itVotyh/BtG2tSRnuYpT3CYSjI7HYK3NyYp0Vxc6AOeKXuke8VqsWC6TOEVFea/DhkoY+H39WskQPyzuel8WsFzdngiogeSW8ZphodC5hZmNLXqFC17yA13NqGEGT1bvkIVFGBEXnY/ghkLzvQztM6lQYV94q93E6nQzhIRjlN9aGUbS8745skPVWgDkfQw5Ts2a2gzF8IrTm81oYGfECr7ApaAlNxF6RV+VgB5joH5jAtBSDyl3ApE6OS8zG+ljMxbDY4UbDr3xNBrGNZrxQEY/H68FwkWBSN2B5TjltGI7cLmOvZwb6gZVhRDIGnOKVv2lpTC37aYmRXOaaI/B9X3v+upQe62eA9VqSkRYoNlvpsnutpt3R905Ex5VWSyyw/1tSg3L/tRnQP3A+zpWZehAsDsx7B+srrq0DnyWcbX5SvhidqZBkhLDjDT4jko5r9ZF9yjHV2USOwfy798OZgbm5rx1dHPKBqM+yFpbsUYwC66BE8toxAfvH4hgZeLmtXy9cXZDG1GiDxnt9oD+pn+dfuS/Wt0bHD5/PN8Rv8yoPD3lhP57xzGA/mOgYjOOlYqLtTHRFHvPtsbf/aXd3p1aYX/yddVjfxnniOxAp7UrD4SVGtT42pCBE67WxM1hTRRnAOtfliATG587zcyEB5q/cvch8st5PfeOv/oJUGfP0F4/WwwmMfu64/ZW7WHn3Zz7z/npG8OPxzNi1CWh9Q46R9kHob/wTHJbE/JW7vclcuc+3aPjqFVUxv/hvHWlrzUvaxvrhesdAPKt01M/NXf8BnJZYEnu8L1ONMIwPxU6piHn69kFo3Z8v4ZmKa1YwYa0fiyuR+o575ua+/GnnNLZQ+/jdHMohAMZjZ9XDfEcHHMhbiRMoxxmMK5bBmXvoKt+nM/oMBDLNib8w5M1M/8YNhpHF2Em1MA92wHxUWTHQj8aiQiWm5TxkfNe3Pp0en5xC7ePlmWXS9PLcaZUwN3KnpD3qRH+uiIwA1kWj8VklxsxMGzIbQ0+pg9lA7M8RsR8ixIp4frKe8nT/BP37+JiVRzOTQJDZR6AOJuG4QzkjHTTy02JKrGmHfsYKq/alMUNuP5jJ1NvSO5p8UVUwTbDht5QizoD1CwPxnUlH2ttdn9vfAVaCNCZ9hf3MwJkBC6d6z2bU42BcFUw7mrk+nE2f95zZj7KHjsH4zuVCPef3Xm8b7KfbyFBWxby+S1DxN4xD8FVVMInfMbWa/uQdErP/e+IVg9cuWGcgnFGDkca80HZd8uO8nVdQDBu8I31QHRf0S/DlDiuwf+I3eBqtqKior++3WuHEjPXChcHBirhaMmiNx89Ict7Hq7PBxdjS+Fk1MMsm9jOVjIke6uG2trHBa9es1glkRdaZCxcGBgfPx9WWwRn0v7Z7JDDvEHXNrx1UAXMKsNHknvPrxCZKaKwXrqmpOglt0qB4y71+h9fHX3CLqZEFEf86x9Y4ru+HL2uKx9NmXEqj18/ofNyKm2VRhaR2TxdMB5Prb8DzBcG0pr9sE6r0+pn9Pw5dYGgxzMqSz6LGFGXPhu0dGadq7S+oNlnSM/fckw5aZ+L7fzzy0tbyh3xJsYRPHVQD01Z2O3eFoxDqrO8Qf68NCfPFo5FVdtaZtNkj6kyrCRO3+jhTXwDMCxck30IWu8o2B0Hz448//jcjT6pSI6H2gNPcoTFgLQBmx68PSqTEH3NH3OxtxWxzULVqR32Ch3l1AFgATKtT7wTWjgHhANn/YT3dXLrV7Uy17KmI+Rs8Tzczpj3m+jBzTvzLaDLHKQH+30dcTL9MyJNpm/l51c6nBe/gt3oUwNcmD1P/w29++Af9TH3lY4OPfPjXIoDpJHFDf6YDSkVMftfZ/vWCYabufWHulvKPTrLt7byDZn7Srhrmn7cxksqlQYEx2QXOusPJnQqjvN6gF1Q7IjuNlcxHrP9P8+xAfOSy/qHnmOZL4RZH9TDJMT5nx4O7gvnsVmgUiLpmfrtVLUwiM1dmFk/q/3E3MIPPYBug1Duln4MZp3PLQdsTWidBgdTtaUFzgO1rg8EybAOUSueZCjDjyGwriKOaYw4HZ1GCEKGb9ti+NqfTjz0YSb0bNGq4WSwy24qXNccETv0K/8Q2vSuk8UUhzbw8GqkTFMposy9Xf51UDdPBw0TqBG1Fg6niJT43+HOS69rnB1hM7A7OSbtqmF0T/Omt9sk7FhN7woOaF2wJtDdnHdQYc8CPuf5Nc8woH+uM5piY9IC7E4Ujrlb1MH+VXxdpKyJMv0k9zH8UzDBvUcw/Xi8w5phTKaZq2QHCfHiiQtC2U/j5ZgEwqX7+4LQOFAtmiNmboVYH5oMvK62iaojZIpUE2UiVMO+FBcZcHxZj4pr6uz9FmUjVTul/eH0gW+lf5TptULy1EYfpdtXADdXGJlXfL7FepZHMBMWb4XCYLkB0qeeCqKO8BSL+elVhtInD7IZgVE1PS91v5frasYli0GZoFLr93apinuYvEGk+E5sYzorJFMD83YfUxERWO1ZITJDIghlaZQpgYKtWVcz7eSsn6xqnQYMT35THnITsBRNqY55+jOuEtE5q6/tFmNORBc7xDql9uWpjUketnJzAqvGK9Xr9I+JFlPaMg01X+VTHvH9womBp0BiMPyK5GQ6p0p3J3NXGPB23XuMYldZ9JN+UwuSoksH8gLqY1NHBzOjUOA36Xf0jEjs4Qx6OKhnMapUx741nRueglvnB4A/0uKtWaczOiJ9/Uof6mK/GOerUKHCOvWFdB1Y4O4072r1yyyxaLFIfk3qCo06oeqW2or6D3qgyMBYfA0LK4aqAywmc6QOfNMW8F+Wy5zUpk1QMdEBovZBsWH2Z5ERL+jgL4HQFqmadTsxJHWDrs2pj3h+P96fU2aFaRBmrZ/bipItNjz2o6z3B5j0r+kiEPs4ieVfIS7hSEHNwq6qYFL3jMBU41Yko9F6cfu52o8ce3N42br4WCLgA0M9yT/kK6isLhHk0k/6oEVEG0Fjs4I7x8+/72W0kJLkZCFQJXdDsSiVudVMDzHsz6qzYqasdsyZ3/wsYkfTqPok95gqDWa0F5quc2uWOXG0F8jgdHMbzX3nXn22nxQY/jrubcrZQRku9Ox5/w7rT5L2iHoXGzIf02Fce/NltvoAXsEe34jCdnRpg/nWmPpKnDzpfbwXWeiZwnH/sfe8SETKie0oxpr9bA0zaCYGK/NO9eitcR4ySfEkhj+NyvQQes1oDzPsz1gpz3cEw1o+czj+868E/284mx8ldxkQJX31ydcx6YSynAAkB+e1tZdKrO4EpBRUSE6lzoj7e9gR6cKCw9H7+K+/vmIAkILaVSiPcbUykzkFQv/+uNvqfrISPve/BoeM6CI2baMAZFWNuA3HgnF0pKCZKEQaZU7+t/VAmfd//GO1lGo/rgJHoZVUEbIoxdR/CZAeJpgJinn7iY9bPvPvdMRRCByYqpAm3ewkjYNSYfnblVqv7IaaRJJHAYtZqgnnSkNyd9WO42ImsFBHaCVIHdVGCr77jyq2W/EVM2MRirrq1wfzN1Hl6f9QWP48S23qd1XohKT6SJHU6AHRGsrdR7FiUW+1FMSbch8X0eDTBbMicGnjXE3RV+tv23k0SkIxcRP9t9krCwM1txREFEzbxmBG7FpgE53DA+47ODMYfQ09F6JSZolF1TA90fk8DzDLe7tBTxK8yOY3xuKKHt0OlmDa4TwnmZMTp0sRojYvseUdh1g0BO+sYe5U9PbQrDpwnsmMy1XdtxiZgr83y+ZhrJPqSVggUPrzxolJMOJkNM+QBdPXdPHpVI8w1GKbPr4laLN6l3DAVjmFsfiDAnEzWpbv9lPqYzH1MUfbk0pERy1J5bpiNQCXMTn9qiUETzCPevlg5OJu+s+UncsPchr1KzfuHMukBvd8vVbHVBJM+6mTJTl05xdzJHfujnhwxjWTeaVAG0x3xZ4rvWmCejC2OxKKtFMMZ9sV+JmVidrUHpzRmtzPi1qw1kZWzsXK4ZqS/OkhHk5QyFQcUNJFUinkRj7nsEh7rDrTQZswbdSSJkStK26LiLE5p5BSnQTRmaBWIllHUORiSh3mFPvuZ/bWnYzFfWockqXhwEvljDs8mu0c0645Ocx45FUueMXDkZE06xbuoGFNpWsurBg2bA3o9BEBw14L6Lf0ZuXI2fWCEg8w8lPKcPDfM4Cy97OcP0DvhzAmtN2hgxaTL2bMojj2N8D8D+ggA+pXksp/UtHrLbdMYc0qX68Pn4JTB/wnw7/aRwlRxj5jE9zNwigOn0jmbuLYnhani/k2J75P2XHWk3CkXESaRR0RR6oPAxxVi7tUcM+NqCcXlDxtQHZMgNjTFLEvD2RVHlG1oUxuTtJs0xTRp6GpxmLiq+9ZPgzKNjfbJTLiEjSq7WrAtxsStobih5mOTE1GUJ+/kRTUxzZGPao+poatVhrm6Grq5oTmmLT3f2DSqjrlPeGusCDPkNG+p10gijZmJKDm4WqDwp06IFv7aBZT+ya291c9qj5mXq1UWUXCYC4LLfzv3qlaKlsXkJO/K0z1lP5kVs9N/8wBFFQST62oJdTFhoxiTu03V4//gM1ShMDPJew4FBEWBU7f5SRnMkMv5yxRVMEz7Zu4FBGWxhzTKYC47v/Q9qoCYGVdrU1xAUBZ77PC7kpidkaeeoQqJ2WrMPd1TqHfdrKhhJonZCf+FogqKacrD1SrQu32TJHXJY+s57U8sphv8O1VgTI6rVZ7uyYdYO0m3SzG9Gi/gMN3wI1TBMY2Nuad70oUjW68RITJNKG/1vAVtt4kx3fD3qcJjZpJ35UVMKfNuNEIdySDWnGtG0gvPOU4IMM3w56hdwMy4WuXpHt68kSIZ0+hhEBmxG5ubH+JhujWklMPM1EmU+6DjJM79QpRqvNVzztHMETvZ3Oz4KIu5DyZaJoGGlHKYHFdLHs83ojQSEBApU20WcDqabzuRXJWfjvwktTuYHFd7nMwvojSSwNj71jm+HjOciN3xL1/S6+mjWz9C7RZmxtUqT/e4vXubRkDazp1rlhISNiJOx/dfCwK/ndo1zIyrVZ7upSOKjYQ6okYC8JyNMOqAUafrsTlu++iJhFO9BdvcMbmu1pbbHAX5VnJbQo+NF6PQSNi3m9+87TUI2WJQGbV7mBtk7utFdI1+EymyF6vIc42EERg3bc2O2x468Yf0Ki57C95Nahcxb+TuapFjNQId8RbWUEm6a9zW/OZDJzqFy/K7idkAc8pqbZuIQweO9+DHItLidjNSYgInB3YRk8pUsLJmtb0IEWUBPZvALmTsoY2YtG28/lM/V9eEY6yrq9tVzIyrlY0otk26wZ+w9aAAec4ICY46z9mNKAfa3LjR9WLqlx46wJcXqQKILGamn0Q6othpS0VZeU/K59iQeTY29/Sw/ka32dM69SS12yKLmS15RyMOIq/S+FYP1686ajYh1BkJoLvYWFYEiFkxOVmtuNBsP47UeBEFGnG+2tOLppb2YkHMitkFpeYovSStRhudkztEHgeNxnOf6KKKSWQxuf0kvdxcldkZ9laPOM3ZPg4h8bYpqthEHjPjalOYjfTuN9KOm1k1nyN0sPH1P6GKUOQxM6t/DKaN3v22aavBJqt2I7C1vkgVp8hjZlwtNF4kUaTorcFOHZt77NC40UAVrchjpl2tDZIEsdmDn3Igp4MUSRWzKMRE2nRIzB23Ud7T2kBRJYyZcbWbED8/boSwZooqesmCmamT6LZFjG/bJoC9jCoFyYKZjCgEsU1eFDC+bjMaN7oo6lbAzLjaRsgJI2/7RDNZ7F4nF0xOSdqYUufGjVYbIMoaKOqWweQk72iSQjN+wlQDdT1dVGlJFkwKAKA7ztS7dEbdm603NlCuY6JKTrJiogwPTSp1JAmOA5u9VDxrrph7WDFtNDscNcDWRVG3JCbfIZEN/xMwqbKaEsX8bwEGAOyYmfrzhxlGAAAAAElFTkSuQmCC" /></p>
+<p>Модулът <code>Data.Char</code> прави това, което подсказва името му.
+Той експортира функции, които работят със символи.
+Той е полезен и при филтриране и прилагане върху низове, защото те са просто списъци от символи.</p>
+<p><code>Data.Char</code> експортира куп предикати върху символи.
+Тоест функции, които вземат символ и ни казват дали някакво предположение за него е вярно или невярно.
+Ето какви са те:</p>
+<p><code>isControl</code> проверява дали символът е управляващ символ.</p>
+<p><code>isSpace</code> проверява дали символът е празен символ (whitespace).
+Това включва интервали, табулации, нови редове и т.н.</p>
+<p><code>isLower</code> проверява дали символът е малка буква.</p>
+<p><code>isUpper</code> проверява дали символът е главна буква.</p>
+<p><code>isAlpha</code> проверява дали символът е буква.</p>
+<p><code>isAlphaNum</code> проверява дали символът е буква или цифра.</p>
+<p><code>isPrint</code> проверява дали символът е печатаем.
+Управляващите символи, например, не са печатаеми.</p>
+<p><code>isDigit</code> проверява дали символът е цифра.</p>
+<p><code>isOctDigit</code> проверява дали символът е осмична цифра.</p>
+<p><code>isHexDigit</code> проверява дали символът е шестнадесетична цифра.</p>
+<p><code>isLetter</code> проверява дали символът е буква.</p>
+<p><code>isMark</code> проверява за комбиниращи или ограждащи знаци в Unicode.
+Това са знаци, които се комбинират с предходната буква, за да образуват буква с ударение.
+Използвайте това, ако сте французин.</p>
+<p><code>isNumber</code> проверява дали символът е числов символ.</p>
+<p><code>isPunctuation</code> проверява дали символът е пунктуационен знак.</p>
+<p><code>isSymbol</code> проверява дали символът е специален математически или валутен символ.</p>
+<p><code>isSeparator</code> проверява за разделителни символи в Unicode.</p>
+<p><code>isAscii</code> проверява дали символът попада в първите 128 символа от набора символи на Unicode.</p>
+<p><code>isLatin1</code> проверява дали символът попада в първите 256 символа на Unicode.</p>
+<p><code>isAsciiUpper</code> проверява дали символът е ASCII символ и главна буква.</p>
+<p><code>isAsciiLower</code> проверява дали символът е ASCII символ и малка буква.</p>
+<p>Всички тези предикати имат типова сигнатура <code>Char -&gt; Bool</code>.
+През повечето време ще ги използвате, за да филтрирате низове или нещо такова.
+Например, да кажем, че правим програма, която взема потребителско име, състоящо се само от буквено-цифрови символи.
+Можем да използваме функцията <code>all</code> от <code>Data.List</code> в комбинация с предикатите от <code>Data.Char</code>, за да определим дали потребителското име е наред.</p>
+<pre><code>ghci&gt; all isAlphaNum &quot;bobby283&quot;
+True
+ghci&gt; all isAlphaNum &quot;eddy the fish!&quot;
+False
+</code></pre>
+<p>Готино.
+В случай че не си спомняте, <code>all</code> взема предикат и списък и връща <code>True</code> само ако този предикат е в сила за всеки елемент в списъка.</p>
+<p>Можем също да използваме <code>isSpace</code>, за да симулираме функцията <code>words</code> от <code>Data.List</code>.</p>
+<pre><code>ghci&gt; words &quot;hey folks its me&quot;
+[&quot;hey&quot;,&quot;folks&quot;,&quot;its&quot;,&quot;me&quot;]
+ghci&gt; groupBy ((==) `on` isSpace) &quot;hey folks its me&quot;
+[&quot;hey&quot;,&quot; &quot;,&quot;folks&quot;,&quot; &quot;,&quot;its&quot;,&quot; &quot;,&quot;me&quot;]
+ghci&gt;
+</code></pre>
+<p>Хмм, е, то някак си прави това, което прави <code>words</code>, но ни остават елементи само от интервали.
+Хмм, какво да направим?
+Знам, нека филтрираме тоя гад.</p>
+<pre><code>ghci&gt; filter (not . any isSpace) . groupBy ((==) `on` isSpace) $ &quot;hey folks its me&quot;
+[&quot;hey&quot;,&quot;folks&quot;,&quot;its&quot;,&quot;me&quot;]
+</code></pre>
+<p>А.</p>
+<p><code>Data.Char</code> експортира и тип данни, който е нещо като <code>Ordering</code>.
+Типът <code>Ordering</code> може да има стойност <code>LT</code>, <code>EQ</code> или <code>GT</code>.
+Той е изброим тип.
+Той описва няколко възможни резултата, които могат да възникнат от сравняването на два елемента.
+Типът <code>GeneralCategory</code> също е изброим тип.
+Той представя няколко възможни категории, в които може да попадне един символ.
+Основната функция за получаване на общата категория на символ е <code>generalCategory</code>.
+Тя има тип <code>generalCategory :: Char -&gt; GeneralCategory</code>.
+Има около 31 категории, така че няма да ги изброяваме всички тук, но нека си поиграем с функцията.</p>
+<pre><code>ghci&gt; generalCategory ' '
+Space
+ghci&gt; generalCategory 'A'
+UppercaseLetter
+ghci&gt; generalCategory 'a'
+LowercaseLetter
+ghci&gt; generalCategory '.'
+OtherPunctuation
+ghci&gt; generalCategory '9'
+DecimalNumber
+ghci&gt; map generalCategory &quot; \t\nA9?|&quot;
+[Space,Control,Control,UppercaseLetter,DecimalNumber,OtherPunctuation,MathSymbol]
+</code></pre>
+<p>Тъй като типът <code>GeneralCategory</code> е част от типовия клас <code>Eq</code>, можем също да тестваме за неща като <code>generalCategory c == Space</code>.</p>
+<p><code>toUpper</code> преобразува буква в главната ѝ форма.
+Интервалите, числата и подобните остават непроменени.</p>
+<p><code>toLower</code> преобразува буква в малката ѝ форма.</p>
+<p><code>toTitle</code> преобразува буква в заглавната ѝ (title-case) форма.
+За повечето букви заглавната форма съвпада с главната; различава се само при малко на брой лигатури.</p>
+<p><code>digitToInt</code> преобразува символ в <code>Int</code>.
+За да успее, символът трябва да е в диапазоните <code>'0'..'9'</code>, <code>'a'..'f'</code> или <code>'A'..'F'</code>.</p>
+<pre><code>ghci&gt; map digitToInt &quot;34538&quot;
+[3,4,5,3,8]
+ghci&gt; map digitToInt &quot;FF85AB&quot;
+[15,15,8,5,10,11]
+</code></pre>
+<p><code>intToDigit</code> е обратната функция на <code>digitToInt</code>.
+Тя взема <code>Int</code> в диапазона <code>0..15</code> и го преобразува в съответния символ, като буквите са малки.</p>
+<pre><code>ghci&gt; intToDigit 15
+'f'
+ghci&gt; intToDigit 5
+'5'
+</code></pre>
+<p>Функциите <code>ord</code> и <code>chr</code> преобразуват символи в числовите им кодове в Unicode и обратно:</p>
+<pre><code>ghci&gt; ord 'a'
+97
+ghci&gt; chr 97
+'a'
+ghci&gt; map ord &quot;abcdefgh&quot;
+[97,98,99,100,101,102,103,104]
+</code></pre>
+<p>Разликата между стойностите на <code>ord</code> на два символа е равна на това колко далеч един от друг са те в таблицата на Unicode.</p>
+<p>Шифърът на Цезар е примитивен метод за шифроване на съобщения чрез изместване на всеки символ в тях с фиксиран брой позиции в азбуката.
+Лесно можем да създадем нещо като собствен шифър на Цезар, само че няма да се ограничаваме до азбуката.</p>
+<pre><code>encode :: Int -&gt; String -&gt; String
+encode shift msg =
+    let ords = map ord msg
+        shifted = map (+ shift) ords
+    in  map chr shifted
+</code></pre>
+<p>Тук първо преобразуваме низа в списък от числа.
+После добавяме количеството на изместването към всяко число, преди да преобразуваме списъка от числа обратно в символи.
+Ако обичате да композирате като каубой, бихте могли да напишете тялото на тази функция като <code>map (chr . (+ shift) . ord) msg</code>.
+Нека опитаме да шифроваме няколко съобщения.</p>
+<pre><code>ghci&gt; encode 3 &quot;Heeeeey&quot;
+&quot;Khhhhh|&quot;
+ghci&gt; encode 4 &quot;Heeeeey&quot;
+&quot;Liiiii}&quot;
+ghci&gt; encode 1 &quot;abcd&quot;
+&quot;bcde&quot;
+ghci&gt; encode 5 &quot;Marry Christmas! Ho ho ho!&quot;
+&quot;Rfww~%Hmwnxyrfx&amp;%Mt%mt%mt&amp;&quot;
+</code></pre>
+<p>Е, това вече е шифровано.
+Дешифрирането на съобщение е общо взето просто изместването му обратно с броя места, с които е било изместено първоначално.</p>
+<pre><code>decode :: Int -&gt; String -&gt; String
+decode shift msg = encode (negate shift) msg
+</code></pre>
+<pre><code>ghci&gt; encode 3 &quot;Im a little teapot&quot;
+&quot;Lp#d#olwwoh#whdsrw&quot;
+ghci&gt; decode 3 &quot;Lp#d#olwwoh#whdsrw&quot;
+&quot;Im a little teapot&quot;
+ghci&gt; decode 5 . encode 5 $ &quot;This is a sentence&quot;
+&quot;This is a sentence&quot;
+</code></pre>
+<h2 id="data-map">Data.Map</h2>
+<p>Асоциативните списъци (наричани също речници) са списъци, които се използват за съхранение на двойки ключ-стойност, където подреждането няма значение.
+Например бихме могли да използваме асоциативен списък, за да съхраняваме телефонни номера, където телефонните номера биха били стойностите, а имената на хората биха били ключовете.
+Не ни интересува в какъв ред са съхранени, просто искаме да получим правилния телефонен номер за правилния човек.</p>
+<p>Най-очевидният начин за представяне на асоциативни списъци в Haskell би бил да имаме списък от двойки.
+Първата компонента в двойката би била ключът, втората компонента - стойността.
+Ето пример за асоциативен списък с телефонни номера:</p>
+<pre><code>phoneBook =
+    [(&quot;amelia&quot;,&quot;555-2938&quot;)
+    ,(&quot;freya&quot;,&quot;452-2928&quot;)
+    ,(&quot;isabella&quot;,&quot;493-2928&quot;)
+    ,(&quot;neil&quot;,&quot;205-2928&quot;)
+    ,(&quot;roald&quot;,&quot;939-8282&quot;)
+    ,(&quot;tenzing&quot;,&quot;853-2492&quot;)
+    ]
+</code></pre>
+<p>Въпреки привидно странния отстъп, това е просто списък от двойки низове.
+Най-честата задача при работа с асоциативни списъци е търсенето на някаква стойност по ключ.
+Нека направим функция, която търси някаква стойност при даден ключ.</p>
+<pre><code>findKey :: (Eq k) =&gt; k -&gt; [(k,v)] -&gt; v
+findKey key xs = snd . head . filter (\(k,v) -&gt; key == k) $ xs
+</code></pre>
+<p>Доста просто.
+Функцията, която взема ключ и списък, филтрира списъка така, че да останат само съвпадащите ключове, взема първата съвпадаща двойка ключ-стойност и връща стойността.
+Но какво се случва, ако ключът, който търсим, не е в асоциативния списък?
+Хмм.
+Тук, ако ключът не е в асоциативния списък, ще се окажем в опит да вземем главата на празен списък, което хвърля грешка по време на изпълнение.
+Трябва обаче да избягваме да правим програмите си толкова лесни за сриване, така че нека използваме типа данни <code>Maybe</code>.
+Ако не намерим ключа, ще върнем <code>Nothing</code>.
+Ако го намерим, ще върнем <code>Just something</code>, където something е стойността, съответстваща на този ключ.</p>
+<pre><code>findKey :: (Eq k) =&gt; k -&gt; [(k,v)] -&gt; Maybe v
+findKey key [] = Nothing
+findKey key ((k,v):xs) = if key == k
+                            then Just v
+                            else findKey key xs
+</code></pre>
+<p>Погледнете декларацията на типа.
+Тя взема ключ, чийто тип позволява сравнение за равенство, асоциативен списък и после може би създава стойност.
+Звучи горе-долу правилно.</p>
+<p>Това е учебникарска рекурсивна функция, която работи върху списък.
+Граничен случай, разделяне на списък на глава и опашка, рекурсивни извиквания - всички са налице.
+Това е класическата схема на сгъване, така че нека видим как би се реализирало това като сгъване.</p>
+<pre><code>findKey :: (Eq k) =&gt; k -&gt; [(k,v)] -&gt; Maybe v
+findKey key = foldr (\(k,v) acc -&gt; if key == k then Just v else acc) Nothing
+</code></pre>
+<div class="hintbox">
+<p><strong>Забележка:</strong> Обикновено е по-добре да използвате сгъвания за този стандартен образец на рекурсия със списъци, вместо изрично да пишете рекурсията, защото те са по-лесни за четене и разпознаване.
+Всеки знае, че е сгъване, когато види извикването на <code>foldr</code>, но е нужно малко повече мислене, за да се прочете изрична рекурсия.</p>
+</div>
+<pre><code>ghci&gt; findKey &quot;tenzing&quot; phoneBook
+Just &quot;853-2492&quot;
+ghci&gt; findKey &quot;amelia&quot; phoneBook
+Just &quot;555-2938&quot;
+ghci&gt; findKey &quot;christopher&quot; phoneBook
+Nothing
+</code></pre>
+<p><img alt="legomap" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANYAAADwCAMAAABLyGo3AAAABGdBTUEAAK/INwWK6QAAABl0RVh0U29mdHdhcmUAQWRvYmUgSW1hZ2VSZWFkeXHJZTwAAAMAUExURbXM06bF1ZCQkNjm9Hao2v///zElGXBwb2BgYL+/mc+dagQVF39/ZnJWOXBvWN/fs4CAgAMKCtmpc6CgoBkmM3WDiD5ff1BQT7+bbI+PcmqXw///8iNpjKKDW4dqSP//6v//zz6azKm9xkyZzJyutlmZzCl8pf//2ERddt2ye8/Vz8O4p///5VV9pM2mdMmsiAocJpJ3U///+F9fTOzKlNOibS1DWZy93hlMZv//1B4eGq+vjM7IteO1faXL8oZ4Y5+ff05YXFhHMRM5TOHu+0hpiuzEir+QYGSLsplyTO/v2Es6J9myjOi7gtnCrPjps1yDqv//3kiMux98eQBMOevz+ig6S3dfQjlUbqR8Ui8vJvLVnc/Pyc21lzs0KZfE8H2w4kmZvWhZRJuak1msz7fW9WZTOvbp2TsvICAuPEpLTGZMM4+Niu/vyYOz5L+9uezltAYsLH6asqidjVuctYOs1IO26jtymZymrhkjKy0qI1lCLA8ODb+/tFCPpz8+Osyib9/fzntwZC1NZSkzPGBeVhIXG4a67gwmMyZymQBmTACZcgAzJsDAwC+Pvz8/Mw8vPx9ffwC/jyyFskBAQBxWcmh0eRZCWQAmHDQ6PACyhQB/XwClfACMaQBZQgByVu/vv7PM5kxymU9PPwA/L/Dw8DNMZrCPY9DQ0M/PpeDg4CAgICcrLSYcEzAwMLCwsMPa4x0XEIKRl4yy2VmFsrGFWs7Bq1tlal+Pv4+gpxkTDEFIS8Td92+h07afdvDPlo2+71N0lPD3/QwTGdDa2P338Pvzvs/h7Y+Pf/j7/jA3PbzS6e/v6WuWocbZ7N/Oo4y34cPV2/r9/mNsdhPCoti8mIm8v5qGb87Jv/rv4anG4qWZf3V8gO/v4ZqPgRlZWfXfqIWPhYOIiOXyzC9WcpG+7N/f1oOkxO/fz5aswvvz33mMfzmPuGayzLGvnzOMlba5vO3n4OLMtTOystfe19Df4d/f3NHp8+u/hQAAAMyZZmaZzADMmf//zDOZzP///5ahNKgAAAEAdFJOU////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wBT9wclAAAicUlEQVR42tydCXwb13ngWckCSQ9E4YmUKEUUJUs0LCk6INJWIMgHRfhi2LR1CosS46SK06pQmB52myauJrWbNOYM7pMAb0YkxZs6IltX0iRVk7hHttvuZre7m3a92fvy7mZ3az4SFPremwNzvMFBASTt7/dzIh4A5z/f977rfW9Qll4z8lJ1DMIgFjOREfLv4OuxGAvhXMxiqR7L+73K1gZS41e+7uhoqlwylMoTZvMcnK6t/uBgNX58u8OxfdNSTnmk8h0HrBj7QGA1ftzMZtOTRjaNlH8QsHaY2eDkUgEyPPK5HWse6yuOjsqlAqWp6ZHGNY01Vs5uxxd6fNeGDY3H8+cKDr+wYe1iTUwHiaM43rgBySMF6MsxebxxrWJNQaKqpd2EqhCspe3sid2NaxNrihVX1UFC1VjQ+mpmt2/asPawpiyWaXZYuMQdhOqRwvzGcBN8fd3Y2sJ6KQaboH9OsMGlRkKVXXZTwDrY2MTY2sFqLIdNw8NsunxEuL4N+cmOHRqFOqb8Mf+awfpPHXhRVcbSf8ieKAQLyS5Vmsim03DNGOHfOUbwmjKXv4DWPckvduWNpVJXhyVdPb1WsP6yo4NcVLAZ+zNoRoi7dyxHWVVfT6fnqtcI1obXOwT/N0L8xaagowp9fXBHY4FUkx3NSwf97Ngawfotyas3O4R/TFbB4HZii7uJyztIZIcoGdrGXQoLrBzB6fEwCyum1gbW62bp0oJNcmht6oBN5uY88/hNJ0bEQmYkOGxmq9cC1j9IykL3OtiRqRyHK80jHbAj2GQ2V1ZW0ivKSVQhVwXZjqpmMR5jc55kp9YAVnmT4jrNrFlT2VduNzcFg0FIEzYYHDFvr8yUXcIi3TQ3sfpYDlVxNRl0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" /></p>
+<p>Работи като по часовник!
+Ако имаме телефонния номер на приятеля, просто (<code>Just</code>) получаваме номера, иначе получаваме <code>Nothing</code>.</p>
+<p>Току-що реализирахме функцията <code>lookup</code> от <code>Data.List</code>.
+Ако искаме да намерим съответстващата стойност на ключ, трябва да обходим всички елементи на списъка, докато го намерим.
+Модулът <code>Data.Map</code> предлага асоциативни списъци, които са много по-бързи (защото вътрешно са реализирани с дървета), а също така предоставя много помощни функции.
+Отсега нататък ще казваме, че работим с карти (maps) вместо с асоциативни списъци.</p>
+<p>Тъй като <code>Data.Map</code> експортира функции, които се сблъскват с тези от <code>Prelude</code> и <code>Data.List</code>, ще направим квалифициран импорт.</p>
+<pre><code>import qualified Data.Map as Map
+</code></pre>
+<p>Поставете тази декларация за импорт в скрипт и после заредете скрипта чрез GHCi.</p>
+<p>Нека продължим и да видим какво ни е приготвил <code>Data.Map</code>!
+Ето бърз преглед на неговите функции.</p>
+<p>Функцията <code>fromList</code> взема асоциативен списък (под формата на списък) и връща карта със същите асоциации.</p>
+<pre><code>ghci&gt; Map.fromList [(&quot;amelia&quot;,&quot;555-2938&quot;),(&quot;freya&quot;,&quot;452-2928&quot;),(&quot;neil&quot;,&quot;205-2928&quot;)]
+fromList [(&quot;amelia&quot;,&quot;555-2938&quot;),(&quot;freya&quot;,&quot;452-2928&quot;),(&quot;neil&quot;,&quot;205-2928&quot;)]
+ghci&gt; Map.fromList [(1,2),(3,4),(3,2),(5,5)]
+fromList [(1,2),(3,2),(5,5)]
+</code></pre>
+<p>Ако има дублиращи се ключове в оригиналния асоциативен списък, дубликатите просто се изхвърлят.
+Това е типовата сигнатура на <code>fromList</code></p>
+<pre><code>Map.fromList :: (Ord k) =&gt; [(k, v)] -&gt; Map.Map k v
+</code></pre>
+<p>Тя казва, че взема списък от двойки от тип <code>k</code> и <code>v</code> и връща карта, която съпоставя ключове от тип <code>k</code> към тип <code>v</code>.
+Забележете, че когато правехме асоциативни списъци с нормални списъци, ключовете трябваше само да могат да се сравняват за равенство (типът им да е част от типовия клас <code>Eq</code>), но сега трябва да могат и да се подреждат (да са част от <code>Ord</code>).
+Това е съществено ограничение в модула <code>Data.Map</code>.
+Той се нуждае ключовете да могат да се подреждат, за да може да ги подреди в дърво.</p>
+<p>Винаги трябва да използвате <code>Data.Map</code> за асоциации ключ-стойност, освен ако нямате ключове, които не са част от типовия клас <code>Ord</code>.</p>
+<p><code>empty</code> представя празна карта.
+Тя не взема аргументи, просто връща празна карта.</p>
+<pre><code>ghci&gt; Map.empty
+fromList []
+</code></pre>
+<p><code>insert</code> взема ключ, стойност и карта и връща нова карта, която е точно като старата, само че с вмъкнатите ключ и стойност.</p>
+<pre><code>ghci&gt; Map.empty
+fromList []
+ghci&gt; Map.insert 3 100 Map.empty
+fromList [(3,100)]
+ghci&gt; Map.insert 5 600 (Map.insert 4 200 ( Map.insert 3 100  Map.empty))
+fromList [(3,100),(4,200),(5,600)]
+ghci&gt; Map.insert 5 600 . Map.insert 4 200 . Map.insert 3 100 $ Map.empty
+fromList [(3,100),(4,200),(5,600)]
+</code></pre>
+<p>Можем да реализираме собствена <code>fromList</code>, като използваме празната карта, <code>insert</code> и сгъване.
+Гледайте:</p>
+<pre><code>fromList' :: (Ord k) =&gt; [(k,v)] -&gt; Map.Map k v
+fromList' = foldr (\(k,v) acc -&gt; Map.insert k v acc) Map.empty
+</code></pre>
+<p>Това е доста праволинейно сгъване.
+Започваме с празна карта и я сгъваме отдясно, вмъквайки двойките ключ-стойност в акумулатора в хода на сгъването.</p>
+<p><code>null</code> проверява дали картата е празна.</p>
+<pre><code>ghci&gt; Map.null Map.empty
+True
+ghci&gt; Map.null $ Map.fromList [(2,3),(5,5)]
+False
+</code></pre>
+<p><code>size</code> връща размера на карта.</p>
+<pre><code>ghci&gt; Map.size Map.empty
+0
+ghci&gt; Map.size $ Map.fromList [(2,4),(3,3),(4,2),(5,4),(6,4)]
+5
+</code></pre>
+<p><code>singleton</code> взема ключ и стойност и създава карта, която има точно една двойка ключ-стойност.</p>
+<pre><code>ghci&gt; Map.singleton 3 9
+fromList [(3,9)]
+ghci&gt; Map.insert 5 9 $ Map.singleton 3 9
+fromList [(3,9),(5,9)]
+</code></pre>
+<p><code>lookup</code> работи като <code>lookup</code> от <code>Data.List</code>, само че работи върху карти.
+Тя връща <code>Just something</code>, ако намери нещо за ключа, и <code>Nothing</code>, ако не намери.</p>
+<p><code>member</code> е предикат, който взема ключ и карта и казва дали ключът е в картата или не.</p>
+<pre><code>ghci&gt; Map.member 3 $ Map.fromList [(3,6),(4,3),(6,9)]
+True
+ghci&gt; Map.member 3 $ Map.fromList [(2,5),(4,5)]
+False
+</code></pre>
+<p><code>map</code> и <code>filter</code> работят много като техните еквиваленти за списъци.</p>
+<pre><code>ghci&gt; Map.map (*100) $ Map.fromList [(1,1),(2,4),(3,9)]
+fromList [(1,100),(2,400),(3,900)]
+ghci&gt; Map.filter isUpper $ Map.fromList [(1,'a'),(2,'A'),(3,'b'),(4,'B')]
+fromList [(2,'A'),(4,'B')]
+</code></pre>
+<p><code>toList</code> е обратната на <code>fromList</code>.</p>
+<pre><code>ghci&gt; Map.toList . Map.insert 9 2 $ Map.singleton 4 3
+[(4,3),(9,2)]
+</code></pre>
+<p><code>keys</code> и <code>elems</code> връщат съответно списъци от ключове и стойности.
+<code>keys</code> е еквивалентът на <code>map fst . Map.toList</code>, а <code>elems</code> е еквивалентът на <code>map snd . Map.toList</code>.</p>
+<p><code>fromListWith</code> е готина малка функция.
+Тя действа като <code>fromList</code>, само че не изхвърля дублиращите се ключове, а използва подадена ѝ функция, за да реши какво да прави с тях.
+Да кажем, че приятел може да има няколко номера и имаме настроен асоциативен списък като този.</p>
+<pre><code>phoneBook =
+    [(&quot;amelia&quot;,&quot;555-2938&quot;)
+    ,(&quot;amelia&quot;,&quot;342-2492&quot;)
+    ,(&quot;freya&quot;,&quot;452-2928&quot;)
+    ,(&quot;isabella&quot;,&quot;493-2928&quot;)
+    ,(&quot;isabella&quot;,&quot;943-2929&quot;)
+    ,(&quot;isabella&quot;,&quot;827-9162&quot;)
+    ,(&quot;neil&quot;,&quot;205-2928&quot;)
+    ,(&quot;roald&quot;,&quot;939-8282&quot;)
+    ,(&quot;tenzing&quot;,&quot;853-2492&quot;)
+    ,(&quot;tenzing&quot;,&quot;555-2111&quot;)
+    ]
+</code></pre>
+<p>Сега, ако просто използваме <code>fromList</code>, за да сложим това в карта, ще загубим няколко номера!
+Така че ето какво ще направим:</p>
+<pre><code>phoneBookToMap :: (Ord k) =&gt; [(k, String)] -&gt; Map.Map k String
+phoneBookToMap xs = Map.fromListWith (\number1 number2 -&gt; number1 ++ &quot;, &quot; ++ number2) xs
+</code></pre>
+<pre><code>ghci&gt; Map.lookup &quot;isabella&quot; $ phoneBookToMap phoneBook
+&quot;827-9162, 943-2929, 493-2928&quot;
+ghci&gt; Map.lookup &quot;roald&quot; $ phoneBookToMap phoneBook
+&quot;939-8282&quot;
+ghci&gt; Map.lookup &quot;amelia&quot; $ phoneBookToMap phoneBook
+&quot;342-2492, 555-2938&quot;
+</code></pre>
+<p>Ако се намери дублиращ се ключ, функцията, която подаваме, се използва за комбиниране на стойностите на тези ключове в някаква друга стойност.
+Бихме могли също първо да направим всички стойности в асоциативния списък списъци с един елемент и после да използваме <code>++</code>, за да комбинираме номерата.</p>
+<pre><code>phoneBookToMap :: (Ord k) =&gt; [(k, a)] -&gt; Map.Map k [a]
+phoneBookToMap xs = Map.fromListWith (++) $ map (\(k,v) -&gt; (k,[v])) xs
+</code></pre>
+<pre><code>ghci&gt; Map.lookup &quot;isabella&quot; $ phoneBookToMap phoneBook
+[&quot;827-9162&quot;,&quot;943-2929&quot;,&quot;493-2928&quot;]
+</code></pre>
+<p>Доста спретнато!
+Друг случай на употреба е, ако правим карта от асоциативен списък от числа и когато се намери дублиращ се ключ, искаме най-голямата стойност за ключа да се запази.</p>
+<pre><code>ghci&gt; Map.fromListWith max [(2,3),(2,5),(2,100),(3,29),(3,22),(3,11),(4,22),(4,15)]
+fromList [(2,100),(3,29),(4,22)]
+</code></pre>
+<p>Или бихме могли да изберем да съберем стойностите на едни и същи ключове.</p>
+<pre><code>ghci&gt; Map.fromListWith (+) [(2,3),(2,5),(2,100),(3,29),(3,22),(3,11),(4,22),(4,15)]
+fromList [(2,108),(3,62),(4,37)]
+</code></pre>
+<p><code>insertWith</code> е за <code>insert</code> това, което <code>fromListWith</code> е за <code>fromList</code>.
+Тя вмъква двойка ключ-стойност в карта, но ако тази карта вече съдържа ключа, използва подадената ѝ функция, за да определи какво да прави.</p>
+<pre><code>ghci&gt; Map.insertWith (+) 3 100 $ Map.fromList [(3,4),(5,103),(6,339)]
+fromList [(3,104),(5,103),(6,339)]
+</code></pre>
+<p>Това бяха само няколко функции от <code>Data.Map</code>.
+Можете да видите пълен списък с функции в <a href="https://hackage.haskell.org/package/containers/docs/Data-Map.html">документацията</a>.</p>
+<h2 id="data-set">Data.Set</h2>
+<p><img alt="legosets" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJYAAADsCAMAAAChZq93AAAABGdBTUEAAK/INwWK6QAAABl0RVh0U29mdHdhcmUAQWRvYmUgSW1hZ2VSZWFkeXHJZTwAAAMAUExURf//6f/ccv8wMJ+fn9/f39+/X50AAM/Pz///32sAAE9PP60AAP//7s/Ptf/ZZfSaKv/zqB8bBf8gIP8QEHtISF0AAC8vL7+9pT8/P7doaA8PDq+vnv//87+rbp+AgPoqCv/PPiwAAP97Hv//2G9vb//w8N1AQB0AAF9fTN/e0///5k9PEE9PTz8/My8vJu/vwv//+M0/M//VWQ8NAp+fhY8AANdVFa8fH///9X9/bv/rstEmCXcgIB8fH+/vyu/t4//mmf/zzN/fx4+PfP/FiS8tGP/22U4AAL+/nj8AADQAAP3mqQ4AADwAANEPDb+/v39/f+/v719fX7+/me/vv39/ZsDAwI+Pj9/fsq+vrx8fGfDw8ICAgM/PpT8zDBAQEGBgYO+/L5+ff78AAI+Pcm9vWUBAQN+yLH8AAK+vjO8AAN8AAH9mGSAgIDAwMNDQ0K+MI+Dg4JCQkKCgoJ9/Hy8mCXBwcFFQUL+ZJsEAAM/PAO/vAF9ME49yHE8/EL+/AM+lKT8/AM8AAJ+fALCwsP//z4+PAP//0v//1W9ZFv/g4P//4i8vAF9fAK+vAP/AwLQAAP///G9vAP//+4AAAP9gYHMAAN/fAP//239/AP/78v/88/+AgE9PAP+wsP/ijP9AQP+yLP+goP98aP/vv/8MA/+QkP9QUO8QED8/EP/STP+/L/9mGf9ME//Q0G9vX//7wt/fuT8gIK+AgIxmGf8ZBr8wMO/IVt5QUNEMA//45X9/c59QUHJmU/9ZFu/v1V9fWZ+QkP+Pj//f38/PrM9AQK+ZVs+qPU9AQE9PRrMQEK+SPM8QECwgIN/Q0M9gYP+lKf/if4+Pgv/v74YOC5+fka0ZBs/Pwf/Ppe/Q0F9AQG8zDL+8s9J/H9+goJ+GOeZ/Zv+vr8+AgE8QEO+fn6ygoONvWfKyjDMQEL9AQO/Pb29vZv/4uMQPDNKff19fVumPee8gIN/f129fL+/v6c+/j/9fTO/CPM4AAAAAAP//AP8AAP/MM///zP///////26ejOsAAAEAdFJOU////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wBT9wclAAAbi0lEQVR42uydd5xbWXXHZy1FsjRmF+0iIS4mWLGMhJFkZxURs/DAhrCzMlokPXVpRtJoeu/F9nhsj8dlXNd1vWt2WdhdIPQOoZNGQioJhPReSE9I8x213PvqfW+kp2J7PH/4/uHPaCw9fXXuOb9z7rn3aVrKdYzUyFR5fUdLPVSj2fLGw5oYhbPtYxsNazlz+cg5OLvBsNrdF1ZXT8JsaiNhpUbPHVxdPeg+fmx0bONgjWXOr66uHjKcXF19JjM2MTsKmZFtn4pO3DusqQziWV19DrOtHsm4Lx9cZcZ5NxyB9wxryn0cQxw/dwj9e8FteG6VH4fOQ3hXg1MBa9Z9hLGSG9voJLxwCD4tcK0eN1x2j4zdA6xZBge5+0H+32NHRHMZnlldvTyy/liTLNWhc8cFlnMi1nkDnthz0fXGGoOsez93UkA5YhCnkP3fy5PrjRU9xlrlsoByEOsqT8Wa8Jn2e4N18jxBJdjtAke1/lhjA4xuHhOoTkLBxy4IgOuOtew+uEqMg8cMB+UziF1+bL0ncZIJNU4NnnNfFh6ddAtUT98DgZjjJ/DQMwYRCuUdUSWOLa871qTbcPkIGhfOu8+L83nQcE5U+gt3sWatgpU99/TTzx1D47njhItdcBOPDjpT645Fpj8xGokJXD307rtZGFbDWgt18NwxIjoP/fxdLQvrxjrpfoZ4dOhN0fIGwHr62LGn15GqCtYEvCChOC9mnnWYwapY7SjxnDzCudLB8+5nDkm87K5TVcFKRbMI7Bx0I4kwnDspgVo93nv3F2fVq9MxeGH1EBJUuVScXI+Vv0ItP+k+tFYmDr1pXdbXSiuf3strZWJkfVaxSlgTmeNSqCPn1mvNr7h8XYYk15Hzveu24Fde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" /></p>
+<p>Модулът <code>Data.Set</code> ни предлага, ами, множества.
+Като множествата от математиката.
+Множествата са нещо като кръстоска между списъци и карти.
+Всички елементи в едно множество са уникални.
+И тъй като вътрешно са реализирани с дървета (много като картите в <code>Data.Map</code>), те са подредени.
+Проверяването за членство, вмъкването, изтриването и т.н. е много по-бързо от правенето на същото нещо със списъци.
+Най-честата операция при работа с множества е вмъкването в множество, проверяването за членство и преобразуването на множество в списък.</p>
+<p>Тъй като имената в <code>Data.Set</code> се сблъскват с много имена от <code>Prelude</code> и <code>Data.List</code>, правим квалифициран импорт.</p>
+<p>Поставете тази декларация за импорт в скрипт:</p>
+<pre><code>import qualified Data.Set as Set
+</code></pre>
+<p>И после заредете скрипта чрез GHCi.</p>
+<p>Да кажем, че имаме две парчета текст.
+Искаме да разберем кои символи са били използвани и в двете.</p>
+<pre><code>text1 = &quot;I just had an anime dream. Anime... Reality... Are they so different?&quot;
+text2 = &quot;The old man left his garbage can out and now his trash is all over my lawn!&quot;
+</code></pre>
+<p>Функцията <code>fromList</code> работи много както бихте очаквали.
+Тя взема списък и го преобразува в множество.</p>
+<pre><code>ghci&gt; let set1 = Set.fromList text1
+ghci&gt; let set2 = Set.fromList text2
+ghci&gt; set1
+fromList &quot; .?AIRadefhijlmnorstuy&quot;
+ghci&gt; set2
+fromList &quot; !Tabcdefghilmnorstuvwy&quot;
+</code></pre>
+<p>Както виждате, елементите са подредени и всеки елемент е уникален.
+Сега нека използваме функцията <code>intersection</code>, за да видим кои елементи споделят и двете.</p>
+<pre><code>ghci&gt; Set.intersection set1 set2
+fromList &quot; adefhilmnorstuy&quot;
+</code></pre>
+<p>Можем да използваме функцията <code>difference</code>, за да видим кои букви са в първото множество, но не са във второто, и обратно.</p>
+<pre><code>ghci&gt; Set.difference set1 set2
+fromList &quot;.?AIRj&quot;
+ghci&gt; Set.difference set2 set1
+fromList &quot;!Tbcgvw&quot;
+</code></pre>
+<p>Или можем да видим всички уникални букви, използвани в двете изречения, като използваме <code>union</code>.</p>
+<pre><code>ghci&gt; Set.union set1 set2
+fromList &quot; !.?AIRTabcdefghijlmnorstuvwy&quot;
+</code></pre>
+<p>Функциите <code>null</code>, <code>size</code>, <code>member</code>, <code>empty</code>, <code>singleton</code>, <code>insert</code> и <code>delete</code> всички работят както бихте очаквали.</p>
+<pre><code>ghci&gt; Set.null Set.empty
+True
+ghci&gt; Set.null $ Set.fromList [3,4,5,5,4,3]
+False
+ghci&gt; Set.size $ Set.fromList [3,4,5,3,4,5]
+3
+ghci&gt; Set.singleton 9
+fromList [9]
+ghci&gt; Set.insert 4 $ Set.fromList [9,3,8,1]
+fromList [1,3,4,8,9]
+ghci&gt; Set.insert 8 $ Set.fromList [5..10]
+fromList [5,6,7,8,9,10]
+ghci&gt; Set.delete 4 $ Set.fromList [3,4,5,4,3,4,5]
+fromList [3,5]
+</code></pre>
+<p>Можем също да проверяваме за подмножества или собствено подмножество.
+Множеството A е подмножество на множеството B, ако B съдържа всички елементи, които A съдържа.
+Множеството A е собствено подмножество на множеството B, ако B съдържа всички елементи, които A съдържа, но има повече елементи.</p>
+<pre><code>ghci&gt; Set.fromList [2,3,4] `Set.isSubsetOf` Set.fromList [1,2,3,4,5]
+True
+ghci&gt; Set.fromList [1,2,3,4,5] `Set.isSubsetOf` Set.fromList [1,2,3,4,5]
+True
+ghci&gt; Set.fromList [1,2,3,4,5] `Set.isProperSubsetOf` Set.fromList [1,2,3,4,5]
+False
+ghci&gt; Set.fromList [2,3,4,8] `Set.isSubsetOf` Set.fromList [1,2,3,4,5]
+False
+</code></pre>
+<p>Можем също да прилагаме <code>map</code> върху множества и да ги филтрираме с <code>filter</code>.</p>
+<pre><code>ghci&gt; Set.filter odd $ Set.fromList [3,4,5,6,7,2,3,4]
+fromList [3,5,7]
+ghci&gt; Set.map (+1) $ Set.fromList [3,4,5,6,7,2,3,4]
+fromList [3,4,5,6,7,8]
+</code></pre>
+<p>Множествата често се използват за изчистване на списък от дубликати, като първо се направи в множество с <code>fromList</code> и после се преобразува обратно в списък с <code>toList</code>.
+Функцията <code>nub</code> от <code>Data.List</code> вече прави това, но изчистването на дубликати за големи списъци е много по-бързо, ако ги натъпчете в множество и после ги преобразувате обратно в списък, отколкото използването на <code>nub</code>.
+Но използването на <code>nub</code> изисква само типът на елементите на списъка да е част от типовия клас <code>Eq</code>, докато ако искате да натъпчете елементи в множество, типът на списъка трябва да е в <code>Ord</code>.</p>
+<pre><code>ghci&gt; let setNub xs = Set.toList $ Set.fromList xs
+ghci&gt; setNub &quot;HEY WHATS CRACKALACKIN&quot;
+&quot; ACEHIKLNRSTWY&quot;
+ghci&gt; nub &quot;HEY WHATS CRACKALACKIN&quot;
+&quot;HEY WATSCRKLIN&quot;
+</code></pre>
+<p><code>setNub</code> обикновено е по-бърза от <code>nub</code> при големи списъци, но както виждате, <code>nub</code> запазва подреждането на елементите на списъка, докато <code>setNub</code> не го запазва.</p>
+<h2 id="making-our-own-modules">Създаване на собствени модули</h2>
+<p><img alt="making modules" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAVkAAADgCAMAAACenuXgAAAABGdBTUEAAK/INwWK6QAAABl0RVh0U29mdHdhcmUAQWRvYmUgSW1hZ2VSZWFkeXHJZTwAAAMAUExURQCsK083TwBvuP/MAAFdurklAP//tP7PxP+fALdbCpmZmY6QVnJxclYPAKbO8QOQ7wAqUeLg4UBAQFdXNACwXJbpq2RjZN/fhQFMfqGhocnm+zkJAABvHAAaMpceAAN6z2RypEaQ2opcisDAwACF3x0bFgA+eC4kLggFBUbaa//a/zQvDyJoq+HNedDNe/O9AACVJdarAv/+2f/q/9DQ0P/+qFFRUYp6EQA3DX9mf1GWaf26qvzTLWGb1f5OI4G05ge/Mc+lz1yJrtPKp///6dZKNr+Zv7WPj2GRH/Hw8B95z9+y37+/crJZcymp/6+Lr/poRLGxsLnxxgCLlNCzsSfTU7uVAGUAALlUUZxSQ///xvz1/MtMR4bO/zGD0Uu3/+vMTP/9/ABRFCIbIpixzPZ/YoAvLPxJC59/nzIyMv/X5jOsNN6Zhv4+D//ysm9Zb0B/xKd6egA0ZXCn1x4EAIguAv/nx4w+No9yj9/L1//+n3NXA/91AJ+fYAAiP7CuaXDhi+/irFJ7vqO2yb/a9D8yP82yyvA6DdVLCG9uQm8WAF5VhbJuXunZ6XZPRj8/Jv/qcf/4in5nCFkwNr+/rLbCzX8ZAPzND5CnvENoiDJSeWEgDPg2CTkmOa+neI9qm//S9WVrfy05Vq+TpG4PDc08HN8+HkhLXHZ/XD8/P391Z3YeGO/H72RAOB8bAr+zsX9/TABMmYCAgO8vAN8sAAALFs8pAO/vjwBSpQBGjHJMcu+/77+/vwATI19MXw8ODgBWjwBgngAfB3xSfGVDZP+Ve4+Pj//k3fD2/PD5//D88//z8J9ij+U/Jv//86VfheDs+eDz/55wnh+N4rKMsv+mkNPBwmfC///mgN+/xevfhV9MANj44Mehlkc/BphcZD84NY+DetiZAB0tPUYkHt85A6V5pb+on7+moKCksT9Zmf/hXr9BMe/vn//pkD9/gr+zv7mmuW1raH9mYBNemj9mFgAAAMzMzACZ/5lmmQDMM///mf8zAP/M/wBmzP///12YwjMAAAEAdFJOU////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wBT9wclAAApPElEQVR42uydC3wb1Z3vLUdKLo4VyxJVLGTJxI6kaQyOCUaxF8ijBFMTg3FbCA0USmZhrbTEVAgIUCtdNiK126532buir3S7Le1ulpaVZY1fsTx54fSx0Ad9bHe30G57793edu+Du/fYTmzPPefMQ/M4MxrZshNu9f98ILYsv77+z+//+//POaMyrhSG0eGpdALgPDE4OJjqh/9j2UFXqq/pIoq1MPZvewg9zTmt/sSyEjtDrBEQnm54aNvai1KMdvalXAEw2N+5UXhk7R6uGnSUyBbAtZINd3PcnhsuamO0MzXIAlfqCH5vfzrMlciaDg9bWc09tI3EVcS7vj/AQrpHWNBQIms6YcN0NccZceVj43oXAMDNlciajJZIpY4OqONIwNXPVpfImoxq2gMT9pn8XDe62L6NAQ9XImtSCmhoorbl59oJlaA/1ehai/3X/m179uwpkTUMJ5KCfFhH+xrZ1MZUio0MgsE+6eFn1u5/vURWJ9IR6E6fyZeubGPfKHzDNYjE1sUeyX1sT4msjhawDXm04IgrwPbzfZircZQnHXBJH95fIqvjY9l0mrtBVwNSLjbQ3ym852r8d/EDgxLatSWypIR1sp5u539uOTJKcgJ9LtCYWt8kvt/U6Mo9bTTQWSJr4GPpcMfatYOdnY2sq29U2c66YDsrf2w0BVJy7n2Nwhs3lMhqwbLTyMUOwuzbmBoEAVeKD6irg/0K0jB/A4NNypQG4hNKZLVgPXiqNShc153rBbJHNqrlNsUOHlGLRWNniayeKXib91paaEq5PQIdbJP28cESWb0GQazuqX4DIwtVYnA9qb5ddK0vkSVGNyte801sEylVO/v6ofb2a6RBjFSqRJacsrlK39+YUoZrMADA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" /></p>
+<p>Разгледахме някои готини модули досега, но как да направим собствен модул?
+Почти всеки език за програмиране ви позволява да разделите кода си на няколко файла и Haskell не е изключение.
+Когато правите програми, е добра практика да вземете функции и типове, които работят за подобна цел, и да ги сложите в модул.
+Така лесно можете да използвате повторно тези функции в други програми, като просто импортирате вашия модул.</p>
+<p>Нека видим как можем да направим собствени модули, като направим малък модул, който предоставя някои функции за изчисляване на обема и повърхнината на няколко геометрични тела.
+Ще започнем, като създадем файл, наречен <code>Geometry.hs</code>.</p>
+<p>Казваме, че модулът <em>експортира</em> функции.
+Това означава, че когато импортирам модул, мога да използвам функциите, които той експортира.
+Той може да дефинира функции, които неговите функции извикват вътрешно, но ние можем да виждаме и използваме само тези, които експортира.</p>
+<p>В началото на модула посочваме името на модула.
+Ако имаме файл, наречен <code>Geometry.hs</code>, тогава трябва да наречем модула си <code>Geometry</code>.
+После посочваме функциите, които той експортира, и след това можем да започнем да пишем функциите.
+Така че ще започнем с това.</p>
+<pre><code>module Geometry
+( sphereVolume
+, sphereArea
+, cubeVolume
+, cubeArea
+, cuboidArea
+, cuboidVolume
+) where
+</code></pre>
+<p>Както виждате, ще изчисляваме повърхнини и обеми на кълба, кубове и правоъгълни паралелепипеди.
+Нека продължим и да дефинираме функциите си тогава:</p>
+<pre><code>module Geometry
+( sphereVolume
+, sphereArea
+, cubeVolume
+, cubeArea
+, cuboidArea
+, cuboidVolume
+) where
+
+sphereVolume :: Float -&gt; Float
+sphereVolume radius = (4.0 / 3.0) * pi * (radius ^ 3)
+
+sphereArea :: Float -&gt; Float
+sphereArea radius = 4 * pi * (radius ^ 2)
+
+cubeVolume :: Float -&gt; Float
+cubeVolume side = cuboidVolume side side side
+
+cubeArea :: Float -&gt; Float
+cubeArea side = cuboidArea side side side
+
+cuboidVolume :: Float -&gt; Float -&gt; Float -&gt; Float
+cuboidVolume a b c = rectangleArea a b * c
+
+cuboidArea :: Float -&gt; Float -&gt; Float -&gt; Float
+cuboidArea a b c = rectangleArea a b * 2 + rectangleArea a c * 2 + rectangleArea c b * 2
+
+rectangleArea :: Float -&gt; Float -&gt; Float
+rectangleArea a b = a * b
+</code></pre>
+<p>Доста стандартна геометрия тук.
+Има обаче няколко неща, които трябва да се отбележат.
+Тъй като кубът е само специален случай на правоъгълен паралелепипед, дефинирахме повърхнината и обема му, като го третираме като правоъгълен паралелепипед, чиито страни са всички с еднаква дължина.
+Дефинирахме и помощна функция, наречена <code>rectangleArea</code>, която изчислява площта на правоъгълник въз основа на дължините на страните му.
+Тя е доста тривиална, защото е просто умножение.
+Забележете, че я използвахме във функциите в модула (а именно <code>cuboidArea</code> и <code>cuboidVolume</code>), но не я експортирахме!
+Тъй като искаме модулът ни да представя само функции за работа с триизмерни тела, използвахме <code>rectangleArea</code>, но не я експортирахме.</p>
+<p>Когато правим модул, обикновено експортираме само онези функции, които служат като интерфейс към нашия модул, така че реализацията да е скрита.
+Ако някой използва нашия модул <code>Geometry</code>, той не трябва да се занимава с функциите, които не експортираме.
+Можем да решим напълно да променим тези функции или да ги изтрием в по-нова версия (бихме могли да изтрием <code>rectangleArea</code> и просто да използваме <code>*</code> вместо нея) и никой няма да има нищо против, защото така или иначе не сме ги експортирали.</p>
+<p>За да използваме нашия модул, просто правим:</p>
+<pre><code>import Geometry
+</code></pre>
+<p><code>Geometry.hs</code> обаче трябва да е в същата папка, в която е програмата, която го импортира.</p>
+<p>Модулите могат да имат и йерархична структура.
+Всеки модул може да има редица подмодули и те могат да имат свои собствени подмодули.
+Нека разделим тези функции така, че <code>Geometry</code> да е модул, който има три подмодула, по един за всеки тип обект.</p>
+<p>Първо ще направим папка, наречена <code>Geometry</code>.
+Внимавайте за главното G.
+В нея ще поставим три файла: <code>Sphere.hs</code>, <code>Cuboid.hs</code> и <code>Cube.hs</code>.
+Ето какво ще съдържат файловете:</p>
+<p><code>Sphere.hs</code></p>
+<pre><code>module Geometry.Sphere
+( volume
+, area
+) where
+
+volume :: Float -&gt; Float
+volume radius = (4.0 / 3.0) * pi * (radius ^ 3)
+
+area :: Float -&gt; Float
+area radius = 4 * pi * (radius ^ 2)
+</code></pre>
+<p><code>Cuboid.hs</code></p>
+<pre><code>module Geometry.Cuboid
+( volume
+, area
+) where
+
+volume :: Float -&gt; Float -&gt; Float -&gt; Float
+volume a b c = rectangleArea a b * c
+
+area :: Float -&gt; Float -&gt; Float -&gt; Float
+area a b c = rectangleArea a b * 2 + rectangleArea a c * 2 + rectangleArea c b * 2
+
+rectangleArea :: Float -&gt; Float -&gt; Float
+rectangleArea a b = a * b
+</code></pre>
+<p><code>Cube.hs</code></p>
+<pre><code>module Geometry.Cube
+( volume
+, area
+) where
+
+import qualified Geometry.Cuboid as Cuboid
+
+volume :: Float -&gt; Float
+volume side = Cuboid.volume side side side
+
+area :: Float -&gt; Float
+area side = Cuboid.area side side side
+</code></pre>
+<p>Добре!
+Така че първи е <code>Geometry.Sphere</code>.
+Забележете как го поставихме в папка, наречена <code>Geometry</code>, и после дефинирахме името на модула като <code>Geometry.Sphere</code>.
+Направихме същото за правоъгълния паралелепипед.
+Забележете също как и в трите подмодула дефинирахме функции с едни и същи имена.
+Можем да направим това, защото те са отделни модули.
+Искаме да използваме функции от <code>Geometry.Cuboid</code> в <code>Geometry.Cube</code>, но не можем просто директно да направим <code>import Geometry.Cuboid</code>, защото той експортира функции със същите имена като <code>Geometry.Cube</code>.
+Затова правим квалифициран импорт и всичко е наред.</p>
+<p>Така че сега, ако сме във файл, който е на същото ниво като папката <code>Geometry</code>, можем да направим, да кажем:</p>
+<pre><code>import Geometry.Sphere
+</code></pre>
+<p>И после можем да извикаме <code>area</code> и <code>volume</code> и те ще ни дадат повърхнината и обема на кълбо.
+А ако искаме да жонглираме с два или повече от тези модули, трябва да направим квалифицирани импорти, защото те експортират функции с едни и същи имена.
+Така че просто правим нещо като:</p>
+<pre><code>import qualified Geometry.Sphere as Sphere
+import qualified Geometry.Cuboid as Cuboid
+import qualified Geometry.Cube as Cube
+</code></pre>
+<p>И после можем да извикаме <code>Sphere.area</code>, <code>Sphere.volume</code>, <code>Cuboid.area</code> и т.н. и всяка ще изчисли повърхнината или обема на съответното тяло.</p>
+<p>Следващия път, когато се хванете да пишете файл, който е наистина голям и има много функции, опитайте да видите кои функции служат на обща цел и после вижте дали можете да ги сложите в собствен модул.
+Ще можете просто да импортирате модула си следващия път, когато пишете програма, която изисква част от същата функционалност.</p>
+<nav class="pager"><a href="higher-order-functions.html">&larr; Функции от по-висок ред</a><a href="making-our-own-types-and-typeclasses.html">Създаване на собствени типове и типови класове &rarr;</a></nav>
+</main>
+<footer>Български превод на <b>Learn You a Haskell for Great Good!</b> от <b>Miran Lipovača</b>.
+Оригинал: <a href="https://learnyouahaskell.github.io/">learnyouahaskell.github.io</a>.
+Лиценз: <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">Creative Commons
+Attribution-NonCommercial-ShareAlike 3.0 (CC BY-NC-SA 3.0)</a> - преводът се разпространява
+под същия лиценз, само за некомерсиална употреба.</footer>
+</body>
+</html>
