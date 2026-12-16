@@ -14,7 +14,8 @@
 </div></header>
 <main class="wrap"><article class="reading">
 <p class="chapter-kicker">Haskell урок H5</p><h1>Maybe и Either на практика</h1>
-<div class="goal-box"><strong>Цел:</strong> Да пишете безопасни функции, които казват кога няма отговор и защо е спряло изчислението.</div><div class="lesson-link"><span>Връзка с основната книга:</span>Глава 2. Типове суми: или това, или онова (в Intus)</div><p>Някои функции не винаги могат да отговорят. Първият елемент на празен списък не съществува. Делението на нула не е число. Вместо да се преструваме, Haskell ни дава типове, които казват истината.</p><h2>Maybe: може да има, може да няма</h2><figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">:{
+<div class="goal-box"><strong>Цел:</strong> Да пишете безопасни функции, които казват кога няма отговор и защо е спряло изчислението.</div><div class="lesson-link"><span>Връзка с основната книга:</span>Глава 2. Типове суми: или това, или онова (в Intus)</div><p>Някои функции не винаги могат да отговорят. Първият елемент на празен списък не съществува. Делението на нула не е число. Вместо да се преструваме, Haskell ни дава типове, които казват истината.</p><h2>Maybe: може да има, може да няма</h2><p>В H4 видяхме как да разпознаваме двете форми на Maybe. Сега ще използваме този тип, за да напишем функция, която безопасно извлича първия елемент на списък. Вместо да допускаме изключение при празен списък, функцията ще върне стойност, която изрично представя липсата.</p>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">:{
 let headMaybe xs =
       case xs of
         []    -&gt; Nothing
