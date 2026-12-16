@@ -13,20 +13,22 @@
 .intus-note .note-text{display:block;font-family:Caveat,cursive;font-size:1.55rem;font-weight:600;transform:rotate(-3deg);margin:-.35rem 0 0 2.6rem;white-space:nowrap}
 .intus-note .lam{color:#e66e14}
 @media (max-width:900px){.intus-note{display:none}}
-.cover-green-left{display:none}
-.cover-green{position:absolute;inset:0;width:100%;height:100%;border-radius:6px;clip-path:inset(0 0 0 50%);filter:hue-rotate(245deg) saturate(.5);opacity:0;transition:opacity .25s;pointer-events:none;z-index:2}
+.cover-green-left{position:absolute;inset:0;width:100%;height:100%;border-radius:6px;opacity:0;transition:opacity .35s;pointer-events:none;clip-path:inset(0 50% 0 0)}
+.book-choice:has(.white-note:hover) .cover-green-left,.book-choice:has(.book-half.left:hover) .cover-green-left{opacity:1}
+.cover-green{position:absolute;inset:0;width:100%;height:100%;border-radius:6px;clip-path:inset(0 0 0 50%);opacity:0;transition:opacity .35s;pointer-events:none;z-index:2}
 .book-choice:has(.book-half.right:hover) .cover-green,.book-choice:has(.intus-note:hover) .cover-green{opacity:1}
-.white-note:hover,.intus-note:hover{color:#ff8fd8;text-shadow:0 0 3px #fff,0 0 8px rgba(255,143,216,.95),0 0 18px rgba(255,143,216,.75);-webkit-text-stroke:.35px #c2187a}
-.white-note:hover .lam,.intus-note:hover .lam{color:#ff8fd8}
+.white-note:hover,.intus-note:hover{color:#8cff00;text-shadow:0 0 3px #fff,0 0 8px rgba(140,255,0,.95),0 0 18px rgba(140,255,0,.75);-webkit-text-stroke:.35px #3f9e00}
+.white-note:hover .lam,.intus-note:hover .lam{color:#8cff00}
+.book-choice:has(.white-note:hover) .book-half.left .go,.book-half.left:hover .go{color:#8cff00}
 .white-note,.intus-note{z-index:4}
 .book-half.left .go{transition:color .25s}
 
-.pdf-btn:hover{color:#ff8fd8 !important}
+.pdf-btn:hover{color:#8cff00 !important}
 footer.useful-links,footer.useful-links p,footer.useful-links h2{font-family:Caveat,cursive !important;color:#ff8fd8 !important}
 footer.useful-links p{font-size:.92rem !important}
 footer.useful-links h2{font-size:1.05rem !important}
 footer.useful-links a{font-family:Caveat,cursive !important;font-size:.92rem !important;color:#fff !important;transition:color .25s}
-footer.useful-links a:hover{color:#ff8fd8 !important}
+footer.useful-links a:hover{color:#8cff00 !important}
 footer.useful-links .byline{position:absolute;right:1rem;bottom:.55rem;margin:0 !important}
 footer.useful-links{position:relative}
 
