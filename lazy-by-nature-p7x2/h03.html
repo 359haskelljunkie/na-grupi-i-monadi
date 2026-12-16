@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>H3. Функции - Мързелив по природа</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="index.html">Мързелив по природа</a>
+<nav class="topnav"><a href="index.html">Съдържание</a></nav>
+</div></header>
+<main class="wrap"><article class="reading">
+<p class="chapter-kicker">Lazy By Nature</p>
+<h1>H3. Функции</h1>
+<p>След като вече работихте с променливи в GHCi, нека видим как да ги използваме в реална програма. Ще създадем няколко стойности, ще ги комбинираме и ще напишем първата си собствена функция.</p>
+<p>Създайте нов файл <code>Main.hs</code> и добавете следния код:</p>
+<pre>module Main where
+
+salutation = "Hello"
+person = "Lambda"
+
+greeting = salutation &lt;&gt; " " &lt;&gt; person
+
+main = putStrLn greeting</pre>
+<p>Тук дефинираме два низа — <code>salutation</code> и <code>person</code> — а след това създаваме трети, <code>greeting</code>, който ги обединява.</p>
+<p>В Haskell можем да обединяваме низове с оператора <code>(&lt;&gt;)</code>:</p>
+<pre>"like" &lt;&gt; " " &lt;&gt; "this!"</pre>
+<p>В по-стари кодови бази може да срещнете и оператора <code>(++)</code>:</p>
+<pre>"like" ++ " " ++ "this!"</pre>
+<p>И двата оператора могат да се използват за обединяване на низове. Разликата е, че <code>(++)</code> е предназначен специално за списъци, докато <code>(&lt;&gt;)</code> е по-общ оператор за обединяване на стойности от типове, които поддържат тази операция. В Haskell низовете са списъци от символи, затова <code>(++)</code> работи и с тях. В тази книга ще използваме предимно <code>(&lt;&gt;)</code>, тъй като ще го срещаме и при други типове данни.</p>
+<h2>Дефиниране на функции</h2>
+<p>Променливите ни позволяват да даваме имена на стойности. Функциите правят нещо повече: те описват как от дадени входни стойности да получим резултат.</p>
+<p>За да дефинираме функция, ѝ даваме име и посочваме параметрите, които приема. Нека създадем функция <code>firstSalute</code>, която получава два аргумента — <code>salute</code> и <code>human</code> — и ги обединява в поздрав:</p>
+<pre>module Main where
+
+firstSalute salute human =
+  salute &lt;&gt; " " &lt;&gt; human
+
+main = putStrLn "Try firstSalute in GHCi."</pre>
+<p>Заредете файла в GHCi и изпробвайте функцията:</p>
+<pre>λ :load Main.hs
+λ firstSalute "Hello" "Lambda"
+"Hello Lambda"</pre>
+<p>Функцията приема два низа и връща нов низ, в който между тях има интервал. Забележете, че не сме посочили изрично команда за връщане на резултата. В Haskell последният израз в тялото на функцията е нейният резултат.</p>
+<h2>Ламбда функции</h2>
+<p>Досега всяка функция, която създадохме, имаше име. Haskell обаче позволява да дефинираме и функции без име. Те се наричат <strong>анонимни функции</strong>, а често ще ги срещате и под имената <em>ламбда функции</em> или <em>ламбда абстракции</em>.</p>
+<p>За да създадем такава функция, използваме обратна наклонена черта (<code>\</code>), следвана от параметрите, стрелка (<code>-&gt;</code>) и тялото на функцията.</p>
+<p>Например анонимна версия на <code>firstSalute</code> изглежда така:</p>
+<pre>\salute human -&gt; salute &lt;&gt; " " &lt;&gt; human</pre>
+<p>Тази функция прави точно същото като <code>firstSalute</code>, но няма собствено име. Можем да я използваме директно, когато ни е необходима, или да я присвоим на име:</p>
+<pre>λ firstSaluteLambda = \salute human -&gt; salute &lt;&gt; " " &lt;&gt; human
+λ firstSaluteLambda "Hello" "Lambda"
+"Hello Lambda"</pre>
+<p>Името „ламбда“ идва от математическата логика, където ламбда абстракцията е начин за описване на функции. Ще срещате този термин често във функционалното програмиране.</p>
+<p>Функциите могат да използват и стойности, които са дефинирани извън тях. Например:</p>
+<pre>λ greeting = "Hello"
+λ greet = \person -&gt; greeting &lt;&gt; " " &lt;&gt; person
+λ greet "George"
+"Hello George"</pre>
+<p>Функцията <code>greet</code> има достъп до <code>greeting</code>, въпреки че то не е неин параметър. Тя запазва достъпа до стойностите от обхвата, в който е дефинирана. Този механизъм се нарича <strong>затваряне</strong> (<em>closure</em>).</p>
+<p>Това е особено полезно, когато създаваме функции, които зависят от определен контекст, но не искаме всеки път да подаваме този контекст като аргумент.</p>
+<h2>Къринг: функции, които връщат функции</h2>
+<p>Нека разгледаме три различни начина да дефинираме функция, която създава тройка от стойности:</p>
+<pre>makeTriple a b c = (a, b, c)
+
+lambdaTriple a b = \c -&gt; (a, b, c)
+
+lambdaTriple' = \a -&gt; \b -&gt; \c -&gt; (a, b, c)</pre>
+<p>И трите дефиниции имат еднакво поведение:</p>
+<pre>λ makeTriple 1 2 3
+(1,2,3)
+
+λ lambdaTriple 1 2 3
+(1,2,3)
+
+λ lambdaTriple' 1 2 3
+(1,2,3)</pre>
+<p>На пръв поглед <code>makeTriple</code> изглежда като функция с три аргумента. Всъщност в Haskell всички функции приемат по един аргумент. Това, което изглежда като функция с няколко аргумента, е последователност от функции, всяка от които приема един аргумент и връща следваща функция.</p>
+<p>Този начин на преобразуване се нарича <strong>къринг</strong> (<em>currying</em>).</p>
+<p>Например:</p>
+<pre>makeTriple a b c = (a, b, c)</pre>
+<p>може да се разбира така:</p>
+<pre>makeTriple = \a -&gt; \b -&gt; \c -&gt; (a, b, c)</pre>
+<p>Първо подаваме <code>a</code> и получаваме функция, която очаква <code>b</code>. След това подаваме <code>b</code> и получаваме функция, която очаква <code>c</code>. Едва след подаването на последния аргумент получаваме тройката.</p>
+<p>Haskell използва този модел по подразбиране. Това е една от причините частичното прилагане на функции да е толкова естествено в езика.</p>
+<h2>Пълно и частично прилагане</h2>
+<p>Когато подадем на една функция всички аргументи, необходими за получаването на крайния резултат, казваме, че тя е <strong>напълно приложена</strong> (<em>fully applied</em>).</p>
+<p>Но не е задължително да подаваме всички аргументи наведнъж. Можем да подадем само част от тях. В този случай получаваме нова функция, която очаква останалите аргументи. Това се нарича <strong>частично прилагане</strong> (<em>partial application</em>).</p>
+<p>Нека използваме <code>firstSalute</code>, за да създадем нова функция:</p>
+<pre>greetPerson = firstSalute "Hello"</pre>
+<p>Тук подаваме първия аргумент на <code>firstSalute</code>, но оставяме втория за по-късно. Резултатът е нова функция, която вече знае какъв поздрав да използва:</p>
+<pre>λ greetPerson "Ivan"
+"Hello Ivan"
+
+λ greetPerson "Maria"
+"Hello Maria"</pre>
+<figure class="book-figure">
+<svg viewBox="0 0 640 240" role="img" aria-label="firstSalute с Hello дава greetPerson, която чака човек и връща Hello Ivan" font-family="Caveat, cursive">
+  <path d="M58,52 C116,44 196,46 248,52 C254,88 252,130 248,162 C192,170 112,168 62,162 C54,126 54,88 58,52 Z" fill="none" stroke="#3a3a3a" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M63,57 C118,50 194,52 243,57 C248,90 247,127 243,157 C190,164 116,162 67,157 C60,124 60,90 63,57 Z" fill="none" stroke="#3a3a3a" stroke-width="1" opacity=".55" stroke-linecap="round"/>
+  <text x="153" y="100" text-anchor="middle" font-size="27" fill="#5e5086">firstSalute "Hello"</text>
+  <text x="153" y="138" text-anchor="middle" font-size="24" fill="#d65ba6">чака човек</text>
+  <path d="M276,106 C304,94 330,94 356,104" fill="none" stroke="#3a3a3a" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M278,112 C304,101 328,101 352,109" fill="none" stroke="#3a3a3a" stroke-width="1" opacity=".55" stroke-linecap="round"/>
+  <path d="M340,88 L358,105 L338,116" fill="none" stroke="#3a3a3a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="317" y="82" text-anchor="middle" font-size="24" fill="#5e5086">"Ivan"</text>
+  <path d="M392,104 C390,74 428,54 466,58 C504,62 528,84 524,110 C520,138 490,156 456,152 C424,148 394,132 392,104 Z" fill="none" stroke="#d65ba6" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M397,106 C396,79 428,61 465,65 C500,69 522,87 518,109 C514,133 487,149 457,145 C427,142 399,128 397,106 Z" fill="none" stroke="#d65ba6" stroke-width="1" opacity=".6" stroke-linecap="round"/>
+  <text x="458" y="116" text-anchor="middle" font-size="29" fill="#3a3a3a">"Hello Ivan"</text>
+  <text x="320" y="208" text-anchor="middle" font-size="26" fill="#5e5086">един аргумент сега, другият - по-късно</text>
+</svg>
+<figcaption>Частичното прилагане: greetPerson вече знае поздрава и чака само човека.</figcaption>
+</figure>
+<p>Това е частично прилагане в действие. Вместо всеки път да подаваме и двата аргумента, създадохме специализирана функция, която винаги започва с <code>"Hello"</code>.</p>
+<p>Частичното прилагане е един от най-важните и често използвани инструменти в Haskell. Ще го срещаме отново, когато започнем да комбинираме функции.</p>
+<h2>Ета-редукция и ета-експанзия</h2>
+<p>Нека създадем функция, която прави поздравите малко по-изразителни, като добавя удивителен знак към обръщението. Искаме обаче да използваме вече написаната логика на <code>firstSalute</code>, вместо да я повтаряме:</p>
+<pre>detailedSalute salute human =
+  firstSalute (salute &lt;&gt; "!") human</pre>
+<p>Тук <code>human</code> се използва единствено като аргумент, който предаваме на <code>firstSalute</code>. Можем да съкратим дефиницията, като премахнем този излишен параметър:</p>
+<pre>detailedSalute salute =
+  firstSalute (salute &lt;&gt; "!")</pre>
+<p>Двете дефиниции са еквивалентни. Втората просто оставя функцията <code>firstSalute</code> да получи последния аргумент, когато <code>detailedSalute</code> бъде приложена към него.</p>
+<p>Премахването на такъв излишен параметър се нарича <strong>ета-редукция</strong> (<em>eta-reduction</em>, η-reduction).</p>
+<p>Обратната операция също е възможна. Ако имаме:</p>
+<pre>detailedSalute salute =
+  firstSalute (salute &lt;&gt; "!")</pre>
+<p>можем изрично да добавим параметъра:</p>
+<pre>detailedSalute salute human =
+  firstSalute (salute &lt;&gt; "!") human</pre>
+<p>Това се нарича <strong>ета-експанзия</strong> (<em>eta-expansion</em>).</p>
+<p>Накратко:</p>
+<ul>
+<li>При ета-редукция премахваме параметър, който само препраща аргумента към друга функция.</li>
+<li>При ета-експанзия добавяме такъв параметър изрично.</li>
+</ul>
+<p>Тези две преобразувания ще ни бъдат полезни, когато започнем да изграждаме функции чрез композиция и да пишем код без именувани параметри.</p>
+<nav class="pager"><a href="h02.html">H2. Първата ви програма на Haskell</a><span></span></nav>
+</article></main>
+</body>
+</html>
