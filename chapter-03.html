@@ -22,43 +22,43 @@
 <p>Четем го както функциите от математиката за девети клас: „h <strong>е</strong> g <strong>след</strong> f“. Редът изглежда обърнат, но той просто следва начина, по който прилагаме функции: отдясно-наляво. Това е програмирането! За да постигнем h, го разлагаме на по-прости задачи - f и g. Те от своя страна могат да бъдат допълнително разложени и така нататък.</p>
 <p>Конкретен пример, който вече познавате от Глава 2: имаме функция <code>length</code>, която взима <code>String</code> и връща <code>Int</code>. Имаме още една функция, <code>isEven</code>, която взима <code>Int</code> и връща булева стойност, <code>Bool</code>. Композицията им взима <code>String</code> и директно връща <code>Bool</code>:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi, след като сте дефинирали isEven в Глава 2
-:{
+λ :{
 hasEvenLength :: String -&gt; Bool
 hasEvenLength = isEven . length
 :}
 
-hasEvenLength &quot;haskell&quot;   -- False
-hasEvenLength &quot;category&quot;  -- True</code></pre></figure>
+λ hasEvenLength &quot;haskell&quot;   -- False
+λ hasEvenLength &quot;category&quot;  -- True</code></pre></figure>
 <p>Средното, <code>Int</code>, изчезва от разписването. То не изчезва от работата: първо се броят буквите, после се проверява четността. Изчезва само от типа на готовата функция, защото отвън се вижда само началото и краят на пътя.</p>
 <p><strong>Асоциативност</strong></p>
 <p>Когато композираме повече от две функции, възниква въпросът как да ги групираме. Хубавата новина е, че няма значение: композицията е асоциативна.</p>
 <p>Да го видим с числа, преди да го покажем със скоби. Нека имаме три функции върху числа: удвояване, прибавяне на едно и повдигане на квадрат.</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
-:{
+λ :{
 double :: Int -&gt; Int
 double n = 2 * n
 :}
 
-:{
+λ :{
 addOne :: Int -&gt; Int
 addOne n = n + 1
 :}
 
-:{
+λ :{
 square :: Int -&gt; Int
 square n = n * n
 :}</code></pre></figure>
 <p>Сега композираме трите по двата възможни начина и прилагаме върху <code>3</code>:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
-(square . addOne) . double $ 3  -- square (addOne (double 3)) = square 7 = 49
-square . (addOne . double) $ 3  -- square (addOne (double 3)) = square 7 = 49</code></pre></figure>
+λ (square . addOne) . double $ 3  -- square (addOne (double 3)) = square 7 = 49
+λ square . (addOne . double) $ 3  -- square (addOne (double 3)) = square 7 = 49</code></pre></figure>
 <p>Резултатът е същият, защото и в двата случая функциите действат в един и същи ред: първо <code>double</code>, после <code>addOne</code>, накрая <code>square</code>. Скобите казват само коя двойка слепваме първа на хартия. Пътят не се променя.</p>
 <p>Но внимавайте с едно често недоразумение:</p>
 <figure class="codeblock"><figcaption><span class="code-lang">Запис</span></figcaption><pre><code>(j . k) . f  и  j . (k . f)  са едно и също.
 j . k . f    и  k . j . f    не са.</code></pre></figure>
 <p>Редът на функциите е фиксиран. Само групирането е свободно. Това ни позволява да пишем дълги вериги, без да мислим за скоби:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
-:{
+λ :{
 pipeline :: Int -&gt; Int
 pipeline = square . addOne . double
 :}</code></pre></figure>
@@ -82,12 +82,12 @@ pipeline = square . addOne . double
 <figure class="book-figure"><img src="assets/figures/fig-post-pre.svg" alt="Схема на посткомпозицията (f . -) и предкомпозицията (- . f) с примерни типове String, Int и Bool." loading="lazy"><figcaption>Фигура 3.1. Посткомпозицията удължава функции към a до функции към b; предкомпозицията превръща функции от b във функции от a.</figcaption></figure>
 <p>В Haskell двете действия се пишат така:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
-:{
+λ :{
 postCompWith :: (a -&gt; b) -&gt; (x -&gt; a) -&gt; (x -&gt; b)
 postCompWith f h = f . h
 :}
 
-:{
+λ :{
 preCompWith :: (a -&gt; b) -&gt; (b -&gt; x) -&gt; (a -&gt; x)
 preCompWith f h = h . f
 :}</code></pre></figure>

@@ -30,10 +30,10 @@ id x = x</code></pre></figure>
 <p>Буквата <code>a</code> в типа е произволен тип: <code>id</code> работи върху всеки. Типовата система сама определя върху кой тип действа конкретната употреба на <code>id</code>. Всяка такава употреба играе ролята на съответната категорийна идентичност: <code>id</code> върху <code>Int</code> е <code>id_Int</code>, <code>id</code> върху <code>String</code> е <code>id_String</code>, и така нататък.</p>
 <p>Проверете закона с познатите функции:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi, след като сте дефинирали isEven в Глава 2
-(id . length) "abc"     -- 3
-(length . id) "abc"     -- 3
-(id . isEven) 4         -- True
-(isEven . id) 4         -- True</code></pre></figure>
+λ (id . length) "abc"     -- 3
+λ (length . id) "abc"     -- 3
+λ (id . isEven) 4         -- True
+λ (isEven . id) 4         -- True</code></pre></figure>
 <p>От която и страна да сложите <code>id</code>, резултатът е същият. Това не е съвпадение на примерите. Това е законът от началото на главата, преведен на Haskell.</p>
 <p>Идентичността може да се подава и като аргумент на друга функция. Тогава тя не изчезва - тя става стрелката, която другата функция прилага на всяко място:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ map id [1, 2, 3]

@@ -30,32 +30,32 @@ True    :: Bool
 <p>Функцията е правило, което от една стойност създава друга. Типът ѝ показва откъде-докъде се случва тя.</p>
 <p>Ето една функция, която проверява дали едно число е четно или не. В Haskell я няма готова под това име, затова я дефинираме сами:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
-:{
+λ :{
 isEven :: Int -&gt; Bool
 isEven n = n `mod` 2 == 0
 :}</code></pre></figure>
 <p>Първият ред в блока (наричан още декларация) е типът на функцията. Той казва: <code>isEven</code> е функция от <code>Int</code> към <code>Bool</code>. Вторият ред описва как работи функцията: взима числото <code>n</code>, дели го на 2 и проверява дали остатъкът е нула. Записът с обратни апострофи, `<code>mod</code>`, превръща функцията <code>mod</code> в оператор между две числа. Четете го като „остатъкът от <code>n</code>, разделено на 2“.</p>
 <p>Функция се прилага към стойност, като стойността се напише след нея, без скоби:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi, след като сте дефинирали isEven
-isEven 4  -- True
-isEven 7  -- False</code></pre></figure>
+λ isEven 4  -- True
+λ isEven 7  -- False</code></pre></figure>
 <p>Стрелката <code>-&gt;</code> в типа е същата стрелка, за която говорихме в Глава 1. Типовете са обектите, а функциите са стрелките между тях. Когато напишете <code>isEven :: Int -&gt; Bool</code>, вие всъщност рисувате стрелка от обекта <code>Int</code> към обекта <code>Bool</code> и ѝ давате име.</p>
 <h2>Функция, която вече съществува</h2>
 <p>Не всяка функция трябва да дефинираме сами. Haskell идва с готови функции в стандартната си библиотека, която се нарича Prelude. Една от тях брои елементите на списък, а за текст това значи броя на знаците:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi: length вече съществува, не я дефинирайте сами
-length "haskell"  -- 7
-length "cat"      -- 3</code></pre></figure>
+λ length "haskell"  -- 7
+λ length "cat"      -- 3</code></pre></figure>
 <p>Типът ѝ за нашите цели е <code>String -&gt; Int</code>: взима текст и връща число. Това е стрелка от <code>String</code> към <code>Int</code>, готова и чакаща да я използваме.</p>
 <p>Разликата е важна и ще я спазваме в цялата книга: когато функция вече съществува в Haskell, ще казваме „пробвайте“, а не „дефинирайте“. Когато я измисляме ние, ще я дефинираме изрично, както направихме с <code>isEven</code>.</p>
 <h2>Слепване на функции</h2>
 <p>Две функции се слепват с точка. Ако имаме <code>length :: String -&gt; Int</code> и <code>isEven :: Int -&gt; Bool</code>, можем да напишем:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi, след като сте дефинирали isEven
-:{
+λ :{
 hasEvenLength :: String -&gt; Bool
 hasEvenLength = isEven . length
 :}
-hasEvenLength &quot;haskell&quot;   -- False, защото 7 е нечетно
-hasEvenLength &quot;category&quot;  -- True, защото 8 е четно</code></pre></figure>
+λ hasEvenLength &quot;haskell&quot;   -- False, защото 7 е нечетно
+λ hasEvenLength &quot;category&quot;  -- True, защото 8 е четно</code></pre></figure>
 <p>Четем отдясно наляво: първо <code>length</code>, после <code>isEven</code>. Средното, <code>Int</code>, изчезва от записа, защото е вътрешна спирка по пътя от <code>String</code> към <code>Bool</code>.</p>
 <p>Това слепване се нарича <strong>композиция</strong> и е толкова важно, че следващата глава е изцяло за него. Засега запомнете само формата: точката свързва края на едната стрелка с началото на другата. Ако краят и началото не съвпадат по тип, Haskell няма да ви позволи да ги слепите. Това не е наказание. Това е картата от Глава 1, която ви казва, че такъв път няма.</p>
 <h2>Два особени типа</h2>

@@ -36,10 +36,10 @@
 <p>Забележете: едни и същи числа образуват два различни моноида в зависимост от операцията. Събирането има нула за неутрален елемент, умножението има единица. Моноидът не е само множеството. Моноидът е множеството заедно с операцията и неутралния елемент.</p>
 <p><strong>Слепване на списъци.</strong></p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
-([1, 2] ++ [3, 4]) ++ [5]  -- [1, 2, 3, 4, 5]
-[1, 2] ++ ([3, 4] ++ [5])  -- [1, 2, 3, 4, 5]
-[1, 2] ++ []               -- [1, 2]
-[] ++ [1, 2]               -- [1, 2]</code></pre></figure>
+λ ([1, 2] ++ [3, 4]) ++ [5]  -- [1, 2, 3, 4, 5]
+λ [1, 2] ++ ([3, 4] ++ [5])  -- [1, 2, 3, 4, 5]
+λ [1, 2] ++ []               -- [1, 2]
+λ [] ++ [1, 2]               -- [1, 2]</code></pre></figure>
 <p>Неутрален елемент е празният списък <code>[]</code>.</p>
 <p><strong>Композиция на функции.</strong> Функциите от един тип към същия тип, например <code>Int -&gt; Int</code>, могат да се комбинират с композиция. Тя е асоциативна, Глава 3, а неутрален елемент е <code>id</code>, Глава 4. Значи и това е моноид, и вече сме го виждали.</p>
 <p><strong>Какво не е моноид</strong></p>
@@ -85,24 +85,24 @@ class Semigroup a =&gt; Monoid a where
 <p>Често срещаме и по-стария запис <code>mappend</code>, който е друго име на <code>&lt;&gt;</code>. Класът <code>Semigroup</code> описва операцията и без неутрален елемент, но по-нататък няма да ни трябва.</p>
 <p>Текстовете и списъците вече са моноиди:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
-"Hello" &lt;&gt; " " &lt;&gt; "World"  -- "Hello World"
-mempty &lt;&gt; "Hello"          -- "Hello"
+λ "Hello" &lt;&gt; " " &lt;&gt; "World"  -- "Hello World"
+λ mempty &lt;&gt; "Hello"          -- "Hello"
 "Hello" &lt;&gt; mempty          -- "Hello"
-[1, 2] &lt;&gt; [3, 4]           -- [1, 2, 3, 4]</code></pre></figure>
+λ [1, 2] &lt;&gt; [3, 4]           -- [1, 2, 3, 4]</code></pre></figure>
 <p>Числата са интересен случай. Те не са директно моноид, защото не е ясно коя операция да изберем, събиране или умножение. Haskell решава това с две „обвивки“ от модула <code>Data.Monoid</code>:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
-import Data.Monoid
+λ import Data.Monoid
 
-getSum (Sum 3 &lt;&gt; Sum 5)              -- 8
-getProduct (Product 3 &lt;&gt; Product 5)  -- 15
-getSum (mempty :: Sum Int)           -- 0
-getProduct (mempty :: Product Int)   -- 1</code></pre></figure>
+λ getSum (Sum 3 &lt;&gt; Sum 5)              -- 8
+λ getProduct (Product 3 &lt;&gt; Product 5)  -- 15
+λ getSum (mempty :: Sum Int)           -- 0
+λ getProduct (mempty :: Product Int)   -- 1</code></pre></figure>
 <p>Така едни и същи числа дават два различни моноида, точно както казахме по-горе. Обвивката казва коя операция имаме предвид.</p>
 <p>Функцията <code>mconcat</code> комбинира цял списък:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
-mconcat ["a", "b", "c"]                 -- "abc"
-getSum (mconcat [Sum 1, Sum 2, Sum 3])  -- 6
-mconcat ([] :: [String])                -- ""</code></pre></figure>
+λ mconcat ["a", "b", "c"]                 -- "abc"
+λ getSum (mconcat [Sum 1, Sum 2, Sum 3])  -- 6
+λ mconcat ([] :: [String])                -- ""</code></pre></figure>
 <p>Последният ред показва защо неутралният елемент е толкова полезен: комбинирането на празен списък не е грешка, а дава <code>mempty</code>.</p>
 <h2>Моноид и група</h2>
 <p>Групата е като моноид, но с едно допълнително изискване: всеки елемент има обратен елемент, с който комбиниран дава неутралния.</p>

@@ -19,22 +19,22 @@
 <p><strong>Загуба и запазване на информация</strong></p>
 <p><strong>Пример 1: загуба на информация.</strong> Функцията <code>isEven</code> от Глава 2 взима цяло число и връща булева стойност:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
-:{
+λ :{
 isEven :: Int -&gt; Bool
 isEven n = n `mod` 2 == 0
 :}</code></pre></figure>
 <p>Много различни входове водят до един и същ резултат:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
-isEven 2  -- True
-isEven 4  -- True
-isEven 6  -- True
-isEven 1  -- False
-isEven 3  -- False
-isEven 5  -- False</code></pre></figure>
+λ isEven 2  -- True
+λ isEven 4  -- True
+λ isEven 6  -- True
+λ isEven 1  -- False
+λ isEven 3  -- False
+λ isEven 5  -- False</code></pre></figure>
 <p>Всички четни числа отиват в <code>True</code><sup class="intus-num" style="font-family:'Courier New',monospace;font-size:.68em;color:#888;margin-left:.15em">3</sup>, всички нечетни във <code>False</code>. Губим информацията за конкретния вход и остава само едно негово свойство: четността. Ако знаем само, че резултатът е <code>True</code>, не можем да кажем дали входът е бил 2, 4, 6 или друго четно число.</p>
 <p><strong>Пример 2: запазване на информация.</strong> Обратно, функцията <code>boolToInt</code> превръща булеви стойности в цели числа:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
-:{
+λ :{
 boolToInt :: Bool -&gt; Int
 boolToInt False = 0
 boolToInt True  = 1
@@ -47,45 +47,45 @@ boolToInt True  = 1
 <p>С думи: ако два входа дават един и същ резултат, значи входовете са били равни. Различните входове никога не се сблъскват в един изход.</p>
 <p><strong>Примери за инекции</strong></p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
-:{
+λ :{
 double :: Integer -&gt; Integer
 double x = 2 * x
 :}
 
-:{
+λ :{
 addFive :: Integer -&gt; Integer
 addFive x = x + 5
 :}
-double 3    -- 6
-double 5    -- 10
-addFive 1   -- 6
-addFive 2   -- 7</code></pre></figure>
+λ double 3    -- 6
+λ double 5    -- 10
+λ addFive 1   -- 6
+λ addFive 2   -- 7</code></pre></figure>
 <p>Функцията <code>reverse</code>, която обръща списък, също е инекция. Тя вече съществува в Haskell, затова само я пробваме:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi: reverse вече съществува
-reverse [1, 2, 3]  -- [3, 2, 1]
-reverse [1, 2]     -- [2, 1]</code></pre></figure>
+λ reverse [1, 2, 3]  -- [3, 2, 1]
+λ reverse [1, 2]     -- [2, 1]</code></pre></figure>
 <p>Във всеки случай различните входове дават различни изходи. При <code>reverse</code> това се вижда особено ясно: ако обърнете списъка още веднъж, се връщате към оригинала. Информация не е загубена.</p>
 <p><strong>Примери за функции, които не са инекции</strong></p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi: abs и length вече съществуват
-abs (-5)      -- 5
-abs 5         -- 5
-length [1, 2, 3]  -- 3
-length [5, 7, 9]  -- 3</code></pre></figure>
+λ abs (-5)      -- 5
+λ abs 5         -- 5
+λ length [1, 2, 3]  -- 3
+λ length [5, 7, 9]  -- 3</code></pre></figure>
 <p>Различни входове, еднакъв изход. При <code>abs</code> губим знака. При <code>length</code> губим самите елементи и остава само броят им.</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
-:{
+λ :{
 square :: Integer -&gt; Integer
 square x = x * x
 :}
 
-:{
+λ :{
 constFive :: Integer -&gt; Integer
 constFive _ = 5
 :}
-square (-3)  -- 9
-square 3     -- 9
-constFive 1  -- 5
-constFive 100  -- 5</code></pre></figure>
+λ square (-3)  -- 9
+λ square 3     -- 9
+λ constFive 1  -- 5
+λ constFive 100  -- 5</code></pre></figure>
 <p>Функцията <code>constFive</code> е крайният случай на загуба: всички входове дават един изход и от резултата не може да се възстанови абсолютно нищо за входа.</p>
 <p><strong>Защо са важни инекциите?</strong></p>
 <p><strong>Обръщаемост.</strong> Ако знаем изхода, можем да възстановим входа. Инективните функции могат да имат функция, която ги „връща назад“: лява обратна, за която ще говорим след малко.</p>
@@ -110,15 +110,15 @@ constFive 100  -- 5</code></pre></figure>
 <p>Една бележка: за функции между множества това е вярно, когато областта <code>A</code> не е празна. Ако <code>A</code> е празна, няма откъде да вземем стойност, която лявата обратна да връща за изходите извън образа. За нашите примери областта не е празна и проблем няма.</p>
 <p>Вижте го с <code>boolToInt</code>. Лява обратна е функцията:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi, след като сте дефинирали boolToInt
-:{
+λ :{
 intToBool :: Int -&gt; Bool
 intToBool 0 = False
 intToBool _ = True
 :}</code></pre></figure>
 <p>Тя връща назад това, което е направила <code>boolToInt</code>:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
-(intToBool . boolToInt) False  -- False
-(intToBool . boolToInt) True   -- True</code></pre></figure>
+λ (intToBool . boolToInt) False  -- False
+λ (intToBool . boolToInt) True   -- True</code></pre></figure>
 <p>Тоест <code>intToBool . boolToInt = id</code>. Но обратното не е вярно: <code>boolToInt . intToBool</code> не е <code>id</code>, защото <code>intToBool 5 = True</code>, а <code>boolToInt True = 1</code>, не <code>5</code>. Функцията <code>boolToInt</code> не стига до всички числа, затова не е изоморфизъм, а само инекция.</p>
 <p>Запомнете тази асиметрия. Тя е цялата разлика между инекция, сюрекция и изоморфизъм, и следващата глава е за другата половина.</p>
 <p><strong>Инекциите в езика на стрелките</strong></p>

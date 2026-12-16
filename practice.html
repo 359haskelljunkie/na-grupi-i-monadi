@@ -32,18 +32,18 @@
 <ul><li>Отворете официалния сайт на <a href="https://www.haskell.org/ghcup/#">GHCup</a> и следвайте указанията за вашата операционна система.</li><li>Инсталаторът ще ви задава въпроси. Ако не знаете какво да отговорите, приемете предложеното по подразбиране. За целите на тази книга подразбирането е достатъчно.</li><li>Когато инсталацията свърши, затворете и отворете отново терминала. На Windows това е PowerShell или Command Prompt, на macOS и Linux е приложението Terminal.</li><li>Напишете ghci и натиснете Enter. Ако видите подкана, всичко е наред. Вече разговаряте с Haskell.</li></ul>
 <p>Инсталирането на инструменти е досадна работа дори за опитни програмисти, не се ядосвайте, ако нещо се обърка. Потърсете съобщението за грешка в интернет. Обикновено някой вече го е срещал и е описал решението.</p>
 <p>Пробвайте тези редове един по един. Не ги копирайте всички наведнъж, напишете ги.</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">2 + 3
-length "София"
-even 10
-not True</code></pre></figure>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ 2 + 3
+λ length "София"
+λ even 10
+λ not True</code></pre></figure>
 <p>GHCi ще ви отговори след всеки ред. Това е целият ритъм на работата: вие питате, той отговаря.</p>
 <p>Понякога искаме да дадем име на нещо, за да го използваме отново. В GHCi това става с думата let:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">let double x = x + x
-double 21</code></pre></figure>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ let double x = x + x
+λ double 21</code></pre></figure>
 <p>Първият ред дефинира функция с име double, която удвоява число. Вторият ред я прилага към 21. В новите версии на GHCi същата дефиниция често работи и без let, но с let е ясно, че дефинирате нещо ново, а не задавате въпрос. В книгата ще пишем let, за да е еднакво навсякъде.</p>
 <p>Две команди ще ви трябват постоянно. Те започват с двоеточие, защото са команди към самия GHCi, а не Haskell код:</p>
-<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">:type length
-:quit</code></pre></figure>
+<figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ :type length
+λ :quit</code></pre></figure>
 <p>:type пита „какъв е типът на това нещо“. Можете да го съкратите и като :t. В тази книга типовете са главни герои, затова тази команда ще ви стане близка. :quit затваря GHCi. Можете да го съкратите и като :q. Когато излезете, дефинициите от разговора се губят. Това е нормално. Следващия път започвате на чисто.</p>
 <h2><strong>Как да изпробвате кода от книгата</strong></h2>
 <p>Най-бързият начин е <a class="btn btn-primary" style="padding:.18rem .55rem;font-size:.82em;border-radius:6px" href="https://play.haskell.org/">Изпробвай Haskell</a> - официалната онлайн площадка, където кодът се изпълнява направо в браузъра, без инсталиране. За по-сериозна работа си инсталирайте GHC и ползвайте GHCi, както е показано по-долу.</p>

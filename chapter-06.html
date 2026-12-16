@@ -22,12 +22,12 @@
 <h3>Пример</h3>
 <p>Типът <code>Bool</code> има два елемента, което значи две стрелки от <code>()</code> към <code>Bool</code>:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
-:{
+λ :{
 trueElement :: () -&gt; Bool
 trueElement () = True
 :}
 
-:{
+λ :{
 falseElement :: () -&gt; Bool
 falseElement () = False
 :}</code></pre></figure>
@@ -36,12 +36,12 @@ falseElement () = False
 <p>Фактът, че има повече от една такава стрелка, означава, че <code>Bool</code> има структура. Има повече от един елемент и изборът между тях носи информация: един бит, ако искате да го кажете на езика на програмистите.</p>
 <p>Същото с текст:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">-- Пробвайте в GHCi
-:{
+λ :{
 hello :: () -&gt; String
 hello () = &quot;hello&quot;
 :}
 
-hello ()  -- &quot;hello&quot;</code></pre></figure>
+λ hello ()  -- &quot;hello&quot;</code></pre></figure>
 <p>Всеки текст е елемент на <code>String</code>, и всеки такъв елемент е стрелка от <code>()</code> към <code>String</code>. Колкото текстове има, толкова стрелки има. Броенето на стрелките от терминалния обект е броене на елементите, без да отваряме типа.</p>
 <p>Вижте контраста с <code>Void</code>. Няма как да имаме функция <code>() -&gt; Void</code>, защото няма стойност, която да върнем. Тоест <code>Void</code> няма елементи. Това не е недостатък на <code>Void</code>. Това е неговата дефиниция: типът, в който няма нищо за посочване.</p>
 <p>Обратната посока обаче работи. Функция <code>Void -&gt; ()</code> има, и тя е уникална, както всяка стрелка към терминалния обект. От невъзможното може да се стигне до всичко, включително до точката.</p>
