@@ -56,18 +56,17 @@ footer.useful-links{margin-top:auto}
 .book-half.right:hover .go{background:#ffb3e6;box-shadow:0 0 22px rgba(255,143,216,.95),0 0 44px rgba(255,143,216,.55)}
 @media (max-width:480px){.book-half .go{font-size:.72rem;padding:.32rem .55rem}}
 @media (max-width:760px){.hero{padding:.4rem 0 1rem}.hero .hs-lockup{font-size:2.4rem}.hs-logo-img{width:64px}}
-.left-margin{position:fixed;left:0;top:0;bottom:88px;margin:0;padding:0;display:block;height:calc(100dvh - 88px);width:min(340px,30vw);object-fit:cover;object-position:left bottom;z-index:5;opacity:.95;transform-origin:left bottom;transition:transform .35s ease,filter .35s ease}
-.left-margin{cursor:zoom-in}
-.left-margin:hover{filter:drop-shadow(0 0 14px rgba(140,255,0,.9)) drop-shadow(0 0 34px rgba(140,255,0,.45)) brightness(1.06) saturate(1.25)}
-.left-lens{position:fixed;width:230px;height:230px;border-radius:50%;border:2px solid #8cff00;box-shadow:0 0 18px rgba(140,255,0,.85),0 10px 34px rgba(46,26,71,.28);background:#fff url(assets/left-margin.webp?v=lazy2) no-repeat;pointer-events:none;z-index:6;opacity:0;transition:opacity .18s ease}
-.left-lens.on{opacity:1}
-@media (max-width:1100px){.left-lens{display:none}}
+.left-margin{position:fixed;left:0;top:0;bottom:88px;margin:0;padding:0;height:calc(100dvh - 88px);width:min(340px,30vw);z-index:5}
+.left-margin img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:left bottom;opacity:.95}
+.lazy-note{position:absolute;left:73%;top:82%;width:27%;height:10%;z-index:6}
+.lazy-note span{position:absolute;left:8%;top:4%;font-family:Caveat,cursive;font-size:1.08rem;font-weight:600;line-height:.92;color:#8cff00;white-space:nowrap;opacity:0;transform:rotate(-4deg) scale(1);transform-origin:left center;transition:opacity .25s ease,transform .25s ease;text-shadow:0 0 3px #fff,0 0 8px rgba(140,255,0,.95),0 0 18px rgba(140,255,0,.75);-webkit-text-stroke:.35px #3f9e00;background:radial-gradient(ellipse at center,rgba(255,255,255,.9),rgba(255,255,255,0) 78%);padding:.15rem .3rem}
+.lazy-note:hover span{opacity:1;transform:rotate(-4deg) scale(1.16)}
 @media (max-width:1100px){.left-margin{display:none}}
 main,header,footer{position:relative;z-index:1}
 </style>
 </head>
 <body>
-<img class="left-margin" src="assets/left-margin.webp?v=lazy2" alt="" aria-hidden="true"><div class="left-lens" aria-hidden="true"></div>
+<div class="left-margin"><img src="assets/left-margin.webp?v=lazy2" alt="" aria-hidden="true"><div class="lazy-note" aria-hidden="true"><span>Lazy<br>By Nature<br>coming soon</span></div></div>
 <header class="topbar"><div class="topbar-inner">
 <a class="brand" href="index.html"><span class="hs-logo" aria-hidden="true">λ=</span> На групи и монади</a>
 <nav class="topnav"><a href="Na-Grupi-i-Monadi-A4.pdf" class="pdf-btn" style="display:inline-block;padding:.18rem .85rem;margin-top:1.6rem;background:#5e5086;border-radius:999px;color:#fff;font-family:Caveat,cursive;font-size:1.25rem;font-weight:600;text-decoration:none;transition:color .25s">Изтегли PDF</a></nav>
@@ -88,16 +87,6 @@ main,header,footer{position:relative;z-index:1}
 </main>
 <footer class="useful-links" style="background:#2e1a47 url(assets/footer-bg.jpeg) center/cover no-repeat;color:#fff;padding:.65rem 1rem .75rem;text-align:left;font-family:Helvetica,Arial,sans-serif;font-size:.72rem;line-height:1.35;border-top:none"><div class="wrap" style="max-width:1100px;margin:0 auto"><h2 style="color:#fff;font-size:.82rem;font-weight:700;margin:0 0 .4rem">Полезни линкове</h2><nav aria-label="Полезни линкове" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.3rem 2rem"><p style="margin:0;color:#fff"><a style="color:#ff8fd8;font-size:.72rem" href="https://haskell.org">Haskell.org</a> <svg width="22" height="10" viewBox="0 0 22 10" fill="none" aria-hidden="true" style="vertical-align:middle;margin:0 .15rem"><path d="M1 7 C 7 3, 14 3, 20 5" stroke="#e66e14" stroke-width="1.4" stroke-linecap="round"/><path d="M20 5 L 15 2 M20 5 L 16 8" stroke="#e66e14" stroke-width="1.4" stroke-linecap="round"/></svg> официалният сайт на езика Haskell.</p><p style="margin:0;color:#fff"><a style="color:#ff8fd8;font-size:.72rem" href="https://play.haskell.org/">Изпробвай Haskell</a> <svg width="22" height="10" viewBox="0 0 22 10" fill="none" aria-hidden="true" style="vertical-align:middle;margin:0 .15rem"><path d="M1 7 C 7 3, 14 3, 20 5" stroke="#e66e14" stroke-width="1.4" stroke-linecap="round"/><path d="M20 5 L 15 2 M20 5 L 16 8" stroke="#e66e14" stroke-width="1.4" stroke-linecap="round"/></svg> направо в браузъра, без инсталиране.</p><p style="margin:0;color:#fff"><a style="color:#ff8fd8;font-size:.72rem" href="https://learnyouahaskell.github.io/chapters.html">Learn You a Haskell for Great Good</a> <svg width="22" height="10" viewBox="0 0 22 10" fill="none" aria-hidden="true" style="vertical-align:middle;margin:0 .15rem"><path d="M1 7 C 7 3, 14 3, 20 5" stroke="#e66e14" stroke-width="1.4" stroke-linecap="round"/><path d="M20 5 L 15 2 M20 5 L 16 8" stroke="#e66e14" stroke-width="1.4" stroke-linecap="round"/></svg> приятелско въведение в Haskell.</p><p style="margin:0;color:#fff"><a style="color:#ff8fd8;font-size:.72rem" href="https://www.facebook.com/groups/devbg">DevBG</a> <svg width="22" height="10" viewBox="0 0 22 10" fill="none" aria-hidden="true" style="vertical-align:middle;margin:0 .15rem"><path d="M1 7 C 7 3, 14 3, 20 5" stroke="#e66e14" stroke-width="1.4" stroke-linecap="round"/><path d="M20 5 L 15 2 M20 5 L 16 8" stroke="#e66e14" stroke-width="1.4" stroke-linecap="round"/></svg> най-яката фейсбук група.</p></nav><p class="byline" style="margin:.5rem 0 0;color:#d8cbea;font-size:.68rem">by haskell junkie</p></div></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script>
-(function(){var img=document.querySelector('.left-margin'),lens=document.querySelector('.left-lens');if(!img||!lens)return;var D=230,Z=2.3;
-img.addEventListener('mousemove',function(e){var r=img.getBoundingClientRect(),iw=img.naturalWidth,ih=img.naturalHeight;if(!iw)return;
-var s=Math.max(r.width/iw,r.height/ih),rw=iw*s,rh=ih*s,ox=0,oy=r.height-rh,x=e.clientX-r.left,y=e.clientY-r.top;
-lens.style.left=(e.clientX-D/2)+'px';lens.style.top=(e.clientY-D/2)+'px';
-lens.style.backgroundSize=(rw*Z)+'px '+(rh*Z)+'px';
-lens.style.backgroundPosition=(-((x-ox)*Z-D/2))+'px '+(-((y-oy)*Z-D/2))+'px';
-lens.classList.add('on');});
-img.addEventListener('mouseleave',function(){lens.classList.remove('on');});})();
-</script>
 <script src="app.js"></script>
 </body>
 </html>
