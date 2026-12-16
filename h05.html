@@ -14,7 +14,9 @@
 </div></header>
 <main class="wrap"><article class="reading">
 <p class="chapter-kicker">Haskell урок H5</p><h1>Maybe и Either на практика</h1>
-<div class="goal-box"><strong>Цел:</strong> Да пишете безопасни функции, които казват кога няма отговор и защо е спряло изчислението.</div><div class="lesson-link"><span>Връзка с основната книга:</span>Глава 2. Типове суми: или това, или онова (в Intus)</div><p>Някои функции не винаги могат да отговорят. Първият елемент на празен списък не съществува. Делението на нула не е число. Вместо да се преструваме, Haskell ни дава типове, които казват истината.</p><h2>Maybe: може да има, може да няма</h2><p>В H4 видяхме как да разпознаваме двете форми на Maybe. Сега ще използваме този тип, за да напишем функция, която безопасно извлича първия елемент на списък. Вместо да допускаме изключение при празен списък, функцията ще върне стойност, която изрично представя липсата.</p>
+<div class="goal-box"><strong>Цел:</strong> Да пишете безопасни функции, които казват кога няма отговор и защо е спряло изчислението.</div><div class="lesson-link"><span>Връзка с основната книга:</span> <a href="https://359haskelljunkie.github.io/haskell-ciphers/chapter-11.html">Глава 2. Типове суми: или това, или онова (в Intus)</a></div><p>Някои функции не винаги могат да отговорят. Първият елемент на празен списък не съществува, а опасната функция head просто спира програмата:</p><figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ head ([] :: [Int])
+*** Exception: Prelude.head: empty list</code></pre></figure><p>При делението е по-нюансирано: с (/) върху Double резултатът при нулев делител е Infinity, а не грешка, докато div върху цели числа хвърля изключение. И в двата случая искаме провалът да се вижда в типа, а не да е изненада. Haskell ни дава типове, които казват истината.</p><p>Те вече съществуват в стандартната библиотека и се записват така - само за четене, не ги дефинирайте наново:</p><figure class="codeblock"><figcaption><span class="code-label read">Само за четене</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">data Maybe a    = Nothing | Just a
+data Either a b = Left a  | Right b</code></pre></figure><h2>Maybe: може да има, може да няма</h2><p>В H4 видяхме как да разпознаваме двете форми на Maybe. Сега ще използваме този тип, за да напишем функция, която безопасно извлича първия елемент на списък. Вместо да допускаме изключение при празен списък, функцията ще върне стойност, която изрично представя липсата.</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ :{
 let headMaybe xs =
       case xs of
@@ -22,16 +24,53 @@ let headMaybe xs =
         x : _ -&gt; Just x
 :}
 λ headMaybe [10,20,30]
-λ headMaybe ([] :: [Int])</code></pre></figure><p>Just x значи „има стойност и тя е x“. Nothing значи „няма стойност“.<sup class="notepad-letter" style="color:#e91e63;font-weight:700">P🪶</sup> Maybe Int е тип: стойност от него или е цяло число, увито в Just, или е Nothing. Липсата е позволена и видима, вместо да е изненада.</p><h2>Either: провал с обяснение</h2><p>Понякога само „няма“ не стига. Искаме да знаем защо. Either String Int може да носи грешка като текст отляво или резултат отдясно.</p><figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ :{
+Just 10
+λ headMaybe ([] :: [Int])
+Nothing</code></pre></figure><p>Just x значи „има стойност и тя е x“. Nothing значи „няма стойност“.<sup class="notepad-letter" style="color:#e91e63;font-weight:700" aria-hidden="true">P🪶</sup> Maybe Int е тип: стойност от него или е цяло число, увито в Just, или е Nothing. Липсата е позволена и видима, вместо да е изненада.</p><h2>Either: провал с обяснение</h2><p>Понякога само „няма“ не стига. Искаме да знаем защо. Either String Double може да носи грешка като текст отляво или резултат отдясно.</p><figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ :{
 let divideBy :: Double -&gt; Double -&gt; Either String Double
     divideBy divisor number
       | divisor == 0 = Left "деление на нула"
       | otherwise    = Right (number / divisor)
 :}
-λ divideBy 2 10</code></pre></figure><p>Сигнатурата се чете отляво надясно: първият Double е делителят, вторият Double е числото, а резултатът е Either String Double - или текст с грешка, или число с резултат. По уговорка Left е грешката, а Right е успешният резултат. Имената са Left и Right, но смисълът идва от нашата уговорка и от типа.</p><p>Ако искате самият текст от Left, а не обвивката около него, това е допълнителен пример, не задължителна част:</p><figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ putStrLn (either id show (divideBy 0 10))
-деление на нула</code></pre></figure><p>either избира какво да се направи с всяка от двете форми: при Left прилага id, тоест оставя текста както е, а при Right прилага show и превръща числото в текст.</p><h2>Една идея, различна информация</h2><p>Maybe и Either имат еднаква обща идея, но различна информационна стойност:</p><div class="table-wrap"><table><thead><tr><th>Maybe</th><th>Either</th></tr></thead><tbody><tr><td>Nothing</td><td>Left error</td></tr><tr><td>Just value</td><td>Right value</td></tr><tr><td>Липса на стойност</td><td>Причина за неуспех</td></tr></tbody></table></div><p>Това е важно за разбирането на типовете суми: и в двата случая избираме една от две форми, но Either помни и защо е спряло изчислението.</p><h2>Четене на число без катастрофа</h2><p>Когато четем текст от човек, той може да напише дума вместо число. readMaybe от Text.Read връща Maybe, вместо програмата да се счупи.</p><figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ import Text.Read (readMaybe)
+λ divideBy 2 10
+Right 5.0
+λ divideBy 0 10
+Left "\1076\1077\1083\1077\1085\1080\1077 \1085\1072 \1085\1091\1083\1072"</code></pre></figure><p>Сигнатурата се чете отляво надясно: първият Double е делителят, вторият Double е числото, а резултатът е Either String Double - или текст с грешка, или число с резултат. По уговорка Left е грешката, а Right е успешният резултат. Имената са Left и Right, но смисълът идва от нашата уговорка и от типа.</p><p>Кодовете в резултата не са грешка в програмата: GHCi показва стойността чрез show, а show изписва кирилицата в низ с числови кодове. Стойността си е Left "деление на нула". За да се отпечата самият текст, трябва да го извадим от обвивката, както е по-долу.</p><p>Ако искате самият текст от Left, а не обвивката около него, това е допълнителен пример, не задължителна част:</p><figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ putStrLn (either id show (divideBy 0 10))
+деление на нула</code></pre></figure><p>either избира какво да се направи с всяка от двете форми: при Left прилага id, тоест оставя текста както е, а при Right прилага show и превръща числото в текст.</p><h2>Как се ползва резултатът</h2><p>Да произведем Maybe или Either е половината работа. Другата половина е да го отворим - със съпоставяне с образец, както в H4:</p><figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ :{
+let describeFirst xs =
+      case headMaybe xs of
+        Nothing -&gt; "няма първи елемент"
+        Just x  -&gt; "първият е " &lt;&gt; show x
+:}
+λ describeFirst [10,20,30]
+"\1087\1098\1088\1074\1080\1103\1090 \1077 10"
+λ describeFirst ([] :: [Int])
+"\1085\1103\1084\1072 \1087\1098\1088\1074\1080 \1077\1083\1077\1084\1077\1085\1090"</code></pre></figure><p>За кратки случаи има готови функции. maybe взима стойност по подразбиране, функция за Just и самото Maybe. fromMaybe е още по-кратка: стойност по подразбиране или тази от Just. either вече видяхме: по една функция за Left и за Right.</p><figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ import Data.Maybe (fromMaybe)
+λ maybe 0 (* 2) (headMaybe [21])
+42
+λ maybe 0 (* 2) (headMaybe ([] :: [Int]))
+0
+λ fromMaybe 0 (headMaybe [21])
+21
+λ fromMaybe 0 (headMaybe ([] :: [Int]))
+0
+λ either id show (divideBy 2 10)
+"5.0"</code></pre></figure><p>Maybe и Either имат еднаква обща идея, но различна информационна стойност:</p><div class="table-wrap"><table><thead><tr><th>Maybe</th><th>Either</th></tr></thead><tbody><tr><td>Nothing</td><td>Left error</td></tr><tr><td>Just value</td><td>Right value</td></tr><tr><td>Липса на стойност</td><td>Причина за неуспех</td></tr></tbody></table></div><p>Това е важно за разбирането на типовете суми: и в двата случая избираме една от две форми, но Either помни и защо е спряло изчислението.</p><h2>Четене на число без катастрофа</h2><p>Когато четем текст от човек, той може да напише дума вместо число. readMaybe от Text.Read връща Maybe, вместо програмата да се счупи.</p><figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ import Text.Read (readMaybe)
 λ readMaybe "42" :: Maybe Int
-λ readMaybe "котка" :: Maybe Int</code></pre></figure><p>Това е малък, но важен навик: на границата с външния свят първо проверяваме формата, после работим спокойно вътре.</p><div class="summary-box"><h3>Обобщение</h3><p>Maybe казва дали има стойност. Either казва дали има резултат или обяснение за провала. И двата типа правят липсата и грешката част от типа, а не изненада извън него.</p></div><h2>Упражнения</h2><div class="exercise"><h4>Упражнение H5.1</h4><p>Какво връща headMaybe [7]?</p><details><summary>Покажи отговора</summary><p>Just 7.</p></details></div><div class="exercise"><h4>Упражнение H5.2</h4><p>Кога divideBy връща Left?</p><details><summary>Покажи отговора</summary><p>Когато делителят е нула.</p></details></div><div class="exercise"><h4>Упражнение H5.3</h4><p>Защо readMaybe е по-безопасно от директно четене на число?</p><details><summary>Покажи отговора</summary><p>Защото при лош вход връща Nothing, вместо да хвърли грешка.</p></details></div>
+Just 42
+λ readMaybe "котка" :: Maybe Int
+Nothing</code></pre></figure><p>За сравнение, обикновеното read няма такъв изход: при "котка" програмата спира с грешка. readMaybe връща Nothing и решението какво да правим остава наше.</p><h2>Две безопасни стъпки подред</h2><p>Често стъпките са повече от една: първо четем число, после делим с него. С вложени case това изглежда така:</p><figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ :{
+let halfOfText text =
+      case readMaybe text :: Maybe Double of
+        Nothing -&gt; Nothing
+        Just n  -&gt; case divideBy 2 n of
+                     Left _    -&gt; Nothing
+                     Right half -&gt; Just half
+:}
+λ halfOfText "42"
+Just 21.0
+λ halfOfText "котка"
+Nothing</code></pre></figure><p>Работи, но вложените case растат бързо с всяка следваща стъпка. Точно тази болка ще излекува H12 с &gt;&gt;= и do: верига от стъпки, при която първият провал спира останалите сам.</p><p>Това е малък, но важен навик: на границата с външния свят първо проверяваме формата, после работим спокойно вътре.</p><div class="summary-box"><h3>Обобщение</h3><p>Maybe казва дали има стойност. Either казва дали има резултат или обяснение за провала. И двата типа правят липсата и грешката част от типа, а не изненада извън него.</p></div><h2>Упражнения</h2><div class="exercise"><h4>Упражнение H5.1</h4><p>Какво връща headMaybe [7]?</p><details><summary>Покажи отговора</summary><p>Just 7.</p></details></div><div class="exercise"><h4>Упражнение H5.2</h4><p>Кога divideBy връща Left?</p><details><summary>Покажи отговора</summary><p>Когато делителят е нула.</p></details></div><div class="exercise"><h4>Упражнение H5.3</h4><p>Защо readMaybe е по-безопасно от директно четене на число?</p><details><summary>Покажи отговора</summary><p>Защото при лош вход връща Nothing, вместо програмата да спре с грешка.</p></details></div>
 <nav class="pager" aria-label="Навигация между страници"><a href="h04.html"><small>Предишна</small>H4. Условия и съпоставяне с образец</a><a class="next" href="h06.html"><small>Следваща</small>H6. Двойки, записи и newtype</a></nav>
 </article></main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
