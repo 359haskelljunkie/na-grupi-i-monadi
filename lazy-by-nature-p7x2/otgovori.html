@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Отговори - Мързелив по природа</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="index.html">Мързелив по природа</a>
+<nav class="topnav"><a href="index.html">Съдържание</a></nav>
+</div></header>
+<main class="wrap"><article class="reading">
+<p class="chapter-kicker">Lazy By Nature - сборник със задачи</p>
+<h1>Отговори</h1>
+<p>Отговорите на лесната част, в същия ред като задачите. Целият файл: <a href="Otgovori.hs" download>Otgovori.hs</a> - стартира се със същата проверка като задачите: <code>runghc Otgovori.hs</code>.</p>
+<p>Това е един възможен отговор на всяка задача, не единственият. Ако вашето решение минава проверката и го разбирате, то е добро.</p>
+<h2>Глава 2: Първи стъпки</h2>
+<h3 id="z2-1">2.1. Сборът от квадратите на нечетните числа в списъка.</h3>
+<pre>sumOddSquares :: [Int] -&gt; Int
+sumOddSquares xs = sum [x * x | x &lt;- xs, odd x]</pre>
+<h3 id="z2-2">2.2. Палиндром ли е низът? Без интервали и без значение от главни букви.</h3>
+<pre>isPalindrome :: String -&gt; Bool
+isPalindrome s = t == reverse t
+  where t = [toLower c | c &lt;- s, c /= &#x27; &#x27;]</pre>
+<h3 id="z2-3">2.3. Всички питагорови тройки (a,b,c), a &lt;= b &lt; c &lt;= n.</h3>
+<pre>triples :: Int -&gt; [(Int, Int, Int)]
+triples n = [(a, b, c) | c &lt;- [1..n], b &lt;- [1..c-1], a &lt;- [1..b], a*a + b*b == c*c]</pre>
+<h2>Глава 3: Типове и типови класове</h2>
+<h3 id="z3-1">3.1. Средно аритметично на непразен списък (внимавайте с типовете).</h3>
+<pre>average :: [Int] -&gt; Double
+average xs = fromIntegral (sum xs) / fromIntegral (length xs)</pre>
+<h3 id="z3-2">3.2. Дали x е в затворения интервал [lo, hi]?</h3>
+<pre>between :: Ord a =&gt; a -&gt; a -&gt; a -&gt; Bool
+between lo hi x = lo &lt;= x &amp;&amp; x &lt;= hi</pre>
+<h3 id="z3-3">3.3. Прочетете две цели числа от низове и върнете сбора им като низ.</h3>
+<pre>addStrings :: String -&gt; String -&gt; String
+addStrings a b = show (read a + read b :: Integer)</pre>
+<h2>Глава 4: Синтаксис във функциите</h2>
+<h3 id="z4-1">4.1. С гардове: &gt;=90 &quot;отличен&quot;, &gt;=50 &quot;издържал&quot;, иначе &quot;скъсан&quot;.</h3>
+<pre>grade :: Int -&gt; String
+grade n
+  | n &gt;= 90 = &quot;отличен&quot;
+  | n &gt;= 50 = &quot;издържал&quot;
+  | otherwise = &quot;скъсан&quot;</pre>
+<h3 id="z4-2">4.2. С образци: &quot;празен&quot;, &quot;един&quot;, &quot;два&quot; или &quot;много&quot;.</h3>
+<pre>describe :: [a] -&gt; String
+describe []     = &quot;празен&quot;
+describe [_]    = &quot;един&quot;
+describe [_, _] = &quot;два&quot;
+describe _      = &quot;много&quot;</pre>
+<h3 id="z4-3">4.3. Пълна повърхнина на цилиндър (радиус, височина). Използвайте where.</h3>
+<pre>cylinder :: Double -&gt; Double -&gt; Double
+cylinder r h = side + 2 * base
+  where side = 2 * pi * r * h
+        base = pi * r * r</pre>
+<h2>Глава 5: Рекурсия</h2>
+<h3 id="z5-1">5.1. Премахнете поредните повторения: &quot;aaabccaa&quot; -&gt; &quot;abca&quot;.</h3>
+<pre>compress :: Eq a =&gt; [a] -&gt; [a]
+compress (x:y:rest)
+  | x == y    = compress (y:rest)
+  | otherwise = x : compress (y:rest)
+compress xs = xs</pre>
+<h3 id="z5-2">5.2. Бързо степенуване (n &gt;= 0) с логаритмичен брой умножения.</h3>
+<pre>power :: Integer -&gt; Int -&gt; Integer
+power _ 0 = 1
+power x n
+  | even n    = half * half
+  | otherwise = x * half * half
+  where half = power x (n `div` 2)</pre>
+<h3 id="z5-3">5.3. Сортиране чрез сливане.</h3>
+<pre>msort :: Ord a =&gt; [a] -&gt; [a]
+msort xs
+  | length xs &lt; 2 = xs
+  | otherwise     = merge (msort l) (msort r)
+  where
+    (l, r) = splitAt (length xs `div` 2) xs
+    merge [] bs = bs
+    merge as [] = as
+    merge (a:as) (b:bs)
+      | a &lt;= b    = a : merge as (b:bs)
+      | otherwise = b : merge (a:as) bs</pre>
+<h2>Глава 6: Функции от по-висок ред</h2>
+<h3 id="z6-1">6.1. Реализирайте map чрез foldr.</h3>
+<pre>myMap :: (a -&gt; b) -&gt; [a] -&gt; [b]
+myMap f = foldr (\x acc -&gt; f x : acc) []</pre>
+<h3 id="z6-2">6.2. Колко елемента изпълняват предиката? Използвайте сгъване.</h3>
+<pre>countIf :: (a -&gt; Bool) -&gt; [a] -&gt; Int
+countIf p = foldl&#x27; (\n x -&gt; if p x then n + 1 else n) 0</pre>
+<h3 id="z6-3">6.3. Кое начално число под n дава най-дългата редица на Колац? (n &gt; 1)</h3>
+<pre>longestCollatz :: Int -&gt; Int
+longestCollatz n = snd (maximum [(len k, k) | k &lt;- [1..n-1]])
+  where len = length . takeWhile (/= 1) . iterate step
+        step k = if even k then k `div` 2 else 3 * k + 1</pre>
+<h2>Глава 7: Модули</h2>
+<h3 id="z7-1">7.1. Колко пъти се среща всяка дума (без значение от главни букви)?</h3>
+<pre>wordFreq :: String -&gt; Map.Map String Int
+wordFreq s = Map.fromListWith (+) [(w, 1) | w &lt;- words (map toLower s)]</pre>
+<h3 id="z7-2">7.2. Шифър на Цезар за латинските букви; другите знаци остават.</h3>
+<pre>caesar :: Int -&gt; String -&gt; String
+caesar n = map shift
+  where shift c
+          | isAsciiLower c = rot &#x27;a&#x27; c
+          | isAsciiUpper c = rot &#x27;A&#x27; c
+          | otherwise      = c
+        rot b c = chr (ord b + (ord c - ord b + n) `mod` 26)</pre>
+<h3 id="z7-3">7.3. Групирайте анаграмите (редът в резултата е по сортираните букви).</h3>
+<pre>anagrams :: [String] -&gt; [[String]]
+anagrams ws = Map.elems (Map.fromListWith (flip (++)) [(sort w, [w]) | w &lt;- ws])</pre>
+<h2>Глава 8: Собствени типове и типови класове</h2>
+<p class="ghci-label">Дадено</p>
+<pre>data Shape = Circle Double | Rect Double Double
+
+data Color = Red | Green | Blue
+  deriving (Show, Eq, Enum, Bounded)
+
+data Tree a = Leaf | Node a (Tree a) (Tree a)
+  deriving (Show, Eq)</pre>
+<h3 id="z8-1">8.1. Лице на фигура.</h3>
+<pre>area :: Shape -&gt; Double
+area (Circle r) = pi * r * r
+area (Rect a b) = a * b</pre>
+<h3 id="z8-2">8.2. Следващият цвят; след Blue идва Red.</h3>
+<pre>nextColor :: Color -&gt; Color
+nextColor c
+  | c == maxBound = minBound
+  | otherwise     = succ c</pre>
+<h3 id="z8-3">8.3. Вмъкване в двоично дърво за търсене (без повторения) и обхождане.</h3>
+<pre>insert&#x27; :: Ord a =&gt; a -&gt; Tree a -&gt; Tree a
+insert&#x27; x Leaf = Node x Leaf Leaf
+insert&#x27; x t@(Node y l r)
+  | x &lt; y     = Node y (insert&#x27; x l) r
+  | x &gt; y     = Node y l (insert&#x27; x r)
+  | otherwise = t
+
+toList&#x27; :: Tree a -&gt; [a]
+toList&#x27; Leaf = []
+toList&#x27; (Node x l r) = toList&#x27; l ++ [x] ++ toList&#x27; r
+
+fromList&#x27; :: Ord a =&gt; [a] -&gt; Tree a
+fromList&#x27; = foldl&#x27; (flip insert&#x27;) Leaf</pre>
+<h2>Глава 9: Вход и изход</h2>
+<h3 id="z9-1">9.1. Номерирайте редовете: &quot;a\nb\n&quot; -&gt; &quot;1. a\n2. b\n&quot;.</h3>
+<pre>numberLines :: String -&gt; String
+numberLines = unlines . zipWith fmt [1 :: Int ..] . lines
+  where fmt n l = show n ++ &quot;. &quot; ++ l</pre>
+<h3 id="z9-2">9.2. Команди &quot;add X&quot; и &quot;remove N&quot; (от 1) върху списък със задачи.</h3>
+<pre>todo :: String -&gt; [String] -&gt; [String]
+todo cmd ts = case words cmd of
+  (&quot;add&quot; : rest) -&gt; ts ++ [unwords rest]
+  [&quot;remove&quot;, n]
+    | all isDigit n, (a, _ : b) &lt;- splitAt (read n - 1) ts, read n &gt; (0 :: Int) -&gt; a ++ b
+  _ -&gt; ts</pre>
+<h3 id="z9-3">9.3. Четете редове до празен ред и отпечатайте всеки наобратно. Пробвайте в GHCi: echoReversed</h3>
+<pre>echoReversed :: IO ()
+echoReversed = do
+  line &lt;- getLine
+  unless (null line) $ do
+    putStrLn (reverse line)
+    echoReversed</pre>
+<h2>Глава 10: Функционално решаване на задачи</h2>
+<h3 id="z10-1">10.1. Обратен полски запис с + - *. При грешен вход върнете Nothing.</h3>
+<pre>rpn :: String -&gt; Maybe Integer
+rpn = finish &lt;=&lt; foldM step [] . words
+  where step (y:x:s) &quot;+&quot; = Just (x + y : s)
+        step (y:x:s) &quot;-&quot; = Just (x - y : s)
+        step (y:x:s) &quot;*&quot; = Just (x * y : s)
+        step s w
+          | not (null w), all isDigit w = Just (read w : s)
+          | otherwise = Nothing
+        finish [r] = Just r
+        finish _ = Nothing</pre>
+<h3 id="z10-2">10.2. Разделете списъка на групи по n (n &gt; 0).</h3>
+<pre>chunks :: Int -&gt; [a] -&gt; [[a]]
+chunks n = takeWhile (not . null) . map (take n) . iterate (drop n)</pre>
+<h3 id="z10-3">10.3. Най-малък сбор по път от върха до основата на числов триъгълник.</h3>
+<pre>minPath :: [[Int]] -&gt; Int
+minPath = head . foldr1 step
+  where step row below = zipWith (+) row (zipWith min below (tail below))</pre>
+<h2>Глава 11: Функтори, апликативни функтори и моноиди</h2>
+<h3 id="z11-1">11.1. Направете Tree функтор.</h3>
+<pre>instance Functor Tree where
+  fmap _ Leaf = Leaf
+  fmap f (Node x l r) = Node (f x) (fmap f l) (fmap f r)</pre>
+<h3 id="z11-2">11.2. Сборът на две стойности от низове; Nothing, ако някой не е число. Използвайте &lt;$&gt; и &lt;*&gt;. Само цифри.</h3>
+<pre>addMaybe :: String -&gt; String -&gt; Maybe Integer
+addMaybe a b = (+) &lt;$&gt; num a &lt;*&gt; num b
+  where num s
+          | not (null s), all isDigit s = Just (read s)
+          | otherwise = Nothing
+
+newtype MinM = MinM (Maybe Int)
+  deriving (Show, Eq)</pre>
+<h3 id="z11-3">11.3. Моноид за минимум: MinM Nothing е неутралният елемент.</h3>
+<pre>instance Semigroup MinM where
+  MinM Nothing &lt;&gt; y = y
+  x &lt;&gt; MinM Nothing = x
+  MinM (Just a) &lt;&gt; MinM (Just b) = MinM (Just (min a b))
+
+instance Monoid MinM where
+  mempty = MinM Nothing</pre>
+<h2>Глава 12: За шепа монади</h2>
+<h3 id="z12-1">12.1. Разделете n последователно на всички числа; Nothing при деление на 0.</h3>
+<pre>divAll :: Int -&gt; [Int] -&gt; Maybe Int
+divAll = foldM step
+  where step _ 0 = Nothing
+        step a b = Just (a `div` b)</pre>
+<h3 id="z12-2">12.2. Къде може да е конят след k хода по дъска 8x8? (без повторения, сортирано)</h3>
+<pre>knight :: Int -&gt; (Int, Int) -&gt; [(Int, Int)]
+knight k start = sort (nub (foldM (\p _ -&gt; move p) start [1..k]))
+  where move (c, r) = do
+          (dc, dr) &lt;- [(1,2),(2,1),(-1,2),(-2,1),(1,-2),(2,-1),(-1,-2),(-2,-1)]
+          let c&#x27; = c + dc
+              r&#x27; = r + dr
+          guard (c&#x27; `elem` [1..8] &amp;&amp; r&#x27; `elem` [1..8])
+          return (c&#x27;, r&#x27;)</pre>
+<h3 id="z12-3">12.3. Всички двойки (x,y) от 1..n с x &lt; y и x+y == s. Използвайте do и guard.</h3>
+<pre>pairs :: Int -&gt; Int -&gt; [(Int, Int)]
+pairs n s = do
+  x &lt;- [1..n]
+  y &lt;- [x+1..n]
+  guard (x + y == s)
+  return (x, y)</pre>
+<h2>Глава 13: За няколко монади повече</h2>
+<p class="ghci-label">Дадено</p>
+<pre>-- Минимални Writer и State, за да не трябват допълнителни пакети.
+newtype Writer w a = Writer { runWriter :: (a, w) }
+instance Monoid w =&gt; Functor (Writer w) where fmap = liftM
+instance Monoid w =&gt; Applicative (Writer w) where
+  pure x = Writer (x, mempty)
+  (&lt;*&gt;) = ap
+instance Monoid w =&gt; Monad (Writer w) where
+  Writer (x, v) &gt;&gt;= f = let Writer (y, v&#x27;) = f x in Writer (y, v &lt;&gt; v&#x27;)
+tell :: w -&gt; Writer w ()
+tell w = Writer ((), w)
+
+newtype State s a = State { runState :: s -&gt; (a, s) }
+instance Functor (State s) where fmap = liftM
+instance Applicative (State s) where
+  pure x = State $ \s -&gt; (x, s)
+  (&lt;*&gt;) = ap
+instance Monad (State s) where
+  m &gt;&gt;= f = State $ \s -&gt; let (a, s&#x27;) = runState m s in runState (f a) s&#x27;
+get :: State s s
+get = State $ \s -&gt; (s, s)
+put :: s -&gt; State s ()
+put s = State $ \_ -&gt; ((), s)</pre>
+<h3 id="z13-1">13.1. НОД, като записвате всяка двойка (a,b), през която минавате.</h3>
+<pre>gcdLog :: Int -&gt; Int -&gt; Writer [(Int, Int)] Int
+gcdLog a b = do
+  tell [(a, b)]
+  if b == 0 then return a else gcdLog b (a `mod` b)</pre>
+<h3 id="z13-2">13.2. Номерирайте възлите на дърво отляво надясно (от 0) чрез State.</h3>
+<pre>label :: Tree a -&gt; State Int (Tree (Int, a))
+label Leaf = return Leaf
+label (Node x l r) = do
+  l&#x27; &lt;- label l
+  n &lt;- get
+  put (n + 1)
+  r&#x27; &lt;- label r
+  return (Node (n, x) l&#x27; r&#x27;)</pre>
+<h3 id="z13-3">13.3. Всички подмножества с filterM.</h3>
+<pre>powerset :: [a] -&gt; [[a]]
+powerset = filterM (const [True, False])</pre>
+<h2>Глава 14: Ципове</h2>
+<p class="ghci-label">Дадено</p>
+<pre>type ListZipper a = ([a], [a])   -- (напред, изминато)
+
+data Crumb a = L a (Tree a) | R a (Tree a)
+type Zipper a = (Tree a, [Crumb a])</pre>
+<h3 id="z14-1">14.1. Движение напред и назад в списък. В краищата останете на място.</h3>
+<pre>fwd, back :: ListZipper a -&gt; ListZipper a
+fwd (x:xs, bs) = (xs, x:bs)
+fwd z = z
+back (xs, b:bs) = (b:xs, bs)
+back z = z</pre>
+<h3 id="z14-2">14.2. Движение в дърво. При невъзможен ход върнете Nothing.</h3>
+<pre>goL, goR, up :: Zipper a -&gt; Maybe (Zipper a)
+goL (Node x l r, cs) = Just (l, L x r : cs)
+goL _ = Nothing
+goR (Node x l r, cs) = Just (r, R x l : cs)
+goR _ = Nothing
+up (t, L x r : cs) = Just (Node x t r, cs)
+up (t, R x l : cs) = Just (Node x l t, cs)
+up (_, []) = Nothing</pre>
+<h3 id="z14-3">14.3. Върнете се до корена и дайте цялото дърво.</h3>
+<pre>top :: Zipper a -&gt; Tree a
+top z@(t, _) = maybe t top (up z)
+
+-- ============================================================
+-- Проверка
+-- ============================================================
+check :: String -&gt; Bool -&gt; IO ()
+check name ok = do
+  r &lt;- try (evaluate ok)
+  putStrLn $ name ++ &quot;: &quot; ++ case r of
+    Right True  -&gt; &quot;OK&quot;
+    Right False -&gt; &quot;ГРЕШКА&quot;
+    Left e      -&gt; let _ = (e :: SomeException) in &quot;още не е решена&quot;
+
+main :: IO ()
+main = do
+  hSetEncoding stdout utf8
+  check &quot;2.1&quot; (sumOddSquares [1..5] == 35)
+  check &quot;2.2&quot; (isPalindrome &quot;A nut for a jar of tuna&quot; &amp;&amp; not (isPalindrome &quot;haskell&quot;))
+  check &quot;2.3&quot; (triples 10 == [(3,4,5),(6,8,10)])
+  check &quot;3.1&quot; (average [1,2] == 1.5)
+  check &quot;3.2&quot; (between 1 5 5 &amp;&amp; not (between &#x27;a&#x27; &#x27;c&#x27; &#x27;d&#x27;))
+  check &quot;3.3&quot; (addStrings &quot;40&quot; &quot;2&quot; == &quot;42&quot;)
+  check &quot;4.1&quot; (map grade [95,50,10] == [&quot;отличен&quot;,&quot;издържал&quot;,&quot;скъсан&quot;])
+  check &quot;4.2&quot; (map describe [&quot;&quot;,&quot;a&quot;,&quot;ab&quot;,&quot;abc&quot;] == [&quot;празен&quot;,&quot;един&quot;,&quot;два&quot;,&quot;много&quot;])
+  check &quot;4.3&quot; (abs (cylinder 1 1 - 4 * pi) &lt; 1e-9)
+  check &quot;5.1&quot; (compress &quot;aaabccaa&quot; == &quot;abca&quot;)
+  check &quot;5.2&quot; (power 3 13 == 1594323)
+  check &quot;5.3&quot; (msort [3,1,2,3,0 :: Int] == [0,1,2,3,3])
+  check &quot;6.1&quot; (myMap (*2) [1,2,3] == [2,4,6])
+  check &quot;6.2&quot; (countIf even [1..10] == 5)
+  check &quot;6.3&quot; (longestCollatz 30 == 27)
+  check &quot;7.1&quot; (Map.toList (wordFreq &quot;a B a&quot;) == [(&quot;a&quot;,2),(&quot;b&quot;,1)])
+  check &quot;7.2&quot; (caesar 3 &quot;Abz!&quot; == &quot;Dec!&quot; &amp;&amp; caesar (-3) &quot;Dec&quot; == &quot;Abz&quot;)
+  check &quot;7.3&quot; (anagrams [&quot;tea&quot;,&quot;tan&quot;,&quot;eat&quot;,&quot;nat&quot;] == [[&quot;tea&quot;,&quot;eat&quot;],[&quot;tan&quot;,&quot;nat&quot;]])
+  check &quot;8.1&quot; (area (Rect 2 3) == 6)
+  check &quot;8.2&quot; (map nextColor [Red, Green, Blue] == [Green, Blue, Red])
+  check &quot;8.3&quot; (toList&#x27; (fromList&#x27; [5,3,8,3,1 :: Int]) == [1,3,5,8])
+  check &quot;9.1&quot; (numberLines &quot;a\nb\n&quot; == &quot;1. a\n2. b\n&quot;)
+  check &quot;9.2&quot; (todo &quot;remove 1&quot; (todo &quot;add мляко и хляб&quot; [&quot;x&quot;]) == [&quot;мляко и хляб&quot;] &amp;&amp; todo &quot;remove 0&quot; [&quot;x&quot;] == [&quot;x&quot;])
+  check &quot;10.1&quot; (rpn &quot;10 4 3 + 2 * -&quot; == Just (-4) &amp;&amp; rpn &quot;1 +&quot; == Nothing)
+  check &quot;10.2&quot; (chunks 3 [1..7] == [[1,2,3],[4,5,6],[7]])
+  check &quot;10.3&quot; (minPath [[2],[3,4],[6,5,7],[4,1,8,3]] == 11)
+  check &quot;11.1&quot; (fmap (+1) (Node 1 Leaf (Node 2 Leaf Leaf)) == Node 2 Leaf (Node 3 Leaf Leaf))
+  check &quot;11.2&quot; (addMaybe &quot;2&quot; &quot;3&quot; == Just 5 &amp;&amp; addMaybe &quot;2&quot; &quot;x&quot; == Nothing)
+  check &quot;11.3&quot; (mconcat [MinM (Just 4), mempty, MinM (Just 2)] == MinM (Just 2))
+  check &quot;12.1&quot; (divAll 100 [2,5] == Just 10 &amp;&amp; divAll 1 [0] == Nothing)
+  check &quot;12.2&quot; (knight 1 (1,1) == [(2,3),(3,2)])
+  check &quot;12.3&quot; (pairs 5 6 == [(1,5),(2,4)])
+  check &quot;13.1&quot; (runWriter (gcdLog 12 8) == (4, [(12,8),(8,4),(4,0)]))
+  check &quot;13.2&quot; (fst (runState (label (Node &#x27;b&#x27; (Node &#x27;a&#x27; Leaf Leaf) Leaf)) 0) == Node (1,&#x27;b&#x27;) (Node (0,&#x27;a&#x27;) Leaf Leaf) Leaf)
+  check &quot;13.3&quot; (powerset [1,2] == [[1,2],[1],[2],[]])
+  check &quot;14.1&quot; (back (fwd (fwd ([1,2,3], []))) == ([2,3],[1]))
+  check &quot;14.2&quot; (fmap (top) (goR (fromList&#x27; [2,1,3 :: Int], []) &gt;&gt;= up) == Just (fromList&#x27; [2,1,3]))
+  check &quot;14.3&quot; (top (Leaf, [L 1 Leaf]) == Node (1 :: Int) Leaf Leaf)</pre>
+<nav class="pager"><a href="zadachi.html">Задачи</a><span></span></nav>
+</article></main>
+</body>
+</html>
