@@ -325,7 +325,7 @@ heathrowToLondon = [Section 50 10 30, Section 5 90 20, Section 40 2 25, Section 
 Каква трябва да бъде типовата декларация на функция, която изчислява най-кратък маршрут за всяка дадена пътна система?
 Тя трябва да приема пътна система като параметър и да връща маршрут.
 Ще представим маршрута също като списък.
-Нека въведем тип <code>Label</code>, който е просто изброим тип с конструктори <code>A</code>, <code>B</code> и <code>C</code>.
+Нека въведем тип <code>Label</code>, който е просто изброен тип с конструктори <code>A</code>, <code>B</code> и <code>C</code>.
 Ще направим и типов синоним: <code>Path</code>.</p>
 <pre><code>data Label = A | B | C deriving (Show)
 type Path = [(Label, Int)]
