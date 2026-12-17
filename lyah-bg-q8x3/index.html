@@ -28,7 +28,15 @@ body { padding-top:10px; background-color:#67A7CD; }
     font-family:georgia,serif; line-height:22px;
 }
 .splash-button:hover { background:#fff8d6; text-decoration:none; }
-.splash-button .big { font-size:24px; font-weight:bold; color:#d9a400; }
+/* reset.css крие span в линкове (a span{display:none} - при оригинала
+   бутоните са картинки); нашите надписи са в span и трябва да се виждат */
+.splash-button span { display:block; }
+.splash-button .big { font-size:24px; font-weight:bold; color:#b8860b; }
+/* тъмната тема боядисва линковете светло синьо - върху бялото облаче
+   надписът трябва да остане тъмен и четлив */
+body.dark-mode .splash-button,
+body.dark-mode .splash-button:visited { color:#24536F; }
+body.dark-mode .splash-button:hover { color:#24536F; background:#fff8d6; }
 #faq-button { width:250px; height:84px; top:540px; left:70px; }
 #ad-button { width:200px; height:128px; top:478px; left:410px; }
 #read-button { width:180px; height:128px; top:478px; left:645px; }
