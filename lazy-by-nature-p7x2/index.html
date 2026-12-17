@@ -69,16 +69,19 @@ p,.small,.doodle{font-family:Caveat,cursive;font-size:clamp(1.35rem,2.7vw,1.75re
 .face:not(.cover) .btn:hover{background:#fff;color:#3d3d3d}
 .face:not(.cover) .btn .lam{color:#e66e14}
 
-/* spiral notebook binding on the cover */
-.face.cover::before{content:"";position:absolute;top:0;bottom:0;left:0;width:34px;z-index:2;pointer-events:none;
+/* spiral notebook binding: punched holes + realistic wire coil (SVG built in JS) */
+.face.cover::before{content:"";position:absolute;top:0;bottom:0;left:0;width:36px;z-index:2;pointer-events:none;
  background:
-  radial-gradient(circle at 20px 50%,rgba(20,16,32,.85) 0 4.5px,rgba(255,255,255,.55) 5.5px,transparent 7px),
-  linear-gradient(to right,rgba(20,16,32,.28),rgba(20,16,32,.10) 55%,transparent);
- background-size:34px 36px,100% 100%;background-repeat:repeat-y,no-repeat}
-.spiral{position:absolute;top:0;bottom:0;left:50%;width:56px;transform:translateX(-58%);z-index:70;pointer-events:none;
- background-image:radial-gradient(ellipse 27px 13px at 50% 50%,transparent 57%,#5f646e 60%,#c9ccd2 66%,#f4f5f7 70%,#7c818b 76%,transparent 79%);
- background-size:56px 36px;background-repeat:repeat-y;
- filter:drop-shadow(1.5px 2px 1.5px rgba(30,24,48,.45))}
+  radial-gradient(circle at 18px 50%,rgba(12,10,20,.92) 0 4px,rgba(12,10,20,.55) 4.8px,rgba(255,255,255,.65) 5.8px,transparent 7.5px),
+  linear-gradient(to right,rgba(20,16,32,.30),rgba(20,16,32,.10) 55%,transparent);
+ background-size:36px 36px,100% 100%;background-repeat:repeat-y,no-repeat}
+.face.front:not(.cover)::before,.face.back:not(.cover)::before{content:"";position:absolute;top:0;bottom:0;width:32px;z-index:1;pointer-events:none;
+ background-image:radial-gradient(circle at 50% 50%,rgba(30,26,40,.78) 0 3.8px,rgba(30,26,40,.35) 4.6px,rgba(255,255,255,.7) 5.6px,transparent 7px);
+ background-size:32px 36px;background-repeat:repeat-y}
+.face.front:not(.cover)::before{left:2px}
+.face.back:not(.cover)::before{right:2px}
+.spiral{position:absolute;top:0;bottom:0;left:50%;width:76px;transform:translateX(-50%);z-index:70;pointer-events:none}
+.spiral svg{width:100%;height:100%;display:block;overflow:visible}
 </style></head><body>
 <div class="hint" id="hint"><span class="lam">λ</span> Кликни корицата - книгата се отваря</div>
 <div class="stage"><div class="book" id="book">
@@ -170,5 +173,39 @@ document.addEventListener('keydown',e=>{
   if(e.key==='ArrowRight')go(1);
   if(e.key==='ArrowLeft')go(-1);
 });
+/* realistic spiral coil: tilted metallic loops through the punched holes */
+const spiral=document.querySelector('.spiral');
+function buildSpiral(){
+  const h=book.clientHeight; if(!h||!spiral)return;
+  const pitch=36,cx=34,rx=27;
+  let loops='';
+  const n=Math.max(1,Math.floor((h-14)/pitch));
+  for(let i=0;i<n;i++){
+    const y=18+i*pitch;
+    const tilt=-16+((i*37)%5-2)*0.8;
+    const ry=12.5+((i*53)%3-1)*0.6;
+    const a=tilt*Math.PI/180,dx=rx*Math.cos(a),dy=rx*Math.sin(a);
+    const p1x=(cx-dx).toFixed(1),p1y=(y-dy).toFixed(1),p2x=(cx+dx).toFixed(1),p2y=(y+dy).toFixed(1);
+    const d=`M ${p1x} ${p1y} A ${rx} ${ry} ${tilt} 1 1 ${p2x} ${p2y} A ${rx} ${ry} ${tilt} 1 1 ${p1x} ${p1y}`;
+    loops+=`<ellipse cx="56" cy="${y+5}" rx="5.2" ry="5.8" fill="rgba(14,12,22,.88)"/>`
+      +`<ellipse cx="56" cy="${y+5}" rx="5.2" ry="5.8" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.1" stroke-dasharray="10 24" stroke-dashoffset="-4"/>`
+      +`<path d="${d}" fill="none" stroke="rgba(28,22,44,.38)" stroke-width="5" stroke-linecap="round" transform="translate(2.6 3.6)" filter="url(#soft)"/>`
+      +`<path d="${d}" fill="none" stroke="url(#wire)" stroke-width="4.4" stroke-linecap="round"/>`
+      +`<path d="${d}" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="1.25" stroke-linecap="round" pathLength="100" stroke-dasharray="34 66" stroke-dashoffset="-8" transform="translate(-1 -1.7)"/>`
+      +`<path d="${d}" fill="none" stroke="rgba(38,42,50,.45)" stroke-width="1.1" stroke-linecap="round" pathLength="100" stroke-dasharray="30 70" stroke-dashoffset="-58" transform="translate(.8 1.8)"/>`
+      +`<ellipse cx="57.5" cy="${y+5}" rx="3.4" ry="4.6" fill="rgba(10,8,18,.5)"/>`;
+  }
+  spiral.innerHTML=`<svg viewBox="0 0 76 ${h}" preserveAspectRatio="none" aria-hidden="true"><defs>`
+    +`<linearGradient id="wire" x1="0" y1="0" x2="1" y2="0.35">`
+    +`<stop offset="0" stop-color="#333842"/><stop offset=".22" stop-color="#7e868f"/>`
+    +`<stop offset=".42" stop-color="#dfe3e8"/><stop offset=".52" stop-color="#ffffff"/>`
+    +`<stop offset=".66" stop-color="#98a0a8"/><stop offset=".85" stop-color="#565d66"/>`
+    +`<stop offset="1" stop-color="#2e333b"/></linearGradient>`
+    +`<filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.6"/></filter>`
+    +`</defs>${loops}</svg>`;
+}
+buildSpiral();
+let spiralTimer;addEventListener('resize',()=>{clearTimeout(spiralTimer);spiralTimer=setTimeout(buildSpiral,150);});
+addEventListener('load',buildSpiral);
 settle();
 </script></body></html>
