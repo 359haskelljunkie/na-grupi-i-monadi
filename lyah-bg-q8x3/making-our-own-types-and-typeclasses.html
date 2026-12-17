@@ -25,7 +25,7 @@
 <p>В предишните глави разгледахме някои съществуващи типове и типови класове в Haskell.
 В тази глава ще научим как да създаваме собствени и как да ги накараме да работят!</p>
 <h2 id="algebraic-data-types">Въведение в алгебричните типове данни</h2>
-<p>Досега се натъкнахме на много типове данни.
+<p>Досега сме се натъквали на много типове данни.
 <code>Bool</code>, <code>Int</code>, <code>Char</code>, <code>Maybe</code> и т.н.
 Но как да създадем собствени?
 Е, един начин е да използваме ключовата дума <code>data</code>, за да дефинираме тип.
@@ -140,7 +140,7 @@ ghci&gt; surface (Circle (Point 0 0) 24)
 nudge (Circle (Point x y) r) a b = Circle (Point (x+a) (y+b)) r
 nudge (Rectangle (Point x1 y1) (Point x2 y2)) a b = Rectangle (Point (x1+a) (y1+b)) (Point (x2+a) (y2+b))
 </code></pre>
-<p>Доста праволинейно.
+<p>Доста просто.
 Добавяме количествата за побутване към точките, които обозначават позицията на фигурата.</p>
 <pre><code>ghci&gt; nudge (Circle (Point 34 34) 10) 5 10
 Circle (Point 39.0 44.0) 10.0
@@ -173,8 +173,8 @@ Rectangle (Point 60.0 23.0) (Point 100.0 123.0)
 <p>Бихме могли също да изберем да не експортираме никакви конструктори на стойности за <code>Shape</code>, като просто напишем <code>Shape</code> в израза за експортиране.
 Така някой, който импортира нашия модул, би могъл да прави фигури само с помощта на спомагателните функции <code>baseCircle</code> и <code>baseRect</code>.
 <code>Data.Map</code> използва този подход.
-Не можете да създадете карта, като направите <code>Map.Map [(1,2),(3,4)]</code>, защото не експортира този конструктор на стойности.
-Можете обаче да направите съпоставяне, като използвате една от спомагателните функции като <code>Map.fromList</code>.
+Не можете да създадете изображение, като направите <code>Map.Map [(1,2),(3,4)]</code>, защото не експортира този конструктор на стойности.
+Можете обаче да създадете изображение, като използвате една от спомагателните функции като <code>Map.fromList</code>.
 Спомнете си, конструкторите на стойности са просто функции, които вземат полетата като параметри и връщат като резултат стойност от някакъв тип (като <code>Shape</code>).
 Така че, когато изберем да не ги експортираме, ние просто пречим на човека, който импортира нашия модул, да използва тези функции, но ако някои други функции, които са експортирани, връщат тип, можем да ги използваме, за да правим стойности от нашите потребителски типове данни.</p>
 <p>Неекспортирането на конструкторите на стойности на типовете данни ги прави по-абстрактни по такъв начин, че скриваме реализацията им.
@@ -245,7 +245,7 @@ ghci&gt; flavor guy
 <p>Така че, вместо просто да именуваме типовете на полетата един след друг и да ги разделяме с интервали, използваме фигурни скоби.
 Първо пишем името на полето, например <code>firstName</code>, и след това пишем двойно двоеточие <code>::</code> (наричано също Paamayim Nekudotayim, хаха) и след това указваме типа.
 Полученият тип данни е точно същият.
-Основната полза от това е, че създава функции, които търсят полета в типа данни.
+Основната полза от това е, че създава функции, които извличат полета в типа данни.
 Като използваме синтаксис за записи, за да създадем този тип данни, Haskell автоматично направи тези функции: <code>firstName</code>, <code>lastName</code>, <code>age</code>, <code>height</code>, <code>phoneNumber</code> и <code>flavor</code>.</p>
 <pre><code>ghci&gt; :t flavor
 flavor :: Person -&gt; String
@@ -253,7 +253,7 @@ ghci&gt; :t firstName
 firstName :: Person -&gt; String
 </code></pre>
 <p>Има и друга полза от използването на синтаксис за записи.
-Когато извеждаме <code>Show</code> за типа, той го показва по различен начин, ако използваме синтаксис за записи, за да дефинираме и създадем екземпляр на типа.
+Когато извеждаме <code>Show</code> за типа, той го показва по различен начин, ако използваме синтаксис за записи, за да дефинираме и създадем стойност от типа.
 Да кажем, че имаме тип, който представлява автомобил.
 Искаме да следим компанията, която го е направила, името на модела и годината му на производство.
 Гледайте.</p>
@@ -368,18 +368,18 @@ Car &quot;Ford&quot; &quot;Mustang&quot; &quot;nineteen sixty seven&quot; :: Car
 <code>Maybe</code> представлява възможност или да няма нищо, или да има едно нещо.
 Няма значение какъв е типът на това нещо.</p>
 <p>Друг пример за параметризиран тип, който вече сме срещали, е <code>Map k v</code> от <code>Data.Map</code>.
-<code>k</code> е типът на ключовете в картата, а <code>v</code> е типът на стойностите.
+<code>k</code> е типът на ключовете в изображението, а <code>v</code> е типът на стойностите.
 Това е добър пример къде типовите параметри са много полезни.
-Параметризирането на картите ни позволява да имаме съпоставяния от всеки тип към всеки друг тип, стига типът на ключа да е част от типовия клас <code>Ord</code>.
-Ако дефинирахме тип за съпоставяне, бихме могли да добавим ограничение от типов клас в декларацията с <code>data</code>:</p>
+Параметризирането на изображенията ни позволява да имаме изображения от всеки тип към всеки друг тип, стига типът на ключа да е част от типовия клас <code>Ord</code>.
+Ако дефинирахме тип за изображение, бихме могли да добавим ограничение от типов клас в декларацията с <code>data</code>:</p>
 <pre><code>data (Ord k) =&gt; Map k v = ...
 </code></pre>
 <p>В Haskell обаче има много силна конвенция <strong>никога да не се добавят ограничения от типови класове в декларации на данни.</strong>
 Защо?
 Е, защото не печелим много, но в крайна сметка пишем повече ограничения от класове, дори когато не се нуждаем от тях.
-Независимо дали поставяме или не поставяме ограничението <code>Ord k</code> в декларацията с <code>data</code> за <code>Map k v</code>, ще трябва да поставяме ограничението във функциите, които предполагат, че ключовете в карта могат да се подреждат.
+Независимо дали поставяме или не поставяме ограничението <code>Ord k</code> в декларацията с <code>data</code> за <code>Map k v</code>, ще трябва да поставяме ограничението във функциите, които предполагат, че ключовете в изображение могат да се подреждат.
 Но ако не поставим ограничението в декларацията на данните, не трябва да поставяме <code>(Ord k) =&gt;</code> в типовите декларации на функции, на които не им пука дали ключовете могат да се подреждат или не.
-Пример за такава функция е <code>toList</code>, която просто взема съпоставяне и го преобразува в асоциативен списък.
+Пример за такава функция е <code>toList</code>, която просто взема изображение и го преобразува в асоциативен списък.
 Типовата ѝ сигнатура е <code>toList :: Map k a -&gt; [(k, a)]</code>.
 Ако <code>Map k v</code> имаше типово ограничение в декларацията си с <code>data</code>, типът за <code>toList</code> щеше да трябва да бъде <code>toList :: (Ord k) =&gt; Map k a -&gt; [(k, a)]</code>, въпреки че функцията не прави никакво сравняване на ключовете по ред.</p>
 <p>Така че не поставяйте типови ограничения в декларации с <code>data</code>, дори ако изглежда, че има смисъл, защото така или иначе ще трябва да ги поставяте в типовите декларации на функциите.</p>
@@ -422,8 +422,8 @@ Vector 148 666 222
 <p>В раздела <a href="types-and-typeclasses.html#typeclasses-101">Въведение в типовите класове</a> обяснихме основите на типовите класове.
 Обяснихме, че типовият клас е вид интерфейс, който дефинира някакво поведение.
 Типът може да бъде направен <strong>екземпляр</strong> на типов клас, ако поддържа това поведение.
-Пример: типът <code>Int</code> е екземпляр на типовия клас <code>Eq</code>, защото типовият клас <code>Eq</code> дефинира поведение за неща, които могат да се приравняват.
-И тъй като целите числа могат да се приравняват, <code>Int</code> е част от типовия клас <code>Eq</code>.
+Пример: типът <code>Int</code> е екземпляр на типовия клас <code>Eq</code>, защото типовият клас <code>Eq</code> дефинира поведение за неща, които могат да се сравняват за равенство.
+И тъй като целите числа могат да се сравняват за равенство, <code>Int</code> е част от типовия клас <code>Eq</code>.
 Истинската полезност идва с функциите, които действат като интерфейс за <code>Eq</code>, а именно <code>==</code> и <code>/=</code>.
 Ако тип е част от типовия клас <code>Eq</code>, можем да използваме функциите <code>==</code> със стойности от този тип.
 Затова изрази като <code>4 == 4</code> и <code>"foo" /= "bar"</code> минават типова проверка.</p>
@@ -432,7 +432,7 @@ Vector 148 666 222
 Типовите класове са по-скоро като интерфейси.
 Не правим данни от типови класове.
 Вместо това първо правим нашия тип данни и след това мислим като какво може да се държи.
-Ако може да се държи като нещо, което може да се приравнява, го правим екземпляр на типовия клас <code>Eq</code>.
+Ако може да се държи като нещо, което може да се сравнява за равенство, го правим екземпляр на типовия клас <code>Eq</code>.
 Ако може да се държи като нещо, което може да се подрежда, го правим екземпляр на типовия клас <code>Ord</code>.</p>
 <p>В следващия раздел ще разгледаме как можем ръчно да направим типовете си екземпляри на типови класове, като реализираме функциите, дефинирани от типовите класове.
 Но точно сега нека видим как Haskell може автоматично да направи нашия тип екземпляр на всеки от следните типови класове: <code>Eq</code>, <code>Ord</code>, <code>Enum</code>, <code>Bounded</code>, <code>Show</code>, <code>Read</code>.</p>
@@ -539,7 +539,7 @@ True
 <p>Тъй като всички конструктори на стойности са нуларни (не вземат параметри, тоест полета), можем да го направим част от типовия клас <code>Enum</code>.
 Типовият клас <code>Enum</code> е за неща, които имат предшественици и наследници.
 Можем да го направим и част от типовия клас <code>Bounded</code>, който е за неща, които имат най-ниската възможна стойност и най-високата възможна стойност.
-И докато сме на тази вълна, нека го направим и екземпляр на всички останали изводими типови класове и да видим какво можем да правим с него.</p>
+И така и така сме започнали, нека го направим и екземпляр на всички останали изводими типови класове и да видим какво можем да правим с него.</p>
 <pre><code>data Day = Monday | Tuesday | Wednesday | Thursday | Friday | Saturday | Sunday
            deriving (Eq, Ord, Show, Read, Bounded, Enum)
 </code></pre>
@@ -551,7 +551,7 @@ ghci&gt; show Wednesday
 ghci&gt; read &quot;Saturday&quot; :: Day
 Saturday
 </code></pre>
-<p>Тъй като е част от типовите класове <code>Eq</code> и <code>Ord</code>, можем да сравняваме или приравняваме дни.</p>
+<p>Тъй като е част от типовите класове <code>Eq</code> и <code>Ord</code>, можем да сравняваме дни за ред или за равенство.</p>
 <pre><code>ghci&gt; Saturday == Sunday
 False
 ghci&gt; Saturday == Saturday
@@ -591,7 +591,7 @@ ghci&gt; [minBound .. maxBound] :: [Day]
 Ключовата дума може да подведе някои, защото всъщност не правим нищо ново (това направихме с ключовата дума <code>data</code>), а просто правим синоним на вече съществуващ тип.</p>
 <p>Ако направим функция, която преобразува низ в главни букви, и я наречем <code>toUpperString</code> или нещо подобно, можем да ѝ дадем типова декларация <code>toUpperString :: [Char] -&gt; [Char]</code> или <code>toUpperString :: String -&gt; String</code>.
 И двете са по същество едно и също, само второто е по-хубаво за четене.</p>
-<p>Когато се занимавахме с модула <code>Data.Map</code>, първо представихме телефонен указател с асоциативен списък, преди да го преобразуваме в карта.
+<p>Когато се занимавахме с модула <code>Data.Map</code>, първо представихме телефонен указател с асоциативен списък, преди да го преобразуваме в изображение.
 Както вече разбрахме, асоциативният списък е списък от двойки ключ-стойност.
 Нека разгледаме телефонен указател, който имахме.</p>
 <pre><code>phoneBook :: [(String,String)]
@@ -632,7 +632,7 @@ inPhoneBook name pnumber pbook = (name,pnumber) `elem` pbook
 <code>AssocList</code> е конструктор на типове, който взема два типа и произвежда конкретен тип, като например <code>AssocList Int String</code>.</p>
 <div class="hintbox">
 <p><strong>Фонзи казва:</strong> Аааа!
-Когато говоря за <em>конкретни типове</em>, имам предвид като напълно приложени типове като <code>Map Int String</code> или ако си имаме работа с някоя от онези полиморфни функции, <code>[a]</code> или <code>(Ord a) =&gt; Maybe a</code> и такива неща.
+Когато говоря за <em>конкретни типове</em>, имам предвид напълно приложени типове като <code>Map Int String</code> или ако си имаме работа с някоя от онези полиморфни функции, <code>[a]</code> или <code>(Ord a) =&gt; Maybe a</code> и такива неща.
 И понякога аз и приятелчетата ми казваме, че <code>Maybe</code> е тип, но не го мислим наистина, защото всеки идиот знае, че <code>Maybe</code> е конструктор на типове.
 Когато приложа допълнителен тип към <code>Maybe</code>, като <code>Maybe String</code>, тогава имам конкретен тип.
 Знаете, стойностите могат да имат само типове, които са конкретни типове!
@@ -640,7 +640,7 @@ inPhoneBook name pnumber pbook = (name,pnumber) `elem` pbook
 </div>
 <p>Точно както можем частично да прилагаме функции, за да получим нови функции, можем частично да прилагаме типови параметри и да получим нови конструктори на типове от тях.
 Точно както извикваме функция с твърде малко параметри, за да получим обратно нова функция, можем да укажем конструктор на типове с твърде малко типови параметри и да получим обратно частично приложен конструктор на типове.
-Ако искахме тип, който представлява карта (от <code>Data.Map</code>) от цели числа към нещо, бихме могли или да направим това:</p>
+Ако искахме тип, който представлява изображение (от <code>Data.Map</code>) от цели числа към нещо, бихме могли или да направим това:</p>
 <pre><code>type IntMap v = Map Int v
 </code></pre>
 <p>Или бихме могли да го направим така:</p>
@@ -649,7 +649,7 @@ inPhoneBook name pnumber pbook = (name,pnumber) `elem` pbook
 <p>И в двата случая конструкторът на типове <code>IntMap</code> взема един параметър и това е типът на това, към което целите числа ще сочат.</p>
 <div class="hintbox">
 <p><strong>О, да</strong>.
-Ако ще се опитате да реализирате това, вероятно ще трябва да направите квалифициран импорт на <code>Data.Map</code>.
+Ако се опитате да реализирате това, вероятно ще трябва да направите квалифициран импорт на <code>Data.Map</code>.
 Когато направите квалифициран импорт, конструкторите на типове също трябва да бъдат предшествани от име на модул.
 Така че ще напишете <code>type IntMap = Map.Map Int</code>.</p>
 </div>
@@ -659,7 +659,7 @@ inPhoneBook name pnumber pbook = (name,pnumber) `elem` pbook
 Можем да направим <code>[(1,2),(3,5),(8,9)] :: AssocList Int Int</code>, което ще накара числата вътре да приемат тип <code>Int</code>, но все пак можем да използваме този списък, както бихме използвали всеки нормален списък, който има двойки цели числа вътре.
 Типовите синоними (и типовете изобщо) могат да се използват само в типовата част на Haskell.
 Намираме се в типовата част на Haskell всеки път, когато дефинираме нови типове (тоест в декларации с <code>data</code> и <code>type</code>) или когато се намираме след <code>::</code>.</p>
-<p><code>::</code> е в типовите декларации или в типовите анотации.</p>
+<p><code>::</code> се използва в типовите декларации или в типовите анотации.</p>
 <p>Друг готин тип данни, който взема два типа като параметри, е типът <code>Either a b</code>.
 Това е горе-долу как е дефиниран:</p>
 <pre><code>data Either a b = Left a | Right b deriving (Eq, Ord, Read, Show)
@@ -680,15 +680,15 @@ Left True :: Either Bool b
 <p>Досега видяхме, че <code>Maybe a</code> се използваше най-вече за представяне на резултатите от изчисления, които или са се провалили, или не.
 Понякога обаче <code>Maybe a</code> не е достатъчно добро, защото <code>Nothing</code> всъщност не предава много информация, освен че нещо се е провалило.
 Това е добре за функции, които могат да се провалят само по един начин, или ако просто не ни интересува как и защо са се провалили.
-Търсене в <code>Data.Map</code> се проваля само ако ключът, който търсехме, не е бил в картата, така че знаем точно какво се е случило.
+Търсене в <code>Data.Map</code> се проваля само ако ключът, който търсехме, не е бил в изображението, така че знаем точно какво се е случило.
 Когато обаче ни интересува как се е провалила някоя функция или защо, обикновено използваме тип на резултата <code>Either a b</code>, където <code>a</code> е някакъв тип, който може да ни каже нещо за възможния провал, а <code>b</code> е типът на успешно изчисление.
 Затова грешките използват конструктора на стойности <code>Left</code>, докато резултатите използват <code>Right</code>.</p>
 <p>Пример: едно средно училище има шкафчета, така че учениците да имат къде да поставят плакатите си на Guns'n'Roses.
 Всяко шкафче има кодова комбинация.
 Когато ученик иска ново шкафче, той казва на отговорника за шкафчетата кой номер шкафче иска и той му дава кода.
 Ако обаче някой вече използва това шкафче, той не може да му каже кода за шкафчето и ученикът трябва да избере друго.
-Ще използваме карта от <code>Data.Map</code>, за да представим шкафчетата.
-Тя ще съпоставя номера на шкафчета с двойка от това дали шкафчето се използва или не и кода на шкафчето.</p>
+Ще използваме изображение от <code>Data.Map</code>, за да представим шкафчетата.
+Тя ще съпоставя номера на шкафчета с двойка: дали шкафчето е заето и кодът му.</p>
 <pre><code>import qualified Data.Map as Map
 
 data LockerState = Taken | Free deriving (Show, Eq)
@@ -700,7 +700,7 @@ type LockerMap = Map.Map Int (LockerState, Code)
 <p>Прости неща.
 Въвеждаме нов тип данни, за да представим дали шкафчето е заето или свободно, и правим типов синоним за кода на шкафчето.
 Правим и типов синоним за типа, който съпоставя цели числа с двойки от състояние на шкафчето и код.
-А сега ще направим функция, която търси кода в картата на шкафчетата.
+А сега ще направим функция, която търси кода в изображението на шкафчетата.
 Ще използваме тип <code>Either String Code</code>, за да представим резултата си, защото търсенето ни може да се провали по два начина - шкафчето може да е заето, в който случай не можем да кажем кода, или номерът на шкафчето може изобщо да не съществува.
 Ако търсенето се провали, просто ще използваме <code>String</code>, за да кажем какво се е случило.</p>
 <pre><code>lockerLookup :: Int -&gt; LockerMap -&gt; Either String Code
@@ -711,13 +711,13 @@ lockerLookup lockerNumber map =
                                 then Right code
                                 else Left $ &quot;Locker &quot; ++ show lockerNumber ++ &quot; is already taken!&quot;
 </code></pre>
-<p>Правим нормално търсене в картата.
+<p>Правим нормално търсене в изображението.
 Ако получим <code>Nothing</code>, връщаме стойност от тип <code>Left String</code>, която съобщава, че шкафчето изобщо не съществува.
 Ако го намерим, тогава правим допълнителна проверка, за да видим дали шкафчето е заето.
 Ако е, връщаме <code>Left</code>, което съобщава, че вече е заето.
 Ако не е, тогава връщаме стойност от тип <code>Right Code</code>, в която даваме на ученика правилния код за шкафчето.
 Всъщност е <code>Right String</code>, но въведохме този типов синоним, за да въведем допълнителна документация в типовата декларация.
-Ето примерна карта:</p>
+Ето примерно изображение:</p>
 <pre><code>lockers :: LockerMap
 lockers = Map.fromList
     [(100,(Taken,&quot;ZD39I&quot;))
@@ -791,7 +791,7 @@ data List a = Empty | a :-: (List a) deriving (Show, Read, Eq, Ord)
 Когато дефинираме функции като оператори, можем да използваме това, за да им дадем фиксираност (но не е задължително).
 Фиксираността указва колко плътно се свързва операторът и дали е ляво-асоциативен или дясно-асоциативен.
 Например фиксираността на <code>*</code> е <code>infixl 7</code>, а фиксираността на <code>+</code> е <code>infixl 6</code>.
-Това означава, че и двата са ляво-асоциативни (<code>4 * 3 * 2</code> е <code>(4 * 3) * 2</code>), но <code>*</code> се свързва по-плътно от <code>+</code>, защото има по-голяма фиксираност, така че <code>5 * 4 + 3</code> е <code>(5 * 4) + 3</code>.</p>
+Това означава, че и двата са ляво-асоциативни (<code>4 * 3 * 2</code> е <code>(4 * 3) * 2</code>), но <code>*</code> се свързва по-плътно от <code>+</code>, защото има по-висок приоритет, така че <code>5 * 4 + 3</code> е <code>(5 * 4) + 3</code>.</p>
 <p>Иначе просто написахме <code>a :-: (List a)</code> вместо <code>Cons a (List a)</code>.
 Сега можем да изписваме списъци в нашия тип списък така:</p>
 <pre><code>ghci&gt; 3 :-: 4 :-: 5 :-: Empty
@@ -827,7 +827,7 @@ ghci&gt; a .++ b
 Това работи, защото съпоставянето с образец всъщност е за съпоставяне на конструктори.
 Можем да съпоставяме срещу <code>:-:</code>, защото е конструктор за нашия собствен тип списък, и можем да съпоставяме и срещу <code>:</code>, защото е конструктор за вградения тип списък.
 Същото важи и за <code>[]</code>.
-Тъй като съпоставянето с образец работи (само) върху конструктори, можем да съпоставяме за неща като това, нормални префиксни конструктори или неща като <code>8</code> или <code>'a'</code>, които са по същество конструктори съответно за числовите типове и типовете знаци.</p>
+Тъй като съпоставянето с образец работи (само) върху конструктори, можем да съпоставяме с обикновени префиксни конструктори или с неща като <code>8</code> или <code>'a'</code>, които са по същество конструктори съответно за числовите типове и типовете знаци.</p>
 <p><img alt="binary search tree" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUMAAADhCAMAAABlTidkAAAABGdBTUEAAK/INwWK6QAAABl0RVh0U29mdHdhcmUAQWRvYmUgSW1hZ2VSZWFkeXHJZTwAAAMAUExURaCgoNAZ0LyNAAMBAfPFw0BAQHn/pdppQ3BwcLCwsJcAl6qOS0wIBtlGj9q1R+i5i3QAOu2l7TAwMFBQUO+4tNqPRejPiTUEApRvAHPRkne6jfbS0nlbAJVKAOeF57QBLWBgYE8uAJQAStpFaroAXTAAMCAgIPng47sAu7pdAbWMgO2nyrouANGrt5UlANxgntU91XJLRdMlJVnfhYxAjNhGRvzw8g0QDjYpALsAAHkAAJQAAHoAeno9AMyxYIzfpxk/JqzVulMBKoezlpQBJdJRJvbl0FABUN+fYNQsVjcAGjkYABkBBVaPadB4ILnfxt1W3XYdACYYACZfOXcBHpq6pc7FqE5vWYjvq6thYnRFKIV3ZnmfhiYEAsm7kGW/g7RLKHhlX64oSYNZMHsoSENPR5yVkPDw8ICAgMDAwNDQ0ODg4JCQkA0fEzN/TF/vj0y/ctn/5vb/+VLPfG//n4z/shQvHTmPVixvQh9PL2YzALP/zEavaZ//v2YAZuz/82ZMAECfYKV8AGQYALz/0mIAAKn/xqVTAZb/uaUAAGMAGKUAUuP/7Mb/2YL/rBkQAFlCAPPmwBkAGc//36UApemQvM8Qb/zw9uaAgM8QEPPA899gYOaAs6UpAOqim/PZwCYAE89vEPzw/M8QP99gf9UwgiM/LOaZgPbQ9s+fEPng+c8/EOaAmfng7PbQ4+zaovnz4OmQkOBw4OzGoOCMcM7f1LSkg+ygs/nq4FBfVe/PsOCocOmQpvPA2ebv6TE/NuHFbdKlIPz58G5/dNODM9IgeakQqYyfk7msoFV/Y+JwcKO/rGnvlfz08JnvtkBfSnaPfuJwqd5wi99/YDZvSYbPnqPvvIaPiZafmXjvoNzv47kgbNnAwHZQY+yzoJ8gn7d4t8yAk2OvfJ44UenQ1m8wb9nCgIyAhpyZkCAVFNzZ0LyZMKCAgM7v2ezg7Fmvduzg48HPxoOfjJx7O+bA5unQ6cCzoMwAM2b/mcwzAMyZAMwAZswAAMwAzMxmAP///5RU7q8AAAEAdFJOU////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wBT9wclAAAd1UlEQVR42uydCXwT95XHB/8ZIlFDHAkQKSaMjT3gxiUJ3nhsYxrHcXBjq2mx0zZp6t7tHJJ839gYY8xhDoMhkAOIE8gdcjVpyH23TVvabu90r+52r+62u+12tx4s2/+dQ8doNKPzP9IY+yUff/iQeCR99d7//d77Xxg0t9FWiw04M4eHHc7h0o3fW2fG94iZmJ/LbaeAY3jTlGxlDWVTU/etmmcYs3Fu3Oko2zeltDJH6dTU6XmGsRlDAkdZ6ZTa9jkEqPfNM9Q1K0ECwe64+/d24Cyb0rRS0ROfnWeoPfYRwI797bMbp0rLgHO4rEEP4j4ThrM5GLrsJEOvu0/ws2HglHJImR7ETQ7hx6p5hmqzkAwsFgmWgYZ9U1EsU4C7sXieYWgGpggaLrtHcDGnnvOFDIlOIZrvnmeoFNEExcpOOAyGS7WYbSobHlayHR6emrpn3TzD4EhoI1xw4UYhWTg1wrh02AEElR3KsBSYzBHTzJATRkK4UMwhYFidgcscThAoUpTmEP5y4zxDvySk3BCelhCGjoT7hp3OzE2l2iNimZia180zlF+cskJ4nzjEgZA4LhMccF+krDJlKo2IpTWQOU2EU9HSM5gy1YCIpRnhs6JsViGUGEUycUC8fp6hkJEpTB4Lp/ZtmppnmJDZhHSySj9W5xnG0N3CISzeOM8wqUh2QXj31DzDJIwQtHXxPboMS8scPhvWaMXO52WpSqZofTecAsPAUbZJtuHhMK8sBfP6UHxZu/Bjoy5Dx75IkV1mshZimhgSwuuu0x3vNkUeHaUO4ny9jLNyqyEWA2GhXGquialZyNBsLYe0MbTqCuyoDMVq2kTKJm0M3Rbhh1raZG6KhWGZ02yTUmli6NLSNhKdaAxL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" /></p>
 <p>Сега ще реализираме <strong>двоично дърво за търсене</strong>.
 Ако не сте запознати с двоичните дървета за търсене от езици като C, ето какво представляват те: елемент сочи към два елемента, един отляво и един отдясно.
@@ -840,7 +840,7 @@ ghci&gt; a .++ b
 Сега сме при 7 и тъй като 8 е по-голямо от 7, отново отиваме надясно.
 И намерихме елемента си в три скока!
 Сега, ако това беше нормален списък (или дърво, но наистина небалансирано), щеше да ни отнеме седем скока вместо три, за да видим дали 8 е там.</p>
-<p>Множествата и картите от <code>Data.Set</code> и <code>Data.Map</code> са реализирани с помощта на дървета, само че вместо нормални двоични дървета за търсене използват балансирани двоични дървета за търсене, които винаги са балансирани.
+<p>Множествата и изображенията от <code>Data.Set</code> и <code>Data.Map</code> са реализирани с помощта на дървета, само че вместо нормални двоични дървета за търсене използват балансирани двоични дървета за търсене, които винаги са балансирани.
 Но точно сега ще реализираме само нормални двоични дървета за търсене.</p>
 <p>Ето какво ще кажем: дървото или е празно дърво, или е елемент, който съдържа някаква стойност и две дървета.
 Звучи като нещо, което пасва перфектно на алгебричен тип данни!</p>
@@ -932,7 +932,7 @@ False
 Така че, когато казваме, че тип е екземпляр на типов клас, имаме предвид, че можем да използваме функциите, които типовият клас дефинира, с този тип.</p>
 <p>Типовите класове нямат почти нищо общо с класовете в езици като Java или Python.
 Това обърква много хора, затова искам веднага да забравите всичко, което знаете за класовете в императивните езици.</p>
-<p>Например типовият клас <code>Eq</code> е за неща, които могат да се приравняват.
+<p>Например типовият клас <code>Eq</code> е за неща, които могат да се сравняват за равенство.
 Той дефинира функциите <code>==</code> и <code>/=</code>.
 Ако имаме тип (да кажем, <code>Car</code>) и сравняването на два автомобила с функцията за равенство <code>==</code> има смисъл, тогава има смисъл <code>Car</code> да бъде екземпляр на <code>Eq</code>.</p>
 <p>Ето как е дефиниран класът <code>Eq</code> в стандартния прелюд:</p>
@@ -957,7 +957,7 @@ False
 Казахме, че два екземпляра на <code>Eq</code> са равни, ако не са различни, и са различни, ако не са равни.
 Всъщност не беше задължително да правим това, но го направихме и скоро ще видим как това ни помага.</p>
 <div class="hintbox">
-<p>Ако имаме да кажем <code>class Eq a where</code> и след това дефинираме типова декларация в този клас като <code>(==) :: a -&gt; a -&gt; Bool</code>, тогава, когато по-късно разгледаме типа на тази функция, тя ще има тип <code>(Eq a) =&gt; a -&gt; a -&gt; Bool</code>.</p>
+<p>Ако напишем <code>class Eq a where</code> и след това дефинираме типова декларация в този клас като <code>(==) :: a -&gt; a -&gt; Bool</code>, тогава, когато по-късно разгледаме типа на тази функция, тя ще има тип <code>(Eq a) =&gt; a -&gt; a -&gt; Bool</code>.</p>
 </div>
 <p>И така, щом имаме клас, какво можем да правим с него?
 Е, всъщност не много.
@@ -980,9 +980,9 @@ False
 Когато дефинирахме <code>Eq</code>, написахме <code>class Eq a where</code> и казахме, че <code>a</code> играе ролята на който и да е тип, който по-късно ще бъде направен екземпляр.
 Можем да видим това ясно тук, защото когато правим екземпляр, пишем <code>instance Eq TrafficLight where</code>.
 Заменяме <code>a</code> с действителния тип.</p>
-<p>Тъй като <code>==</code> беше дефинирано чрез <code>/=</code> и обратно в декларацията с <code>class</code>, трябваше да презапишем само едно от тях в декларацията на екземпляра.
-Това се нарича минимална пълна дефиниция за типовия клас - минимумът от функции, които трябва да реализираме, за да може нашият тип да се държи така, както класът рекламира.
-За да изпълним минималната пълна дефиниция за <code>Eq</code>, трябва да презапишем или <code>==</code>, или <code>/=</code>.
+<p>Тъй като <code>==</code> беше дефинирано чрез <code>/=</code> и обратно в декларацията с <code>class</code>, трябваше да предефинираме само едно от тях в декларацията на екземпляра.
+Това се нарича минимална пълна дефиниция за типовия клас - минимумът от функции, които трябва да реализираме, за да може нашият тип да се държи така, както класът обещава.
+За да изпълним минималната пълна дефиниция за <code>Eq</code>, трябва да предефинираме или <code>==</code>, или <code>/=</code>.
 Ако <code>Eq</code> беше дефиниран просто така:</p>
 <pre><code>class Eq a where
     (==) :: a -&gt; a -&gt; Bool
@@ -1022,7 +1022,7 @@ ghci&gt; [Red, Yellow, Green]
 <p>Както споменахме преди, има много места, където можем да натъпчем ограничения от класове.
 Така че това е точно като да напишем <code>class Num a where</code>, само че заявяваме, че нашият тип <code>a</code> трябва да бъде екземпляр на <code>Eq</code>.
 По същество казваме, че трябва да направим тип екземпляр на <code>Eq</code>, преди да можем да го направим екземпляр на <code>Num</code>.
-Преди някой тип да може да се смята за число, има смисъл да можем да определим дали стойностите от този тип могат да се приравняват или не.
+Преди някой тип да може да се смята за число, има смисъл да можем да определим дали стойностите от този тип могат да се сравняват за равенство или не.
 Това е всичко за създаването на подкласове всъщност, то е просто ограничение от клас върху декларация с <code>class</code>!
 Когато дефинираме тела на функции в декларацията с <code>class</code> или когато ги дефинираме в декларации на екземпляри, можем да предположим, че <code>a</code> е част от <code>Eq</code> и така можем да използваме <code>==</code> върху стойности от този тип.</p>
 <p>Но как типовете <code>Maybe</code> или списък се правят екземпляри на типови класове?
@@ -1041,7 +1041,7 @@ ghci&gt; [Red, Yellow, Green]
 </code></pre>
 <p>Защото, както видяхме, <code>a</code> трябва да бъде конкретен тип, но <code>Maybe</code> не е конкретен тип.
 Той е конструктор на типове, който взема един параметър и след това произвежда конкретен тип.
-Щеше да бъде и досадно да пишем <code>instance Eq (Maybe Int) where</code>, <code>instance Eq (Maybe Char) where</code> и т.н. за всеки тип някога.
+Щеше да бъде и досадно да пишем <code>instance Eq (Maybe Int) where</code>, <code>instance Eq (Maybe Char) where</code> и т.н. за всеки възможен тип.
 Така че бихме могли да го изпишем така:</p>
 <pre><code>instance Eq (Maybe m) where
     Just x == Just y = x == y
@@ -1166,7 +1166,7 @@ yesno :: (YesNo a) =&gt; a -&gt; Bool
 <pre><code>yesnoIf :: (YesNo y) =&gt; y -&gt; a -&gt; a -&gt; a
 yesnoIf yesnoVal yesResult noResult = if yesno yesnoVal then yesResult else noResult
 </code></pre>
-<p>Доста праволинейно.
+<p>Доста просто.
 Тя взема да-не-подобна стойност и две неща.
 Ако да-не-подобната стойност е повече да, връща първото от двете неща, иначе връща второто от тях.</p>
 <pre><code>ghci&gt; yesnoIf [] &quot;YEAH!&quot; &quot;NO!&quot;
@@ -1181,9 +1181,9 @@ ghci&gt; yesnoIf Nothing &quot;YEAH!&quot; &quot;NO!&quot;
 &quot;NO!&quot;
 </code></pre>
 <h2 id="the-functor-typeclass">Типовият клас Functor</h2>
-<p>Досега се натъкнахме на много от типовите класове в стандартната библиотека.
+<p>Досега сме се натъквали на много от типовите класове в стандартната библиотека.
 Играхме си с <code>Ord</code>, който е за неща, които могат да се подреждат.
-Приятелствахме с <code>Eq</code>, който е за неща, които могат да се приравняват.
+Сприятелихме се с <code>Eq</code>, който е за неща, които могат да се сравняват за равенство.
 Видяхме <code>Show</code>, който представя интерфейс за типове, чиито стойности могат да се показват като низове.
 Нашият добър приятел <code>Read</code> е там всеки път, когато трябва да преобразуваме низ в стойност от някакъв тип.
 А сега ще разгледаме типовия клас <code class="label class">Functor</code>, който е основно за неща, върху които може да се прилага <code>map</code>.
@@ -1201,7 +1201,7 @@ ghci&gt; yesnoIf Nothing &quot;YEAH!&quot; &quot;NO!&quot;
 В дефинициите на типови класове досега типовата променлива, която играеше ролята на типа в типовия клас, беше конкретен тип, като <code>a</code> в <code>(==) :: (Eq a) =&gt; a -&gt; a -&gt; Bool</code>.
 Сега обаче <code>f</code> не е конкретен тип (тип, който стойност може да има, като <code>Int</code>, <code>Bool</code> или <code>Maybe String</code>), а конструктор на типове, който взема един типов параметър.
 Бърз пример за припомняне: <code>Maybe Int</code> е конкретен тип, но <code>Maybe</code> е конструктор на типове, който взема един тип като параметър.
-Както и да е, виждаме, че <code>fmap</code> взема функция от един тип към друг и функтор, приложен с един тип, и връща функтор, приложен с друг тип.</p>
+Както и да е, виждаме, че <code>fmap</code> взема функция от един тип към друг и функтор, приложен към един тип, и връща функтор, приложен към друг тип.</p>
 <p>Ако това звучи малко объркващо, не се тревожете.
 Всичко ще бъде разкрито скоро, когато разгледаме няколко примера.
 Хм, тази типова декларация за <code>fmap</code> ми напомня за нещо.
@@ -1240,7 +1240,7 @@ ghci&gt; map (*2) [1..3]
 <p>Отново забележете как написахме <code>instance Functor Maybe where</code> вместо <code>instance Functor (Maybe m) where</code>, както направихме, когато се занимавахме с <code>Maybe</code> и <code>YesNo</code>.
 <code>Functor</code> иска конструктор на типове, който взема един тип, а не конкретен тип.
 Ако мислено замените <code>f</code>-тата с <code>Maybe</code>-та, <code>fmap</code> действа като <code>(a -&gt; b) -&gt; Maybe a -&gt; Maybe b</code> за този конкретен тип, което изглежда добре.
-Но ако замените <code>f</code> с <code>(Maybe m)</code>, тогава ще изглежда, че действа като <code>(a -&gt; b) -&gt; Maybe m a -&gt; Maybe m b</code>, което няма никакъв проклет смисъл, защото <code>Maybe</code> взема само един типов параметър.</p>
+Но ако замените <code>f</code> с <code>(Maybe m)</code>, тогава ще изглежда, че действа като <code>(a -&gt; b) -&gt; Maybe m a -&gt; Maybe m b</code>, което няма абсолютно никакъв смисъл, защото <code>Maybe</code> взема само един типов параметър.</p>
 <p>Както и да е, реализацията на <code>fmap</code> е доста проста.
 Ако е празна стойност <code>Nothing</code>, тогава просто върнете <code>Nothing</code>.
 Ако приложим <code>map</code> върху празна кутия, получаваме празна кутия.
@@ -1295,8 +1295,8 @@ Node 28 (Node 4 EmptyTree (Node 8 EmptyTree (Node 12 EmptyTree (Node 20 EmptyTre
 Имам предвид, ако се опитахме да приложим с <code>map</code> функция, която взема низ и връща низ, и <code>b</code> беше низ, но <code>a</code> беше число, това всъщност нямаше да проработи.
 Също така, като видим какъв щеше да бъде типът на <code>fmap</code>, ако работеше само върху стойности <code>Either</code>, виждаме, че първият параметър трябва да остане същият, докато вторият може да се промени, а първият параметър се реализира от конструктора на стойности <code>Left</code>.</p>
 <p>Това също върви добре с нашата аналогия с кутията, ако мислим за частта <code>Left</code> като за вид празна кутия със съобщение за грешка, написано отстрани, което ни казва защо е празна.</p>
-<p>Картите от <code>Data.Map</code> също могат да се направят функтор, защото съдържат стойности (или не!).
-В случая на <code>Map k v</code> <code>fmap</code> ще приложи с <code>map</code> функция <code>v -&gt; v'</code> върху карта от тип <code>Map k v</code> и ще върне карта от тип <code>Map k v'</code>.</p>
+<p>Изображенията от <code>Data.Map</code> също могат да се направят функтор, защото съдържат стойности (или не!).
+В случая на <code>Map k v</code> <code>fmap</code> ще приложи с <code>map</code> функция <code>v -&gt; v'</code> върху изображение от тип <code>Map k v</code> и ще върне изображение от тип <code>Map k v'</code>.</p>
 <div class="hintbox">
 <p>Забележете, <code>'</code> няма специално значение в типовете, точно както няма специално значение при именуване на стойности.
 Използва се за обозначаване на неща, които са подобни, само леко променени.</p>
@@ -1327,7 +1327,7 @@ Node 28 (Node 4 EmptyTree (Node 8 EmptyTree (Node 12 EmptyTree (Node 20 EmptyTre
 Но типовете имат свои малки етикети, наречени <strong>видове</strong>.
 Видът е горе-долу типът на един тип.
 Това може да звучи малко странно и объркващо, но всъщност е наистина готина концепция.</p>
-<p>Какво са видовете и за какво са добри?
+<p>Какво са видовете и за какво служат?
 Е, нека разгледаме вида на тип, като използваме командата <code>:k</code> в GHCi.</p>
 <pre><code>ghci&gt; :k Int
 Int :: *
@@ -1378,7 +1378,7 @@ Either String Int :: *
 Знаем, че трябва да произвежда конкретен тип, защото се използва като тип на стойност във функция.
 И от това можем да изведем, че типовете, които искат да бъдат приятели с <code>Functor</code>, трябва да бъдат от вид <code>* -&gt; *</code>.</p>
 <p>Сега нека направим малко типово-фу.
-Разгледайте този типов клас, който току-що ще измисля точно сега:</p>
+Разгледайте този типов клас, който ще измисля ей сега:</p>
 <pre><code>class Tofu t where
     tofu :: j a -&gt; t a j
 </code></pre>
@@ -1435,7 +1435,7 @@ Frank {frankField = [&quot;HELLO&quot;]}
 Е, виждаме, че взема три типови параметъра, така че ще бъде <code>something -&gt; something -&gt; something -&gt; *</code>.
 Безопасно е да се каже, че <code>p</code> е конкретен тип и по този начин има вид <code>*</code>.
 За <code>k</code> предполагаме <code>*</code> и така по разширение <code>t</code> има вид <code>* -&gt; *</code>.
-Сега нека просто заменим тези видове с <em>нещата</em>, които използвахме като заместители, и виждаме, че има вид <code>(* -&gt; *) -&gt; * -&gt; * -&gt; *</code>.
+Сега нека просто заместим заместителите с тези видове, и виждаме, че има вид <code>(* -&gt; *) -&gt; * -&gt; * -&gt; *</code>.
 Нека проверим това с GHCi.</p>
 <pre><code>ghci&gt; :k Barry
 Barry :: (* -&gt; *) -&gt; * -&gt; * -&gt; *
@@ -1457,7 +1457,7 @@ Barry :: (* -&gt; *) -&gt; * -&gt; * -&gt; *
 Когато работите върху истински Haskell, обикновено няма да се налага да се занимавате с видове и да извеждате видове на ръка, както направихме сега.
 Обикновено просто ще трябва да приложите частично собствения си тип до <code>* -&gt; *</code> или <code>*</code>, когато го правите екземпляр на един от стандартните типови класове, но е добре да знаете как и защо това всъщност работи.
 Интересно е и да се види, че типовете имат свои малки типове.
-Отново, всъщност не е нужно да разбирате всичко, което направихме тук, за да продължите да четете, но ако разбирате как работят видовете, шансовете са, че имате много солидно разбиране на типовата система на Haskell.</p>
+Отново, всъщност не е нужно да разбирате всичко, което направихме тук, за да продължите да четете, но ако разбирате как работят видовете, вероятно имате много солидно разбиране на типовата система на Haskell.</p>
 <div class="footdiv" style="margin-bottom:25px">
 <ul>
 <li style="text-align:left"><a href="modules.html" class="prevlink">Модули</a></li>
