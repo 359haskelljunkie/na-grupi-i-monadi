@@ -68,6 +68,17 @@ p,.small,.doodle{font-family:Caveat,cursive;font-size:clamp(1.35rem,2.7vw,1.75re
 .face:not(.cover) .btn{color:#3d3d3d;background:rgba(255,255,255,.55);border:2px solid #3d3d3d;box-shadow:2px 3px 0 rgba(61,61,61,.18)}
 .face:not(.cover) .btn:hover{background:#fff;color:#3d3d3d}
 .face:not(.cover) .btn .lam{color:#e66e14}
+
+/* spiral notebook binding on the cover */
+.face.cover::before{content:"";position:absolute;top:0;bottom:0;left:0;width:34px;z-index:2;pointer-events:none;
+ background:
+  radial-gradient(circle at 20px 50%,rgba(20,16,32,.85) 0 4.5px,rgba(255,255,255,.55) 5.5px,transparent 7px),
+  linear-gradient(to right,rgba(20,16,32,.28),rgba(20,16,32,.10) 55%,transparent);
+ background-size:34px 36px,100% 100%;background-repeat:repeat-y,no-repeat}
+.spiral{position:absolute;top:0;bottom:0;left:50%;width:56px;transform:translateX(-58%);z-index:70;pointer-events:none;
+ background-image:radial-gradient(ellipse 27px 13px at 50% 50%,transparent 57%,#5f646e 60%,#c9ccd2 66%,#f4f5f7 70%,#7c818b 76%,transparent 79%);
+ background-size:56px 36px;background-repeat:repeat-y;
+ filter:drop-shadow(1.5px 2px 1.5px rgba(30,24,48,.45))}
 </style></head><body>
 <div class="hint" id="hint"><span class="lam">λ</span> Кликни корицата - книгата се отваря</div>
 <div class="stage"><div class="book" id="book">
@@ -120,6 +131,7 @@ p,.small,.doodle{font-family:Caveat,cursive;font-size:clamp(1.35rem,2.7vw,1.75re
   </div>
 
   <div class="spine"></div>
+  <div class="spiral" aria-hidden="true"></div>
 </div></div>
 <div class="controls">
   <button id="prev" disabled>← назад</button>
