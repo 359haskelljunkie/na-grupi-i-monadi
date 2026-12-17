@@ -101,7 +101,31 @@ header.topbar{background:transparent;box-shadow:none}
 .lyah-arrow{position:absolute;right:calc(100% + 10px);top:-28px;width:min(230px,14vw);height:auto;overflow:visible;pointer-events:none;z-index:8}
 @media (max-width:1100px){.lyah-note,.lyah-arrow{display:none}}
 
-@media (max-width:700px){
+
+/* Homepage at most 1024px wide, centred (2026-12-17) */
+:root{--page-edge:max(0px,calc((100vw - 1024px)/2))}
+body{width:100%;max-width:1024px;margin-left:auto;margin-right:auto}
+@media (max-width:1023px){.left-margin,.lazy-note,.rozetta-note,.pdf-arrow,.lyah-note,.lyah-arrow{display:none}}
+@media (min-width:1024px){
+  .left-margin{display:block;width:210px;max-width:210px;left:calc(var(--page-edge) - 34px)}
+  .lazy-note{display:block;left:calc(var(--page-edge) + 26px);top:47dvh;width:min(195px,26dvh)}
+  .lazy-note .lazy-label{font-size:1.12rem}
+  .rozetta-note{display:block;right:calc(var(--page-edge) + 10px);top:118px;width:158px}
+  .rozetta-note svg{width:158px}
+  .rozetta-note .note-text{font-size:1rem}
+  .lyah-note{display:block;left:calc(var(--page-edge) + 104px);top:50px;width:152px}
+  .lyah-note .note-text{font-size:.98rem}
+  .lyah-arrow{display:block;width:104px}
+  .pdf-arrow{display:block;width:190px;height:60px}
+  .white-note{width:150px;right:102%}
+  .white-note svg{width:92px;height:46px}
+  .white-note .note-text{font-size:1.15rem;margin-right:1.4rem}
+  .intus-note{width:140px;left:102%}
+  .intus-note svg{width:92px;height:46px}
+  .intus-note .note-text{font-size:1.15rem;margin-left:1.4rem}
+  .book-choice{width:min(430px,42vh)}
+  .composition{width:min(320px,42vh)}
+}
 </style>
 </head>
 <body>
