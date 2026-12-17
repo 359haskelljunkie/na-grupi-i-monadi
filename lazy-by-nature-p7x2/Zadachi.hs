@@ -35,7 +35,7 @@ triples = undefined
 average :: [Int] -> Double
 average = undefined
 
--- 3.2 Дали x е в затворения интервал [lo, hi]?
+-- 3.2 Дали x е в затворения интервал [lo, hi]? (ред на аргументите: lo, hi, x)
 between :: Ord a => a -> a -> a -> Bool
 between = undefined
 
@@ -150,7 +150,7 @@ todo :: String -> [String] -> [String]
 todo = undefined
 
 -- 9.3 Четете редове до празен ред и отпечатайте всеки наобратно.
--- Пробвайте в GHCi: echoReversed
+-- Пробвайте в GHCi: echoReversed (без автоматична проверка)
 echoReversed :: IO ()
 echoReversed = undefined
 
@@ -322,5 +322,5 @@ main = do
   check "13.2" (fst (runState (label (Node 'b' (Node 'a' Leaf Leaf) Leaf)) 0) == Node (1,'b') (Node (0,'a') Leaf Leaf) Leaf)
   check "13.3" (powerset [1,2] == [[1,2],[1],[2],[]])
   check "14.1" (back (fwd (fwd ([1,2,3], []))) == ([2,3],[1]))
-  check "14.2" (fmap (top) (goR (fromList' [2,1,3 :: Int], []) >>= up) == Just (fromList' [2,1,3]))
+  check "14.2" (fmap top (goR (Node 2 (Node 1 Leaf Leaf) (Node 3 Leaf Leaf), []) >>= up) == Just (Node 2 (Node 1 Leaf Leaf) (Node (3 :: Int) Leaf Leaf)))
   check "14.3" (top (Leaf, [L 1 Leaf]) == Node (1 :: Int) Leaf Leaf)
