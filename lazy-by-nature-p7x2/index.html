@@ -60,6 +60,14 @@ p,.small,.doodle{font-family:Caveat,cursive;font-size:clamp(1.35rem,2.7vw,1.75re
 .puzzle-link{margin-top:56px;text-align:center}
 .pageno{bottom:28px}
 @media(max-width:640px){.face:not(.cover){padding-top:56px}h2{font-size:1.65rem}p,.small,.doodle{font-size:1.25rem}}
+
+/* interior handwriting: Caveat, orange lambda, graphite text */
+.face:not(.cover),.face:not(.cover) *{font-family:Caveat,cursive}
+.face:not(.cover) h1,.face:not(.cover) h2,.face:not(.cover) p,.face:not(.cover) .small,.face:not(.cover) .doodle,.face:not(.cover) .pageno{color:#3d3d3d}
+.face:not(.cover) .lam{color:#e66e14}
+.face:not(.cover) .btn{color:#3d3d3d;background:rgba(255,255,255,.55);border:2px solid #3d3d3d;box-shadow:2px 3px 0 rgba(61,61,61,.18)}
+.face:not(.cover) .btn:hover{background:#fff;color:#3d3d3d}
+.face:not(.cover) .btn .lam{color:#e66e14}
 </style></head><body>
 <div class="hint" id="hint"><span class="lam">λ</span> Кликни корицата - книгата се отваря</div>
 <div class="stage"><div class="book" id="book">
@@ -68,7 +76,7 @@ p,.small,.doodle{font-family:Caveat,cursive;font-size:clamp(1.35rem,2.7vw,1.75re
     <div class="half right"><div class="face front" style="position:absolute">
       <h2><span class="lam">λ</span> Пъзел на деня</h2>
       <p class="note"><span><strong>Пъзел 1.</strong></span><span>Търсене на игла в</span><span>купчина безкрайности</span></p>
-      <div class="puzzle-link"><a class="btn" href="https://haskelljunkie.xyz/lazy-by-nature-p7x2/trudni.html">λ Отвори пъзела</a></div>
+      <div class="puzzle-link"><a class="btn" href="https://haskelljunkie.xyz/lazy-by-nature-p7x2/trudni.html"><span class="lam">λ</span> Отвори пъзела</a></div>
       <span class="pageno">5</span>
     </div></div>
   </div>
@@ -104,7 +112,7 @@ p,.small,.doodle{font-family:Caveat,cursive;font-size:clamp(1.35rem,2.7vw,1.75re
       <span class="pageno">3</span>
     </div>
     <div class="face back">
-      <div class="doodle">λ λ λ</div>
+      <div class="doodle"><span class="lam">λ λ λ</span></div>
       <p class="small note"><span>Мързеливо по природа:</span><span>не се изчислява,</span><span>докато не потрябва.</span></p>
       <p class="note"><span>А сега - последният лист.</span><span>Там те чака пъзелът.</span></p>
       <span class="pageno">4</span>
