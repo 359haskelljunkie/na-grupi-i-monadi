@@ -28,13 +28,13 @@
 Типът на всеки израз е известен по време на компилация, което води до по-безопасен код.
 Ако напишете програма, в която се опитвате да разделите стойност от булев тип на някакво число, тя дори няма да се компилира.
 Това е добре, защото е по-добре такива грешки да се хващат по време на компилация, вместо програмата ви да се срива.
-Всичко в Haskell има тип, така че компилаторът може да разсъждава доста за програмата ви, преди да я компилира.</p>
+Всичко в Haskell има тип, така че компилаторът може да разбере доста за програмата ви, преди да я компилира.</p>
 <p>За разлика от Java или Pascal, Haskell има извеждане на типове.
 Ако напишем число, не е нужно да казваме на Haskell, че това е число.
 Той може сам да го <em>изведе</em>, така че не е нужно изрично да изписваме типовете на функциите и изразите си, за да свършим работата.
 Разгледахме някои от основите на Haskell, като хвърлихме само много повърхностен поглед върху типовете.
 Разбирането на типовата система обаче е много важна част от ученето на Haskell.</p>
-<p>Типът е вид етикет, който всеки израз има.
+<p>Типът е вид етикет, какъвто има всеки израз.
 Той ни казва в коя категория от неща попада този израз.
 Изразът <code>True</code> е булев, <code>"hello"</code> е низ и т.н.</p>
 <p>Сега ще използваме GHCi, за да разгледаме типовете на някои изрази.
@@ -54,12 +54,12 @@ ghci&gt; :t 4 == 5
 <p><img alt="бомба" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKsAAACQCAMAAABAi2tFAAAABGdBTUEAAK/INwWK6QAAABl0RVh0U29mdHdhcmUAQWRvYmUgSW1hZ2VSZWFkeXHJZTwAAAIxUExURRMTEwkJCRAQGAAAAB0dHWuHiwICAiQkJCIiIgQEBA4ODrrw8BoaGpjDxRUVFR8fH8nJyRgYGD1LUZOTk4iIjAcHB/Hx8Xh4eDQ0NCYtNB8fJgwPDwwMDIGlqBEREUxMUl1dXa/h4hseJvLy8rnv7xgfH0pfX66uruTk5E9PT2pqarzx8WN/f63f36PS0+Li47W1t0JCQj09Q5S/v1RpbjI8Q2pqb9PT1MTExqamqY20thAQENDQ0GJ4eJS7u05dXV94fXl5faGhof+ZAKDPz/+/YDE/P9fX16CgoFZvb//MgIWFhbLk5Fhqary8vICAgHaTkzA0NIivr3ufn4qurv/ZoC4uNSAgID1PT8DAwP/58HaWmWyFhTAwMFtbYEhaYDpCQkBAQG+Pj57JyURPT+Dg4CUvL/Dw8NbW1mBgYP/z4BUVG6jW1v/mwJeXmoCgoFBQULCwsP/s0P+fEP+sMLu7u3BwcBISGSEhI5CQkBcXHP+yQCUlJhgYHRERGBQUGhwcIP/SkP+5UP/GcFZoaCIiJImJiXJycqXU1B4eISQkJWFhYf/fsGRkZOLi4h8fIhsbH5GRkWyJiXV1dSo0NCIlJRgcHMfHxy4yMhYZGTo6PUlJSU9kZJycnP+lIKmpqUxaWk1NTUlJS4WpqZvGxjMzM5+foBQUFB0hITE4OICkpOPj46SkpCgoKHSUlFlycjIyMoerq36enh4eHoGBgRoaHkxMTMb//////ycnJ////4m44dkAAAC7dFJOU////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wBh8v5oAAAO4ElEQVR42syc92PaWBLHVUCA6GAwBoyxMe69x07c4ho7bnFc4hY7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" />
 Тук виждаме, че прилагането на <code>:t</code> върху израз отпечатва израза, последван от <code>::</code> и типа му.
 <code>::</code> се чете като „има тип“.
-Изричните типове винаги се означават с първа главна буква.
+Имената на конкретните типове винаги започват с главна буква.
 <code>'a'</code>, както изглежда, има тип <code>Char</code>.
 Не е трудно да се заключи, че това е съкращение от <em>character</em> (символ).
 <code>True</code> е от тип <code>Bool</code>.
 Това има смисъл.
-Но какво е това?
+А това пък какво е?
 Разглеждането на типа на <code>"HELLO!"</code> дава <code>[Char]</code>.
 Квадратните скоби означават списък.
 Така че го четем като <em>списък от символи</em>.
@@ -76,7 +76,7 @@ ghci&gt; :t 4 == 5
 removeNonUppercase st = [ c | c &lt;- st, c `elem` ['A'..'Z']]
 </code></pre>
 <p><code>removeNonUppercase</code> има тип <code>[Char] -&gt; [Char]</code>, което означава, че преобразува низ в низ.
-Това е, защото приема един низ като параметър и връща друг като резултат.
+Причината е, че приема един низ като параметър и връща друг като резултат.
 Типът <code>[Char]</code> е синоним на <code>String</code>, така че е по-ясно, ако напишем <code>removeNonUppercase :: String -&gt; String</code>.
 Не беше нужно да даваме на тази функция типова декларация, защото компилаторът може сам да изведе, че тя е функция от низ към низ, но все пак го направихме.
 Но как изписваме типа на функция, която приема няколко параметъра?
@@ -125,9 +125,9 @@ circumference' r = 2 * pi * r
 Означава се с единични кавички.
 Списък от символи е низ.</p>
 <p>Кортежите са типове, но зависят както от дължината си, така и от типовете на компонентите си, така че теоретично има безкраен брой типове кортежи, което е твърде много за разглеждане в този урок.
-Забележете, че празният кортеж <code class="label type">()</code> също е тип, който може да има само една стойност: <code>()</code></p>
+Забележете, че празният кортеж <code class="label type">()</code> също е тип, който може да има само една стойност: <code>()</code>.</p>
 <h2 id="type-variables">Типови променливи</h2>
-<p>Как според вас е типът на функцията <code>head</code>?
+<p>Какъв според вас е типът на функцията <code>head</code>?
 Тъй като <code>head</code> приема списък от произволен тип и връща първия елемент, какъв би могъл да бъде той?
 Да проверим!</p>
 <pre><code>ghci&gt; :t head
@@ -137,10 +137,10 @@ head :: [a] -&gt; a
 Хммм!
 Какво е това <code>a</code>?
 Тип ли е?
-Помнете, че по-рано казахме, че типовете се пишат с главна буква, така че то не може точно да бъде тип.
+Помнете, че по-рано казахме, че типовете се пишат с главна буква, така че няма как да е тип.
 Тъй като не е с главна буква, то всъщност е <strong>типова променлива</strong>.
 Това означава, че <code>a</code> може да бъде от произволен тип.
-Това много прилича на генеричните типове в други езици, само че в Haskell е много по-мощно, защото ни позволява лесно да пишем много общи функции, ако те не използват някакво специфично поведение на типовете в тях.
+Това много прилича на генеричните типове в други езици, само че в Haskell те са много по-мощни, защото ни позволява лесно да пишем много общи функции, ако те не използват някакво специфично поведение на типовете в тях.
 Функциите, които имат типови променливи, се наричат <strong>полиморфни функции</strong>.
 Типовата декларация на <code>head</code> казва, че тя приема списък от произволен тип и връща един елемент от този тип.</p>
 <p>Въпреки че типовите променливи могат да имат имена, по-дълги от един символ, обикновено им даваме имена a, b, c, d...</p>
@@ -151,14 +151,14 @@ head :: [a] -&gt; a
 fst :: (a, b) -&gt; a
 </code></pre>
 <p>Виждаме, че <code>fst</code> приема кортеж, който съдържа два типа, и връща елемент, който е от същия тип като първия компонент на двойката.
-Затова можем да използваме <code>fst</code> върху двойка, която съдържа произволни два типа.
+Затова можем да използваме <code>fst</code> върху двойка от два произволни типа.
 Забележете, че само защото <code>a</code> и <code>b</code> са различни типови променливи, не е задължително те да бъдат различни типове.
 Това просто казва, че типът на първия компонент и типът на връщаната стойност са едни и същи.</p>
-<h2 id="typeclasses-101">Типови класове 101</h2>
+<h2 id="typeclasses-101">Въведение в типовите класове</h2>
 <p><img alt="клас" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANIAAACeCAMAAABw3aRnAAAABGdBTUEAAK/INwWK6QAAABl0RVh0U29mdHdhcmUAQWRvYmUgSW1hZ2VSZWFkeXHJZTwAAAMAUExURQMCAM+wsF9eXhoYAE9pgkwAAC9ZLz9bOAAVKp+LfwAeAAANAAAUAF8BAD8zM25kZD0UAAAmS46Dg2MwMIhgYFpAQE9PTy9HLQAtXFsgIHVAQEBadV9MTCAgIEYAAAAePCYfADMAAFsVFT0OAA8MDBAQECwAACYAAH+Df76vrx9GG5+un0YNAAAMGQ8rDi82Jj8AABMAABoLADkAADMMACsbAD9NOw8bDh8qHxMMACYUAAwlAAAzZv/MzBkAAAAmAAAZAA8/Dz9mP3+ZfxkmAL/Mv19/X+/y7x9MH9/l38/Yz5+yn7OAgK+/r4CAgAwAAEBAQG+Mb4+lj4xAQE9yT1IAANnAwMDAwB8AAAAIAAAvAAAsAAApAFkAADMZAAAjAEwMAAAZM+zg4FBQUIIwMM+lpWBgYPDw8O/v77CwsKCgoDAwMODg4J+fn++/v5ZQUHkgIJCQkI+Pj49ycj8/P59/f7+/v8agoKlwcPbw8H9mZuPQ0G8QENDQ0LyQkB8ZGZ9gYC8mJi8vL39/fwwsABMpAB8fH3FwcL+Zmc/Pzx4iAG9vb9+ysk8/PwApUt/f36+vrwAGDG9ZWQYvAFEIAK+MjKaAgAYJAJmAgFkGAD9mjA88DI+cj9i/v0xAQB9MeTMGAM+vpV9pTAwMAG91WQwTAGxAQO/Cv9+4sn9/Zv/8/M/Y4l98XzwQEAYcAK+8r3+Zsq+/z8+srDkIAJ+Sf2IQEEBmQA8mPI+ijI9QUK+cjJ+lrB8zGQ8mD+/MzDBDVk9iT2BmbHB5gz88M9PAwDkgIO/l5V9sX9/Cwv/Pz//c3HMwMCAzRr/Cv8DGzLawsCAmLICZs0kQEO/c3P/29oCMgMzAwKyAgH+Jkt/PzxMhAF9/nwYXAEMwMODm7L/Iv4NwcF95Xw8/bw8dKzMTAIaAgLOgoHNgYH+Vf2+MqH+VrBYGAI95eSAvP6Czxi8zNiwMAEZAQEBDRp+MjAYmAC9ZgmlQUGkMDA88D6NwcEBTZgAAAP///2YAAAAzAP///zL54Z8AAAEAdFJOU////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wBT9wclAAAW4ElEQVR42tydd2Db1p3HYfvIuASl2G3iJG0sG41ItTk7oaw4q+KEQICAKE4NaNqWLduyLFuesR3vbWfPNrnr3rtN29t7t7f35XIzt3t73+ERuvceBgESIMFh2rrfP7ZIicQHv/e+v/EeAGLxVrZjQ0NH+/flthcMtj2XO3NqaOiY7R8RtyjM0Kn+M2aUUtufy/Uv27YUkLYNlbpFt0EXsh7KYF+68/YBaLvnblGkY0P9uSfLKToofwgaIXWjf0J+qtxGUr70wMDJWwpp29H+3H4zS08oJGGKEaoHeaet0igstLkof0r6l0/ncieIW2DWPLHdiBKgFI/4Xa5CjdYWSKU6/uqmIsFpo7tmwkVRXSGI0kVV80gl65HSNwlp27LitIEwkCUVoqiAqz6Oti1bVk2u79uMP00ibiYNnPkj3QjGlmWio6gBcEYNGjk6HoIv+jdteiui2qd60OutRTqh0wzi2QxnfsdgpZkhSaEiEtQ9xK/aqyRJRsz2KcLVSqRtQ2dy6onvobrhlKF6JiqNpcEeOK8CbcVxNXmtr0+W5bGwZuNyqfWFWoW0begJzTc96Dz7qcEqU6OjK5Xa9M8bIEcf5nBoLUHSaQbxrOn2u6rQvBSAYZPwesbkOuyGIy3r32eAsZ81Ey4XmilofpCESEamnOLk861DQr7Zj8W5IswghYNq6lU8zfH8GK3FKYl4a5BwLtDm6vHjSGMNM+HqGUHJDuV/aMX6i3KdFk+UDTyirclIJ44+AX2DaIiQv8dlI8xUiEiF/B1vbJnsq5vG2klyn4TO11qiSeHzzHboGji1JVuaQgfVRRAw3dmwanM1GctG63CSgkQNEI37pj/3TRfSKZj2d9jFGjTSYEa9YdLZQGPoqr+SLHOSfBEhdb2zISRY38CMBY0ke5gCzBO6Jf8bKzb3veh4ULnZeB1DcZSAXxf6IFG3c858B9OMULZ5MxyKXd1S6LG33uyr9ejcCaZ2pHAIqUM/UY+o7bunpzLNBBYJ4tXHvvzvF+qb/FF3i5COLet/dwCdeb8dzSDMrkPdqdBjj624eEFuonExxbjmIW0bOvVD70W+6bJRNFSOonz0u5se/0Cf3FRz0wxIMIqxgMnYYHn8zpFgxLkHHS+MJ1a+GYQwUL27qI6HNvddkJtsHJ1g6JhhSOazCcZSPSKUMyRYTE8EYCrQZVWmKQLQDWHuWzXZfBoElEzQ5U7JM3ysPqQhGEBhoi+FAhYS3dbThWJRYPAlWCPLN8ai2UTeJtKy2bLXyI6KSMeWwVxtkMIFgVWBBnH8gQ0bJq9dlG+c0XzenpbhS1MMEh1p6hXCFqeHgulLoHzuTEDJ6/Z/9L4b5hp9zPGV8yKhlAkjhe4gyjqer7wLVvmw+IRFgYV3RgjxEytW1JAI1G2xRL7Kb5QyoXyoEHp3EWnn8O6BmbQkESGKclkONojjnRqVW2Nxgaue5yXtkYYHpn2oWLNpPg26YJrWQhyUi2ed/BZvTG/HRA1p58K0tPbnftNVobchkp5xuaUmOEtb3cAw9MIkOt6RTxMz0vSf/s8+myT6jS5CIuvrbTRkmYzDX0yqzuTyAnMXRqLuJKS/zhUKuTLfbNi8YpMIvTMq3wSLC45VESjpbTwZjz3gVZGmu9CKmoHmQ6sm3/R4RckbGZNvjjkngiO0qBCRiIYUQP95Uulqwsg5BnFEr+dm4SD1Ttp4JOO2chNXgvQlIo11AcLAWDOu4LRUCtyxkoDJMVG7QQas3KRLo9eDOxwjKhJFhj0kUZd3uMaQsjwQjIm2rBPFQImQu92WNb2ePISxpIVUpC6J9IZrlQIOfUWGadRP0YwRKavnDBzr6KP1PLAEiYo4Hyn6uUsiuQHwLDHK6aO5JkwkgzREHX0eLZQizdyDA9SUs/OJx0MSnRc4PAQmEY0ClpMB7qlFQROQmGjNJ4HX8iEZaxxBnKdwGhF25GMQQ0eeSAhRmY3LNM0I8WSShkhxmEPm+Sbod6b2vwEmpIJELPjLkNw0bTpX8bgc5/BMpNHoBkw0yUcBA5FiIBGLsVEQT7h5JpFtgpOcuKXEkVqBqyMNh8qQGCHLqPQxNBBgwgtYOF2ygszDswh4lNcDNk/TeCALcDolQNLdhKkUd5LaCYJ131VFIoi5FFY8j9mTcILIaPLHAfx7hpVBHDIxedwGBeiNJBtnqxY0N2YmFWVb1QfahBQiFqUyxYNIAvRGQkA5PmJIxAAs9qMo7XWzGQAyapBseth1lgkl3FZIYVJH2oPWgCivQdfgWYjDwZWFCDycKm6QFSAlrfR0OSHJJ29Ur8GZ25lYFSQcmB4iDdOPQbKGvEVHMQrvZtGPek8mf6OQHCp4VaQBpOIbJDMS/jMAsMLBP2FAS/I93llP3A7pgob0l0jFt4jjZqQMdAnIsHT9TffGUvAY43guqRVwmOxTRXzx15CKt3k95k/jElEoE+6o3ELLGzoJXKJ6bDU7zYD0s2ihqeApTqYYnqTxRItGG9pwMmZSY2wsVzUDMjvNgDSEVfyaNFpWyLRktMni6fb2zrOHv3GbGSkZd9g8igLZiNTmg0h4t8A10XNzathPSkFoh08/Pf+NHzQixW0zxpIIrzlNRXKlIZIf7fmaNIy8ltr9GCk4//TpHd82OSZhE8lLl9LprNbG05GO9SDJWzUqjd4cJvEwZgoePL3jc5UOXUeN25SAko606EKSt0UmGxt5brrev/SqTDs6528zpaOWEV3gSzsSmipLeNck3vfQhiSvTfZ46yuzExk5CsvaGIij6O9m7FKLUY+XxFbWr9GY2q985nXjJ/OC1bAriSu0/n3iX+hIhRRaEHtxjKjqCKv6LA6SECcBSyiWAwzNZCylf8wjSgYTTX2BUXXstV8JftJ8tsoyJFQQ2IkF+RBC8i9ApO1Y8vpksVplG4M+Rul3nDO1cFlYNfEJNsrwTIa2FH6PVyo10eipcWkHQuqc/1jJCEiyGXM/jHfbi4WCFBqGSLlulIuvlyO2LZVsXuZgLYnGVpIplpHK10TZGB/PJzk4qq2r7DFRsjDCyBS5F82ls599vSyhSCS09lE0LrDl85UvfmeEKiLhWDsph0Wb5pwbji0e1rJ5lncDEOVKSzAGVMibRiOStRGGlmHktl8KBl/4mdctW0Y8wMYmM+VfkzHIooLUfRIi7cNIG2SZUGSc4+QMa9QxOFU44E4m4TzhhWScFkqHR4UeiIeQ7Iw0DDzpF4NPddbeFoUjpPjD1AjOh9A1F6/gUn0LHIxTWmabBHklOxRYeGayNA0YOZrJROMZGNWB80QpLEoVLFz8NVFqP1uH4pp0Hm9OUZA+iP9bkDUZ590cmxEwkpsVEgxvWhKNMo4D0CgpVTRvsUH/rbn3H6k9pcyYFB0jDe4xIF1AdaGSuwuwnI3GAE2zeTkWq7fFMC5WJpL0qEFOfQuAnQ/XXF+ZxwtGcqURktLJgyouK6UtQNNdoGMJmm6kYTJFSNVMG3nEWAyAXVKt5RUwHx5GCswgJFypFwqbNX3AVYWbTdByI+aVqptHc6ecgZIm1TrqSpI9LA/UgAFpEjXKDV6NNVLRjooOiKSIFolloVakaFbL1KMmEe+aNSBtMSM1ZM6INCRxSuZrRMonGE5PX4xIoWGEtHtEuTZArpA/3IBRpyPB5DIKappLMcYw6DhtHyxGSs0hJKUrjlS8WUhjzogk8eHP3Y/HXRwiHXFYg3KZRCJjbigrQ1DZ6IUvbzzZrSBdrB8pVpeTpLOd7XfBcTcOQ7sjJC4WzyZYIV+WnuP5hHZFwbCEr9iUCqqKT9VZrLthPot6fVqPjHSIdDB474MotUTjDiw8Wn1hg0lmYrZlIUKCYQkj+dpUyQs7RoJ5IC78EA8n0wk6684yeS0zdOqk+eALB++H1TQad+D8w/WP9CTSCuSZnssKkrJcW1hVA5KAghaAmVI0CRIyiAGWRytONSF17gjuOP2OB2D+zyCkNT/Z4AxWLk9QkGYCqoqXIum5EBbMKPpJWb2MsyzIygBmjVme42nACW6GFfTY7Azp5eCOzh9FLQ83Lh7O3dYY0TiShJHdCpIamNrKkPReIZOV1eUzGuXnSR7ms3wWRHm09zTGltbmjogOB3f4wrhIw04CUqYxJJwP3bFTQVIDUwHWn0YNi8HiDqo+qo5YlE7h5TMGyDD5gzmgAOe0HMUrQsmSmtCRPBwMzsMicFT04GQIgKvnGlyB+3KXouEYSVPxPlkytNI5wDGsnEnGBZlL0DCNRyvNtADgXM7ivTv2O8w81YlgZf4OeAIjpBxNYKS9axpc6n2LUjRcuexeVfH1RaQs4OIgzrMcDNMZgadlnkd6Fk9GAQ0AGo+83SLk6JRXdOCjYPBBrzwOHSUodfjy95nkuvYrYz4RUDRcQeoeVFVcR6ITeZpNAoFF5R/ajBDl1R09PKskI+6MXS7UfvDKy1XnUTD4MdJTHHZQHb7P1MCpfWKhPhfScAXpjxTJ22AYeHkGdRq44gaIqJaZcxWrz8hZ3L86XkW9oX2cGPWSMJtRiHZJplqGr3li9SG/IA1XkO7UcnFD5igAd6yO0U2+rHRO77Unap9Hv/DZiNcjjmpEYO+hvMUCSw22XlI1XEG6Q0tcJblRi3Reqcx0Wn3/44SHGOcSKhFYft5YnsVrX+DenFJKCxXp9wgF6ULjSLKHaD+O3DDfbumhHQpQ8IdJkpiK8hoRuGSaSsna1eEh5BZip4Z0ilCyvL4mIEEosvPpg08Fgy+UA6keCgY/84hEeNy6j8BVH225GmGZXFraR7WwpCApC4GFwuamIMHcxENKZ9vbCZ+RB2Nq9qAkeWKsTgQOrDGKTsZ+3NF2HRGKUjVcQTpBqe2HJiGh6BQOh+VR8uzBl48jO3glaLCn4KB8gAYGO2eKShX2FtohXRzpMCEtdigp0ZbmIelqcThYajuOd4rSLySMRM9KX3T4gXGbHXLr0UDDGq4ifTOltB+ajeQhSKL9KRPQ4XaCfMC3F5hs7yGn8cJui8ekVlpoSDlVHyyQBPwZsGSN17xVbZT0jslfuS61H55XlpivHG+XLh34kwQotTV3OW522QT6+whNw1Wkfao+SGXlUlzAy2wxBk9mtpbgOy6GYaoOE4MDhzTFu/3AzwMLe1a6v9Hx8EaoBKlf1QfzFtcsjVjyaAknw8LsKCYwNSCNk2OwVARO7MAjDQ/xgK7hKtIpVR8MSIDNon3asLRICuj6aqbGhYWwOMoxwJldangbyUXkkzafAWloIlXmpRgdBxzH5lESXvtV8LBAph0CgSNEw07CN+RQNFxF2lZQ9KFku7iQYOvcqx8muYRTInCo8Y7oJMrDO6aNd14rhKw29UfpeJ1E3gwLnDup8X0xq4oariFtV/SBak4HeZz8XgBa6ST5vhTe8mBEyuFdN01CGie/UgPRVbEJm5c6ihquIfXjXTcFVzO2e40Ttfho7yPN2I5FqasWBqRTyq6bZiCNintrIDrQDB/JfV0BPSxpSEMF/OKg2PjHi+dr8dEDTZm8OGnFHa8i0rYC3pVXaDxv9a6pgQicb44e4aRVDUv67TMLij40jOS5tKsWpCPN2auJBQ93vAxI2wuS8+uYKknD1VqIwFWiKUi48aCGJR0pV8D9yUaRxPeB2uzSVDOQ/FRRw3WkfkUfGgxMkUfYGpGue5uBhI+9u+RWtKcUfehp6BvGiL8xHzCbFapMrefEZmi4che5khsGDxUGuxsOTOSPmZ1ER6ce9VWJUs3Y+HxNKuilRRHpWAHrQ1sj0zUsxo0Hy3NhUSKeqzLyzjVh+wjutGoaXrwHckHRh0ayYtLDG441M0ZKHlmqNpmWNyEyrVA3RJUg5QqoE1YITTUwk/7bcKhxD+EdlcfPVc2ImqAPmyiDhheRzhRw6kfV/w0er2HcfdFLoBE1taYVwfaxgLZqYULqV/IHl9jAuMvqB/pnIolHcKRqwvdsEyQPC54WlopIywpK/6F+BSLDevvkVwh1hnirZ+WNp5Uv4sQHr1qYkE4UGk2JyLDWbtjl01o+5JEWIH0gZdRww13fC0r/of78gQxrROf0JpZvVwuQtE2tZUj7C/hCpo66pys5pSU5xY+QQAuQ8EY8tT1kQsopkjdRd7CNvKUNO30Pe3UNb4Y8eANGDTcgqZJXSNV765SIvyzShA+1omLCtyfrmi1HOqpkeeYr8Gvzv7oMUYzWnutVkZ57tGEkRdaGy5GGVMkLmE/beNhoUxFb84qh71f6cvpa5uObKoalqwcOHbp+/nyjRGMpk4Ybn3NRULpEeDKNhiNekkSb10V0YZh29/jQCGVrPT2EgiQ9PrlqyxbcYx+xTVp37V3u8y3fe+TZNc81RfD00sKEtF/tIoteyEJ6I+oVvH2Tqxw+o0F6v1Ko+vVXQpZhadeRA4ekQwdgSf+Fr/3h87/TFMErargRKacUthOEqF2sd+Ha5BbzM3X6dTuTMz8+BM3Cv//2sn9bLp2WAjqkRZvr/Dnp0PK9u77wta++9ue9vb0b72qK4BU13IjUr6h425sIZj0cOx8qwuzrHzph+Syh/n3FR4l0SdLZp48/FTwsvdcSadfe65ekNed//++++tp/9Gq2lYhU1qOxcNgTiaiXRqoWiUwVHzcgDpo03Ih0VEEqvGRgQbcwe8LykUCG+4YO9eNH8bg657U186f/S7kZXcggBWsuSW//wPe89pFes231RkSJjHhMKuSJqBAinszeiPl9KFIkCd+I4BvDYVErargRaUgNTEbbd0rDGR5emEmvVaXMl06nB7BNp9PKho0P/2f7C/qy+cHUHZJEUFS3MnOun5M2rlz3TK+Vbe1adW3MU+IFyKBAVIqREFwkSK8nZNZw05N9SpFyRxWeuYXLad+e9OXZ4Tn9vpTDwwrS7uFhrJ7oXohFpHmkPzsHdqNT4Punt21oFCS0Irmqr05bseK7RIngmZD2G5H292OekwvpPb6ZgeG5qncVnmk/WPTSGvXFSz/ytx/prWhbqUJjhnt4E2utkXJFpH1D2BeXfb6Z3cPO7vu8dkdx/8npP1BfPLS6t9cREnpIkb9bv/4sFPIHXOjxOKFQqrgNqRuFxQC+RzZ6EBB8W3/zsjVSv4r05BnooJOz09Ke6ZOO78t98nRxA8rpr39efTVdgvTMupUbNyoHsVJFUn7ak/7wnXd+p3hvZVcPxIGH73IZ7lU82IE5UAaAHgQE39bf7LdGOoqRnuw/tjg8sGdtemGulluNz96ruaj99Nd/W3v1141Iq1cSa6cHhhWv/6p0t4I0UKqfQ0dh2MvlKj+crdRskE509BT2H/3dhWnf2oHdtd4LfuC4QnTcd/tvfV5/dWMRad3zewaMJ2l6nSWSOe4tQ1H9iVzpI87MKrYP/s6QNdJwwPWuy3vWzszOLdZu70Remj98dnqn8VUd6ZmNe2ZL3PqvVZHMt2hfptAVk5Ync2eOnqj8EL2BdHp64eRiffbjne3t7Z0zJd5duU4lIhZK/2DO91otSM6teU8jmRtWQ5TRtm5VZpFv1kIi33OrI1naL2OkuwmrqTnzE0sS6T0b0WGvtDzshbeXLtLdvp2WkWwtxt27xJB+Q0KOmLF+E0emjcNLDOkfn4eHvdEmyOHUYskh/TEKTJLNm5e3LkWkxX9YZ480u3FJIv30yt7VabtI9jyMWMRSU7zF4Y12gof0oXe1JM0sNSQka3bysHhpNawTppcc0p7VvVsv27yXxn2MJYc0S6x75qcqIUlLDWkWHvPz/2vnwaWINIsPeq3Nu74liDSrNjv+/wy8nZIDpPSSQhqugjSDiHYvSSTfYivthiLNpRUbaCnS/wkwAP5TTegB03sLAAAAAElFTkSuQmCC" /></p>
 <p>Типовият клас е вид интерфейс, който определя някакво поведение.
 Ако един тип е част от типов клас, това означава, че той поддържа и реализира поведението, което типовият клас описва.
-Много хора, идващи от обектно ориентираното програмиране, се объркват от типовите класове, защото мислят, че те са като класовете в обектно ориентираните езици.
+Типовите класове объркват много хора, идващи от обектно ориентираното програмиране, защото те мислят, че типовите класове са като класовете в обектно ориентираните езици.
 Е, не са.
 Можете да мислите за тях донякъде като за интерфейсите в Java, само че по-добри.</p>
 <p>Каква е типовата сигнатура на функцията <code>==</code>?</p>
@@ -202,9 +202,9 @@ True
 </code></pre>
 <p>Всички типове, които разгледахме досега, с изключение на функциите, са част от <code>Ord</code>.
 <code>Ord</code> обхваща всички стандартни функции за сравнение, като <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code> и <code>&lt;=</code>.
-Функцията <code>compare</code> приема два члена на <code>Ord</code> от един и същи тип и връща подредба.
+Функцията <code>compare</code> приема два члена на <code>Ord</code> от един и същи тип и връща стойност от тип <code>Ordering</code>.
 <code class="label type">Ordering</code> е тип, който може да бъде <code>GT</code>, <code>LT</code> или <code>EQ</code>, което означава съответно <em>по-голямо от</em>, <em>по-малко от</em> и <em>равно</em>.</p>
-<p>За да бъде член на <code>Ord</code>, един тип първо трябва да има членство в престижния и ексклузивен клуб <code>Eq</code>.</p>
+<p>За да бъде член на <code>Ord</code>, един тип първо трябва вече да членува в престижния и ексклузивен клуб <code>Eq</code>.</p>
 <pre><code>ghci&gt; &quot;Abrakadabra&quot; &lt; &quot;Zebra&quot;
 True
 ghci&gt; &quot;Abrakadabra&quot; `compare` &quot;Zebra&quot;
@@ -225,7 +225,7 @@ ghci&gt; show 5.334
 ghci&gt; show True
 &quot;True&quot;
 </code></pre>
-<p><code class="label class">Read</code> е донякъде противоположният типов клас на <code>Show</code>.
+<p><code class="label class">Read</code> е нещо като обратното на <code>Show</code>.
 Функцията <code>read</code> приема низ и връща тип, който е член на <code>Read</code>.</p>
 <pre><code>ghci&gt; read &quot;True&quot; || False
 True
@@ -245,7 +245,7 @@ ghci&gt; read &quot;[1,2,3,4]&quot; ++ [3]
       `Read a' arising from a use of `read' at &lt;interactive&gt;:1:0-7
     Probable fix: add a type signature that fixes these type variable(s)
 </code></pre>
-<p>Това, което GHCi ни казва тук, е, че не знае какво искаме в замяна.
+<p>Това, което GHCi ни казва тук, е, че не знае какъв резултат очакваме.
 Забележете, че в предишните употреби на <code>read</code> след това правехме нещо с резултата.
 По този начин GHCi можеше да изведе какъв вид резултат искаме от нашето <code>read</code>.
 Ако го използвахме като булева стойност, той знаеше, че трябва да върне <code>Bool</code>.
@@ -259,7 +259,7 @@ read :: (Read a) =&gt; String -&gt; a
 Затова можем да използваме изрични <strong>типови анотации</strong>.
 Типовите анотации са начин изрично да се каже какъв трябва да бъде типът на един израз.
 Правим това, като добавим <code>::</code> в края на израза и след това посочим тип.
-Наблюдавайте:</p>
+Вижте:</p>
 <pre><code>ghci&gt; read &quot;5&quot; :: Int
 5
 ghci&gt; read &quot;5&quot; :: Float
@@ -306,7 +306,7 @@ False
 (True,2147483647,'\1114111')
 </code></pre>
 <p><code class="label class">Num</code> е числов типов клас.
-Членовете му имат свойството да могат да се държат като числа.
+Членовете му могат да се държат като числа.
 Да разгледаме типа на едно число.</p>
 <pre><code>ghci&gt; :t 20
 20 :: (Num t) =&gt; t
@@ -322,13 +322,13 @@ ghci&gt; 20 :: Float
 ghci&gt; 20 :: Double
 20.0
 </code></pre>
-<p>Това са типове, които са в типовия клас <code>Num</code>.
+<p>Всички тези типове са в класа <code>Num</code>.
 Ако разгледаме типа на <code>*</code>, ще видим, че тя приема всички числа.</p>
 <pre><code>ghci&gt; :t (*)
 (*) :: (Num a) =&gt; a -&gt; a -&gt; a
 </code></pre>
 <p>Тя приема две числа от един и същи тип и връща число от този тип.
-Затова <code>(5 :: Int) * (6 :: Integer)</code> ще доведе до типова грешка, докато <code>5 * (6 :: Integer)</code> ще работи съвсем добре и ще произведе <code>Integer</code>, защото <code>5</code> може да се държи като <code>Integer</code> или като <code>Int</code>.</p>
+Затова <code>(5 :: Int) * (6 :: Integer)</code> ще доведе до типова грешка, докато <code>5 * (6 :: Integer)</code> ще работи съвсем добре и ще даде <code>Integer</code>, защото <code>5</code> може да се държи като <code>Integer</code> или като <code>Int</code>.</p>
 <p>За да се присъедини към <code>Num</code>, един тип вече трябва да е приятел с <code>Show</code> и <code>Eq</code>.</p>
 <p><code class="class label">Integral</code> също е числов типов клас.
 <code>Num</code> включва всички числа, включително реалните числа и целите числа, а <code>Integral</code> включва само целите числа.
@@ -337,7 +337,7 @@ ghci&gt; 20 :: Double
 <p>Много полезна функция за работа с числа е <code class="label function">fromIntegral</code>.
 Тя има типова декларация <code>fromIntegral :: (Num b, Integral a) =&gt; a -&gt; b</code>.
 От типовата ѝ сигнатура виждаме, че тя приема цяло число и го превръща в по-общо число.
-Това е полезно, когато искате целите типове и типовете с плаваща запетая да работят добре заедно.
+Това е полезно, когато искате целочислените типове и типовете с плаваща запетая да работят добре заедно.
 Например функцията <code>length</code> има типова декларация <code>length :: [a] -&gt; Int</code>, вместо да има по-общ тип <code>(Num b) =&gt; length :: [a] -&gt; b</code>.
 Ако се опитаме да вземем дължината на списък и след това да я добавим към <code>3.2</code>, ще получим грешка, защото сме се опитали да съберем <code>Int</code> и число с плаваща запетая.
 Така че, за да заобиколим това, правим <code>fromIntegral (length [1,2,3,4]) + 3.2</code> и всичко се получава.</p>
