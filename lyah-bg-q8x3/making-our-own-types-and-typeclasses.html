@@ -157,7 +157,7 @@ Rectangle (Point 60.0 23.0) (Point 100.0 123.0)
 </code></pre>
 <p>Разбира се, можете да експортирате типовете си данни в модулите си.
 За да направите това, просто напишете типа си заедно с функциите, които експортирате, и след това добавете скоби и в тях укажете конструкторите на стойности, които искате да експортирате за него, разделени със запетаи.
-Ако искате да експортирате всички конструктори на стойности за даден тип, просто напишете <code>..</code>.</p>
+Ако искате да експортирате всички конструктори на стойности за даден тип, просто напишете <code>(..)</code>, с две точки.</p>
 <p>Ако искахме да експортираме функциите и типовете, които дефинирахме тук, в модул, бихме могли да го започнем така:</p>
 <pre><code>module Shapes
 ( Point(..)
@@ -176,7 +176,7 @@ Rectangle (Point 60.0 23.0) (Point 100.0 123.0)
 Не можете да създадете изображение, като направите <code>Map.Map [(1,2),(3,4)]</code>, защото не експортира този конструктор на стойности.
 Можете обаче да създадете изображение, като използвате една от спомагателните функции като <code>Map.fromList</code>.
 Спомнете си, конструкторите на стойности са просто функции, които вземат полетата като параметри и връщат като резултат стойност от някакъв тип (като <code>Shape</code>).
-Така че, когато изберем да не ги експортираме, ние просто пречим на човека, който импортира нашия модул, да използва тези функции, но ако някои други функции, които са експортирани, връщат тип, можем да ги използваме, за да правим стойности от нашите потребителски типове данни.</p>
+Така че, когато изберем да не ги експортираме, ние просто пречим на човека, който импортира нашия модул, да използва тези функции, но ако някои други функции, които са експортирани, връщат стойност от този тип, можем да ги използваме, за да правим стойности от нашите потребителски типове данни.</p>
 <p>Неекспортирането на конструкторите на стойности на типовете данни ги прави по-абстрактни по такъв начин, че скриваме реализацията им.
 Също така, който използва нашия модул, не може да съпоставя с образец срещу конструкторите на стойности.</p>
 <h2 id="record-syntax">Синтаксис за записи</h2>
@@ -232,7 +232,7 @@ ghci&gt; flavor guy
 <p>Шегувам се, има.
 Хахаха!
 Създателите на Haskell са били много умни и са предвидили този сценарий.
-Те включили алтернативен начин за писане на типове данни.
+Те са включили алтернативен начин за писане на типове данни.
 Ето как бихме могли да постигнем горната функционалност със синтаксис за записи.</p>
 <pre><code>data Person = Person { firstName :: String
                      , lastName :: String
@@ -689,7 +689,7 @@ Left True :: Either Bool b
 Когато ученик иска ново шкафче, той казва на отговорника за шкафчетата кой номер шкафче иска и той му дава кода.
 Ако обаче някой вече използва това шкафче, той не може да му каже кода за шкафчето и ученикът трябва да избере друго.
 Ще използваме изображение от <code>Data.Map</code>, за да представим шкафчетата.
-Тя ще съпоставя номера на шкафчета с двойка: дали шкафчето е заето и кодът му.</p>
+То ще съпоставя номера на шкафчета с двойка: дали шкафчето е заето и кодът му.</p>
 <pre><code>import qualified Data.Map as Map
 
 data LockerState = Taken | Free deriving (Show, Eq)
@@ -770,7 +770,7 @@ Right &quot;QOTSA&quot;
 Виждате ли, в списъците <code>:</code> всъщност е конструктор, който взема стойност и друг списък и връща списък.
 Вече можем да използваме новия си тип списък!
 С други думи, той има две полета.
-Едното поле е от тип <code>a</code>, а другото е от тип <code>[a]</code>.</p>
+Едното поле е от тип <code>a</code>, а другото е от тип <code>List a</code>.</p>
 <pre><code>ghci&gt; Empty
 Empty
 ghci&gt; 5 `Cons` Empty
@@ -955,7 +955,7 @@ False
 <p>Някои хора може да разберат това по-добре, ако напишем <code>class Eq equatable where</code> и след това укажем сигнатурите като <code>(==) :: equatable -&gt; equatable -&gt; Bool</code>.</p>
 </div>
 <p>Както и да е, ние <em>реализирахме</em> телата на функциите, които <code>Eq</code> дефинира, само че ги дефинирахме чрез взаимна рекурсия.
-Казахме, че два екземпляра на <code>Eq</code> са равни, ако не са различни, и са различни, ако не са равни.
+Казахме, че две стойности са равни, ако не са различни, и са различни, ако не са равни.
 Всъщност не беше задължително да правим това, но го направихме и скоро ще видим как това ни помага.</p>
 <div class="hintbox">
 <p>Ако напишем <code>class Eq a where</code> и след това дефинираме сигнатура в този клас като <code>(==) :: a -&gt; a -&gt; Bool</code>, тогава, когато по-късно разгледаме типа на тази функция, тя ще има тип <code>(Eq a) =&gt; a -&gt; a -&gt; Bool</code>.</p>
@@ -1085,7 +1085,7 @@ ghci&gt; [Red, Yellow, Green]
 <h2 id="a-yes-no-typeclass">Типов клас „да-не“</h2>
 <p><img alt="yesno" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMkAAABvCAMAAABxXRTEAAAABGdBTUEAAK/INwWK6QAAABl0RVh0U29mdHdhcmUAQWRvYmUgSW1hZ2VSZWFkeXHJZTwAAAMAUExURQAvHgCUUqUAADIAAIwAAABMJgAmE0sAAIkQEABmOWoAAACcUgsAAHIAAACMUrIAAABcM3kAAABTMwAcEwATDACuX4IAACkAAABFJgCUX38AAACOWQCETJkAAKoAAGEAABkAAFIAAAA+Jj8AAIYAAEEAACYAACAAAAAAAABMMwC/X4CAgABmM2YAAAAzGQAMBkBAQACZTAAmGQByTL8AAPDw8AAJBgB/PxAQEDAwMAAZDABZLAClUuDg4ACPX8DAwNDQ0ACyWQA5JgA/H1kAAGBgYNlAQJCQkCAgIACMRgB8UqCgoLCwsADIZgBfPwC/ZhDPbwCFWQBWOXBwcABpRgClZkDZjKDsxgDFZlBQUAByOeD57Pzw8DDVggC4ZgBCLPD89oDms/bQ0M8QEMDz2fng4GDfn5DpvAy/X9D24+ygoACyZgCcZjOZTOaAgOJwcPPAwAC8ZgCsZiDSed9gYECmc39MJgCoZhmyWXDiqQCfZqUmE1DclscAAJ0AAAC1ZmZmM8IQEAC1X7kAANxQUNIgINUwMLDvz0x/P8IAADgAAACSTBAAACCGUwCvZgB1PwBvObIZDACPTMkwMO+wsMDMxgBPMwA8H5wQEDwwMCalUgCoX4w/HwCiZnJZLICzmclwcICZjOmQkGDSmQCFRhB2Q5DPr6kQEHlgYHCWg1CpfAB5P9Dc1gBZOcxAQABsRgDCZgA5H3B8diAsJrDjybC8tkBzWQCZX1Ccdr+AgObAwL8MBnNAQLDWw2kQEBA2IyCSWZC2ozUAAABMLBwQEDYQEACfXKkwMKxgYIZgYM9QUEC/fzBvT5lAQNmAgJDctjC8dpyQkIDMpgB1RhBcNgB/THCJfMOQkDBWQ9yQkDA8NqaAgGwgILaQkHCvjwB1TD+MRlB2Y7k5LECMZkCZbLkgIFlyOeOwsIxAQINQUJAAAOnQ0DkgIGB5bEBmU1BpXACFUhAcFiC5bIkwMJ8gIACvWQB/UgBiMwBrP5kzGQCZWTNmMwCZZswAAADMZv///1zMRDgAAAEAdFJOU////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wBT9wclAAAO6ElEQVR42tScd1gbRxbAZYSkxFkdwVKwQ0KQIyNGvXcQQsUIEB0XbAwYt7jE/eI4zbHjOM3pvffek+v9cnfJ9d57L7nec3er1c2uQNrZviqO8/7w91kYr3772rw3b0aRr7asfe+P303KMw9+8vb8CRRFFf8vf1dP2gWAoyhOEHKl+/3vLJLO7FjY6YgG3QQiHW6bOtzT+U4h8WetGWdyTQfBKZZeldPV/w4g8fekQw6bmxCUYCScPalJZt7z7e9DZVgIcfnEq67Ok5Vk6xN/cgBVbzchTfZ9MdRzEpLMrHr0cbVT5bYQMuQLr074Ty6SmS0ru6MRR1AWBinr/pyJyw+KXXNSbZK1qy6xBNXQqkRcXMX16fDToS4Zz4LpKQwzUkHCwCUczWWRdD6xjnCrgFpcHRZwy4q9U6tZn39AMkqXNWMw2u9aPi+7vvyDNHBlq0Tyx2hQ7YxK8vFIBOgSg68PMT//pTSUzgyWas4x5da/G8LxKpD400CKOgri+BY+Mp4IeM5m6uX6kLivdKaBPcctdpD2V0jSaQ3BYCXZu1WDOCnjHn2Q8ZNoWCSCfegpoGnI8YlPyRMBJZLAtyQvWNnMeEG8ChXj95ITQk/6zUcwZV1OSJTcr0Ih0a6cQXkRt0gC9aJAV2SWCL/fbvuHQdmSE5EUp4FKIcmGgEpu8qCR4H069Lc7+NLKbbemMG1OXJqxD5ZDAhUScctNgsQiGgnep0bjXdTF9aDZ5XUmZYMgQoPd7iug/HZSNok/DKKyszmx2kwnYaJYIhyr/FkYl+zCumjAUsrCP6k7/sakTJJ4WN0h8q0HhoZYKfCQx0snwUfVyNsIZpjPsf7u8N0mYU/P+UypnN0+b2BPzsoiGQM2kWR+3QH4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" /></p>
 <p>В JavaScript и някои други слабо типизирани езици можете да поставите почти всичко в израз if.
-Например можете да направите всички следни неща: <code>if (0) alert("YEAH!") else alert("NO!")</code>, <code>if ("") alert ("YEAH!") else alert("NO!")</code>, <code>if (false) alert("YEAH") else alert("NO!)</code> и т.н. и всички те ще покажат предупреждение <code>NO!</code>.
+Например можете да направите всички следните неща: <code>if (0) alert("YEAH!") else alert("NO!")</code>, <code>if ("") alert ("YEAH!") else alert("NO!")</code>, <code>if (false) alert("YEAH") else alert("NO!)</code> и т.н. и всички те ще покажат предупреждение <code>NO!</code>.
 Ако направите <code>if ("WHAT") alert ("YEAH") else alert("NO!")</code>, ще покаже предупреждение <code>"YEAH!"</code>, защото JavaScript смята непразните низове за вид истинноподобна стойност.</p>
 <p>Въпреки че стриктното използване на <code>Bool</code> за булева семантика работи по-добре в Haskell, нека все пак опитаме да реализираме това JavaScript-подобно поведение.
 За забавление!
@@ -1103,7 +1103,7 @@ ghci&gt; [Red, Yellow, Green]
     yesno 0 = False
     yesno _ = True
 </code></pre>
-<p>Празните списъци (и по разширение низовете) са не-подобна стойност, докато непразните списъци са да-подобна стойност.</p>
+<p>Празните списъци (и по разширение низовете) са лъжливоподобна стойност, докато непразните списъци са истинноподобна стойност.</p>
 <pre><code>instance YesNo [a] where
     yesno [] = False
     yesno _ = True
@@ -1388,7 +1388,7 @@ Either String Int :: *
 Е, нека видим какъв ще трябва да бъде видът му.
 Тъй като <code>j a</code> се използва като тип на стойност, която функцията <code>tofu</code> взема като параметър, <code>j a</code> трябва да има вид <code>*</code>.
 Предполагаме <code>*</code> за <code>a</code> и така можем да изведем, че <code>j</code> трябва да има вид <code>* -&gt; *</code>.
-Виждаме, че <code>t</code> също трябва да произвежда конкретна стойност и че взема два типа.
+Виждаме, че <code>t</code> също трябва да произвежда конкретен тип и че взема два типа.
 И знаейки, че <code>a</code> има вид <code>*</code>, а <code>j</code> има вид <code>* -&gt; *</code>, извеждаме, че <code>t</code> трябва да има вид <code>* -&gt; (* -&gt; *) -&gt; *</code>.
 Така че то взема конкретен тип (<code>a</code>), типов конструктор, който взема един конкретен тип (<code>j</code>), и произвежда конкретен тип.
 Уау.</p>
