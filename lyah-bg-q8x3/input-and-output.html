@@ -135,7 +135,7 @@ getLine :: IO String
     name &lt;- getLine
     putStrLn $ &quot;Read this carefully, because this is your future: &quot; ++ tellFortune name
 </code></pre>
-<p>а <code>tellFortune</code> (или която и да е от функциите, на които тя подава <code>name</code>) не трябва да знае нищо за IO, тя е просто обикновена функция <code>String -&gt; String</code>!</p>
+<p>а <code>tellFortune</code> (или която и да е от функциите, на които тя подава <code>name</code>) не е нужно да знае нищо за IO, тя е просто обикновена функция <code>String -&gt; String</code>!</p>
 <p>Погледнете това парче код.
 Валидно ли е то?</p>
 <pre><code>nameTag = &quot;Hello, my name is &quot; ++ getLine
@@ -230,7 +230,7 @@ reverseWords = unwords . map reverse . words
 След това прилагаме <code>reverse</code> върху всеки елемент на списъка, като получаваме <code>["yeh","ereht","nam"]</code>, а след това събираме резултата отново в един низ с <code>unwords</code>, и крайният резултат е <code>"yeh ereht nam"</code>.
 Вижте как използвахме композиция на функции тук.
 Без композиция на функции щяхме да трябва да напишем нещо като <code>reverseWords st = unwords (map reverse (words st))</code>.</p>
-<p>Какво ще кажете за <code>main</code>?
+<p>А <code>main</code>?
 Първо, получаваме ред от терминала, като извършваме <code>getLine</code>, и наричаме този ред <code>line</code>.
 А сега имаме условен израз.
 Запомнете, че в Haskell всеки <code>if</code> трябва да има съответстващ <code>else</code>, защото всеки израз трябва да има някаква стойност.
@@ -469,7 +469,7 @@ main = do
 Трябва да я оградим със скоби, иначе последните две IO действия ще се смятат за част от ламбдата.
 Забележете, че правим <code>return color</code> във вътрешния <code>do</code> блок.
 Правим това, за да съдържа IO действието, което <code>do</code> блокът дефинира, цвета като свой резултат.
-Всъщност не трябваше да правим това, защото <code>getLine</code> вече дава цвета като свой резултат.
+Всъщност не беше нужно да правим това, защото <code>getLine</code> вече дава цвета като свой резултат.
 <code>color &lt;- getLine</code>, а след това <code>return color</code>, е просто разопаковане на резултата от <code>getLine</code> и след това опаковането му отново, така че е същото като просто <code>getLine</code>.
 <code>forM</code> (извикана с двата си параметъра) произвежда IO действие, чийто резултат свързваме с <code>colors</code>.
 <code>colors</code> е просто обикновен списък, който съдържа низове.
