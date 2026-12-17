@@ -45,15 +45,30 @@ p{font-size:clamp(1rem,2.2vw,1.35rem);line-height:1.45;margin:0;max-width:24em}
 .controls button:hover{background:#5e5086;color:#fff}
 .controls button:disabled{opacity:.3;cursor:default;background:transparent;color:#5e5086}
 @media(max-width:640px){.face{padding:6% 6%;gap:.55rem}.book{aspect-ratio:1.35/1}}
+
+/* notebook interior: ruled lines, handwriting sitting on them */
+.face:not(.cover),.base .half{background-color:#fdfcf8;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 27px,#b9c7dd 27px,#b9c7dd 28px)}
+.face:not(.cover){justify-content:flex-start;align-items:stretch;text-align:left;padding:56px 9% 48px;gap:0}
+.face.back:not(.cover){padding-left:11%;padding-right:8%}
+.face.front:not(.cover){padding-left:8%;padding-right:11%}
+h1,h2{line-height:56px}
+h1{font-size:clamp(2.2rem,5vw,3.4rem)} h2{font-size:clamp(1.9rem,4.2vw,2.8rem)}
+p,.small,.doodle{font-family:Caveat,cursive;font-size:clamp(1.35rem,2.7vw,1.75rem);line-height:28px;color:#2b2340;max-width:none}
+.small{color:#6b5b8f}.doodle{color:#8a7aa8;transform:none}
+.note{margin-top:28px}
+.note span{display:block;line-height:28px}
+.puzzle-link{margin-top:56px;text-align:center}
+.pageno{bottom:28px}
+@media(max-width:640px){.face:not(.cover){padding-top:56px}h2{font-size:1.65rem}p,.small,.doodle{font-size:1.25rem}}
 </style></head><body>
 <div class="hint" id="hint"><span class="lam">λ</span> Кликни корицата - книгата се отваря</div>
 <div class="stage"><div class="book" id="book">
   <div class="base">
     <div class="half left"></div>
     <div class="half right"><div class="face front" style="position:absolute">
-      <div class="doodle">останалото спи…</div>
-      <h2><span class="lam">λ</span> Край.<br>Засега.</h2>
-      <p>Нов пъзел - нов лист.</p>
+      <h2><span class="lam">λ</span> Пъзел на деня</h2>
+      <p class="note"><span><strong>Пъзел 1.</strong></span><span>Търсене на игла в</span><span>купчина безкрайности</span></p>
+      <div class="puzzle-link"><a class="btn" href="https://haskelljunkie.xyz/lazy-by-nature-p7x2/trudni.html">λ Отвори пъзела</a></div>
       <span class="pageno">5</span>
     </div></div>
   </div>
@@ -63,36 +78,35 @@ p{font-size:clamp(1rem,2.2vw,1.35rem);line-height:1.45;margin:0;max-width:24em}
     <div class="face back">
       <div class="doodle">by haskell junkie</div>
       <h1><span class="lam">λ</span> Lazy<br>By Nature</h1>
-      <p>Сборник Задачи Haskell</p>
-      <div class="small">чете се там,<br>решава се тук</div>
+      <p class="note">Сборник Задачи Haskell</p>
+      <div class="small note"><span>чете се там,</span><span>решава се тук</span></div>
     </div>
   </div>
 
   <div class="leaf" data-leaf="1">
     <div class="face front">
-      <h2><span class="lam">λ</span> Пъзел на деня</h2>
-      <p><strong>Пъзел 1.</strong><br>Търсене на игла в купчина безкрайности</p>
-      <a class="btn" href="https://haskelljunkie.xyz/lazy-by-nature-p7x2/trudni.html">λ Отвори пъзела</a>
+      <h2><span class="lam">λ</span> Как се играе</h2>
+      <p class="note"><span>1. Прочети кода внимателно.</span><span>2. Помисли какво ще стане.</span><span>3. Ще завърши ли изобщо?</span><span>4. И защо?</span></p>
       <span class="pageno">1</span>
     </div>
     <div class="face back">
-      <h2><span class="lam">λ</span> Първо<br>помисли сам</h2>
-      <p>Гледа се кодът и се мисли: какво ще стане, ще завърши ли изобщо - и защо?</p>
-      <div class="doodle">a -f→ b -g→ c</div>
+      <h2><span class="lam">λ</span> Първо помисли сам</h2>
+      <p class="note"><span>Гледа се кодът и се мисли:</span><span>какво ще стане,</span><span>ще завърши ли изобщо -</span><span>и защо?</span></p>
+      <div class="doodle note">a -f→ b -g→ c</div>
       <span class="pageno">2</span>
     </div>
   </div>
 
   <div class="leaf" data-leaf="2">
     <div class="face front">
-      <h2><span class="lam">λ</span> После -<br>дискусията</h2>
-      <p>Дискусията няма да избяга. Тя чака след пъзела, сгъната като лист.</p>
-      <a class="btn" href="https://haskelljunkie.xyz/lazy-by-nature-p7x2/trudni.html">λ Към пъзела</a>
+      <h2><span class="lam">λ</span> После - дискусията</h2>
+      <p class="note"><span>Дискусията няма да избяга.</span><span>Тя чака след пъзела,</span><span>сгъната като лист.</span><span>Първо дай шанс на</span><span>собствената си мисъл.</span></p>
       <span class="pageno">3</span>
     </div>
     <div class="face back">
       <div class="doodle">λ λ λ</div>
-      <p class="small">Мързеливо по природа:<br>не се изчислява,<br>докато не потрябва.</p>
+      <p class="small note"><span>Мързеливо по природа:</span><span>не се изчислява,</span><span>докато не потрябва.</span></p>
+      <p class="note"><span>А сега - последният лист.</span><span>Там те чака пъзелът.</span></p>
       <span class="pageno">4</span>
     </div>
   </div>
