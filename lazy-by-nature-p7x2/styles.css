@@ -64,3 +64,42 @@ pre{font-family:"Courier New",Courier,monospace;font-size:.95rem;line-height:1.5
 details{margin:.4rem 0 1.1rem}
 summary{font-family:Caveat,cursive;font-size:1.3rem;font-weight:600;color:var(--purple);cursor:pointer}
 summary:hover{color:var(--pink)}
+
+/* Тъмна тема като в Learn You a Haskell: фон #1a1a1a, текст #e0e0e0,
+   код #0d0d0d със зелено, линкове сини, кръгло копче 🌙/☀️ горе вдясно.
+   Лилавото и розовото на сборника остават, само по-светли. */
+.dark-mode-toggle{position:fixed;top:40px;right:20px;z-index:10000;
+  background:#333;color:#fff;border:2px solid #555;border-radius:50%;
+  width:50px;height:50px;cursor:pointer;font-size:24px;display:flex;
+  align-items:center;justify-content:center;box-shadow:0 2px 5px rgba(0,0,0,.3);
+  transition:all .3s ease}
+.dark-mode-toggle:hover{background:#444;transform:scale(1.1)}
+@media (max-width:600px){.dark-mode-toggle{width:45px;height:45px;
+  font-size:20px;top:40px;right:10px}}
+body.dark-mode{background:#1a1a1a;color:#e0e0e0}
+body.dark-mode .topbar{background:rgba(26,26,26,.96);border-bottom-color:#453a62}
+body.dark-mode .brand{color:#c9bce8}
+body.dark-mode .brand::before{color:#ff8fd8}
+body.dark-mode .topnav a{color:#b0b0b0}
+body.dark-mode .topnav a:hover{color:#ff8fd8}
+body.dark-mode h1,body.dark-mode h2,body.dark-mode h3{color:#c9bce8}
+body.dark-mode h1::before,body.dark-mode h2::before,body.dark-mode h3::before{color:#ff8fd8}
+body.dark-mode .chapter-kicker{color:#ff8fd8}
+body.dark-mode a{color:#66b3ff}
+body.dark-mode a:visited{color:#9999ff}
+body.dark-mode a:hover{color:#ff6666}
+body.dark-mode .toc li a{color:#e0e0e0}
+body.dark-mode .toc li a::before{color:#ff8fd8}
+body.dark-mode .toc li a:hover{color:#ff6666}
+body.dark-mode pre{background:#0d0d0d;color:#90ee90;border-left-color:#d65ba6}
+body.dark-mode .ghci-label{color:#c9bce8}
+body.dark-mode summary{color:#c9bce8}
+body.dark-mode summary:hover{color:#ff8fd8}
+body.dark-mode .pager{border-top-color:#404040}
+body.dark-mode .pager a::before{color:#ff8fd8}
+body.dark-mode .book-figure figcaption{color:#b0b0b0}
+/* моливните рисунки са тъмни линии - в тъмна тема стоят на светла хартия */
+body.dark-mode .book-figure svg{background:#f7f5fa;border-radius:12px;padding:.6rem}
+body.dark-mode img{opacity:.92}
+body.dark-mode .dark-mode-toggle{background:#f0f0f0;color:#333;border-color:#ccc}
+body.dark-mode .dark-mode-toggle:hover{background:#e0e0e0}

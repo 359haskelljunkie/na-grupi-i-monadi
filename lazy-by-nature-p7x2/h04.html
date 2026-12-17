@@ -5,9 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>H4. Приоритет, оператори и фиксираност - Мързелив по природа</title>
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=dark1">
 </head>
 <body>
+<script>try{if(localStorage.getItem('lazy-theme')==='dark')document.body.classList.add('dark-mode')}catch(e){}</script>
+<button type="button" class="dark-mode-toggle" title="Превключи към тъмна тема" aria-label="Превключи към тъмна тема">🌙</button>
 <header class="topbar"><div class="topbar-inner">
 <a class="brand" href="index.html">Мързелив по природа</a>
 <nav class="topnav"><a href="index.html">Съдържание</a></nav>
@@ -290,5 +292,23 @@ divide = (/)</pre>
 <p>Ако по-нататък срещнете израз, който изглежда объркващ, опитайте да добавите мислено скоби около отделните му части. Често това е достатъчно, за да разберете какво точно прави компилаторът.</p>
 <nav class="pager"><a href="h03.html">H3. Функции</a><span></span></nav>
 </article></main>
+<script>
+(function(){
+  var b=document.querySelector('.dark-mode-toggle');
+  function icon(){
+    var dark=document.body.classList.contains('dark-mode');
+    b.textContent=dark?'\u2600\uFE0F':'\uD83C\uDF19';
+    b.title=dark?'Превключи към светла тема':'Превключи към тъмна тема';
+    b.setAttribute('aria-label',b.title);
+  }
+  icon();
+  b.addEventListener('click',function(){
+    document.body.classList.toggle('dark-mode');
+    try{localStorage.setItem('lazy-theme',
+      document.body.classList.contains('dark-mode')?'dark':'light')}catch(e){}
+    icon();
+  });
+})();
+</script>
 </body>
 </html>
