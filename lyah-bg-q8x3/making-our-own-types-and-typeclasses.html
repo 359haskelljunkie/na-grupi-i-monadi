@@ -343,7 +343,7 @@ ghci&gt; tellCar stang
 &quot;This Ford Mustang was made in 1967&quot;
 </code></pre>
 <p>Сладка малка функция!
-Типовата декларация е сладка и работи добре.
+Сигнатурата е сладка и работи добре.
 Сега, какво, ако <code>Car</code> беше <code>Car a b c</code>?</p>
 <pre><code>tellCar :: (Show a) =&gt; Car String String a -&gt; String
 tellCar (Car {company = c, model = m, year = y}) = &quot;This &quot; ++ c ++ &quot; &quot; ++ m ++ &quot; was made in &quot; ++ show y
