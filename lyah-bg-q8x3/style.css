@@ -544,14 +544,9 @@ body.dark-mode img.full-opacity {
 }
 
 
-/* Наши добавки върху автентичната тема: атрибуция, реклама, splash бутони */
-.attrib{margin:40px 0 0;padding-top:15px;border-top:1px solid #ddd;font-size:12px;line-height:18px;color:#555}
-body.dark-mode .attrib{border-top-color:#404040;color:#b0b0b0}
-.our-ad{display:block;margin:25px 0;padding:14px 18px;background:#5e5086;color:#fff !important;
- text-decoration:none;border-radius:10px;text-align:center;font-family:georgia,serif;font-size:18px;line-height:24px}
-.our-ad:hover{background:#4a3f6e;text-decoration:none}
-.our-ad small{display:block;font-family:Arial,sans-serif;font-size:13px;color:#d9d0f2}
-body.dark-mode .our-ad{background:#3d3460}
+/* Наши добавки върху автентичната тема: малка дискретна атрибуция най-долу */
+.attrib{margin:35px 0 0;padding-top:10px;border-top:1px solid #e5e5e5;font-size:11px;line-height:15px;color:#888}
+body.dark-mode .attrib{border-top-color:#404040;color:#999}
 pre{overflow-x:auto;margin-bottom:25px}
 pre>code{display:block;margin-bottom:0;white-space:pre}
 table{border-collapse:collapse;margin-bottom:25px}
