@@ -38,7 +38,7 @@
 <h2 id="writer">Writer? Едва я познавам!</h2>
 <p>Заредихме пистолета си с монадата <code>Maybe</code>, монадата на списъците и монадата <code>IO</code>.
 Сега нека сложим в барабана монадата <code>Writer</code> и да видим какво ще стане, когато стреляме!</p>
-<p>Докато <code>Maybe</code> е за стойности с добавен контекст на неуспех, а списъкът е за недетерминирани стойности, монадата <code>Writer</code> е за стойности, към които е прикрепена друга стойност, която действа като нещо като стойност за дневник (log).
+<p>Докато <code>Maybe</code> е за стойности с добавен контекст на неуспех, а списъкът е за недетерминистични стойности, монадата <code>Writer</code> е за стойности, към които е прикрепена друга стойност, която действа като нещо като стойност за дневник (log).
 <code>Writer</code> ни позволява да извършваме изчисления, като същевременно се грижим всички стойности за дневника да се комбинират в една стойност за дневника, която после се прикрепя към резултата.</p>
 <p>Например може да искаме да снабдим стойностите си с низове, които обясняват какво става, вероятно за целите на отстраняването на грешки.
 Разгледайте функция, която взема броя на бандитите в една банда и ни казва дали това е голяма банда или не.
@@ -170,8 +170,8 @@ ghci&gt; (&quot;dogmeat&quot;, Sum 5) `applyLog` addDrink
 <p>Добавянето на питие към малко кучешко месо води до бира и допълнителни <code>30</code> цента, тоест <code>("beer", Sum 35)</code>.
 А ако използваме <code>applyLog</code>, за да подадем това на <code>addDrink</code>, получаваме още една бира и резултатът е <code>("beer", Sum 65)</code>.</p>
 <h3>Типът Writer</h3>
-<p>Сега, след като видяхме, че стойност с прикрепен моноид се държи като монадична стойност, нека разгледаме екземплярът на <code>Monad</code> за типове на такива стойности.
-Модулът <code>Control.Monad.Writer</code> експортира типа <code>Writer w a</code> заедно с неговият екземпляр на <code>Monad</code> и някои полезни функции за работа със стойности от този тип.</p>
+<p>Сега, след като видяхме, че стойност с прикрепен моноид се държи като монадична стойност, нека разгледаме екземпляра на <code>Monad</code> за типове на такива стойности.
+Модулът <code>Control.Monad.Writer</code> експортира типа <code>Writer w a</code> заедно с неговия екземпляр на <code>Monad</code> и някои полезни функции за работа със стойности от този тип.</p>
 <p>Първо нека разгледаме самия тип.
 За да прикрепим моноид към стойност, просто трябва да ги сложим заедно в кортеж.
 Типът <code>Writer w a</code> е просто обвивка <code>newtype</code> за това.
@@ -180,7 +180,7 @@ ghci&gt; (&quot;dogmeat&quot;, Sum 5) `applyLog` addDrink
 </code></pre>
 <p>Той е обвит в <code>newtype</code>, за да може да бъде направен екземпляр на <code>Monad</code> и типът му да бъде отделен от обикновен кортеж.
 Типовият параметър <code>a</code> представлява типа на стойността, а типовият параметър <code>w</code> - типа на прикрепената моноидна стойност.</p>
-<p>Неговият екземпляр на <code>Monad</code> е дефинирана така:</p>
+<p>Неговият екземпляр на <code>Monad</code> е дефиниран така:</p>
 <pre><code>instance (Monoid w) =&gt; Monad (Writer w) where
     return x = Writer (x, mempty)
     (Writer (x,v)) &gt;&gt;= f = let (Writer (y, v')) = f x in Writer (y, v &lt;&gt; v')
@@ -242,7 +242,7 @@ multWithLog = do
 За това функцията <code>tell</code> е полезна.
 Тя е част от типовия клас <code>MonadWriter</code> и в случая на <code>Writer</code> взема моноидна стойност, като <code>["This is going on"]</code>, и създава стойност <code>Writer</code>, която представя фиктивната стойност <code>()</code> като свой резултат, но има прикрепена желаната от нас моноидна стойност.
 Когато имаме монадична стойност, която има <code>()</code> като свой резултат, не я свързваме с променлива.
-Ето <code>multWithLog</code>, но с малко допълнителни съобщения, включено вътре:</p>
+Ето <code>multWithLog</code>, но с малко допълнителни съобщения, включени вътре:</p>
 <pre><code>multWithLog :: Writer [String] Int
 multWithLog = do
     a &lt;- logNumber 3
@@ -406,7 +406,7 @@ fromDiffList (DiffList f) = f []
     mempty = DiffList (\xs -&gt; [] ++ xs)
     (DiffList f) &lt;&gt; (DiffList g) = DiffList (\xs -&gt; f (g xs))
 </code></pre>
-<p>Забележете как за списъците <code>mempty</code> е просто функцията <code>id</code>, а <code>&lt;&gt;</code> всъщност е просто композиция на функции.
+<p>Забележете как за разликовите списъци <code>mempty</code> е просто функцията <code>id</code>, а <code>&lt;&gt;</code> всъщност е просто композиция на функции.
 Нека видим дали това работи:</p>
 <pre><code>ghci&gt; fromDiffList (toDiffList [1,2,3,4] &lt;&gt; toDiffList [1,2,3])
 [1,2,3,4,1,2,3]
@@ -493,7 +493,7 @@ ghci&gt; f 3
 Точно както другите монадични стойности, които сме срещали досега, функцията също може да се разглежда като стойност с контекст.
 Контекстът за функциите е, че тази стойност все още не присъства и че трябва да приложим тази функция към нещо, за да получим стойността на резултата ѝ.</p>
 <p>Тъй като вече сме запознати с това как функциите работят като функтори и апликативни функтори, нека се гмурнем направо и да видим как изглежда техният екземпляр на <code>Monad</code>.
-Тя се намира в <code>Control.Monad.Instances</code> и изглежда горе-долу така:</p>
+Той се намира в <code>Control.Monad.Instances</code> и изглежда горе-долу така:</p>
 <pre><code>instance Monad ((-&gt;) r) where
     return x = \_ -&gt; x
     h &gt;&gt;= f = \w -&gt; f (h w) w
@@ -615,9 +615,8 @@ stackManip stack = let
 </code></pre>
 <p>Вземаме <code>stack</code> и после правим <code>push 3 stack</code>, което води до кортеж.
 Първата част на кортежа е <code>()</code>, а втората е нов стек и го наричаме <code>newStack1</code>.
-После изваждаме число от <code>newStack1</code>, което води до число <code>a</code> (което е <code>3</code>-то), което натиснахме, и нов стек, който наричаме <code>newStack2</code>.
-После изваждаме число от <code>newStack2</code> и получаваме число, което е <code>b</code>, и <code>newStack3</code>.
-Връщаме кортеж с това число и този стек.
+После изваждаме число от <code>newStack1</code>, което води до число <code>a</code> (числото <code>3</code>), което натиснахме, и нов стек, който наричаме <code>newStack2</code>.
+После изваждаме число от <code>newStack2</code> и връщаме получения кортеж - изваденото число и новия стек.
 Нека го пробваме:</p>
 <pre><code>ghci&gt; stackManip [5,8,2,1]
 (5,[8,2,1])
@@ -641,7 +640,7 @@ stackManip stack = let
 <pre><code>newtype State s a = State { runState :: s -&gt; (a,s) }
 </code></pre>
 <p><code>State s a</code> е изчисление със състояние, което манипулира състояние от тип <code>s</code> и има резултат от тип <code>a</code>.</p>
-<p>Сега, след като видяхме за какво са изчисленията със състояние и как те дори могат да се мислят като стойности с контекст, нека проверим техният екземпляр на <code>Monad</code>:</p>
+<p>Сега, след като видяхме за какво са изчисленията със състояние и как те дори могат да се мислят като стойности с контекст, нека проверим техния екземпляр на <code>Monad</code>:</p>
 <pre><code>instance Monad (State s) where
     return x = State $ \s -&gt; (x,s)
     (State h) &gt;&gt;= f = State $ \s -&gt; let (a, newState) = h s
@@ -661,7 +660,7 @@ stackManip stack = let
 Но какво става в нея?
 Е, по някакъв начин трябва да извлечем стойността на резултата от първото изчисление със състояние.
 Тъй като в момента сме в изчисление със състояние, можем да дадем на изчислението със състояние <code>h</code> текущото си състояние <code>s</code>, което води до двойка от резултат и ново състояние: <code>(a, newState)</code>.
-Всеки път досега, когато реализирахме <code>&gt;&gt;=</code>, щом извлечахме резултата от монадичната стойност, прилагахме функцията <code>f</code> към него, за да получим новата монадична стойност.
+Всеки път досега, когато реализирахме <code>&gt;&gt;=</code>, щом извличахме резултата от монадичната стойност, прилагахме функцията <code>f</code> към него, за да получим новата монадична стойност.
 При <code>Writer</code>, след като правехме това и получавахме новата монадична стойност, все още трябваше да се уверим, че за контекста е погрижено, като свържем с <code>&lt;&gt;</code> старата моноидна стойност с новата.
 Тук правим <code>f a</code> и получаваме ново изчисление със състояние <code>g</code>.
 Сега, след като имаме ново изчисление със състояние и ново състояние (което се нарича <code>newState</code>), просто прилагаме това изчисление със състояние <code>g</code> към <code>newState</code>.
@@ -803,7 +802,7 @@ ghci&gt; :t Left &quot;out of cheese error&quot;
 Left &quot;out of cheese error&quot; :: Either [Char] b
 </code></pre>
 <p>Това е почти просто подобрена <code>Maybe</code>, така че има смисъл тя да бъде монада, защото също може да се разглежда като стойност с добавен контекст на възможен неуспех, само че сега има прикрепена стойност и когато има грешка.</p>
-<p>Нейният екземпляр на <code>Monad</code> е подобна на тази на <code>Maybe</code>:</p>
+<p>Нейният екземпляр на <code>Monad</code> е подобен на този на <code>Maybe</code>:</p>
 <pre><code>instance Monad (Either e) where
     return x = Right x
     Right x &gt;&gt;= f = f x
@@ -839,7 +838,7 @@ Left &quot;no way!&quot;
 Накрая въведохме монадите като подобрени апликативни функтори, които добавяха способността тези стойности с контекст по някакъв начин да се подават на обикновени функции.</p>
 <p>Така че всяка монада е апликативен функтор и всеки апликативен функтор е функтор.
 Типовият клас <code>Applicative</code> има ограничение на класа, такова че типът ни трябва да бъде екземпляр на <code>Functor</code>, преди да можем да го направим екземпляр на <code>Applicative</code>.
-По същия начин класът <code>Monad</code> налага ограничение <code>Applicative</code>, като гарантира, че всеки екземпляр на монада е строго изградена върху екземпляр на апликативен функтор.</p>
+По същия начин класът <code>Monad</code> налага ограничение <code>Applicative</code>, като гарантира, че всеки екземпляр на монада е строго изграден върху екземпляр на апликативен функтор.</p>
 <p>Но въпреки че всяка монада е функтор, не е нужно да разчитаме на това тя да има екземпляр на <code>Functor</code> заради функцията <code>liftM</code>.
 <code>liftM</code> взема функция и монадична стойност и я прилага с <code>fmap</code> върху монадичната стойност.
 Така че тя е почти същото нещо като <code>fmap</code>!
@@ -1079,7 +1078,7 @@ Keeping 3
 <p>За да направим функция, която връща степенното множество на някой списък, ще разчитаме на недетерминизъм.
 Вземаме списъка <code>[1,2,3]</code> и после поглеждаме първия елемент, който е <code>1</code>, и се питаме: трябва ли да го запазим или да го изхвърлим?
 Е, всъщност бихме искали да направим и двете.
-Така че ще филтрираме списък и ще използваме предикат, който недетерминирано и запазва, и изхвърля всеки елемент от списъка.
+Така че ще филтрираме списък и ще използваме предикат, който недетерминистично и запазва, и изхвърля всеки елемент от списъка.
 Ето нашата функция <code>powerset</code>:</p>
 <pre><code>powerset :: [a] -&gt; [[a]]
 powerset xs = filterM (\x -&gt; [True, False]) xs
@@ -1087,12 +1086,12 @@ powerset xs = filterM (\x -&gt; [True, False]) xs
 <p>Чакайте, това ли е всичко?
 Да.
 Избираме да изхвърлим и да запазим всеки елемент, независимо какъв е този елемент.
-Имаме недетерминиран предикат, така че полученият списък също ще бъде недетерминирана стойност и по този начин ще бъде списък от списъци.
+Имаме недетерминистичен предикат, така че полученият списък също ще бъде недетерминистична стойност и по този начин ще бъде списък от списъци.
 Нека пробваме това:</p>
 <pre><code>ghci&gt; powerset [1,2,3]
 [[1,2,3],[1,2],[1,3],[1],[2,3],[2],[3],[]]
 </code></pre>
-<p>Това изисква малко мислене, за да го проумеете, но ако просто разглеждате списъците като недетерминирани стойности, които не знаят какви да бъдат, така че просто решават да бъдат всичко наведнъж, е малко по-лесно.</p>
+<p>Това изисква малко мислене, за да го проумеете, но ако просто разглеждате списъците като недетерминистични стойности, които не знаят какви да бъдат, така че просто решават да бъдат всичко наведнъж, е малко по-лесно.</p>
 <h3>foldM</h3>
 <p>Монадичното съответствие на <code>foldl</code> е <code>foldM</code>.
 Ако помните сгъванията си от <a href="higher-order-functions.html#folds">раздела за сгъванията</a>, знаете, че <code>foldl</code> взема бинарна функция, начален акумулатор и списък за сгъване и после го сгъва отляво в една стойност, като използва бинарната функция.
@@ -1265,7 +1264,7 @@ inMany :: Int -&gt; KnightPos -&gt; [KnightPos]
 inMany x start = return start &gt;&gt;= foldr (&lt;=&lt;) return (replicate x moveKnight)
 </code></pre>
 <p>Първо използваме <code>replicate</code>, за да направим списък, който съдържа <code>x</code> копия на функцията <code>moveKnight</code>.
-После композираме монадично всички тези функции в една, което ни дава функция, която взема начална позиция и недетерминирано премества коня <code>x</code> пъти.
+После композираме монадично всички тези функции в една, което ни дава функция, която взема начална позиция и недетерминистично премества коня <code>x</code> пъти.
 После просто превръщаме началната позиция в едноелементен списък с <code>return</code> и го подаваме на функцията.</p>
 <p>Сега можем да променим функцията си <code>canReachIn3</code> да бъде по-обща също:</p>
 <pre><code>canReachIn :: Int -&gt; KnightPos -&gt; KnightPos -&gt; Bool
@@ -1276,11 +1275,11 @@ canReachIn x start end = end `elem` inMany x start
 <p>В този раздел ще погледнем пример за това как даден тип се прави, идентифицира се като монада и после му се дава подходящият екземпляр на <code>Monad</code>.
 Обикновено не тръгваме да правим монада с единствената цел да направим монада.
 Вместо това обикновено правим тип, чиято цел е да моделира аспект на някаква задача, и после по-късно, ако видим, че типът представлява стойност с контекст и може да действа като монада, му даваме екземпляр на <code>Monad</code>.</p>
-<p>Както видяхме, списъците се използват за представяне на недетерминирани стойности.
-Списък като <code>[3,5,9]</code> може да се разглежда като една недетерминирана стойност, която просто не може да реши каква ще бъде.
+<p>Както видяхме, списъците се използват за представяне на недетерминистични стойности.
+Списък като <code>[3,5,9]</code> може да се разглежда като една недетерминистична стойност, която просто не може да реши каква ще бъде.
 Когато подаваме списък на функция с <code>&gt;&gt;=</code>, той просто прави всички възможни избори за вземане на елемент от списъка и прилагане на функцията към него и после представя тези резултати също в списък.</p>
 <p>Ако погледнем списъка <code>[3,5,9]</code> като числата <code>3</code>, <code>5</code> и <code>9</code>, случващи се наведнъж, може да забележим, че няма информация относно вероятността всяко от тези числа да се случи.
-Какво, ако искахме да моделираме недетерминирана стойност като <code>[3,5,9]</code>, но искахме да изразим, че <code>3</code> има 50% шанс да се случи, а <code>5</code> и <code>9</code> и двете имат 25% шанс да се случат?
+Какво, ако искахме да моделираме недетерминистична стойност като <code>[3,5,9]</code>, но искахме да изразим, че <code>3</code> има 50% шанс да се случи, а <code>5</code> и <code>9</code> и двете имат 25% шанс да се случат?
 Нека се опитаме да направим това да се случи!</p>
 <p>Да кажем, че всеки елемент в списъка идва с друга стойност, вероятност той да се случи.
 Може да има смисъл да представим това така тогава:</p>
@@ -1379,7 +1378,7 @@ flatten (Prob xs) = Prob $ concat $ map multAll xs
     fail _ = Prob []
 </code></pre>
 <p><img alt="язди ги, каубой" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALEAAAGWCAMAAAAAKZLNAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAyBpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMC1jMDYwIDYxLjEzNDc3NywgMjAxMC8wMi8xMi0xNzozMjowMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvIiB4bWxuczp4bXBNTT0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL21tLyIgeG1sbnM6c3RSZWY9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9zVHlwZS9SZXNvdXJjZVJlZiMiIHhtcDpDcmVhdG9yVG9vbD0iQWRvYmUgUGhvdG9zaG9wIENTNSBXaW5kb3dzIiB4bXBNTTpJbnN0YW5jZUlEPSJ4bXAuaWlkOjI1QUYwRTA0RDBCNzExREZBNTJGRjJDRkRDRDc3NkM0IiB4bXBNTTpEb2N1bWVudElEPSJ4bXAuZGlkOjI1QUYwRTA1RDBCNzExREZBNTJGRjJDRkRDRDc3NkM0Ij4gPHhtcE1NOkRlcml2ZWRGcm9tIHN0UmVmOmluc3RhbmNlSUQ9InhtcC5paWQ6MjVBRjBFMDJEMEI3MTFERkE1MkZGMkNGRENENzc2QzQiIHN0UmVmOmRvY3VtZW50SUQ9InhtcC5kaWQ6MjVBRjBFMDNEMEI3MTFERkE1MkZGMkNGRENENzc2QzQiLz4gPC9yZGY6RGVzY3JpcHRpb24+IDwvcmRmOlJERj4gPC94OnhtcG1ldGE+IDw/eHBhY2tldCBlbmQ9InIiPz6HZDV9AAADAFBMVEWneTyLtdXDwrtoWkqVFQijmpCTaF7Mj28AZpm+v7mMu+F1EQaxsq28vLTGu6hzUykkIyNINAZ3aFi5QzXNp3lAQEA3KBnQ0NAMCgnWkYlTRDNeU0PKdmlzc29+f3qGd2G9UkUZGRnNzcuVlo6/mmaxsbG2iEsuLi314+GQkJBVDAXY2dQuIRLBZVLb2diAgICKZDJwcHDV1dCZmpmsraWLjIkyMjFuka4AMktcXFgRERGhoZnRzcjp2cS9pYTBq4b38OZaQQn8/PuXgmaijXGip5cYEQpcQyHy6dxrhZiYmZTAwMDVu5ivpY+LgXXs7OobBAFid4fk07zFtZegu8zg4OA/Pz5PaHuljFmuJxgATHJMTEq7jVGqbmNQUE/eqaNmYFQ3gqSzNiavvrWTiHX7+PW2qpakl346CAPUsos2LyWgoKC8oHHo6eY1RlTJysNgYGCsp557psY6Ni6LbSiXrbkkGxJCjK9nMyyfYU3ZzbMTJC6kpaA7KwZEOy3cw6HOwKXs38qvr6sGXozu4dB9Z0mVNinGx8CcgUyulmiUbDeui3SVTEQhGAt1VQ1oTApbTT7KtLG6s6++spt9XC/n4dRiXVV8eXIqBgKVjIKYdT5qUBU3OTlWU1BibXRpaWlLVFpLQzoXFxYbFxJJPyZLPS5gSxoqKSdTPyZ8WgxHNSPq3L9lZmOKioTw8PDy8/FYWVb68fBCMR1nSyVmZmbqxsLz8/Pl5uP08/Knp6VnaGPm5ubv1NEAGSb29vWwmnrLsY3BlVrgyq3izbG7k1vi4uASFxywvL3o5uTlt7KEZBzJx73AwbnbwZ0jLjguIQT49e5PQiNaNjJ2bl/j07PTqIVENyq1o6E9T1+niFBGXXB3nq64urdsXksAERlFRUKjo6GVh5J6cmuqoaCgk3ZDOiaRTzxQOh3AqqRhYFyEko7a4+o1JzJHSEjw9vlyHxXRwsFqYWBsbGjg7POwjViQci1jSDtxWSqqGAm4hkO4ubDZvZfLzMYAAAAzMzP///97QjWbAAABAHRSTlP///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8AU/cHJQAAJAVJREFUeNrU3Qt8E9eZKHDFmCTGDyYYyScGGca2otoIyw5IjcdJIOArEyshDqmVErFOwsYbYidElF13mxpIWrIk7jphE7o4LXS38u16MbYijHkYKHm/Sh/Z0u2223jJze5ebvbe3O7tzW011hzPPTOjx8xopDkzelg+/QXKw9af4+9833fOjMYGNhujYY15dnZ2siEbn9uQ+U9ZbffOCsNzeh6ILWbPbHxM5rn4/FRwVjbceSw+PWWeTRzefBWfnpqUW60EQVIQfpSP4vMJXIKgAAQUScyCybwTn7aYpTNL8liCEH4NRs7nl7jBHsc6BSxJWkX/AjBiySfx+UnRzEKIooCQRzMYacoj8RpPLAwQ1jqrNPzkbN6IT5tnuZkFIBmWH6Q/4ylZnzjgriNTzKwoa4BZx5yLK+xdBEX6iZFZjGGFGa/UmsUVlN3SWT2LO8DI7Ok5FruNKIa92GKKzHQg6xKvwQZzgWyf6ziG7Hl8MApkq2euxU6LXYN4lsp0ftMubjrq0SImMp0tdGQ3OKtpAGL2/NyKWYKc1TjJ5jkWW4G2SYbEbPWcihtmgdZJJowVcymemiU1TjIBAIBOo93uds+J2Mzl2Fmtw7PGbbcbjRA6PV12e6/b3Zk7sYfPsdrHpHnNmjXV1Wsc7Xa7z+ghIAoWNO8WdyDbVRq9+AiYTWt4Jx1ulPEq3BY0704Ijb6KLIr5nZKOsFCYdMdUNd/Xdbp9FFGXLfGUsBkiZjM0Ju0WPvX1WilfZzbEDUKFJimtspRxZJ6qPs9W+GBXRcbFEbCOQIZOtdi2W1Y1QaMls+JqT7zrndXcXaiPYPvfUFRvBsVT/G7fDyDUWPWE3RNeGrECqi5DYrTdtxLcBnpEzwrzkyPECKk40B9I9uQEoOyBDIgtRoKClPYcwZ1xklyZRv/5FcWA+1PI/TlJECMjvBlazdWn0xI3jPnRJ9SQha1oQv2cBACKJIkRKhpHwUlU+tZMVYuGG/3GpGdkhDte4v5pKHda/RAQQYdbr/h0HQGpEcwpJbljLST1c1/vWIYgZ5FS5UpOg5u74IP+rRT30dypo9Vrd+sQnx4noer0OgmCn1IoP3zZ+w9tf/fd7x7b8w+YqwXNuGPSayX9FOQ+GzFyZHLqtDbxxxQgneqTir74I+Io342o3/3uC8ciY8+eb2vL/G77JJptvxBXQXtvAFfsQP14Ui36jFymI2UnWnv/a1ucGhM/reN42u0IjqC59lMkoLDEXPwmy7xWkl8jVrn17+TWqHid3oa4s7eLIHx1nepiSxeVLH4JP3flQPw7u/8dBcGx5GPwjufT2Xh09jb1qoktn1HQr+hFeRmQI/G5R/OayhoVP5fdfZ7lMz+krEmCga96kJvXtsSAnRPxebuVVMy/Vm56+dANTsI/YFqFAV7MnrjBbCShQuMywlVp0jNpX+Pm8iP8shbwMXgsW2J3cJZI8KLWAEDiymGL6KQErssH8ekpL+clCa4lAJEOhau4lMdxRn4oq0l8x+Cx5zMvPu/wcl0T4C8jci3gSKQyeNYoHPXB5zSK12VaXG3nuzw0n9KQ8DqUNzLaxHv2HHsqs2LLpOCVN8D2pGd82qJizw3Hvp1B8WmLl99eyBpgj706xWUi+JoW8eAdP8rkSWHDlA9KuZ7JNW6VY2rjs9rS8Zcze7YZqGDPczuBNcL+AOceKuOj2pLb02wWax7WMK7VAH7RdezDuRe7/xRffMPPMhYU+sU++/P44p/d8NTci+32pzUsvD+weSD2fYgNfgHelwdit5HF7t5u6PswD8QVFPsUdhhn8mK6/vuEYIDFzRbAnRdip4XFXHsvUmxeiOuaWMxJ3uPLDzHr62W34IB/5O/NEzFHxkkX/0YF8kWMyJt+pAp+viujQZHmfZu+uvvUwH96M6zIIzFbZxdtnl54UUG8xdfF5pOY9R3m4+Lx/8dtNMAdCeDH3Rme4vTvmPaZkOvXx3/xnWM/c93h2iMDPxegMnzzWAbu8f508IVfH0fjD/CFYy8Mgj3iw60fMVYfm3ditgu8jMCXAZ/p7gBwzx3RBPLiv8OM336ckTv/PyYfugzgy8c/53PDvz20Gw7uQWMQ7XZfYvNSzD55+fLLEM3z4yhwuQA5/ujlg3tuWPGLu8HCPBVvOH78KXA8cdy9+8M8FbPPIJyieEO+ijclE7P5Kz78kIL48uW8FX+IcEriT/JW3H182SNK4sN5K2aP7757nomfURQffSV/xfsfOqwg3v0n+SveFFt5T919992HL1/evXt35LKPMz/F3748chQhd5MQoB8funwZuZ86Dkq4c408EzcZuRteIRjpewQh736am+Yn//iPf/PV69GA11//lbwSc/cPVLjdbvZ//98PI30Fsj58fWzcgv7rzCcx0dV54b999atfRcaHH37g4YdF1th4gDDmkTjgg/WF37w+xXjgFvh/AnkVx24T/F9JtQ/c8i/ghzvroS+vVt7Kwg5wCxoPRAc/5d984JYfwn/54S0PXH/9z4f+4l8DeSQ+EQoVd/y+65ZbfhgdfArmsEK0fHPrUPHWC3kkvhGJhx4Lv/wfyULjP7ZDWLz9RN6IT2wvrC/eEebGXf9FabwcfgwWwuLyE/kivjE0VF9fH0454PZiWJhJcjriE1uLOwrr/1xFfF0Ikbd/IS/Ey9EXPFT/cxVxuDyU0VlOQ3wqtGNHKDT031OLwWvXhUL1aJZPzL2YC1Ak/lpq8bJl4a0ZJesXLw91FIeQ+NrU4o3D4eXor+3IWGDoFl8I1XcgSajjW2GVQL79H7m/V58psm5xObfs0IBLVcQ9K7iwQKUmQ3nZkEYqDvFiFXB4ujK8OpRBskFvnqjvKMQTtw6HrwtlkGzQGxP8sguFCofVxCi//WMog2RDejERKu5RFe9dIgQy9++D9WmTDfpigk/FmOIle1HZi5I7dqRL1iM+sTUaE1ji10Bk6WWGrEe8PFQ/FBXUT6uKw8Ot14VE5I7VJ3IsfjAeE3jiymmRGJW/jr/MrfgLW0Md9SEt4hU9j4nFKDF+LaficlFMoAlboS6+Hb4uEaOv0bU5FN+IUlRh/MWHWtXFYWJjeebIBs2JLZaK8cXLlq2UikOFQ3+UI/GJ7bHyrEG80bY6lDGyQWtii7Rs0QExwOHX4fJQwhj6Vi7EH6ClJo6J0HYscZh4NlEc6ngw++ITW8WpmBsr8cTTlQriwqEHsy5eHYqXZ2F8bRhL3DpcrkAurv8gy2KUJ7jds0TcgyUOg79QEId2/PZCdsXbQ8UdstdsxRSb/lxJHBraeiKbYlQ7Ouqlr7h941488UaXorhwqDyLYtRPiMszP8qnp/HEYbhDkVxfvDx74tXS8syP1djiHlivOMkdoRuzJZaXZ35ct2wJpnh6R8I/N5IvQqeyJF6ZuOyQuKcVU9w6VKxM7ijUuPpwxQ+GQrJUzI0wtjgMT33SUag8ySuzIkZTPBRKR9yzizX+fKtiJGsLZQN2FCtM8fYwxAWHly15ppO6VqmMoM97IfNipSku3gFvxxejWrPJTSmUvmKU98ozLv5C4hQX7oD1f6Rhjrm/ur6pQ2nthTTFBZ54OR9u0n3PjsLQcdwizXecr4V/8qFVISujTxTSkC8MmB2FtC3mTtBWfnDqLS1irtj8ZEYhxdXXa5pkA+a6k75SMfxLbrH8RIuY/7v76ncoBrKGDGfACwrZuqv/Of/7YewizW2dAPfjXyVOciH3uVdnVlwufOVEXSL/juQNmsRcIIfDbFNiWofovwczKw7JxX38G5XWaxPzPQgboIoVxNszmysuyMXlzgpBjF/yuB4Z9dJvsax9SEF8KrPiU3LxSuHen03axFwgIzFLFSaIl7MZFxfvkO75+d9/RghN7DF8e3gL+rAmWXtR2KGpezPgVTxZpwkDghhqAYf3bgw/gz6sgnhQmnh2XMh4J7RSno+H3HrEaJ3u5z6O6JQcag1pu9keS/yg/CgoIr59WJMY1ZD13Md1WU6JC4jG9xviVWnuhgOJ+J+4392ipeQJS48X2+3isBiyZ0OM8tsOcVIa4q8LvKVRHAavs4J4pXiKs/O8zeXSuKiv5xLoWysqtYl7WgXx78WJQusbJDHFJ8ol5MIhrnN5S1PJ45ce/8k88aq39feab5LE3ed9Yauwv4ntgB/UIV4R5EPMFf8811Kd2RJzR8eFQ8XxHTDa6PwE+7Qiei3SyoF/G1/EN+I/ylTHmdCN3IorjE/yKVZbkeZ3TtyniR/yL/fqeH+khpPCldwsF8ba8OU6xMRfrQ51xAr+aoued/lqEJ/YGhKl5frfshrbCi5ZFBd3xLJk+X9Ser7diZbz4w9C4iPvHf9DY5HmWuSh+IHh1v+06npDp6arCstDoktNhddqF0+LDrJOOfW9P1LrlRtRF1euQxxP6Tc26XzbhbarY1w/EDunL9dapNE2JBZTy3upzlyIUUuEJjnylV2tXdwaXXblL+l+G7VG8SnR4luNexFENMdD0VVH6H7egtYr6VxSjnT312kt0uHw1yKL4AOn/ncl67j2H51kHeLVQjpfPmZlcybmJ1k451yqta2IisvriEAOxVy6EK6SaS/SgnjrP1HpPLxA+10326OTrENczuWZb1FpPeVEu3h5ZJLLufMHrWLUr660pve0Be3iC/yBRbGekhfeOlS8/Wiab83Scb/bSmGSV+sQo23MNBHIuZjb84Vg4XKNpxVoLA3VH037kSG67jRF5MLQddqL9PLQkLNrTsT8LD+mXfzbHR2QmhMxt7O+Mayx5L3eugASvvS/yaLOe7wvnKrRIm5dUklAOHH1193sXIlZ34owVpF+vXXj9N7h4b3Tra9B+qpt6ZyJm7puUyl5ra2tK6Z7hmFPz7IV3Ab2sQEbbXCdfHOOxL3O//m0sri1dcn0XgRF0p7K6dZoVbzrvYWGPpoegAPr50RcQX1pUVkYvC4+7mmdnu7p4aDLpje2ysp36XuLFi16HtI03da3dC7EAerORYvKXieEm4tbp5ehOSV6pqdbEyb9rrLS99770iJ+XNM3gMiDbbfNgbjrCAKUtQoPIhjumV4in9NwWdlH730pIo2NX51E4gEw0J1zcS+4hhMr7PKe5qdULo2OOyeQmF4ManMt7qS+yL1+2e2xVcXNaHJobHzFxYnpCdu+3IoDxD/zr18mRKk6ND5cBk6MUtymnIqbfiq8vBZqZFw9yU/yAHyuO4diC/jKIr3jkI0X022DS3Mn3jL8U93gRQZoEMiDV7fkSrzeNAEfvUavmDYtFsQG0LgpR+JngQHSLQpp4J93fl1Iz+8euf+LScUnTYKYPgQ+786J+GXQSEP6ebnkizuhq++z792Lxp133rvz6+/+ShlNx8ICpbiluRAHbG0oBgdk4nt/Cl0To7GxN/i9e39FfP1+hQV6E207GRGjFLcvB+Ilg+i1bI2fS+b3Xdg3mjC89x8BOxMm+tF4WHBd3Kasi2fAAC+mRYid0DaqOPb6dr777r1S8Z+JwgJV65u6sywOUPxKF4uv+SmYGE06fmADX5fO8+e0KRoWNG0y1WZZ7BPyv+lQTHwncKUAc6MP7hTH80J68WBMbACLH8uq2AKEL2hbG/1nwuvfD22/HFUZEy6w8zfisOAjKxbKW7Io7qQO0VLxTmCS8UyRseyg+DddkLjzmlhYTEzExPRJl2F/9sTGq7RUvFMcwn2VC5btHQFWfhDAvOuRSqn5e0JwtKCOPi5GobytO1viuj6DVLyTEocwbKnxgytrZ4QxDswz31iyID4OuuDgUc58zX1vuxbHxSgr13ZnR+wGsawkiHe++/24F5iImrgXjRowPjNzgImPmYdcsK/5N4vu7C/7g0s0ySiUH8uKOJLYouKWRfe/ezS+uPpg3xVwZUY8qgDyPykiMx8dBACl7kqmDFX6+GgbpO/KhtgoWi6c+IvwbyNa2zAEI38N/NYZ6bA2z8wUMJKxazdA5aaGmbwqEqPGk96SeXHToEEirnn3bwWuC4LvH97FlMDmcZl4HMzMlDKysRCZdzP9rkMnaXFWpjdlWmwBIjB98iptO/L9g0t+6YLkpzX8PJqPzCQMq1kWFvzY3AMIM/SIQ7kRGLatz6w4lokjr2Cj977UEGgC3qmow3MuUWwmpGsvMn58+VOnhyR+L/qEV220poShLnZW0hKx6c2LbB3lLIkzQE2ieAa2yAM5NsgR8OhN8bgYbKOXZlLsG3lDIm413jNFkO0iQD+pAJ65ci6puH0s6P/kbXGK05Iw1MS9xDqxd1uZe8QDzBKA+TMlMQruIibp6AfDiw2iFKchYRjUMvFCMbj20s0WyiubO49ZSbwWri1lUoyqkcFGUYrDTxgqYqOvVgR+/BLjBQ75a4N+JfEMMZ5SzDBjILaHQnHxRndGxG7qLvEMM0UjRH/CF5gsVRR3Nc+kFjNlPYtjXRz67JkQB6ipbXHw25f6CWNibJq9iuAZs1VNzPxJrGKjfEHvy4C4ybhUtOgu9QOvwst6DiuLW4CqmFkRLU5cvqBvS1tcAcvi4JvKlMEMOaUsngEtquJLfx/dXLehPdm2TemKjYdFMbGun1QEl4CiJOIjVapiFBeLY60yjVf7UojrCFGeqC0iFMGMw1OaRNzcrC5mBqJx0cj9n3Ba4gD1iChPFDidyi8ZbEoCnqk6giF+2TYR7y+wQjm52P6ZOCbGQJIK5qxJJh63PolB/g5sjB14olBer1/cCT8X5QkH7E/yirAgmXgtOIAhXjdhi2+taYyeKKm4S9yy3U6OJetqiGQLD7VvOOJLhlhS5g4i1RsMQ9K96E2iZed1JntBc7A0qdjajiFmattstGjxqVbrZGKjuI1/BJYkez1v1Uya4vsMsT0Of/yyT5/YLd7Y1BJjSV+PaEkubh7DEV+KnxNxHRGtduiSROwUnYPQl8nkrydeeNYresRM7UBsevgAeVOP2CKZYjJ58ZIsPCsk1koSsgdLvI52DdCiDPeGHrFRPMXTKaa4ylsq3o02S8TjTixxAT3RJpnk27SLJVG8DaRYQEHx/qMFSqOihsASM9sWm2jxJC/VLpZM8bP+FC8mrXh+2UELxBM/bogfePKT3K1V3Ck+Mb3Jmmr9gI8k3do5XeJ1dPzyCH8k/qZWsa9NJP4yTLElLiElNfqcLFn4S7DEZdzFFVqUk2s1igPD4lOrg95UG2KvpEaPE3pKCMNwF1dik8zN93pt4jrRSSb9NpnqVcfGSqU7fn3i2jbRV5XrLt7UJibEBfpZMtVLOdtlYVCjS3y7WHzIlTpbJIorxKmN/n4w1UvJd0zWKj1Fj1l3yCR6SReaMU1iu/hE+m3Qn+KVisAB+UZJl7is0SY+t59IWUQSxc4B0UevAKleqd1ZkHDYpkd8SSLm1t5dGsSdkqBImSnQwpOJZckCV8xIxPTg4lT5LUHcK84U2whHqhfyVhXJjwdndDQWDPPcoFjM3SGgQewTV+jnU5UPLlVEktt4/FRFl7gW0rKw2I8vloZx6l4GFEXEsam1jusSr5OIubDYhy+WfOzRlLmNgcyMTHzlXCbEKCyWYosrxBG1bdaROlUkiGXpDbMVYsqkYtTLvYEtdotX7eOpw7jKG03H/mj4VlkzIaZdjck7zpTijWTqQ/axA/LwlaU3oh+TLBNPXE2+9FKKp1PHYdBckLDgoK7GQi4+NJi8GUopDqauAM72RDGQ7PSOOPSJUX4L44oDov3H204HprjrnHJ6wy56MjE92LhUT3arBanDkCwpSkgRR6oyIr7a9gauuFv0setUljpkShPE0vSGeWKRKF5so3HF+wcHcFOFSDxuVd7qYZcQuRhl5P24YtEmcYVTu3jcmhExDQx6xJ8GccU1sTRc49dVQhLEtkP7cFfe1fgNJmNjDF5bIU7DUI+4f1AubmvDFsc3iW87q3SI/S06xO02OmHpLdUurnW2Y4uJGuWEjFn0EsWNg9ji+La21o8vjjulCRlTbK6Ui2m4DVf8nA03HYvFcac0IWOKx5YliF0DuOKNusRx57kuHUVPQWxr7MYU18Yai1ZdYmlCbvZhiZ2PJIgn2vZjipfGUuOK3fjiuLNG0iE3f6pX3KZD/IhTj1iakLGuTTOM/246Mb3dhineFyt6WsRrwYxihzxuPYBV8soSxI3J3hSXQqzWVjBEf6nCzEoSsn7xgAtbPBE9Ylk2qxZ97aUKpe6I5GKOvwCngDgTxTTEFseK3jK1zORxFCnMrDQhp96NpxQvzbxYfFAYLyHSDhmWYoirvApi8DymeEvsnFFV7PAUqCZkOINxW8jYmILYthFTvB9fXEIeUBC3CGmjZm0kWjCWXtCclnhgEFfMgNLkCTkS2NZxjKXnbFcSP4crpiG2WHThRiQmeOsVc0RcpFe8WLO4bUw9/koVSohw+SYSJs3NGEsPMgritjZMcTftMuCKHZ4ihRIiWGNijKWXnpiNXXJVF/cTBQq7kGa+3zRfiTQWM6pLr4Rk7suRmIEHFEqIENKRwEY/FagXEGZdOuI3ouKTQUbD0osfvQnpLSJu8c+UZlu8NFr0Gp0YibRUoThDcZ+MfqG+gJXF67MgFl37N1+RpTcYa5EO6BTv1yo2+BkNS0+UkIXuDcbiWy2QvVXpie+KtUIYxyPxpdfil6W3SGePKkmp6mpITxxv3lzqt6AQ/QoJWbh8E0keiI8hrs2M2KZ+2OCtKk3s6cf9IjGKbzUxKMqUGCMhV3l/rLBbgqJfo/guVS156Ym3xMSH1E/Y252xQL5iliaLSLpTT8hFQFF89SSueH/0KRP0AInTxCgkZD5ZRH8N1cSogDA3KfRujdji+Jk3KMJYeqWJCZnvLKJiogZDTCvs82gdYpsDY+kVJCZkPllEf32kSkVsDiqJD9mSvDlLQSx6p7F6Z2EOHkjskPkbOKNi1Q4ZlbxLSmH8Bm5fsT9+TaKRwFh6jMLxFWyJi81XStWaE1l7PHDVZhtwDbyJK3aLrkkA1RqCFnpRQofMb0Oicz5uLVUtIBLxVTBxqLERJLux0JDylkKTWXWSyf7Ei9PCqoOYRxZILGroB2yuk2107bNdv8A98Ra//5xe7MFYek8mdMjC0ouK/f2qJe+1gch1T8MEbDPAvtFbNdzZVCe99axIvepFr+qJEjK/9KJRYnWolrzNJiC8xx2YDOhFRzWJiWfFMWVSff9XCWAKEg+DuHuno1GicurNlbwFJuFpRMDUNkD/vTZxBfWY5NxZPVuQ7U8miq80x8Uql9O5ArJA9GSJtlEkLsAX+0Zlt2aoZotgkClNSG/c7ZDRRkPldnpOXCl51ggSv4ItDlADsgsoqkWkn2R+nHA6zwVyLK6hasmTPh0FToxWnsUV98ovEDeq9xZk/4HE03l/VVyc+qIeKnkFUvEwWoYLMcX7Rc/7iW5EqrDDQtRvzpyrirdGXWaVXd4u2QNywGCKtScRb/kONCRc81FtOftBJCxkt+fFVqLZo1JAdsmf6YMycmUDhvgu8QOKYpd84BrVjrPqgLzflL6TBaiIN8sfQ2SCttHKXariN2laGhSGQ6ODwDWoemxRRQhhMW5VFpdCtQKS+OQk7vlgn7yvIt5Hx99Jstjm4jK6a9g0+gmlukEF7T+W9ZvaxAsSH/ZkAtwjzV45m1K8ZemXYXQAW+yBTAvtqs3FWGS3B+XvNB0fH69REfejbL1M6flUgH/E0icF72O856ZA/HCjCSqgWkWKgHBlT5zeuOsgzX6rFfhrUoq5AqL8TK1BKMzaJwWq77khxA+8MhlZn1c1wQmHAOK7QdB+ei33IKS1XfB3MHUnFUvHsieZ2aLPNju4ueBsqo6eAJJ/qZ3tVK0iJfAbsvTWDJtnmj2l3Pid1ZO6gOyKLTfQJ0FP9MHh6OwtWLKQH7cqiCmbZNG6UbOhetTi5d/Sy6W3tfzWvwV2HZmCOPfyIvErcaELJpjBsE38WwsV3sEimeI+I/9WZNXtXuyUexxyOa7rSgskghhgLh1fjk7jsA3lCCB7jqCtDyB1n5AKbKMvJYjXQpN8ilnWWKVeRSLprasLcjWjn/GaGUxxpHOrPOrcXcnlNSh/NN+Eqa8PACGLnZWLXwGSRzu6jggNknoV4Z9tArmdh/9cib+KwR2gKLrwetCX8+yuSu7BexAoPrCxD/ygQbby3l8AXNJq+a/CH1CqbTKo49NbDZipIkEQG4wKyMLoQ9f47wZwdtdBPk3AQVtiVfllgzRXnN38Ayl4AppejTT6QfUEx6e3K10zBQ4HPhjtmSI12kREGdw8ozWHokOy5kyuvz4ryW5nF1b2yZ72OezaHN1MYXRwJWtrxs/BlgOMloEKSKRG9zWJKAdjDzdzRarvRB9RIsnHyIuWqfRZiX2ueJfq/Fh17R1GqcL66ZOawIzDw4wK0wQk30vm1ujM9w0LS46yB8QV5H3kdckmGCXH0c3xQwHVumcmaoCZLNIGRul41yg0mUwoAuXf6aThpYVLImPhrdIq3bCZe16jNHWjMHeNVr4vekey6jHAWD8B2rWCoXkh19K6Rgdxv12h4exLCyYGQcLTSW3cA2FfEr9DCwPTbmY0i1EsFGxeYKOwvzeLoRIlkoTH1ZpcLtPoEslWqy7IpDvag2Pyf5JTqFBsw8cz2E/yWmLqG0RlsK/PFBs2F0rgC2SHHBVkml7HLAiOjclKkVPH99o8e1BYkn3AFf2fy7bglcR9IfFROt4qkhxDq/KMUZqr4QbtYrZBeiDDLUzF/ZWv7ol0vFzdbuiWtYElBKtDzN4aJR9c8kqKE7rermp93CLBW93J3VBsl4gdWf1+pp3UO7q8Y4CoYqob7hG+/lJx0JFNMUu4dXlnp9559WK8+5aInZasin1rtHpLxsCRj6RrSyqGr2ZVXNek0euFnjUX5Y8faZe0QdkVu403a4kHD/SWVF9kU4nNwQ1ZFbNwFT7YDLwlTCJYKvboWHiaxBR269vPP/VUASwVkx9lWWz8hmJ1SNjTFQWFbdM9Sp/DId5/rMqy2DeepCeXB4TwGFwlMGuPNBZmB/eRnVkW2+3JDs7EvyQjT25RBLNPUC2rVqHiWUT0o27+TNbFq9TEJd7oY3CTYZp8qLcUPszZ/kSWxW6jUp1uJ5n+duG8qsiLMhr//6rvSVrsYSd7ht8XtkPm1SyLA9SZxE2EGRUuCnJHbFzFiBxr3Hwx+WdpMrKd/IodIbIuZp2JnQXpYCBbQcDgmDM6v0zFE6n/3R9FzkODDJttcdPfKFxnqoZI0dVk7w1sePUMN9Qmzh65hko4si92Jxy/mT3VFwmNOeoeQsjgXvOqrIsTj99m7RdZo1vT5+iudpCR0/kciLk9j2T1wWpWq/hm7pYzIS2+k33xN0YqZJktgHbZmr5t7ato50EKyRCeyb6YpSoaJLnNqz0/oZ1HZOnBQA7EvibJ9tRj1v6KFajJjGTGhhyILdJsQbZof8VVDBFZv053DsQBya1ORVDHaj9TFD1dyolY0t8y7YSO1R6I3TeUG7HdK6kf92h/xQ0ec07FblJyXH1RxxzHrsDmRiwJZKeenaUltmfJjXgDIdpaEh/reEX773IrftUrOtTRkyrYJkuOxWavKLnpKbNGd47Fom1du/MJXeJo2SQqciIugukdmyFxdH8L2ZyImbjY7J0f4niyGBvTcdDHdllyLXaKxHpeMXbqMeXMkTh+p0cwPXG7MUfi+JOcnO1pidfMO/GYPUdiczBjYksgJ+J4CUlT7LHDznkhtnStil5Fr2NzLCb69byi2xgRgy4212LIpCXWt/lPT3yzPnGkE3qVzZG4n0irPUbiyIdfzJU43gpxh25piNmci9Fk63nFTmLOxCigdb0k+viKd848caZi/ojHDqPYQD93BXIsdugUU6hyVFCdLITOztyKUUukS2wxGiGEPjd3a2PFfBB3UsJ9mG7+x0AuxUF9YmfkLSe9/I9duRSj7ZMOcG/0TTJ24Sd33ouJqNgn/NSUQzEo0SHujL0RSQhnaMyhGOopW24oGzkUt5PzTVzlnG9iRtccB+Rie7bF3WnGMUvJxHXZFrPcs83SEftk4oqsiytiuyaoa+MjC2TtNyBrFq8qAmmJ2SYJuDP74jPiONa1uXQ7Y0XEp6ND1iy+J20xKnxuAja53e6cdPTcIf07nVHxBlbnCHTq/Ujt4m4Gckk5rTlOa2gWsyJxf8O8ELPQPcXfIAGrpG/3yl9xlyfa45LV80MsqgLueSe2zBNxwKe/xs6JOOBMo4+ZE7FR1BdY5oPYLu5kmuaBWNotOueBmJD2t4G8F9tlW4jefBcHqHQ3lrkWN8F5Ju6E803sm2/ixCnOd3GdMWHkPlf8fwEGACvGTbqForDWAAAAAElFTkSuQmCC" /></p>
-<p>Тъй като вече свършихме цялата трудна работа, екземплярът е много проста.
+<p>Тъй като вече свършихме цялата трудна работа, екземплярът е много прост.
 Дефинирахме и функцията <code>fail</code>, която е същата, както е за списъците, така че ако има неуспешно съпоставяне с образец в <code>do</code> израз, настъпва неуспех в контекста на вероятностен списък.</p>
 <p>Важно е също да проверим дали законите за монадите важат за монадата, която току-що направихме.
 Първият казва, че <code>return x &gt;&gt;= f</code> трябва да бъде равно на <code>f x</code>.
