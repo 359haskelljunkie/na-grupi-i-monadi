@@ -544,16 +544,17 @@ body.dark-mode img.full-opacity {
 }
 
 
-/* По-едър шрифт за четене (2026-12-18, оплакване че е дребен):
-   оригиналът е 14px текст / 12px код; вдигаме на 17px / 14px,
-   заглавията и подточките в съдържанието съответно. Композицията,
-   ширината и малкият лицензен ред най-долу не се пипат. */
-body{font-size:17px;line-height:28px}
-h2{font-size:23px;line-height:27px}
-h3{font-size:19px;line-height:23px}
-pre>code{font-size:14px;line-height:19px}
-.label{font-size:17px}
-.chapters>li>ul>li>a{font-size:18px}
+/* По-едър шрифт за четене (2026-12-18, оплаквания че е дребен):
+   оригиналът е 14px текст / 12px код; първо 17px / 14px, сега още
+   една стъпка на 19px / 16px, заглавията и подточките в съдържанието
+   съответно. Композицията, ширината и малкият лицензен ред най-долу
+   не се пипат. */
+body{font-size:19px;line-height:31px}
+h2{font-size:25px;line-height:30px}
+h3{font-size:21px;line-height:26px}
+pre>code{font-size:16px;line-height:22px}
+.label{font-size:19px}
+.chapters>li>ul>li>a{font-size:20px}
 /* Наши добавки върху автентичната тема: малка дискретна атрибуция най-долу */
 .attrib{margin:35px 0 0;padding-top:10px;border-top:1px solid #e5e5e5;font-size:11px;line-height:15px;color:#888}
 body.dark-mode .attrib{border-top-color:#404040;color:#999}
