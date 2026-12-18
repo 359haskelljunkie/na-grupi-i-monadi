@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Магазин | На групи и монади</title>
+<title>Магазин | На групи и монади</title><!-- v3 gallery fullscreen -->
 <meta name="description" content="Книгите на „На групи и монади“: теория на категориите, Haskell и задачи.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,7 +34,7 @@ h1.shop-title{font-size:56px;font-weight:200;letter-spacing:-.03em;line-height:1
 .detail .panel{aspect-ratio:4/5}
 .detail .panel img{max-width:94%;max-height:94%}
 .thumbs{display:flex;gap:10px;margin-top:12px}
-.thumbs img{width:76px;height:76px;object-fit:cover;border-radius:8px;cursor:pointer;opacity:.55;transition:opacity .2s}
+.thumbs img{width:96px;height:96px;cursor:zoom-in;object-fit:cover;border-radius:8px;cursor:pointer;opacity:.55;transition:opacity .2s}
 .thumbs img:hover,.thumbs img.active{opacity:1;outline:2px solid #111;outline-offset:2px}
 .back{display:inline-block;margin-bottom:36px;color:var(--grey);font-size:16px;cursor:pointer}
 .back:hover{color:var(--ink)}
@@ -125,7 +125,7 @@ function openBook(i){
  window.scrollTo({top:0});
 }
 let curGallery=[],curIdx=0;
-function swap(el,src){document.getElementById('main-img').src=src;curIdx=curGallery.indexOf(src);el.parentElement.querySelectorAll('img').forEach(t=>t.classList.remove('active'));el.classList.add('active');}
+function swap(el,src){document.getElementById('main-img').src=src;curIdx=curGallery.indexOf(src);el.parentElement.querySelectorAll('img').forEach(t=>t.classList.remove('active'));el.classList.add('active');openLightbox();}
 function openLightbox(){const lb=document.getElementById('lightbox');document.getElementById('lightbox-img').src=curGallery[curIdx];lb.classList.add('open');}
 function closeLightbox(){document.getElementById('lightbox').classList.remove('open');}
 function stepLightbox(d){curIdx=(curIdx+d+curGallery.length)%curGallery.length;document.getElementById('lightbox-img').src=curGallery[curIdx];const m=document.getElementById('main-img');if(m)m.src=curGallery[curIdx];document.querySelectorAll('.thumbs img').forEach((t,j)=>t.classList.toggle('active',j===curIdx));}
