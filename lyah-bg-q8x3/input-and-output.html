@@ -182,7 +182,7 @@ HEEY
 <p>Помните ли <code>let</code> свързванията?
 Ако не, опреснете паметта си за тях, като прочетете <a href="syntax-in-functions.html#let-it-be">тази секция</a>.
 Те трябва да бъдат във формата <code>let <em>bindings</em> in <em>expression</em></code>, където <code><em>bindings</em></code> са имена, които да бъдат дадени на изрази, а <code><em>expression</em></code> е изразът, който трябва да бъде оценен и в чийто обхват са тези имена.
-Казахме също, че в списъчните нотации и в GHCi частта <code>in</code> не е нужна.
+Казахме също, че в списъчните нотации (list comprehensions) и в GHCi частта <code>in</code> не е нужна.
 Е, можете да ги използвате в <code>do</code> блокове по доста същия начин.
 Вижте това:</p>
 <pre><code>import Data.Char
@@ -254,7 +254,7 @@ reverseWords = unwords . map reverse . words
 Ако сте се занимавали с императивни езици като C, Java или Python, вероятно си мислите, че знаете какво прави този <code>return</code>, и има голям шанс вече да сте прескочили този наистина дълъг абзац.
 Е, ето каква е работата: <strong>този <code>return</code> в Haskell всъщност изобщо не е като <code>return</code> в повечето други езици!</strong>
 Той има същото име, което обърква много хора, но в действителност е доста различен.
-В императивните езици <code>return</code> обикновено приключва изпълнението на метод или подпограма и го кара да връща стойност на извикващия код.
+В императивните езици <code>return</code> обикновено приключва изпълнението на метод или подпрограма и го кара да връща стойност на извикващия код.
 В Haskell (по-конкретно в IO действията) той прави IO действие от чиста стойност.
 Ако мислите за аналогията с кутията отпреди, той взема стойност и я опакова в кутия.
 Полученото IO действие всъщност не прави нищо, то просто има тази стойност, капсулирана като свой резултат.
@@ -323,7 +323,7 @@ putStr (x:xs) = do
     putStr xs
 </code></pre>
 <p>Вижте как можем да използваме рекурсия в IO, точно както можем да я използваме в чист код.
-Точно както в чист код, дефинираме граничния случай и след това мислим какъв всъщност е резултатът.
+Точно както в чист код, дефинираме базовия случай и след това мислим какъв всъщност е резултатът.
 То е действие, което първо извежда първия знак, а след това извежда останалата част от низа.</p>
 <p><code class="label function">print</code> взема стойност от произволен тип, който е екземпляр на <code>Show</code> (което означава, че знаем как да я представим като низ), извиква <code>show</code> с тази стойност, за да я превърне в низ, а след това извежда този низ на терминала.
 По същество тя е просто <code>putStrLn . show</code>.
@@ -454,7 +454,7 @@ main = forever $ do
 <p><code class="label function">forM</code> (намираща се в <code>Control.Monad</code>) е като <code>mapM</code>, само че параметрите ѝ са разменени.
 Първият параметър е списъкът, а вторият е функцията, която се прилага към всеки елемент на този списък, след което получените действия се обединяват за последователно извършване.
 Защо това е полезно?
-Е, с малко креативно използване на ламбди и нотация <code>do</code> можем да правим неща като това:</p>
+Е, с малко креативно използване на ламбди и <code>do</code>-нотация можем да правим неща като това:</p>
 <pre><code>import Control.Monad
 
 main = do
@@ -494,7 +494,7 @@ red
 orange
 </code></pre>
 <p>Всъщност можехме да направим това и без <code>forM</code>, само че с <code>forM</code> е по-четливо.
-Обикновено пишем <code>forM</code>, когато искаме да приложим функция към всеки елемент на списък и да обединим за последователно извършване някои действия, които дефинираме на място, като използваме нотация <code>do</code>.
+Обикновено пишем <code>forM</code>, когато искаме да приложим функция към всеки елемент на списък и да обединим за последователно извършване някои действия, които дефинираме на място, като използваме <code>do</code>-нотация.
 В същия дух можехме да заменим последния ред с <code>forM colors putStrLn</code>.</p>
 <p>В този раздел научихме основите на входа и изхода.
 Научихме също какво са IO действията, как чрез тях се извършват входно-изходни операции и кога всъщност се извършват.
@@ -518,8 +518,8 @@ orange
 Когато направим <code>foo &lt;- getContents</code>, то не прочита целия вход наведнъж и не го съхранява целия в паметта, преди да го свърже с <code>foo</code>.
 Не, то е мързеливо!
 То ще каже: <em>„Да, да, ще чета входа постепенно, когато наистина ви потрябва!“</em>.</p>
-<p><code>getContents</code> е наистина полезно, когато подаваме през конвейер изхода от една програма към входа на нашата програма.
-В случай че не знаете как работи конвейерът в Unix-подобните системи, ето кратко въведение.
+<p><code>getContents</code> е наистина полезно, когато подаваме през тръба (pipe) изхода от една програма към входа на нашата програма.
+В случай че не знаете как работи тръбата в Unix-подобните системи, ето кратко въведение.
 Нека направим текстов файл, който съдържа следното малко хайку:</p>
 <pre><code>I'm a lil' teapot
 What's with that airplane food, huh?
@@ -539,7 +539,7 @@ main = forever $ do
     putStrLn $ map toUpper l
 </code></pre>
 <p>Ще запазим тази програма във файл <code>capslocker.hs</code> или нещо такова и ще я компилираме.
-И после ще използваме Unix конвейер, за да подадем съдържанието на текстовия файл директно на малката ни програма.
+И после ще използваме Unix тръба, за да подадем съдържанието на текстовия файл директно на малката ни програма.
 Ще използваме помощта на програмата GNU <em>cat</em>, която отпечатва файл, подаден ѝ като аргумент.
 Вижте това - ето, готово!</p>
 <pre><code>$ ghc --make capslocker
@@ -555,7 +555,7 @@ WHAT'S WITH THAT AIRPLANE FOOD, HUH?
 IT'S SO SMALL, TASTELESS
 capslocker &lt;stdin&gt;: hGetLine: end of file
 </code></pre>
-<p>Както виждате, свързването на изхода на една програма (в нашия случай това беше <em>cat</em>) с входа на друга (<em>capslocker</em>) чрез конвейер се прави със знака <code>|</code>.
+<p>Както виждате, свързването на изхода на една програма (в нашия случай това беше <em>cat</em>) с входа на друга (<em>capslocker</em>) чрез тръба се прави със знака <code>|</code>.
 Това, което направихме, е общо взето еквивалентно на това просто да стартираме <em>capslocker</em>, да напишем хайкуто си в терминала и после да подадем сигнал за край на входа (това обикновено се прави с натискане на Ctrl-D).
 Все едно стартираме <em>cat haiku.txt</em> и казваме: „Чакай, не отпечатвай това в терминала, подай го на <em>capslocker</em> вместо това!“.</p>
 <p>Така че това, което по същество правим с това използване на <code>forever</code>, е да вземем входа и да го преобразуваме в някакъв изход.
@@ -630,7 +630,7 @@ i'm short
 so am i
 short
 </code></pre>
-<p>Подаваме през конвейер съдържанието на <em>shortlines.txt</em> на <em>shortlinesonly</em> и изходът съдържа само късите редове.</p>
+<p>Подаваме през тръба съдържанието на <em>shortlines.txt</em> на <em>shortlinesonly</em> и изходът съдържа само късите редове.</p>
 <p>Този шаблон - да прочетем низ от входа, да го преобразуваме с функция и после да изведем резултата - е толкова често срещан, че съществува функция, която прави това още по-лесно, наречена <code class="label function">interact</code>.
 <code>interact</code> взема функция от тип <code>String -&gt; String</code> като параметър и връща IO действие, което ще прочете входните данни, ще приложи функцията към тях и после ще отпечата резултата на функцията.
 Нека променим програмата си, за да използва това.</p>
@@ -647,7 +647,7 @@ shortLinesOnly input =
 <pre><code>main = interact $ unlines . filter ((&lt;10) . length) . lines
 </code></pre>
 <p>Уау, наистина сведохме това само до един ред, което е доста готино!</p>
-<p><code>interact</code> може да се използва за създаване на програми, които получават данни през конвейер и после връщат някакъв резултат, или за създаване на програми, които четат ред от потребителя, връщат някакъв резултат въз основа на този ред, после четат следващ ред и т.н.
+<p><code>interact</code> може да се използва за създаване на програми, които получават данни през тръба и после връщат някакъв резултат, или за създаване на програми, които четат ред от потребителя, връщат някакъв резултат въз основа на този ред, после четат следващ ред и т.н.
 Всъщност няма реална разлика между двете, зависи само от това как потребителят трябва да ги използва.</p>
 <p>Нека направим програма, която непрекъснато чете ред и после ни казва дали редът е палиндром, или не.
 Бихме могли просто да използваме <code>getLine</code>, за да прочетем ред, да кажем на потребителя дали е палиндром и после да извършим <code>main</code> отново отначало.
@@ -659,7 +659,7 @@ shortLinesOnly input =
 <pre><code>respondPalindromes contents = unlines (map (\xs -&gt; if isPalindrome xs then &quot;palindrome&quot; else &quot;not a palindrome&quot;) (lines contents))
     where   isPalindrome xs = xs == reverse xs
 </code></pre>
-<p>Нека напишем това в point-free стил.</p>
+<p>Нека напишем това в point-free стил (без посочване на аргументите).</p>
 <pre><code>respondPalindromes = unlines . map (\xs -&gt; if isPalindrome xs then &quot;palindrome&quot; else &quot;not a palindrome&quot;) . lines
     where   isPalindrome xs = xs == reverse xs
 </code></pre>
@@ -681,7 +681,7 @@ not a palindrome
 Това е така, защото Haskell е мързелив и иска да отпечата първия ред от резултатния низ, но не може, защото все още няма първия ред от входа.
 Така че щом му дадем първия ред от входа, той отпечатва първия ред от изхода.
 Излизаме от програмата, като подадем сигнал за край на входа.</p>
-<p>Можем също да използваме тази програма, като просто подадем файл през конвейер на нея.
+<p>Можем също да използваме тази програма, като просто подадем файл през тръба на нея.
 Да кажем, че имаме този файл:</p>
 <pre><code>dogaroo
 radar
@@ -689,7 +689,7 @@ rotor
 madam
 </code></pre>
 <p>и го запазим във файл <code>words.txt</code>.
-Ето какво получаваме, като го подадем през конвейер на програмата ни:</p>
+Ето какво получаваме, като го подадем през тръба на програмата ни:</p>
 <pre><code>$ cat words.txt | runhaskell palindromes.hs
 not a palindrome
 palindrome
@@ -739,7 +739,7 @@ I think you need a new one!
 Нашата програма се състои от няколко IO действия, залепени заедно с <code>do</code> блок.
 В първия ред на <code>do</code> блока забелязваме нова функция, наречена <code class="label function">openFile</code>.
 Това е нейната сигнатура: <code>openFile :: FilePath -&gt; IOMode -&gt; IO Handle</code>.
-Ако прочетете това на глас, то казва: <code>openFile</code> взема път до файл и <code>IOMode</code> и връща IO действие, което ще отвори файл и чийто резултат ще бъде манипулаторът на отворения файл.</p>
+Ако прочетете това на глас, то казва: <code>openFile</code> взема път до файл и <code>IOMode</code> и връща IO действие, което ще отвори файл и чийто резултат ще бъде дръжката (handle) на отворения файл.</p>
 <p><code>FilePath</code> е просто <a href="making-our-own-types-and-typeclasses.html#type-synonyms">типов синоним</a> за <code>String</code>, дефиниран просто като:</p>
 <pre><code>type FilePath = String
 </code></pre>
@@ -754,24 +754,24 @@ I think you need a new one!
 <p>Накрая <code>openFile</code> връща IO действие, което ще отвори указания файл в указания режим.
 Ако свържем резултата от това действие с име, получаваме <code>Handle</code>.
 Стойност от тип <code>Handle</code> идентифицира отворения файл и състоянието на работата с него.
-Ще използваме този манипулатор, за да знаем от кой файл да четем.
-Би било глупаво да отворим файл, но да не свържем получения манипулатор с име, защото нямаше да можем да направим нищо с файла.
-Така че в нашия случай свързахме името <code>handle</code> с манипулатора.</p>
+Ще използваме тази дръжка, за да знаем от кой файл да четем.
+Би било глупаво да отворим файл, но да не свържем получената дръжка с име, защото нямаше да можем да направим нищо с файла.
+Така че в нашия случай свързахме името <code>handle</code> с дръжката.</p>
 <p>В следващия ред виждаме функция, наречена <code class="label function">hGetContents</code>.
 Тя взема <code>Handle</code>, за да знае от кой файл да вземе съдържанието, и връща <code>IO String</code> - IO действие, чийто резултат е съдържанието на файла.
 Тази функция прилича много на <code>getContents</code>.
-Единствената разлика е, че <code>getContents</code> автоматично ще чете от стандартния вход (тоест от терминала), докато <code>hGetContents</code> взема манипулатор на файл, който ѝ казва от кой файл да чете.
+Единствената разлика е, че <code>getContents</code> автоматично ще чете от стандартния вход (тоест от терминала), докато <code>hGetContents</code> взема дръжка на файл, която ѝ казва от кой файл да чете.
 Във всяко друго отношение те работят по същия начин.
 И точно като <code>getContents</code>, <code>hGetContents</code> няма да се опита да прочете файла наведнъж и да го съхрани в паметта, а ще го чете на части, при поискване.
 Това е наистина готино, защото можем да третираме <code>contents</code> като цялото съдържание на файла, но то всъщност не е заредено в паметта.
 Така че ако това беше наистина огромен файл, извикването на <code>hGetContents</code> нямаше да запълни паметта ни, а щеше да чете само това, което му трябва от файла, когато му трябва.</p>
-<p>Отбележете разликата между манипулатора, използван за идентифициране на файл, и съдържанието на файла, свързани в нашата програма съответно с имената <code>handle</code> и <code>contents</code>.
-Манипулаторът е просто нещо, по което знаем кой е нашият файл.
-Ако си представите цялата си файлова система като наистина голяма книга, а всеки файл е глава в книгата, манипулаторът е отметка, която показва докъде сте стигнали с четенето или записването в главата, докато съдържанието е самата глава.</p>
-<p>С <code>putStr contents</code> просто отпечатваме съдържанието на стандартния изход и после извикваме <code class="label function">hClose</code>, която взема манипулатор и връща IO действие, което затваря файла.
+<p>Отбележете разликата между дръжката, използвана за идентифициране на файл, и съдържанието на файла, свързани в нашата програма съответно с имената <code>handle</code> и <code>contents</code>.
+Дръжката е просто нещо, по което знаем кой е нашият файл.
+Ако си представите цялата си файлова система като наистина голяма книга, а всеки файл е глава в книгата, дръжката е отметка, която показва докъде сте стигнали с четенето или записването в главата, докато съдържанието е самата глава.</p>
+<p>С <code>putStr contents</code> просто отпечатваме съдържанието на стандартния изход и после извикваме <code class="label function">hClose</code>, която взема дръжка и връща IO действие, което затваря файла.
 Трябва сами да затворите файла, след като го отворите с <code>openFile</code>!</p>
 <p>Друг начин да направим това, което току-що направихме, е да използваме функцията <code class="label function">withFile</code>, която има сигнатура <code>withFile :: FilePath -&gt; IOMode -&gt; (Handle -&gt; IO a) -&gt; IO a</code>.
-Тя взема път, <code>IOMode</code> и функция, която получава манипулатор и връща някакво IO действие.
+Тя взема път, <code>IOMode</code> и функция, която получава дръжка и връща някакво IO действие.
 Тя връща IO действие, което отваря файла, извършва желаната операция и после го затваря.
 Резултатът на върнатото IO действие е същият като резултата на IO действието, което връща функцията, която ѝ даваме.
 Това може да звучи малко сложно, но всъщност е много просто, особено с ламбда. Ето предишния пример, пренаписан с <code>withFile</code>:</p>
@@ -783,9 +783,9 @@ main = do
         putStr contents)
 </code></pre>
 <p>Както виждате, той е подобен на предишния код.
-<code>(\handle -&gt; ... )</code> е функцията, която взема манипулатор и връща IO действие, и обикновено се записва така, като ламбда.
+<code>(\handle -&gt; ... )</code> е функцията, която взема дръжка и връща IO действие, и обикновено се записва така, като ламбда.
 Причината да трябва да взема функция, която връща IO действие, вместо просто да взема IO действие, което да извърши, а после да затвори файла, е, че IO действието, което бихме ѝ подали, нямаше да знае върху кой файл да работи.
-По този начин <code>withFile</code> отваря файла и после подава манипулатора на функцията, която сме подали на <code>withFile</code>.
+По този начин <code>withFile</code> отваря файла и после подава дръжката на функцията, която сме подали на <code>withFile</code>.
 Тя получава обратно IO действие от тази функция и после създава IO действие, което прави същото, но накрая затваря файла.
 Ето как можем да направим собствена версия на <code>withFile</code>:</p>
 <pre><code>withFile' :: FilePath -&gt; IOMode -&gt; (Handle -&gt; IO a) -&gt; IO a
@@ -797,21 +797,21 @@ withFile' path mode f = do
 </code></pre>
 <p><img alt="филийка с масло" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAFoCAMAAABT1/Z9AAAABGdBTUEAAK/INwWK6QAAABl0RVh0U29mdHdhcmUAQWRvYmUgSW1hZ2VSZWFkeXHJZTwAAAMAUExURf780eahnqZjAjBIeG9uWZNOaD1bmP/+5CkpAJ6dgL69mY+PM8LCgHaTt3FxAG6R2cgjI19eS4yYRHV0L97cs8zMgOXlv9+AgFJ8zxcXAJubKH9+Zs7MptjWgPPQ0AgJBGlpAG+e+j8/M9jYno6Ncjg4ACM1Wa6tjLe2Y/792evrz///8vbg4I+PAMxQUOzs0XMBAN3dxM7NtJ2+/7E7O+7swE1NLqKiML+/vuKRj1MBAMbGb19fAO/v5src/4WFAEJCAC8BAU9OQLIyAb69pLKxM///+vb0wvLVsIhdm6+eiLi4T3pwvBkmP+/v71Rrl39/ftnZoEdqr9/f3p+fD86rhOvAwMMQEJ+fnoGBHFZWAHMyLuflp66tlP//9pqv2h8fGcfGlf/+7N3d0CgoEI+PgLkWAJ81WaioYC8vJp6ecT8/P15dUc/OwI2bt7+/sY+PjkxMAI4AAJ9/AOTk0Ew0M3BwEN7dvf/+6W4yAI02APvw8NXVsK6tU09PShoAAHJfX4us719fX2lFAFIoAJeUAK+vrmtrHS8vL0dHGz05IKyscF18uqUfHpSUETk5D29vb0tcf4B/c3l5D5+ejeSxrp8PDr8AAP///5kAAPDw8EBAQKCgoBAPDtDQ0Hx8AICAgDAwMGBgYMDAwCAgIODg4FBQUJCQkKysL7+/X7CwsHBwcF+P7/j47/n58BMcL////ExyvwwTH1mF37KyQKWlH7PM/9/fr/Pz4Iyy//Ly3+bmwNnm//b5/8/Pz+zz/9VgYOPs/9lwcLq6ULuLM7zS/acAANLSj/f38IKs/7wJALMAAK0eMhgZE5SZFaCgRd5+Zl1dHO/ts+Tjmaa535m27+7u4Le3iLMTH6zC76nG/9HQc8R/eYKZb3ml/1xjb9SMcM5AO8bJz5mmv7KNc8XEWXyZj6Osv4OMn6UvJpeAgHZ5f9puWaapr6mpoEhfj7kJD9fMpogcADxKX7y8cB8lL7zDz4FjA2lpYEBAD1A+AP78zQAAAGaZ/5mZAP///3/DSuoAAAEAdFJOU////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wBT9wclAAAqFUlEQVR42uSdC3wb9Z3gBTb2yBQFFYdmKi8jZMuuY0RSUnVNIrBiuHBt1qmTuBBM67opYauaLlFgS7pQcsu2kO4WykKpnZFG74djO3HiOC9IeB51S69H6e7SfbR7xz32rvfau+vt7XU1mrn/f16ax39GM7IlS+b/4RPiWLb0nd//9/79Z2zsaq1Yjl29ZVutN06nSPFvHyDsdE6gJpPJDw52LCJRpz44m5zUpU5F1y62RM2mcqtCvTrYEdGKzSbJVaGuKXZWhM0Lf5mhsooXRGfXnm6TkahoxMV/oWaU1LWzbjXDJpNR8S/ixk5E0NZ9DWGTyYQIK27xLB1T7gb5l9HEmsBOiRuYzEj/lFe8Ylb+ZX52TUg7nyHLAKUjNaSuEfYMFdM4L9XKpGtp22qCTVIH+nYYvyQaqalFrwl2ylMAy9bb23q4dX8fWIbCllNH842LnaY7CpoFroH8AuTR1KkGlnbGVTBYvb2Hx3Rilurt9hpgJ8b9hTLL1jumjmC5+KWBdZuk7AUTq/fwKb2cvCGxE56CydXbpx+1NRo2SbUVTC9ba0nNI9VMQm31I2ylyKMRtoGxLQlbAN+vjtrIdKNh5z0F66t3h9yRs7FkpNGwqZ5CJeuw3KJTs422yaPjhcpWr+TOonS04XQ7aa8Qu2DrE2UdaziTFqP8hQ6XqzLw1lPcb1DU21bKuFUXO+UsFDw0TXn45XS57G3mLbttDFArdngsE2kAbJICqVePi/YAdNmiAH9Pu6mNPqNIPPNUvhE2eTQkEfjbupo940p4E+ytimiV9+XkTJ1jRzQGrd3ucoZk7OODdr9Jix7LCE3S1Gx9Y2dpPWnaXYOlfR9ytZUJXbidI27wGEXWN3Z+0FCQ7W0upyj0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" /></p>
 <p>Знаем, че резултатът ще бъде IO действие, така че можем просто да започнем с <code>do</code>.
-Първо отваряме файла и получаваме манипулатора му.
+Първо отваряме файла и получаваме дръжката му.
 После прилагаме функцията към <code>handle</code>, за да получим обратно IO действието, което върши цялата работа.
 Свързваме резултата от това действие с името <code>result</code>, затваряме файла и после правим <code>return result</code>.
 Като приложим <code>return</code> към резултата, капсулиран в IO действието, което получихме от <code>f</code>, правим така, че нашето IO действие да капсулира същия резултат като онзи, който получихме от <code>f handle</code>.
 Така че ако <code>f handle</code> връща действие, което ще прочете някакъв брой редове от стандартния вход и ще ги запише във файл и чийто резултат е броят на редовете, които е прочело, то действието от <code>withFile'</code> ще има същия резултат - броя на прочетените редове.</p>
 <p>Точно както имаме <code>hGetContents</code>, което работи като <code>getContents</code>, но за конкретен файл, има също <code class="label function">hGetLine</code>, <code class="label function">hPutStr</code>, <code class="label function">hPutStrLn</code>, <code class="label function">hGetChar</code> и т.н.
-Те работят точно като съответните им варианти без <em>h</em>, само че вземат манипулатор като параметър и работят с файл, вместо със стандартния вход или стандартния изход.
+Те работят точно като съответните им варианти без <em>h</em>, само че вземат дръжка като параметър и работят с файл, вместо със стандартния вход или стандартния изход.
 Пример: <code>putStrLn</code> е функция, която взема низ и връща IO действие, което ще отпечата този низ в терминала и нов ред след него.
-<code>hPutStrLn</code> взема манипулатор и низ и връща IO действие, което ще запише този низ във файла, свързан с манипулатора, и после ще сложи нов ред след него.
-В същия дух <code>hGetLine</code> взема манипулатор и връща IO действие, което чете ред от файла, свързан с манипулатора.</p>
+<code>hPutStrLn</code> взема дръжка и низ и връща IO действие, което ще запише този низ във файла, свързан с дръжката, и после ще сложи нов ред след него.
+В същия дух <code>hGetLine</code> взема дръжка и връща IO действие, което чете ред от файла, свързан с дръжката.</p>
 <p>Толкова често се налага да зареждаме файлове и да работим със съдържанието им като с низове, че имаме тези три хубави малки функции, които да направят работата ни още по-лесна:</p>
 <p><code class="label function">readFile</code> има сигнатура <code>readFile :: FilePath -&gt; IO String</code>.
 Спомнете си, <code>FilePath</code> е просто по-красиво име за <code>String</code>.
 <code>readFile</code> взема път до файл и връща IO действие, което ще прочете този файл (мързеливо, разбира се) и чийто резултат ще бъде съдържанието на файла като низ.
-Обикновено е по-удобно от това да извикаме <code>openFile</code>, да свържем получения манипулатор с име и после да извикаме <code>hGetContents</code>.
+Обикновено е по-удобно от това да извикаме <code>openFile</code>, да свържем получената дръжка с име и после да извикаме <code>hGetContents</code>.
 Ето как бихме могли да напишем предишния си пример с <code>readFile</code>:</p>
 <pre><code>import System.IO
 
@@ -819,7 +819,7 @@ main = do
     contents &lt;- readFile &quot;girlfriend.txt&quot;
     putStr contents
 </code></pre>
-<p>Тъй като не получаваме манипулатор, с който да идентифицираме файла, не можем да го затворим ръчно, така че Haskell го затваря вместо нас, когато използваме <code>readFile</code>.</p>
+<p>Тъй като не получаваме дръжка, с която да идентифицираме файла, не можем да го затворим ръчно, така че Haskell го затваря вместо нас, когато използваме <code>readFile</code>.</p>
 <p><code class="label function">writeFile</code> има тип <code>writeFile :: FilePath -&gt; String -&gt; IO ()</code>.
 Тя взема път до файл и низ за записване в този файл и връща IO действие, което ще извърши записването.
 Ако такъв файл вече съществува, съдържанието му се изтрива и дължината му става нула, преди да се запише върху него.
@@ -867,10 +867,10 @@ Take salad out of the oven
         contents &lt;- hGetContents handle
         putStr contents)
 </code></pre>
-<p>всъщност е като свързване на файла с изхода чрез конвейер.
+<p>всъщност е като свързване на файла с изхода чрез тръба.
 Точно както можете да си представяте списъците като потоци, можете да си представяте и файловете като потоци.
 Програмата ще чете ред по ред и ще отпечатва всеки ред на терминала веднага щом го прочете.
-Така че може би се питате колко широк е този конвейер тогава?
+Така че може би се питате колко широка е тази тръба тогава?
 Колко често ще се чете от диска?
 Е, за текстови файлове буферирането по подразбиране обикновено е буфериране по редове.
 Това означава, че най-малката част от файла, която се чете наведнъж, е един ред.
@@ -879,7 +879,7 @@ Take salad out of the oven
 Това означава, че ще чете файла блок по блок.
 Размерът на блока е такъв, какъвто операционната система сметне за подходящ.</p>
 <p>Можете да задавате режима на буфериране, като използвате функцията <code>hSetBuffering</code>.
-Тя взема манипулатор и <code>BufferMode</code> и връща IO действие, което задава буферирането.
+Тя взема дръжка и <code>BufferMode</code> и връща IO действие, което задава буферирането.
 <code>BufferMode</code> е прост изброен тип и възможните му стойности са: <code>NoBuffering</code>, <code>LineBuffering</code> или <code>BlockBuffering (Maybe Int)</code>.
 <code>Maybe Int</code> задава размера на блока в байтове.
 Ако е <code>Nothing</code>, тогава операционната система определя размера на блока.
@@ -893,7 +893,7 @@ Take salad out of the oven
         putStr contents)
 </code></pre>
 <p>Четенето на файлове на по-големи блокове може да помогне, ако искаме да сведем до минимум достъпа до диска или когато файлът се намира върху бавен мрежов ресурс.</p>
-<p>Можем също да използваме <code class="label function">hFlush</code>, което е функция, която взема манипулатор и връща IO действие, което ще изпразни буфера, свързан с манипулатора.
+<p>Можем също да използваме <code class="label function">hFlush</code>, което е функция, която взема дръжка и връща IO действие, което ще изпразни буфера, свързан с дръжката.
 При буфериране по редове буферът се изпразва след всеки ред.
 При буфериране по блокове това става след като сме прочели един блок.
 Той се изпразва и при затваряне на файла.
@@ -932,13 +932,13 @@ main = do
     removeFile &quot;todo.txt&quot;
     renameFile tempName &quot;todo.txt&quot;
 </code></pre>
-<p>В началото просто отваряме <em>todo.txt</em> в режим на четене и свързваме името <code>handle</code> с манипулатора му.</p>
+<p>В началото просто отваряме <em>todo.txt</em> в режим на четене и свързваме името <code>handle</code> с дръжката му.</p>
 <p>След това използваме функция, която не сме срещали преди и която е от <code>System.IO</code> - <code class="label function">openTempFile</code>.
 Името ѝ говори само за себе си.
 Тя взема път до временна папка и шаблон за име на файл и отваря временен файл.
 Използвахме <code>"."</code> за временната папка, защото <code>.</code> означава текущата директория в почти всяка операционна система.
 Използвахме <code>"temp"</code> като шаблон за име на временния файл, което означава, че името му ще започва с <em>temp</em>, последвано от случайни знаци.
-Тя връща IO действие, което създава временния файл, а резултатът на това IO действие е двойка от името на временния файл и манипулатора му.
+Тя връща IO действие, което създава временния файл, а резултатът на това IO действие е двойка от името на временния файл и дръжката му.
 Бихме могли просто да отворим нормален файл, наречен <em>todo2.txt</em> или нещо такова, но е по-добра практика да използваме <code>openTempFile</code>, за да сме сигурни, че няма да презапишем съществуващ файл.</p>
 <p>Причината да не използваме <code>getCurrentDirectory</code>, за да получим текущата папка и после да я подадем на <code>openTempFile</code>, а вместо това просто да подадем <code>"."</code> на <code>openTempFile</code>, е, че <code>.</code> означава текущата директория както в Unix-подобните системи, така и в Windows.</p>
 <p>След това свързваме името <code>contents</code> със съдържанието на <em>todo.txt</em>.
@@ -957,9 +957,9 @@ main = do
 Старият файл все още е непроменен, а временният файл съдържа всички редове, които старият съдържа, с изключение на онзи, който изтрихме.</p>
 <p>След това затваряме както оригиналния, така и временния файл и после премахваме оригиналния с <code class="label function">removeFile</code>, което, както виждате, взема път до файл и го изтрива.
 След изтриването на стария <em>todo.txt</em> използваме <code class="label function">renameFile</code>, за да дадем на временния файл името <em>todo.txt</em>.
-Внимавайте, <code>removeFile</code> и <code>renameFile</code> (които между другото и двете са в <code>System.Directory</code>) вземат като параметри пътища до файлове, а не манипулатори.</p>
+Внимавайте, <code>removeFile</code> и <code>renameFile</code> (които между другото и двете са в <code>System.Directory</code>) вземат като параметри пътища до файлове, а не дръжки.</p>
 <p>И това е всичко!
-Бихме могли да направим това и с още по-малко редове, но оставихме <code>openTempFile</code> да създаде файл с уникално име в текущата директория, за да не презапишем съществуващи файлове.
+Бихме могли да направим това и с още по-малко редове, но бяхме внимателни да не презапишем съществуващ файл и учтиво помолихме операционната система да ни каже къде да сложим временния файл (чрез <code>openTempFile</code>).
 Нека я изпробваме!</p>
 <pre><code>$ runhaskell deletetodo.hs
 These are your TO-DO items:
@@ -1272,7 +1272,7 @@ ghci&gt; random (mkStdGen 949488) :: (Integer, StdGen)
 Но това звучи грешно, защото ако един генератор може да направи случайна стойност от тип <code>Int</code> (която може да приема камара различни стойности), той би трябвало да може да направи три хвърляния на монета (които могат да приемат точно осем комбинации).
 Така че тук връщането на нов генератор заедно със стойност от <code>random</code> наистина е много полезно.</p>
 <p>Ще представим монетата с просто <code>Bool</code>.
-<code>True</code> е ези, <code>False</code> е тура.</p>
+<code>True</code> е тура, <code>False</code> е ези.</p>
 <pre><code>threeCoins :: StdGen -&gt; (Bool, Bool, Bool)
 threeCoins gen =
     let (firstCoin, newGen) = random gen
@@ -1595,18 +1595,18 @@ copyFile source dest = do
 <p><img alt="падааа!!!!" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAATQAAAGKCAMAAAC1n02oAAAABGdBTUEAAK/INwWK6QAAABl0RVh0U29mdHdhcmUAQWRvYmUgSW1hZ2VSZWFkeXHJZTwAAAMAUExURU51T9Ds2XDGjGrsQBWOEkBAQMSEADufJpCQkICAgP/jqBAQEN/Pr4VZABxzAIDLmb2siACPL51oAM21hHCUd7Z6ADkmACxbOzXXADAxMAByJhCfP1BQUJB6TDCrWSaeAQ45AJCCZ2C/f1CFWL+iZrDfv5DSpmrfTe/LfwOdL9+9d4HuXqx0ACuUTX5rRXBwcAELAnFdNKjzkBhkAECyZpJwKnjEYCaMJls8AJO+mwBfHxVWABSkGiBsOSClTCkbACOPAP/35quBLwAvD//y13tSACAfGyu4M1CXaICoiHFyDLDJuGCqeKDMrkx/GQBCFmlGABB5EglsGF9RM1pQBsqdRFCpbbK8sQATBqN0FgpKChBSJhBrLjSyVanlq0FURRIsFhsSASGzDqZ6IRWEOpBgASM0IwVTFRM/IThqSAxUCxlIElZFIQiEIV5UP6JsAGVZQAUkBf/ZiAAAAAAmDABMGTXhAwB8KQA5EwCFLCrSDBy/GSPJEwAcCQ6sJsDAwAqnKSqsABW1Hy66AABWHABpI/Dw8AccADHcBi7XCQeiLBGxIxi6HNDQ0CfND2BgYBFHAPD58zHJAKCgoCDEFgorAKDZs+Dg4CCBALCwsMDmzODz5kwzAD82Iw8NCJzzgEXnEHJMABMMAPP+8E9DKuf84AkGANr70LX2oObZwFC5c5+HVc75wF7qMM+wblHpIEEtBPPs4L1/AK+VXbKMQMH3sAwIAJDxcMDJw+Dp48WpcY65gKCzpgqbKJ9uDCfEDP/swrmWUP/9+CC6E8DcyWi0UICThiexBjzMMyO/Dyq2A4jUcL7psC7EAzDQBf/bj+zj0CGpC5Gek//gnhOkPN/WwgV5IqPer7+fYBy1FhauGyyDEO/ctGBzZgmLIFm6PA5pD8eJCCpVHditVUPWLDIpF9nW0PbRggliFR6yMwQsCNG0eJ6QdOW8Zjq8EL+2ov/78UN/MHW4i8a/r4CLEZ7JkM/LwUY5IO/jytLh0/n28ExDMDnmAJlmAACZM////0ObglUAAAEAdFJOU////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wBT9wclAAAqjklEQVR42uyde2BbV5ngbSfKWFUjV6RpZdm1hRt7oiaNbyuztHJxNIhopgOMymQAMcDSAKGls1DG5+ppSZYt2/Jb8vuVOI+moU3pu7xpgXkxT2Zgd7u77C7sspudWYZ9ALM7OzvXV3PPufdKV9K90n3KsqzvDwqpbeRfzne+93caMvtcvvJrW5K/p2GfM9t6/M5MHZo06b0X+0YdmjQZxiwgU4cmSeYeNTl0dWiSZKLVRAb1dWjSmAVI0jtchyaJWYgk2+RcafsX2j/oqHNG3t5ahyZeGh8fJ+Nkn763Dk20dD/uIGeI+Kpuow5NrPQEHSS5TAwtGNbq0ERKl4diRoaJX54zZOrQRMlC35iPYkYSxKUNXR2auBC9wxGEzOIUNL2+Dk2MbLbRzMhRCpo8O7DvoK2SDDNyiCCeca/VoYkwAVlmlB0g/hxk6tDKm4AcM3KSIL6uq0MrGwV0cJhRxpO4PVWHVi4KaCPHXVlmMQpab3MdWmlpIclAjhk0ni/qhuvQSl5nXSRpcZly0CjjecAwUYdWitkAdc5wDjNyniBOGDJ1aCVMQFshM8rj8P9IV4dWyqMtYgaN5929dWiC0sTDbJqC1tBchybs0RYzQx6HXONZ+9C2BviYQY9DtvGseWibbbzMoMdxAmTq0IRMAB8z6HH8oa4OTcgE8DKDOY6H2+vQeEzADUFm0OOQmbatbWgLHcLMKGjPp5bq0IqigIESzCiP44Rsj6N2ocHISZAZhHZJZq67hqF1l2QGPY5Lsj2OWoWGXA1hZhDanxvq0CQxgx7H13V1aJKY1aHJYKYoMVST0EQwg9Aa9HVokpjFKWg/q0PLSo8IZiibVj9pWekSw4ycVRR61ho0ccygm1aHxoboIpnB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" /></p>
 <p>Всички езици имат процедури, функции и фрагменти код, които могат да се провалят по някакъв начин.
 Такъв е животът.
-Различните езици имат различни начини за справяне с тези провали.
+Различните езици имат различни начини за справяне с тези неуспехи.
 В C обикновено използваме някаква специална стойност, върната при грешка (като <code>-1</code> или нулев указател), за да посочим, че онова, което функцията е върнала, не трябва да се третира като нормална стойност.
-Java и C# от друга страна са склонни да използват изключения за справяне с провала.
+Java и C# от друга страна са склонни да използват изключения за справяне с неуспеха.
 Когато се хвърли изключение, потокът на управление скача към някакъв код, който сме дефинирали и който прави известно почистване, а след това може би хвърля изключението отново, така че някакъв друг код за обработване на грешки да се погрижи за нещо друго.</p>
 <p>Haskell има много добра типова система.
 Алгебричните типове данни позволяват типове като <code>Maybe</code> и <code>Either</code> и можем да използваме стойности от тези типове, за да представяме резултати, които може да липсват.
-В C връщането, да речем, на <code>-1</code> при провал е напълно въпрос на уговорка.
+В C връщането, да речем, на <code>-1</code> при неуспех е напълно въпрос на уговорка.
 То има специално значение само за хората.
 Ако не внимаваме, можем да третираме тези особени стойности като обикновени и тогава те могат да причинят хаос и ужас в кода ни.
 Типовата система на Haskell ни дава така нужната безопасност в това отношение.
 Функция <code>a -&gt; Maybe b</code> ясно посочва, че може да произведе <code>b</code>, опаковано в <code>Just</code>, или че може да върне <code>Nothing</code>.
-Типът е различен от просто <code>a -&gt; b</code> и ако се опитаме да използваме тези две функции взаимозаменяемо, компилаторът ще индикира грешка.</p>
+Типът е различен от просто <code>a -&gt; b</code> и ако се опитаме да използваме тези две функции взаимозаменяемо, компилаторът ще се оплаче.</p>
 <p>Въпреки че има изразителни типове, които поддържат неуспешни изчисления, Haskell все пак поддържа изключения, защото те имат повече смисъл в IO контексти.
 Много неща могат да се объркат, когато си имаме работа с външния свят, защото той е толкова ненадежден.
 Например, когато отваряме файл, куп неща могат да се объркат.
@@ -1712,7 +1712,7 @@ toTry = do (fileName:_) &lt;- getArgs
 handler :: IOError -&gt; IO ()
 handler e = putStrLn &quot;Whoops, had some trouble!&quot;
 </code></pre>
-<p>Първо на първо, ще видите, че поставихме обратни апострофи около <code>catch</code>, за да можем да я използваме като инфиксна функция, защото тя взема два параметъра.
+<p>Най-напред ще видите, че поставихме обратни кавички (backticks) около <code>catch</code>, за да можем да я използваме като инфиксна функция, защото тя взема два параметъра.
 Използването ѝ като инфиксна функция я прави по-четлива.
 Така че <code>toTry `catch` handler</code> е същото като <code>catch toTry handler</code>, което съответства на типа ѝ.
 <code>toTry</code> е IO действието, което се опитваме да изпълним, а <code>handler</code> е функцията, която взема <code>IOError</code> и връща действие, което да се изпълни в случай на изключение.</p>
@@ -1751,7 +1751,7 @@ handler e
 Тук използвахме две нови функции от <code>System.IO.Error</code> - <code class="label function">isDoesNotExistError</code> и <code class="label function">ioError</code>.
 <code>isDoesNotExistError</code> е предикат върху стойности от тип <code>IOError</code>, което означава, че е функция, която взема <code>IOError</code> и връща <code>True</code> или <code>False</code>, тоест има тип <code>isDoesNotExistError :: IOError -&gt; Bool</code>.
 Използваме я върху изключението, което се подава на обработчика ни, за да видим дали е грешка, причинена от несъществуващ файл.
-Тук използваме синтаксис с <a href="syntax-in-functions.html#guards-guards">гард</a>, но можехме да използваме и <em>if else</em>.
+Тук използваме синтаксис с <a href="syntax-in-functions.html#guards-guards">гард</a> (guard), но можехме да използваме и <em>if else</em>.
 Ако не е причинена от несъществуващ файл, хвърляме отново изключението, подадено на обработчика, с функцията <code>ioError</code>.
 Тя има тип <code>ioError :: IOError -&gt; IO a</code>, така че взема <code>IOError</code> и произвежда IO действие, което ще го хвърли.
 IO действието има тип <code>IO a</code>, защото всъщност никога не дава резултат, така че може да служи като <code>IO <em>anything</em></code>.</p>
@@ -1771,7 +1771,7 @@ IO действието има тип <code>IO a</code>, защото всъщн
 </ul>
 <p>Повечето от тях са доста очевидни от имената си.
 <code>isUserError</code> се оценява до <code>True</code>, когато създаваме изключение с функцията <code class="label function">userError</code> - функция за създаване на собствени изключения с прикрепено съобщение.
-Например можете да направите <code>ioError $ userError "remote computer unplugged!"</code>, въпреки че е за предпочитане да използвате типове като <code>Either</code> и <code>Maybe</code>, за да изразите възможен провал, вместо сами да хвърляте изключения с <code>userError</code>.</p>
+Например можете да направите <code>ioError $ userError "remote computer unplugged!"</code>, въпреки че е за предпочитане да използвате типове като <code>Either</code> и <code>Maybe</code>, за да изразите възможен неуспех, вместо сами да хвърляте изключения с <code>userError</code>.</p>
 <p>Така че бихте могли да имате обработчик, който изглежда нещо такова:</p>
 <pre><code>handler :: IOError -&gt; IO ()
 handler e
@@ -1782,13 +1782,13 @@ handler e
 </code></pre>
 <p>Където <code>notifyCops</code> и <code>freeSomeSpace</code> са някакви IO действия, които вие дефинирате.
 Не забравяйте да хвърляте отново изключенията, ако не отговарят на нито един от критериите ви, в противен случай карате програмата си да се проваля мълчаливо в някои случаи, в които не би трябвало.</p>
-<p><code>System.IO.Error</code> експортира и функции, които ни позволяват да извличаме атрибути от изключенията си, като например какъв е манипулаторът на файла, причинил грешката, или какво е името на файла.
+<p><code>System.IO.Error</code> експортира и функции, които ни позволяват да извличаме атрибути от изключенията си, като например каква е дръжката на файла, причинил грешката, или какво е името на файла.
 Те започват с <code>ioe</code> и можете да видите <a href="https://hackage.haskell.org/package/base/docs/System-IO-Error.html#g:3">пълен списък с тях</a> в документацията.
 Да кажем, че искаме да отпечатаме името на файла, причинил грешката ни.
 Не можем да отпечатаме <code>fileName</code>, който получихме от <code>getArgs</code>, защото на обработчика се подава само стойността от тип <code>IOError</code> и обработчикът не знае нищо друго.
 Една функция зависи само от параметрите, с които е била извикана.
 Затова можем да използваме функцията <code class="label function">ioeGetFileName</code>, която има тип <code>ioeGetFileName :: IOError -&gt; Maybe FilePath</code>.
-Тя взема <code>IOError</code> като параметър и връща <code>Maybe FilePath</code> (който е просто типов синоним на <code>String</code>, спомнете си, така че е горе-долу същото нещо).
+Тя взема <code>IOError</code> като параметър и връща <code>Maybe FilePath</code> (а <code>FilePath</code> е просто типов синоним на <code>String</code>, спомнете си, така че е горе-долу същото нещо).
 По същество онова, което прави, е да извлича пътя до файла от стойността от тип <code>IOError</code>, ако може.
 Нека променим програмата си така, че да отпечатва пътя до файла, отговорен за възникването на изключението.</p>
 <pre><code>import System.Environment

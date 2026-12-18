@@ -67,27 +67,27 @@ ghci&gt; :t 4 == 5
 Така изразът <code>(True, 'a')</code> има тип <code>(Bool, Char)</code>, докато израз като <code>('a','b','c')</code> би имал тип <code>(Char, Char, Char)</code>.
 <code>4 == 5</code> винаги ще връща <code>False</code>, така че типът му е <code>Bool</code>.</p>
 <p>Функциите също имат типове.
-Когато пишем собствени функции, можем да изберем да им дадем изрична сигнатура.
+Когато пишем собствени функции, можем да изберем да им дадем изрична типова декларация.
 Това обикновено се смята за добра практика, освен когато пишем много кратки функции.
-Оттук нататък ще даваме сигнатури на всички функции, които правим.
+Оттук нататък ще даваме типови декларации на всички функции, които правим.
 Помните ли списъчната нотация, която направихме по-рано и която филтрира низ така, че да останат само главните букви?
-Ето как изглежда тя със сигнатура.</p>
+Ето как изглежда тя с типова декларация.</p>
 <pre><code>removeNonUppercase :: [Char] -&gt; [Char]
 removeNonUppercase st = [ c | c &lt;- st, c `elem` ['A'..'Z']]
 </code></pre>
 <p><code>removeNonUppercase</code> има тип <code>[Char] -&gt; [Char]</code>, което означава, че преобразува низ в низ.
 Причината е, че приема един низ като параметър и връща друг като резултат.
 Типът <code>[Char]</code> е синоним на <code>String</code>, така че е по-ясно, ако напишем <code>removeNonUppercase :: String -&gt; String</code>.
-Не беше нужно да даваме на тази функция сигнатура, защото компилаторът може сам да изведе, че тя е функция от низ към низ, но все пак го направихме.
+Не беше нужно да даваме на тази функция типова декларация, защото компилаторът може сам да изведе, че тя е функция от низ към низ, но все пак го направихме.
 Но как изписваме типа на функция, която приема няколко параметъра?
 Ето проста функция, която приема три цели числа и ги събира:</p>
 <pre><code>addThree :: Int -&gt; Int -&gt; Int -&gt; Int
 addThree x y z = x + y + z
 </code></pre>
 <p>Параметрите са разделени с <code>-&gt;</code> и няма специално разграничение между параметрите и типа на връщаната стойност.
-Типът на връщаната стойност е последният елемент в сигнатурата, а параметрите са първите три.
+Типът на връщаната стойност е последният елемент в типовата декларация, а параметрите са първите три.
 По-късно ще видим защо всички те са просто разделени с <code>-&gt;</code>, вместо да има някакво по-изрично разграничение между типовете на връщаната стойност и параметрите, като <code>Int, Int, Int -&gt; Int</code> или нещо подобно.</p>
-<p>Ако искате да дадете на функцията си сигнатура, но не сте сигурни каква трябва да бъде тя, винаги можете просто да напишете функцията без нея и после да я проверите с <code>:t</code>.
+<p>Ако искате да дадете на функцията си типова декларация, но не сте сигурни каква трябва да бъде тя, винаги можете просто да напишете функцията без нея и после да я проверите с <code>:t</code>.
 Функциите също са изрази, така че <code>:t</code> работи и върху тях без проблем.</p>
 <p>Ето преглед на някои често срещани типове.</p>
 <p><code class="label type">Int</code> означава цяло число.
@@ -141,7 +141,7 @@ head :: [a] -&gt; a
 Тъй като не е с главна буква, то всъщност е <strong>типова променлива</strong>.
 Това означава, че <code>a</code> може да бъде от произволен тип.
 Това много прилича на генеричните типове в други езици.
-Разликата е, че в Haskell параметричният полиморфизъм е естествена, вградена основа на типовата система с пълно извеждане на типове, без да се налага шумно деклариране на типови параметри при всяко извикване.
+Само че в Haskell е много по-мощно, защото позволява лесно да пишем много общи функции, когато те не използват специфично поведение на типовете в тях.
 Функциите, които имат типови променливи, се наричат <strong>полиморфни функции</strong>.
 Сигнатурата на <code>head</code> казва, че тя приема списък от произволен тип и връща един елемент от този тип.</p>
 <p>Въпреки че типовите променливи могат да имат имена, по-дълги от един символ, обикновено им даваме имена a, b, c, d...</p>
@@ -158,11 +158,11 @@ fst :: (a, b) -&gt; a
 <h2 id="typeclasses-101">Въведение в типовите класове</h2>
 <p><img alt="клас" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANIAAACeCAMAAABw3aRnAAAABGdBTUEAAK/INwWK6QAAABl0RVh0U29mdHdhcmUAQWRvYmUgSW1hZ2VSZWFkeXHJZTwAAAMAUExURQMCAM+wsF9eXhoYAE9pgkwAAC9ZLz9bOAAVKp+LfwAeAAANAAAUAF8BAD8zM25kZD0UAAAmS46Dg2MwMIhgYFpAQE9PTy9HLQAtXFsgIHVAQEBadV9MTCAgIEYAAAAePCYfADMAAFsVFT0OAA8MDBAQECwAACYAAH+Df76vrx9GG5+un0YNAAAMGQ8rDi82Jj8AABMAABoLADkAADMMACsbAD9NOw8bDh8qHxMMACYUAAwlAAAzZv/MzBkAAAAmAAAZAA8/Dz9mP3+ZfxkmAL/Mv19/X+/y7x9MH9/l38/Yz5+yn7OAgK+/r4CAgAwAAEBAQG+Mb4+lj4xAQE9yT1IAANnAwMDAwB8AAAAIAAAvAAAsAAApAFkAADMZAAAjAEwMAAAZM+zg4FBQUIIwMM+lpWBgYPDw8O/v77CwsKCgoDAwMODg4J+fn++/v5ZQUHkgIJCQkI+Pj49ycj8/P59/f7+/v8agoKlwcPbw8H9mZuPQ0G8QENDQ0LyQkB8ZGZ9gYC8mJi8vL39/fwwsABMpAB8fH3FwcL+Zmc/Pzx4iAG9vb9+ysk8/PwApUt/f36+vrwAGDG9ZWQYvAFEIAK+MjKaAgAYJAJmAgFkGAD9mjA88DI+cj9i/v0xAQB9MeTMGAM+vpV9pTAwMAG91WQwTAGxAQO/Cv9+4sn9/Zv/8/M/Y4l98XzwQEAYcAK+8r3+Zsq+/z8+srDkIAJ+Sf2IQEEBmQA8mPI+ijI9QUK+cjJ+lrB8zGQ8mD+/MzDBDVk9iT2BmbHB5gz88M9PAwDkgIO/l5V9sX9/Cwv/Pz//c3HMwMCAzRr/Cv8DGzLawsCAmLICZs0kQEO/c3P/29oCMgMzAwKyAgH+Jkt/PzxMhAF9/nwYXAEMwMODm7L/Iv4NwcF95Xw8/bw8dKzMTAIaAgLOgoHNgYH+Vf2+MqH+VrBYGAI95eSAvP6Czxi8zNiwMAEZAQEBDRp+MjAYmAC9ZgmlQUGkMDA88D6NwcEBTZgAAAP///2YAAAAzAP///zL54Z8AAAEAdFJOU////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wBT9wclAAAW4ElEQVR42tydd2Db1p3HYfvIuASl2G3iJG0sG41ItTk7oaw4q+KEQICAKE4NaNqWLduyLFuesR3vbWfPNrnr3rtN29t7t7f35XIzt3t73+ERuvceBgESIMFh2rrfP7ZIicQHv/e+v/EeAGLxVrZjQ0NH+/flthcMtj2XO3NqaOiY7R8RtyjM0Kn+M2aUUtufy/Uv27YUkLYNlbpFt0EXsh7KYF+68/YBaLvnblGkY0P9uSfLKToofwgaIXWjf0J+qtxGUr70wMDJWwpp29H+3H4zS08oJGGKEaoHeaet0igstLkof0r6l0/ncieIW2DWPLHdiBKgFI/4Xa5CjdYWSKU6/uqmIsFpo7tmwkVRXSGI0kVV80gl65HSNwlp27LitIEwkCUVoqiAqz6Oti1bVk2u79uMP00ibiYNnPkj3QjGlmWio6gBcEYNGjk6HoIv+jdteiui2qd60OutRTqh0wzi2QxnfsdgpZkhSaEiEtQ9xK/aqyRJRsz2KcLVSqRtQ2dy6onvobrhlKF6JiqNpcEeOK8CbcVxNXmtr0+W5bGwZuNyqfWFWoW0begJzTc96Dz7qcEqU6OjK5Xa9M8bIEcf5nBoLUHSaQbxrOn2u6rQvBSAYZPwesbkOuyGIy3r32eAsZ81Ey4XmilofpCESEamnOLk861DQr7Zj8W5IswghYNq6lU8zfH8GK3FKYl4a5BwLtDm6vHjSGMNM+HqGUHJDuV/aMX6i3KdFk+UDTyirclIJ44+AX2DaIiQv8dlI8xUiEiF/B1vbJnsq5vG2klyn4TO11qiSeHzzHboGji1JVuaQgfVRRAw3dmwanM1GctG63CSgkQNEI37pj/3TRfSKZj2d9jFGjTSYEa9YdLZQGPoqr+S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" /></p>
 <p>Типовият клас е вид интерфейс, който определя някакво поведение.
-Ако един тип е част от типов клас, това означава, че той поддържа и реализира поведението, което типовият клас описва.
+Ако един тип има екземпляр за типов клас, това означава, че той поддържа и реализира поведението, което типовият клас описва.
 Типовите класове объркват много хора, идващи от обектно ориентираното програмиране, защото те мислят, че типовите класове са като класовете в обектно ориентираните езици.
 Е, не са.
 Можете да мислите за тях донякъде като за интерфейсите в Java, само че по-добри.
-По-точно, типовият клас е ограничение върху типова променлива: когато един тип стане екземпляр на класа, той реализира описаното поведение, а не го наследява в обектно ориентирания смисъл.</p>
+Когато тип стане екземпляр (instance) на типов клас, той реализира описаното поведение; това не е наследяване в обектно ориентирания смисъл.</p>
 <p>Каква е сигнатурата на функцията <code>==</code>?</p>
 <pre><code>ghci&gt; :t (==)
 (==) :: (Eq a) =&gt; a -&gt; a -&gt; Bool
@@ -176,17 +176,16 @@ fst :: (a, b) -&gt; a
 <p>Интересно.
 Тук виждаме нещо ново - символа <code>=&gt;</code>.
 Всичко преди символа <code>=&gt;</code> се нарича <strong>класово ограничение</strong>.
-Можем да прочетем предишната сигнатура така: функцията за равенство приема две стойности от един и същи тип <code>a</code>, който е член на типовия клас <code>Eq</code>, и връща <code>Bool</code>.
-Типът на тези две стойности трябва да бъде член на класа <code>Eq</code> (това беше класовото ограничение).</p>
+Можем да прочетем предишната сигнатура така: функцията за равенство приема две стойности от един и същи тип <code>a</code>, който има екземпляр за типовия клас <code>Eq</code>, и връща <code>Bool</code>.
+Типът на тези две стойности трябва да има екземпляр за класа <code>Eq</code> (това беше класовото ограничение).</p>
 <p>Типовият клас <code>Eq</code> предоставя интерфейс за проверка за равенство.
-Всеки тип, при който има смисъл да се проверява равенство между две стойности от този тип, трябва да бъде член на класа <code>Eq</code>.
-Всички стандартни типове в Haskell, с изключение на IO (типът за работа с вход и изход) и функциите, са част от типовия клас <code>Eq</code>.</p>
+Всеки тип, при който има смисъл да се проверява равенство между две стойности от този тип, трябва да има екземпляр за класа <code>Eq</code>. Всички стандартни типове в Haskell, с изключение на IO (типът за работа с вход и изход) и функциите, имат екземпляр за типовия клас <code>Eq</code>.</p>
 <p>Функцията <code>elem</code> има тип <code>(Eq a) =&gt; a -&gt; [a] -&gt; Bool</code>, защото използва <code>==</code> върху списък, за да провери дали някаква стойност, която търсим, е в него.</p>
 <p>Някои основни типови класове:</p>
 <p><code class="label class">Eq</code> се използва за типове, които поддържат проверка за равенство.
-Функциите, които членовете му реализират, са <code>==</code> и <code>/=</code>.
+Функциите, които екземплярите му реализират, са <code>==</code> и <code>/=</code>.
 Така че, ако за типова променлива във функция има класово ограничение <code>Eq</code>, тя използва <code>==</code> или <code>/=</code> някъде в дефиницията си.
-Всички типове, които споменахме по-рано, с изключение на функциите, са част от <code>Eq</code>, така че при тях може да се проверява равенство.</p>
+Всички типове, които споменахме по-рано, с изключение на функциите, имат екземпляр за <code>Eq</code>, така че при тях може да се проверява равенство.</p>
 <pre><code>ghci&gt; 5 == 5
 True
 ghci&gt; 5 /= 5
@@ -202,11 +201,11 @@ True
 <pre><code>ghci&gt; :t (&gt;)
 (&gt;) :: (Ord a) =&gt; a -&gt; a -&gt; Bool
 </code></pre>
-<p>Всички типове, които разгледахме досега, с изключение на функциите, са част от <code>Ord</code>.
+<p>Всички типове, които разгледахме досега, с изключение на функциите, имат екземпляр за <code>Ord</code>.
 <code>Ord</code> обхваща всички стандартни функции за сравнение, като <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code> и <code>&lt;=</code>.
-Функцията <code>compare</code> приема два члена на <code>Ord</code> от един и същи тип и връща стойност от тип <code>Ordering</code>.
+Функцията <code>compare</code> приема две стойности от един и същи тип с екземпляр за <code>Ord</code> и връща стойност от тип <code>Ordering</code>.
 <code class="label type">Ordering</code> е тип, който може да бъде <code>GT</code>, <code>LT</code> или <code>EQ</code>, което означава съответно <em>по-голямо от</em>, <em>по-малко от</em> и <em>равно</em>.</p>
-<p>За да бъде член на <code>Ord</code>, един тип първо трябва вече да членува в престижния и ексклузивен клуб <code>Eq</code>.</p>
+<p>За да има екземпляр за <code>Ord</code>, един тип трябва първо да е член на престижния и ексклузивен клуб <code>Eq</code>.</p>
 <pre><code>ghci&gt; &quot;Abrakadabra&quot; &lt; &quot;Zebra&quot;
 True
 ghci&gt; &quot;Abrakadabra&quot; `compare` &quot;Zebra&quot;
@@ -216,10 +215,10 @@ True
 ghci&gt; 5 `compare` 3
 GT
 </code></pre>
-<p>Членовете на <code class="label class">Show</code> могат да бъдат представяни като низове.
-Всички типове, разгледани досега, с изключение на функциите, са част от <code>Show</code>.
+<p>Типовете с екземпляр за <code class="label class">Show</code> могат да бъдат представяни като низове.
+Всички типове, разгледани досега, с изключение на функциите, имат екземпляр за <code>Show</code>.
 Най-използваната функция, която работи с типовия клас <code>Show</code>, е <code>show</code>.
-Тя приема стойност, чийто тип е член на <code>Show</code>, и ни я представя като низ.</p>
+Тя приема стойност, чийто тип има екземпляр за <code>Show</code>, и ни я представя като низ.</p>
 <pre><code>ghci&gt; show 3
 &quot;3&quot;
 ghci&gt; show 5.334
@@ -228,7 +227,7 @@ ghci&gt; show True
 &quot;True&quot;
 </code></pre>
 <p><code class="label class">Read</code> е нещо като обратното на <code>Show</code>.
-Функцията <code>read</code> приема низ и връща тип, който е член на <code>Read</code>.</p>
+Функцията <code>read</code> приема низ и връща стойност от тип, който има екземпляр за <code>Read</code>.</p>
 <pre><code>ghci&gt; read &quot;True&quot; || False
 True
 ghci&gt; read &quot;8.2&quot; + 3.8
@@ -247,17 +246,17 @@ ghci&gt; read &quot;[1,2,3,4]&quot; ++ [3]
       `Read a' arising from a use of `read' at &lt;interactive&gt;:1:0-7
     Probable fix: add a type signature that fixes these type variable(s)
 </code></pre>
-<p>Това, което GHCi ни казва тук, е, че не знае какъв резултат очакваме - липсва му информация за типа още при компилация, а без анотация няма откъде да я вземе.
+<p>Това, което GHCi ни казва тук, е, че не знае какъв резултат очакваме. Редакционна бележка: липсва му информация за типа още при компилация, а без анотация няма откъде да я вземе.
 Забележете, че в предишните употреби на <code>read</code> след това правехме нещо с резултата.
-По този начин GHCi можеше да изведе какъв вид резултат искаме от нашето <code>read</code>.
+По този начин GHCi можеше да изведе какъв вид резултат искаме от функцията <code>read</code>.
 Ако го използвахме като булева стойност, той знаеше, че трябва да върне <code>Bool</code>.
-Но сега знае, че искаме някакъв тип, който е част от класа <code>Read</code>, само не знае кой точно.
+Но сега знае, че искаме стойност от някакъв тип, който има екземпляр за класа <code>Read</code>, само не знае кой точно.
 Да погледнем сигнатурата на <code>read</code>.</p>
 <pre><code>ghci&gt; :t read
 read :: (Read a) =&gt; String -&gt; a
 </code></pre>
 <p>Виждате ли?
-Тя връща тип, който е част от <code>Read</code>, но ако не се опитаме да го използваме по някакъв начин по-късно, няма как да знае кой тип е това.
+Тя връща стойност от тип, който има екземпляр за <code>Read</code>, но ако не се опитаме да го използваме по някакъв начин по-късно, няма как да знае кой тип е това.
 Затова можем да използваме изрични <strong>типови анотации</strong>.
 Типовите анотации са начин изрично да се каже какъв трябва да бъде типът на един израз.
 Правим това, като добавим <code>::</code> в края на израза и след това посочим тип.
@@ -278,7 +277,7 @@ ghci&gt; read &quot;(3, 'a')&quot; :: (Int, Char)
 За да види какъв е типът, Haskell би трябвало всъщност да оцени <code>read "5"</code>.
 Но тъй като Haskell е статично типизиран език, той трябва да знае всички типове, преди кодът да бъде компилиран (или, в случая на GHCi, оценен).
 Така че трябва да кажем на Haskell: „Хей, този израз трябва да има този тип, в случай че не знаеш!“.</p>
-<p>Членовете на <code class="label class">Enum</code> са последователно подредени типове - те могат да бъдат изброявани.
+<p>Типовете с екземпляр за <code class="label class">Enum</code> са последователно подредени типове - те могат да бъдат изброявани.
 Основното предимство на типовия клас <code>Enum</code> е, че можем да използваме типовете му в списъчни диапазони.
 Стойностите им също имат наследници и предшественици, които можете да получите с функциите <code>succ</code> и <code>pred</code>.
 Типове в този клас: <code>()</code>, <code>Bool</code>, <code>Char</code>, <code>Ordering</code>, <code>Int</code>, <code>Integer</code>, <code>Float</code> и <code>Double</code>.</p>
@@ -291,7 +290,7 @@ ghci&gt; [3 .. 5]
 ghci&gt; succ 'B'
 'C'
 </code></pre>
-<p>Членовете на <code class="label class">Bounded</code> имат горна и долна граница.</p>
+<p>Типовете с екземпляр за <code class="label class">Bounded</code> имат горна и долна граница.</p>
 <pre><code>ghci&gt; minBound :: Int
 -2147483648
 ghci&gt; maxBound :: Char
@@ -303,18 +302,18 @@ False
 </code></pre>
 <p><code>minBound</code> и <code>maxBound</code> са интересни, защото имат тип <code>(Bounded a) =&gt; a</code>.
 В известен смисъл те са полиморфни константи.</p>
-<p>Всички кортежи също са част от <code>Bounded</code>, ако компонентите им също са част от <code>Bounded</code>.</p>
+<p>Всички кортежи също имат екземпляр за <code>Bounded</code>, ако компонентите им също имат екземпляр за <code>Bounded</code>.</p>
 <pre><code>ghci&gt; maxBound :: (Bool, Int, Char)
 (True,2147483647,'\1114111')
 </code></pre>
 <p><code class="label class">Num</code> е числов типов клас.
-Членовете му могат да се държат като числа.
+Типовете с екземпляр за него могат да се държат като числа.
 Да разгледаме типа на едно число.</p>
 <pre><code>ghci&gt; :t 20
 20 :: (Num t) =&gt; t
 </code></pre>
 <p>Изглежда, че целите числа също са полиморфни константи.
-Те могат да се държат като произволен тип, който е член на типовия клас <code>Num</code>.</p>
+Те могат да се държат като произволен тип, който има екземпляр за типовия клас <code>Num</code>.</p>
 <pre><code>ghci&gt; 20 :: Int
 20
 ghci&gt; 20 :: Integer
@@ -331,7 +330,7 @@ ghci&gt; 20 :: Double
 </code></pre>
 <p>Тя приема две числа от един и същи тип и връща число от този тип.
 Затова <code>(5 :: Int) * (6 :: Integer)</code> ще доведе до типова грешка, докато <code>5 * (6 :: Integer)</code> ще работи съвсем добре и ще даде <code>Integer</code>, защото <code>5</code> може да се държи като <code>Integer</code> или като <code>Int</code>.</p>
-<p>За да се присъедини към <code>Num</code>, един тип вече трябва да е приятел с <code>Show</code> и <code>Eq</code>.</p>
+<p>За да има екземпляр за <code>Num</code>, един тип вече трябва да има екземпляри за <code>Show</code> и <code>Eq</code>.</p>
 <p><code class="class label">Integral</code> също е числов типов клас.
 <code>Num</code> включва всички числа, включително реалните числа и целите числа, а <code>Integral</code> включва само целите числа.
 В този типов клас са <code>Int</code> и <code>Integer</code>.</p>
