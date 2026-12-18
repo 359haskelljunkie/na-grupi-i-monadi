@@ -24,15 +24,18 @@ h1.shop-title{font-size:56px;font-weight:200;letter-spacing:-.03em;line-height:1
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .card{cursor:pointer}
 .panel{position:relative;background:var(--panel);border-radius:14px;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.panel img{max-width:62%;max-height:72%;object-fit:contain;box-shadow:0 24px 48px rgba(0,0,0,.22);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.panel img{max-width:80%;max-height:86%;object-fit:contain;box-shadow:0 24px 48px rgba(0,0,0,.22);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
 .card:hover .panel img{transform:translateY(-8px)}
 .badge{position:absolute;top:16px;left:16px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--ink);border-radius:4px;padding:3px 7px;background:transparent}
 .caption{padding:16px 4px 0;font-size:19px;font-weight:300;letter-spacing:-.01em}
 .caption .price{color:var(--grey)}
 .detail{display:none}
 .detail.open{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
-.detail .panel{aspect-ratio:1/1}
-.detail .panel img{max-width:58%}
+.detail .panel{aspect-ratio:4/5}
+.detail .panel img{max-width:94%;max-height:94%}
+.thumbs{display:flex;gap:10px;margin-top:12px}
+.thumbs img{width:76px;height:76px;object-fit:cover;border-radius:8px;cursor:pointer;opacity:.55;transition:opacity .2s}
+.thumbs img:hover,.thumbs img.active{opacity:1;outline:2px solid #111;outline-offset:2px}
 .back{display:inline-block;margin-bottom:36px;color:var(--grey);font-size:16px;cursor:pointer}
 .back:hover{color:var(--ink)}
 .detail h2{font-size:52px;font-weight:200;letter-spacing:-.03em;line-height:1.08}
@@ -73,22 +76,24 @@ footer{border-top:1px solid var(--line);padding:32px 40px;color:var(--grey);font
 </footer>
 <script>
 const books=[
- {id:'intus',title:'На групи и монади',author:'Евгени Екимов',price:'€35,00',img:'assets/cover-intus.jpg',alt:'Корица: На групи и монади и Intus',isbn:'978-619-000-001-7',pages:'320 pages',release:'18/12/26',desc:'Теория на категориите и въведение в Haskell — стрелки, композиция, моноиди, функтори и монади, разказани ясно и с упражнения.'},
- {id:'lyah',title:'Научи Haskell за твое добро!',author:'Miran Lipovača',price:'€35,00',img:'assets/lyah-book-blue.jpg',alt:'Книга: Научи Haskell за твое добро!',isbn:'978-619-000-002-4',pages:'400 pages',release:'18/12/26',desc:'Най-шантавият начин да научите Haskell — функционално програмиране с хумор, рисунки и много код, в български превод. Превод: Евгени Екимов.'},
- {id:'lazy',title:'Lazy By Nature',author:'Сборник задачи Haskell',price:'€35,00',img:'assets/book-lazy-purple.jpg',alt:'Книга: Lazy By Nature',isbn:'978-619-000-003-1',pages:'180 pages',release:'18/12/26',desc:'Задачи по Haskell от лесни към трудни — за размисъл, практика и мързеливо удоволствие.'}
+ {id:'intus',title:'На групи и монади',author:'Евгени Екимов',price:'€35,00',img:'assets/cover-intus.jpg',gallery:['assets/cover-intus.jpg','assets/book-orange-intus.jpg','assets/book-white-gold.jpg','assets/cover-intus-green.jpg'],alt:'Корица: На групи и монади и Intus',isbn:'978-619-000-001-7',pages:'320 pages',release:'18/12/26',desc:'Теория на категориите и въведение в Haskell — стрелки, композиция, моноиди, функтори и монади, разказани ясно и с упражнения.'},
+ {id:'lyah',title:'Научи Haskell за твое добро!',author:'Miran Lipovača',price:'€35,00',img:'assets/lyah-book-blue.jpg',gallery:['assets/lyah-book-blue.jpg','assets/lyah-book-open.jpg','assets/lyah-book-sticker.jpg'],alt:'Книга: Научи Haskell за твое добро!',isbn:'978-619-000-002-4',pages:'400 pages',release:'18/12/26',desc:'Най-шантавият начин да научите Haskell — функционално програмиране с хумор, рисунки и много код, в български превод. Превод: Евгени Екимов.'},
+ {id:'lazy',title:'Lazy By Nature',author:'Сборник задачи Haskell',price:'€35,00',img:'assets/book-lazy-purple.jpg',gallery:['assets/book-lazy-purple.jpg','assets/book-lazy-model.jpg','assets/book-lazy-on-intus.jpg','assets/lazy-by-nature-korica.webp'],alt:'Книга: Lazy By Nature',isbn:'978-619-000-003-1',pages:'180 pages',release:'18/12/26',desc:'Задачи по Haskell от лесни към трудни — за размисъл, практика и мързеливо удоволствие.'}
 ];
 const grid=document.getElementById('grid');
 const gridView=document.getElementById('grid-view');
 const detail=document.getElementById('detail-view');
 grid.innerHTML=books.map((b,i)=>`
  <article class="card" onclick="openBook(${i})">
-  <div class="panel"><span class="badge">Sold Out</span><img src="${b.img}" alt="${b.alt}"></div>
+  <div><div class="panel"><span class="badge">Sold Out</span><img id="main-img" src="${b.img}" alt="${b.alt}"></div>
+   <div class="thumbs">${b.gallery.map((g,j)=>`<img src="${g}" alt="${b.alt}" class="${j===0?'active':''}" onclick="swap(this,'${g}')">`).join('')}</div></div>
   <div class="caption">${b.title} <span class="price">— ${b.price}</span></div>
  </article>`).join('');
 function openBook(i){
  const b=books[i];
  detail.innerHTML=`
-  <div class="panel"><span class="badge">Sold Out</span><img src="${b.img}" alt="${b.alt}"></div>
+  <div><div class="panel"><span class="badge">Sold Out</span><img id="main-img" src="${b.img}" alt="${b.alt}"></div>
+   <div class="thumbs">${b.gallery.map((g,j)=>`<img src="${g}" alt="${b.alt}" class="${j===0?'active':''}" onclick="swap(this,'${g}')">`).join('')}</div></div>
   <div>
    <span class="back" onclick="closeBook()">← Всички книги</span>
    <h2>${b.title}</h2>
@@ -111,6 +116,7 @@ function openBook(i){
  detail.classList.add('open');
  window.scrollTo({top:0});
 }
+function swap(el,src){document.getElementById('main-img').src=src;el.parentElement.querySelectorAll('img').forEach(t=>t.classList.remove('active'));el.classList.add('active');}
 function closeBook(){detail.classList.remove('open');detail.innerHTML='';gridView.style.display='';}
 function pick(el){el.parentElement.querySelectorAll('.pill').forEach(p=>p.classList.remove('selected'));el.classList.add('selected');}
 function qty(el,d){const s=el.parentElement.querySelector('span');s.textContent=Math.max(1,parseInt(s.textContent)+d);}
