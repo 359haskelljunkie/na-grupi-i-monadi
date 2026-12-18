@@ -13,7 +13,7 @@
 </div></header>
 <main class="wrap"><article class="reading">
 <h1 id="puzzle-1">Пъзел 1. Търсене на игла в купчина безкрайности</h1>
-<pre>module HaskellBrainTeasers.FirstFourDigitPrime where
+<pre>module LazyByNature where
 
 primes :: [Int]
 primes = sieve [2..]
@@ -52,7 +52,7 @@ main =
 <p>Thunks са заместители на стойности, които още не са изчислени. Вместо стойност thunk съдържа препратки към данните и кода, необходими за нейното изчисляване. Когато поискаме стойността на thunk, тя се изчислява веднъж и thunk се заменя с получения резултат.</p>
 <p>Можем да видим как това работи на практика в тази модифицирана версия на нашата първоначална функция <code>sieve</code>. Поставяме текущото просто число в началото на списъка. <code>tailThunk</code> ще изчисли нов списък, който на свой ред се състои от нова глава (следващото просто число) и нов <code>tailThunk</code>, който ще изчисли следващия списък, и така нататък.</p>
 <pre>{-# OPTIONS_GHC -Wno-incomplete-patterns #-}
-module HaskellBrainTeasers.FirstFourDigitPrime.Thunks where
+module LazyByNature.Thunks where
 
 {-
 allPrimeNumbers :: [Int]
@@ -74,7 +74,7 @@ sieve (prime:candidates) = prime : tailThunk
 -- END:thunkSieve</pre>
 <p>Това работи, защото всеки път, когато поискаме стойността на опашката на списък, не изчисляваме цялата опашка, а спираме, когато стигнем до следващия thunk. Така можем да преминаваме през списъка елемент по елемент.</p>
 <p>След като сме създали списък с прости числа, трябва да търсим в него. Можем да се възползваме от мързеливото оценяване и структурата на списъците, за да търсим лесно дори в безкрайни списъци с помощта на <code>foldr</code>. За да разберем как става това, нека видим как можем сами да напишем <code>foldr</code>:</p>
-<pre>module HaskellBrainTeasers.FirstFourDigitPrime.ExampleFoldr where
+<pre>module LazyByNature.ExampleFoldr where
 import Prelude hiding (foldr)
 
 -- START:exampleFoldr
