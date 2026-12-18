@@ -55,6 +55,13 @@ h1.shop-title{font-size:56px;font-weight:200;letter-spacing:-.03em;line-height:1
 .desc{font-size:19px;line-height:1.55;color:#222;max-width:34em}
 footer{border-top:1px solid var(--line);padding:32px 40px;color:var(--grey);font-size:15px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 @media(max-width:900px){.grid{grid-template-columns:1fr}.detail.open{grid-template-columns:1fr}h1.shop-title{font-size:40px}.detail h2,.detail .author{font-size:38px}main{padding:32px 20px 60px}header{padding:22px 20px}}
+.detail .panel img{cursor:zoom-in}
+#lightbox{position:fixed;inset:0;background:rgba(10,10,12,.94);display:none;align-items:center;justify-content:center;z-index:50;cursor:zoom-out}
+#lightbox.open{display:flex}
+#lightbox img{max-width:94vw;max-height:94vh;object-fit:contain;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+#lightbox .close{position:absolute;top:22px;right:30px;color:#fff;font-size:38px;font-weight:200;cursor:pointer}
+#lightbox .arrow{position:absolute;top:50%;transform:translateY(-50%);color:#fff;font-size:52px;font-weight:200;cursor:pointer;padding:20px;user-select:none}
+#lightbox .prev{left:10px}#lightbox .next{right:10px}
 </style>
 </head>
 <body>
@@ -70,6 +77,7 @@ footer{border-top:1px solid var(--line);padding:32px 40px;color:var(--grey);font
   </section>
   <section id="detail-view" class="detail"></section>
 </main>
+<div id="lightbox" onclick="if(event.target===this)closeLightbox()"><span class="close" onclick="closeLightbox()">×</span><span class="arrow prev" onclick="stepLightbox(-1)">‹</span><img id="lightbox-img" alt=""><span class="arrow next" onclick="stepLightbox(1)">›</span></div>
 <footer>
   <span>λ= На групи и монади</span>
   <span>haskelljunkie.xyz</span>
@@ -85,14 +93,14 @@ const gridView=document.getElementById('grid-view');
 const detail=document.getElementById('detail-view');
 grid.innerHTML=books.map((b,i)=>`
  <article class="card" onclick="openBook(${i})">
-  <div><div class="panel"><span class="badge">Sold Out</span><img id="main-img" src="${b.img}" alt="${b.alt}"></div>
+  <div><div class="panel"><span class="badge">Sold Out</span><img id="main-img" src="${b.img}" alt="${b.alt}" title="Кликни за голям изглед" onclick="openLightbox()"></div>
    <div class="thumbs">${b.gallery.map((g,j)=>`<img src="${g}" alt="${b.alt}" class="${j===0?'active':''}" onclick="swap(this,'${g}')">`).join('')}</div></div>
   <div class="caption">${b.title} <span class="price">— ${b.price}</span></div>
  </article>`).join('');
 function openBook(i){
- const b=books[i];
+ const b=books[i];curGallery=b.gallery;curIdx=0;
  detail.innerHTML=`
-  <div><div class="panel"><span class="badge">Sold Out</span><img id="main-img" src="${b.img}" alt="${b.alt}"></div>
+  <div><div class="panel"><span class="badge">Sold Out</span><img id="main-img" src="${b.img}" alt="${b.alt}" title="Кликни за голям изглед" onclick="openLightbox()"></div>
    <div class="thumbs">${b.gallery.map((g,j)=>`<img src="${g}" alt="${b.alt}" class="${j===0?'active':''}" onclick="swap(this,'${g}')">`).join('')}</div></div>
   <div>
    <span class="back" onclick="closeBook()">← Всички книги</span>
@@ -116,7 +124,12 @@ function openBook(i){
  detail.classList.add('open');
  window.scrollTo({top:0});
 }
-function swap(el,src){document.getElementById('main-img').src=src;el.parentElement.querySelectorAll('img').forEach(t=>t.classList.remove('active'));el.classList.add('active');}
+let curGallery=[],curIdx=0;
+function swap(el,src){document.getElementById('main-img').src=src;curIdx=curGallery.indexOf(src);el.parentElement.querySelectorAll('img').forEach(t=>t.classList.remove('active'));el.classList.add('active');}
+function openLightbox(){const lb=document.getElementById('lightbox');document.getElementById('lightbox-img').src=curGallery[curIdx];lb.classList.add('open');}
+function closeLightbox(){document.getElementById('lightbox').classList.remove('open');}
+function stepLightbox(d){curIdx=(curIdx+d+curGallery.length)%curGallery.length;document.getElementById('lightbox-img').src=curGallery[curIdx];const m=document.getElementById('main-img');if(m)m.src=curGallery[curIdx];document.querySelectorAll('.thumbs img').forEach((t,j)=>t.classList.toggle('active',j===curIdx));}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox();if(e.key==='ArrowRight')stepLightbox(1);if(e.key==='ArrowLeft')stepLightbox(-1);});
 function closeBook(){detail.classList.remove('open');detail.innerHTML='';gridView.style.display='';}
 function pick(el){el.parentElement.querySelectorAll('.pill').forEach(p=>p.classList.remove('selected'));el.classList.add('selected');}
 function qty(el,d){const s=el.parentElement.querySelector('span');s.textContent=Math.max(1,parseInt(s.textContent)+d);}
