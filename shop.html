@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Магазин | На групи и монади</title><!-- v5 gallery fullscreen -->
+<title>Магазин | На групи и монади</title><!-- v6 gallery fullscreen -->
 <meta name="description" content="Книгите на „На групи и монади“: теория на категориите, Haskell и задачи.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,12 +18,12 @@ header{display:flex;justify-content:space-between;align-items:baseline;padding:2
 .brand .lambda{color:#5e2b97;font-weight:500}
 nav{font-size:15px;color:var(--grey);display:flex;gap:28px}
 nav a:hover{color:var(--ink)}
-main{max-width:1440px;margin:0 auto;padding:48px 40px 80px}
-h1.shop-title{font-size:56px;font-weight:200;letter-spacing:-.03em;line-height:1.05;margin-bottom:12px}
-.shop-sub{color:var(--grey);font-size:19px;margin-bottom:48px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+main{max-width:1240px;margin:0 auto;padding:28px 40px 48px}
+h1.shop-title{font-size:44px;font-weight:200;letter-spacing:-.03em;line-height:1.05;margin-bottom:12px}
+.shop-sub{color:var(--grey);font-size:18px;margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}
 .card{cursor:pointer}
-.panel{position:relative;background:var(--panel);border-radius:14px;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.panel{position:relative;background:var(--panel);border-radius:14px;aspect-ratio:1/1;width:100%;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .panel img{max-width:80%;max-height:86%;object-fit:contain;box-shadow:0 24px 48px rgba(0,0,0,.22);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
 .card:hover .panel img{transform:translateY(-8px)}
 .badge{position:absolute;top:16px;left:16px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--ink);border-radius:4px;padding:3px 7px;background:transparent}
@@ -93,8 +93,7 @@ const gridView=document.getElementById('grid-view');
 const detail=document.getElementById('detail-view');
 grid.innerHTML=books.map((b,i)=>`
  <article class="card" onclick="openBook(${i})">
-  <div><div class="panel"><span class="badge">Sold Out</span><img id="main-img" src="${b.img}" alt="${b.alt}" title="Кликни за голям изглед" onclick="openLightbox()"></div>
-   <div class="thumbs">${b.gallery.map((g,j)=>`<img src="${g}" alt="${b.alt}" class="${j===0?'active':''}" onclick="swap(this,'${g}')">`).join('')}</div></div>
+  <div class="panel"><span class="badge">Sold Out</span><img src="${b.img}" alt="${b.alt}"></div>
   <div class="caption">${b.title} <span class="price">— ${b.price}</span></div>
  </article>`).join('');
 function openBook(i){
