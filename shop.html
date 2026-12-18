@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Магазин | На групи и монади</title><!-- v6 gallery fullscreen -->
+<title>Магазин | На групи и монади</title><!-- v7 gallery fullscreen -->
 <meta name="description" content="Книгите на „На групи и монади“: теория на категориите, Haskell и задачи.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,6 +29,8 @@ h1.shop-title{font-size:44px;font-weight:200;letter-spacing:-.03em;line-height:1
 .badge{position:absolute;top:16px;left:16px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--ink);border-radius:4px;padding:3px 7px;background:transparent}
 .caption{padding:16px 4px 0;font-size:19px;font-weight:300;letter-spacing:-.01em}
 .caption .price{color:var(--grey)}
+.caption .edition{display:block;color:var(--grey);font-size:15px;margin-top:2px}
+.detail .edition{font-size:20px;color:var(--grey);letter-spacing:.04em;margin-top:10px}
 .detail{display:none}
 .detail.open{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
 .detail .panel{aspect-ratio:4/5}
@@ -94,7 +96,7 @@ const detail=document.getElementById('detail-view');
 grid.innerHTML=books.map((b,i)=>`
  <article class="card" onclick="openBook(${i})">
   <div class="panel"><span class="badge">Sold Out</span><img src="${b.img}" alt="${b.alt}"></div>
-  <div class="caption">${b.title} <span class="price">— ${b.price}</span></div>
+  <div class="caption">${b.title} <span class="price">— ${b.price}</span><span class="edition">Luxury Limited Edition</span></div>
  </article>`).join('');
 function openBook(i){
  const b=books[i];curGallery=b.gallery;curIdx=0;
@@ -105,6 +107,7 @@ function openBook(i){
    <span class="back" onclick="closeBook()">← Всички книги</span>
    <h2>${b.title}</h2>
    <div class="author">${b.author}</div>
+   <div class="edition">Luxury Limited Edition</div>
    <div class="big-price">${b.price}</div>
    <p class="taxes">Taxes included. <a href="#">Shipping</a> calculated at checkout.</p>
    <p class="label">Type</p>
