@@ -3,3 +3,23 @@
     <img width="520" alt="На групи и монади / Intus - корица" src="assets/cover-intus.jpg" />
   </a>
 </p>
+
+<p align="center">
+  <img width="760" alt="На групи и монади и Intus - бяло и златно издание" src="assets/book-white-gold.jpg" />
+</p>
+
+<p align="center">
+  <img width="760" alt="На групи и монади и Intus на оранжев фон" src="assets/book-orange-intus.jpg" />
+</p>
+
+<p align="center">
+  <img width="760" alt="Lazy By Nature с хартиен модел" src="assets/book-lazy-model.jpg" />
+</p>
+
+<p align="center">
+  <img width="760" alt="Lazy By Nature - комплект на лилав фон" src="assets/book-lazy-purple.jpg" />
+</p>
+
+<p align="center">
+  <img width="760" alt="Lazy By Nature върху Intus" src="assets/book-lazy-on-intus.jpg" />
+</p>
