@@ -1,0 +1,32 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA256
+
+	 				  	  	    	  	  	 	  		 	 		 						   	 			  	    		 					
+	   	 			  	 				  	 		 	   		  		 						  				 	  		 			  		 		
+	   		 		  		 	 	   		  	   		  		   	 			 						  	 	  	  		 	 
+		  	   	  		 			  	 	 		  			 			  	   	  	 	  	  		 	 	   			 
+		  	  		   	 			   						  	 	 	   		 		   			 	  	   		   			 
+	   			 	  	 				  	  			   			 	  	 	 		   	   	  	 	 		  	    
+	  	 	  		  	 			  	 				   	  		    		 	    				  	    	   		  
+	   					  	 	  		  	 			  		 	 	  			  		  		  	  			 		  	 			
+	   		 		  	 	  	   	  		  	  	 	  	   		  	 	 			  		  	  			 	
+	  	 	 		  	   		  	 	 		  	   		  	 		 	  		 				 	   		  	    
+	  	   		  	 		 	  	    	  	   			 						   					  	    	   		 	
+	   	 				 							  		  		  		  		  						  			 		 	   			 					
+	 	 	   	  		 	 		 						   		  	  	 				  				 	  	  			  	  		
+		 						  				 	   	   	  				 	  	 		 	   	 				 						    		 
+	  	    	   	 	 		 						   	 			  	 				  		 	 	   		 		  		 	 
+		 	   			 						 			   	  	    	  	    	  		 				 						  	  		
+	   	 	 	  			  	  	 	  		 	   			 						 			 	 		 	   			 					
+	 	 		  		 	   	
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAEBCAAdFiEEoSGpAd7/Pn5hfo5YYxxn1hjFcRQFAmsm2+8ACgkQYxxn1hjF
+cRTmHQf+LeM+ClWvFFClBBMGIKSn7EIt3oBAWeKKg7SKBhfV0xVRXYFDD6xS4CwC
+t/my2B8zh5hNVQ0zyHenayf4P9I/pbkw/j/ShxpXOxiHW0UUxKaGMjD2oKxu+3DJ
+s+M0Rv1AD78FLDf/rRHKMqE5n7WWnhnEhlOgR92yc7+nP9AFu2QhrnySmXdWPtsZ
+7bVKBiqVQTzVd+h9MIBG1KLxuN9G/odlcBMnJeRBckzjeI4Dprv4p8aWJrbXnGkx
+O/QFoywoJZHJI+9dbuom+gVOd10vO6mOrInj2syJDUFdCDD/VmXxTGLc746gLx0X
+F1X0xAyYm83I+3+8UprekkHiCnerew==
+=mJqZ
+-----END PGP SIGNATURE-----
