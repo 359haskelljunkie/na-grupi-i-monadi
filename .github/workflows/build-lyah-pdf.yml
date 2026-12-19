@@ -1,0 +1,45 @@
+name: Build LYAH PDF
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'lyah-bg-q8x3/**'
+      - 'tools/build_lyah_pdf.py'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install fonts and WeasyPrint system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-liberation libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0 libffi-dev libjpeg-dev libopenjp2-7-dev
+
+      - name: Install Python dependencies
+        run: pip install weasyprint==70.0 pymupdf
+
+      - name: Build PDF
+        run: python tools/build_lyah_pdf.py
+
+      - name: Commit PDF if changed
+        run: |
+          if git diff --quiet -- Nauchi-Haskell-za-tvoe-dobro-A4.pdf; then
+            echo "PDF unchanged, nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Nauchi-Haskell-za-tvoe-dobro-A4.pdf
+          git commit -m "PDF на „Научи Haskell за твое добро!“ с корекциите [skip ci]"
+          git push
