@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>H3. Композиция и частично прилагане | На групи и монади</title>
-<meta name="description" content="На групи и монади - Haskell и теория на категориите за начинаещи.">
+<meta name="description" content="На групи и монади — Haskell и теория на категориите за начинаещи.">
 <link rel="stylesheet" href="styles.css?v=caveat2">
 </head>
 <body>
@@ -14,14 +14,14 @@
 </div></header>
 <main class="wrap"><article class="reading">
 <p class="chapter-kicker">Haskell урок H3</p><h1>Композиция и частично прилагане</h1>
-<p>Нека разгледаме пример за код, който бихме могли да напишем без използване на композиция на функции. Ще започнем, като дефинираме няколко нови функции, които извършват основни аритметични операции върху дадено число. Можете да ги напишете в GHCi или да следвате примера, като създадете файл <code>NaMonadi1.hs</code> и ги добавите в него.</p>
+<p>Ето код без композиция. Дефинираме няколко аритметични функции. Напишете ги в GHCi или във файл <code>NaMonadi1.hs</code>.</p>
 <figure class="codeblock"><figcaption><span class="code-label">Само за четене</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">module NaMonadi1 where
 
 addOne num = num + 1
 timesTwo num = num * 2
 squared num = num * num
 minusFive num = num - 5</code></pre></figure>
-<p>След като дефинирахме функциите, които ще използваме, нека ги заредим в GHCi и получим крайна стойност:</p>
+<p>Зареждаме файла в GHCi и смятаме:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ :load NaMonadi1.hs
 λ [1 of 1] Compiling NaMonadi1 ( NaMonadi1.hs, interpreted )
 Ok, one module loaded.
@@ -30,7 +30,7 @@ Ok, one module loaded.
 λ result3 = squared result2
 λ minusFive result3
 11</code></pre></figure>
-<p>В този пример комбинираме, като създаваме междинни стойности и ги предаваме нататък. Този подход работи, но е тромав и създава предпоставки за грешки - лесно е по невнимание да подадем грешна междинна променлива, а ако по-късно решим да променим кода, може да се наложи да преименуваме няколко междинни променливи. Вместо това можем да използваме скоби, за да извикаме една функция директно с изходния резултат от друга. Това значително улеснява повторното използване на конкретна поредица от функции, извиквани по определен начин. Нека например добавим функцията <code>findResult</code> в <code>NaMonadi1.hs</code>, която комбинира функциите по следния начин:</p>
+<p>Тук всяка стъпка създава междинна стойност и я предава нататък. Работи, но е тромаво и грешките са лесни: по невнимание се подава грешна междинна променлива, а при промяна се преименуват няколко. Със скоби една функция се прилага направо към резултата на друга — и поредицата може да се използва повторно. Добавяме в <code>NaMonadi1.hs</code> функцията <code>findResult</code>, която комбинира стъпките:</p>
 <figure class="codeblock"><figcaption><span class="code-label">Само за четене</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">module NaMonadi1 where
 
 addOne num = num + 1
@@ -39,7 +39,7 @@ squared num = num * num
 minusFive num = num - 5
 
 findResult num = minusFive (squared (timesTwo (addOne num)))</code></pre></figure>
-<p>Нека видим това в действие, като заредим файла отново в GHCi. Ако все още не сте затворили сесията си в GHCi, можете да използвате командата <code>:reload</code>, за да заредите най-новата версия на <code>NaMonadi1.hs</code>. При работа с един файл това няма да е от голямо значение, но <code>:reload</code> може да бъде значително по-бърз, когато редактирате големи проекти.</p>
+<p>Зареждаме файла отново и пробваме. Ако сесията ви в GHCi е още отворена, <code>:reload</code> зарежда новата версия на файла. При един файл разликата е малка, при големи проекти — голяма.</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ :reload
 λ [1 of 1] Compiling NaMonadi1 ( NaMonadi1.hs, interpreted )
 Ok, one module loaded.
@@ -47,14 +47,14 @@ Ok, one module loaded.
 11
 λ findResult 7
 251</code></pre></figure>
-<p>Както виждате, новата версия на функцията е не само по-лесна за четене, но и по-лесна за извикване с различни стойности.</p>
-<p>Тъй като композицията е нещо, което използваме много често в програмите на Haskell, разполагаме с няколко инструмента, които правят това още по-лесно:</p>
+<p>Новата версия се чете по-лесно и се прилага към различни стойности без междинни имена.</p>
+<p>Композицията се използва постоянно, затова Haskell дава няколко инструмента за нея.</p>
 
-<div class="goal-box"><strong>Цел:</strong> Да слепвате функции с точка, да разбирате частичното прилагане и да не се плашите от оператора $.</div><div class="lesson-link"><span>Връзка с основната книга:</span><a href="chapter-03.html">Глава 3. Композиция</a></div><p>Композицията е сърцето на книгата. Ако една функция води от String към Int, а друга от Int към Bool, двете заедно водят от String към Bool. Средният тип е вътрешна спирка.</p><figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ let isEven n = n `mod` 2 == 0
+<div class="goal-box">Цел: Да композирате функции с точка и да използвате частично прилагане и оператора <code>$</code>.</div><div class="lesson-link"><span>Връзка с основната книга:</span><a href="chapter-03.html">Глава 3. Композиция</a></div><p>Композицията е сърцето на книгата. Ако една функция води от String към Int, а друга от Int към Bool, двете заедно водят от String към Bool. Средният тип е спирка, на която никой не слиза.</p><figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ let isEven n = n `mod` 2 == 0
 λ let hasEvenLength = isEven . length
 λ hasEvenLength &quot;haskell&quot;
 λ hasEvenLength &quot;category&quot;</code></pre></figure><p>Четем отдясно наляво: първо length, после isEven. Точката не е украса.<sup class="notepad-letter" style="color:#e91e63;font-weight:700">T🪶</sup> Тя казва, че краят на едната стрелка е началото на другата.</p><h2>Операторът ($) и композицията (.)</h2>
-<p>Нека започнем, като разгледаме пример за това как можем да използваме <code>($)</code>, за да пишем код, който се чете по-лесно. Както вече видяхте, стандартният синтаксис за извикване на функции в Haskell е изключително лек. Просто добавяме имената на аргументите непосредствено след името на функцията.</p>
+<p>Прилагането на функция в Haskell е съвсем кратко: аргументите се пишат направо след името на функцията.</p>
 <p>Вижте този пример:</p>
 <figure class="codeblock"><figcaption><span class="code-label">Само за четене</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ addOne timesTwo 1
 &lt;interactive&gt;:36:1: error:
@@ -62,46 +62,46 @@ Ok, one module loaded.
       (Use FlexibleContexts to permit this)
     • When checking the inferred type
         it :: forall {a}. (Num a, Num (a -&gt; a)) =&gt; a</code></pre></figure>
-<p>Макар ние да знаем, че искаме да подадем резултата от <code>timesTwo 1</code> на <code>addOne</code>, GHCi интерпретира израза така, сякаш подаваме два аргумента на <code>addOne</code> - първият е функцията <code>timesTwo</code>, а вторият числото 1. Haskell е език за функционално програмиране, който често използва предаването на функции като „първокласни обекти“ (first-class functions); следователно това е напълно логично действие, което понякога може да ни потрябва, но в случая то води до съобщение за грешка.</p>
-<p>Един от начините да поправим тази грешка е като добавим скоби:</p>
+<p>Ние искаме резултатът от <code>timesTwo 1</code> да отиде в <code>addOne</code>, но GHCi чете израза като два аргумента на <code>addOne</code>: първият е функцията <code>timesTwo</code>, вторият е числото 1. В Haskell функциите са първокласни стойности (first-class functions) и могат да се подават като аргументи. Тук обаче това води до грешка.</p>
+<p>Поправя се със скоби:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ addOne (timesTwo 1)
 3</code></pre></figure>
-<p>При кратки примери като този, скобите са полезно средство, чрез което се гарантира, че кодът се изпълнява точно така, както сте замислили. В други случаи обаче употребата на скоби може да затрудни четливостта; тогава можете да използвате оператора за прилагане на функция <code>($)</code>, който прилага функцията, намираща се отляво, върху стойността отдясно. Особеността тук е, че този оператор е с много нисък приоритет, поради което изразът отдясно се изчислява, преди функцията да бъде приложена към него. Това има същия ефект, както ако поставите всичко след символа <code>($)</code> в скоби. Така например, предходният пример може да бъде пренаписан по следния начин:</p>
+<p>Скобите казват кое се смята първо. Когато станат твърде много, помага операторът за прилагане <code>($)</code>: прилага функцията отляво към стойността отдясно. Приоритетът му е много нисък, затова всичко отдясно се разбира като един аргумент — все едно е в скоби. <code>$</code> само спестява скоби; кога се изчислява аргументът, решава ленивостта, както при обикновено прилагане. Примерът отгоре става така:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ addOne $ timesTwo 1
 3</code></pre></figure>
-<p>Нека разгледаме оператора за композиция на функции - <code>(.)</code>. Този оператор представлява функция от по-висок ред (higher-order function) - термин, който ще срещате от време на време за описание на функции, които приемат друга функция като аргумент или връщат функция като резултат.</p>
-<p>Операторът <code>(.)</code> приема две функции и връща нова функция. Тя приема аргумент, подава го на функцията отдясно и предава получения резултат на функцията отляво. (Вижте <a href="chapter-03.html">посткомпозиция и предкомпозиция</a> в книгата „На групи и монади“.)</p>
+<p>Операторът за композиция <code>(.)</code> е функция от по-висок ред (higher-order function) — така се наричат функциите, които приемат или връщат функция.</p>
+<p>Операторът <code>(.)</code> приема две функции и връща нова функция. Новата функция приема аргумент, подава го на дясната функция и резултата — на лявата.</p>
 <figure class="codeblock"><figcaption><span class="code-label">Само за четене</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">(.) :: (b -&gt; c) -&gt; (a -&gt; b) -&gt; a -&gt; c</code></pre></figure>
-<p>Когато знаем малко теория на категориите, нещата стават толкова лесни, че на практика можем да си напишем собствена функция за това:</p>
+<p>С малко теория на категориите композицията е толкова ясна, че можем да си я напишем сами:</p>
 <figure class="codeblock"><figcaption><span class="code-label">Само за четене</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">(.) func1 func2 = \arg -&gt; func1 (func2 arg)</code></pre></figure>
-<p>Използвате <code>(.)</code> като всеки друг оператор, с изключение на това, че неговите операнди са функции. Нека видим пример:</p>
+<p><code>(.)</code> се използва като всеки оператор, само че операндите му са функции. Пример:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ timesTwoPlusOne = timesTwo . addOne</code></pre></figure>
-<p>Функцията <code>timesTwoPlusOne</code> връща нова функция, която удвоява дадена стойност, след като първо я увеличи с единица. Забележете, че макар <code>timesTwoPlusOne</code> да е функция, не е необходимо изрично да задавате параметри за нея. Когато комбинирате <code>timesTwo</code> и <code>addOne</code> чрез оператора <code>(.)</code>, резултатът е нова функция, която приема параметър. Можете също така да свързвате няколко функции в поредица чрез <code>(.)</code>:</p>
+<p><code>timesTwoPlusOne</code> удвоява стойност, след като първо я увеличи с единица. Параметри не се задават изрично. Композицията на <code>timesTwo</code> и <code>addOne</code> е нова функция с един параметър. С <code>(.)</code> се композират и повече функции в поредица:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ timesEight = timesTwo . timesTwo . timesTwo
 λ timesEight 3
 24</code></pre></figure>
-<p>Нека видим още няколко примера:</p>
+<p>Още няколко примера:</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ doubleIncremented = addOne . addOne
 λ doubleIncremented 4
 6
 λ (timesTwo . addOne . squared . minusFive) 128
 30260</code></pre></figure>
-<p>Често се случва да искате да използвате <code>(.)</code> без да създавате именувана функция. Ако се опитате да извикате функция, която сте съставили, може да се сблъскате със същия проблем, който видяхте по-рано, когато се опитвахте да съставите функции ръчно:</p>
+<p>Композицията често се използва без име. Но ако я приложите направо към стойност, се връща проблемът от по-рано:</p>
 <figure class="codeblock"><figcaption><span class="code-label">Само за четене</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ timesTwo . timesTwo 3
 &lt;interactive&gt;:34:1: error:
     • Non type-variable argument in the constraint: Num (a -&gt; c)</code></pre></figure>
-<p>Причината, поради която получавате грешката, е, че извикването на <code>timesTwo 3</code> е с по-висок приоритет от съставянето на <code>timesTwo . timesTwo</code>. За да създадете съставена функция, трябва да използвате скоби или можете да използвате оператора за прилагане на функции.</p>
+<p>Причината: <code>timesTwo 3</code> се смята преди композицията. Затова трябват скоби — или операторът <code>$</code>.</p>
 <figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ (timesTwo . timesTwo . timesTwo) 3
 24
 λ timesTwo . timesTwo . timesTwo $ 2
 16</code></pre></figure>
-<p>Използването на композиция от функции за изграждане на по-сложни функции от по-малки функции е едно от най-честите неща, които ще правите, докато пишете Haskell програми.</p>
+<p>От малки функции с композиция се правят по-сложни — това ще правите постоянно.</p>
 <h2>Частично прилагане: функция с един аргумент по-малко</h2><p>Функция с два аргумента може да получи само първия. Резултатът не е грешка, а нова функция, която чака втория аргумент.</p><figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ let add x y = x + y
 λ let addFive = add 5
 λ addFive 10
-λ :type addFive</code></pre></figure><p>За цели числа addFive е стрелка от Int към Int, макар че е родена от функция с два аргумента. GHCi обаче отговаря на :type addFive с Num a =&gt; a -&gt; a: той е обобщил сам, защото събирането работи за всеки числов тип a от класа Num, не само за Int. Това е „къринг“ в действие (кръстен на Хаскъл Къри), но за него ще говорим по-късно.</p><h2>Операторът $ премахва скобите</h2><p>Знакът $ казва: „приложи функцията отляво към всичко отдясно“. Той спестява скобите и спомага за характерния минимализъм на Haskell кода. Като начинаещи е хубаво да се въздържаме от прекалената му употреба, защото понякога, особено в комбинация с други минималистични техники като „мълчаливо (tacit) програмиране“, кодът може да стане по-трудно четим.</p><figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ length $ "групи" ++ " и монади"
-λ isEven $ length "стрелка"</code></pre></figure><p>Когато се колебаете, сложете скоби. Те са начин да кажете на машината, на колеги и понякога на себе си, какво точно имате предвид.</p><div class="summary-box"><h3>Обобщение</h3><p>Точката слепва стрелки, тя композира функции, частичното прилагане прави нова функция, а $ спестява претрупването от скоби.</p></div><h2>Упражнения</h2><div class="exercise"><h4>Упражнение H3.1</h4><p>Какъв е типът на isEven . length за текст?</p><details><summary>Покажи отговора</summary><p>String -&gt; Bool.</p></details></div><div class="exercise"><h4>Упражнение H3.2</h4><p>Ако add е както в урока, какво е add 2 3?</p><details><summary>Покажи отговора</summary><p>5.</p></details></div><div class="exercise"><h4>Упражнение H3.3</h4><p>Пренапишете length ("a" ++ "bc") със $.</p><details><summary>Покажи отговора</summary><p>length $ "a" ++ "bc".</p></details></div>
-<p>Всички примери от урока можете да свалите от <a href="lab.html">лабораторията</a>.</p>
+λ :type addFive</code></pre></figure><p>За <code>Int</code> функцията <code>addFive</code> е стрелка <code>Int -&gt; Int</code>, макар да идва от функция с два аргумента. GHCi обобщава: <code>Num a =&gt; a -&gt; a</code>, защото събирането е определено за всеки числов тип от типовия клас <code>Num</code>. Това е кърингът от H2 в действие.</p><h2>Операторът $ премахва скобите</h2><p>Знакът <code>$</code> прилага функцията отляво към всичко отдясно. Спестява скоби и е част от характерния минимализъм на кода на Haskell. Като начинаещ не прекалявайте с него — особено заедно с програмирането без именувани параметри кодът бързо става нечетлив.</p><figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ length $ "групи" ++ " и монади"
+λ isEven $ length "стрелка"</code></pre></figure><p>Когато се колебаете, сложете скоби. Те са начин да кажете на машината и на колегите какво точно искате.</p><div class="summary-box"><h3>Обобщение</h3><p>Точката композира функции — слепва стрелките им. Частичното прилагане прави нова функция, а <code>$</code> спестява скоби.</p></div><h2>Упражнения</h2><div class="exercise"><h4>Упражнение H3.1</h4><p>Какъв е типът на <code>isEven . length</code> за низ?</p><details><summary>Покажете отговора</summary><p>String -&gt; Bool.</p></details></div><div class="exercise"><h4>Упражнение H3.2</h4><p>Ако add е както в урока, какво е add 2 3?</p><details><summary>Покажете отговора</summary><p>5.</p></details></div><div class="exercise"><h4>Упражнение H3.3</h4><p>Пренапишете length ("a" ++ "bc") със $.</p><details><summary>Покажете отговора</summary><p>length $ "a" ++ "bc".</p></details></div>
+<p>Примерите от урока са в лабораторията.</p>
 <nav class="pager" aria-label="Навигация между страници"><a href="h02.html"><small>Предишна</small>H2. Стойности, типове и функции</a><a class="next" href="h04.html"><small>Следваща</small>H4. Условия и съпоставяне с образец</a></nav>
 </article></main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
