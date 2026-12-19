@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>H13. Monad и do: зависими стъпки | На групи и монади</title>
+<title>H13. Монада (Monad) и do: зависими стъпки | На групи и монади</title>
 <meta name="description" content="На групи и монади - Haskell и теория на категориите за начинаещи.">
 <link rel="stylesheet" href="styles.css?v=caveat2">
 </head>
@@ -13,7 +13,7 @@
 <nav class="topnav"></nav>
 </div></header>
 <main class="wrap"><article class="reading">
-<p class="chapter-kicker">Haskell урок H13</p><h1>Monad и do: зависими стъпки</h1>
+<p class="chapter-kicker">Haskell урок H13</p><h1>Монада (Monad) и do: зависими стъпки</h1>
 <div class="goal-box"><strong>Цел:</strong> Да свързвате стъпки, при които следващата зависи от резултата на предишната, с &gt;&gt;= и do.</div><div class="lesson-link"><span>Връзка с основната книга:</span>Глава 11. Монади: стъпки, които зависят една от друга (в Intus)</div><p>При Applicative стъпките са независими. При монадата следващата стъпка може да погледне резултата и да реши какво да прави. Това е разликата между събиране на две готови неща и разказ, в който всяка сцена зависи от предишната.</p><h2>Свързване (>>=): резултатът отива нататък</h2><figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ :{
 let safeSqrt n
       | n &lt; 0 = Nothing
@@ -43,7 +43,7 @@ main = do
   putStrLn "Как се казвате?"
   name &lt;- getLine
   putStrLn ("Здравейте, " ++ name ++ "!")</code></pre></figure><p>Това е само за четене тук, защото е цяла програма. Във файл тя се записва като main и Haskell я изпълнява като програма. Ритъмът е същият: стъпка, резултат, следваща стъпка, която зависи от резултата. При Maybe контекстът се грижи за възможната липса на стойност, при IO управлява взаимодействието с външния свят. Механизмът за свързване е общ, а какво точно се случва, определя инстанцията на Monad.</p><div class="summary-box"><h3>Обобщение</h3><p>Монадата свързва зависими стъпки. &gt;&gt;= свързва зависимите стъпки, а do-нотацията записва същата верига отгоре надолу.</p></div><h2>Упражнения</h2><div class="exercise"><h4>Упражнение H13.1</h4><p>Какво е Just 9 &gt;&gt;= safeSqrt, ако safeSqrt е от урока?</p><details><summary>Покажете отговора</summary><p>Just 3.0.</p></details></div><div class="exercise"><h4>Упражнение H13.2</h4><p>Какво става при Nothing &gt;&gt;= safeSqrt?</p><details><summary>Покажете отговора</summary><p>Nothing, защото няма стойност за следващата стъпка.</p></details></div><div class="exercise"><h4>Упражнение H13.3</h4><p>Защо в do използваме &lt;-, а не =?</p><details><summary>Покажете отговора</summary><p>Защото взимаме резултата от изчисление в контекст, а не просто даваме име на обикновена стойност.</p></details></div>
-<nav class="pager" aria-label="Навигация между страници"><a href="h12.html"><small>Предишна</small>H12. Applicative на практика</a><a class="next" href="h14.html"><small>Следваща</small>H14. Финален проект</a></nav>
+<nav class="pager" aria-label="Навигация между страници"><a href="h12.html"><small>Предишна</small>H12. Апликативен функтор (Applicative) на практика</a><a class="next" href="h14.html"><small>Следваща</small>H14. Финален проект</a></nav>
 </article></main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="app.js"></script>

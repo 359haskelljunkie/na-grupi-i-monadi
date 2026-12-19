@@ -41,7 +41,7 @@ let headMaybe [] = Nothing
 [Just 1, Nothing, Just 3]</code></pre></figure>
 <p>Появява се вложен контекст. Следващата естествена задача е как се комбинират такива изчисления, без постоянно да получаваме вложени структури. Това е работата на следващите уроци.</p>
 <div class="summary-box"><h3>Обобщение</h3><p>Ефектът не се крие. Той стои в типа: Maybe за липса, Either за грешка, списък за много възможности и IO за външен свят.</p></div><h2>Упражнения</h2><div class="exercise"><h4>Упражнение H11.1</h4><p>Какъв ефект показва Maybe в типа?</p><details><summary>Покажете отговора</summary><p>Възможна липса на резултат.</p></details></div><div class="exercise"><h4>Упражнение H11.2</h4><p>Какъв ефект показва Either String Int?</p><details><summary>Покажете отговора</summary><p>Или грешка като текст, или резултат като число.</p></details></div><div class="exercise"><h4>Упражнение H11.3</h4><p>Защо IO String не е същото като String?</p><details><summary>Покажете отговора</summary><p>Защото IO String е действие, което ще даде текст, а String вече е текст.</p></details></div>
-<nav class="pager" aria-label="Навигация между страници"><a href="h10.html"><small>Предишна</small>H10. Functor на практика: fmap</a><a class="next" href="h12.html"><small>Следваща</small>H12. Applicative на практика</a></nav>
+<nav class="pager" aria-label="Навигация между страници"><a href="h10.html"><small>Предишна</small>H10. Функтор (Functor) на практика: fmap</a><a class="next" href="h12.html"><small>Следваща</small>H12. Апликативен функтор (Applicative) на практика</a></nav>
 </article></main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="app.js"></script>

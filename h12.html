@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>H12. Applicative на практика | На групи и монади</title>
+<title>H12. Апликативен функтор (Applicative) на практика | На групи и монади</title>
 <meta name="description" content="На групи и монади - Haskell и теория на категориите за начинаещи.">
 <link rel="stylesheet" href="styles.css?v=caveat2">
 </head>
@@ -13,7 +13,7 @@
 <nav class="topnav"></nav>
 </div></header>
 <main class="wrap"><article class="reading">
-<p class="chapter-kicker">Haskell урок H12</p><h1>Applicative на практика</h1>
+<p class="chapter-kicker">Haskell урок H12</p><h1>Апликативен функтор (Applicative) на практика</h1>
 <div class="goal-box"><strong>Цел:</strong> Да комбинирате изчисления в контекст, когато те не зависят от резултатите едно на друго.</div><div class="lesson-link"><span>Връзка с основната книга:</span>Глава 10. Апликативни функтори: независими стъпки заедно (в Intus)</div><p>Понякога имаме две неща в контекст и искаме да ги комбинираме. Две числа, които може да липсват. Име и възраст, които идват от проверка. Две действия, които не зависят едно от друго. Тук работи Applicative.</p><figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ pure 42 :: Maybe Int
 λ pure "готово" :: Either String String</code></pre></figure><p>pure вкарва обикновена стойност в контекст, без допълнителен ефект. При Maybe това е Just. При Either това е Right.</p><p>Типовете на трите основни операции казват почти всичко:</p><figure class="codeblock"><figcaption><span class="code-label">Запис</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">pure :: Applicative f =&gt; a -&gt; f a
 (&lt;*&gt;) :: Applicative f =&gt; f (a -&gt; b) -&gt; f a -&gt; f b
@@ -30,7 +30,7 @@ Just 42</code></pre></figure><p>При fmap функцията е обикнов
 Just (Person "Ана" 31)
 λ pure Person &lt;*&gt; Just "Ана" &lt;*&gt; Nothing
 Nothing</code></pre></figure><p>Строим стойност от няколко независими полета, всяко от които може да липсва. Ако възрастта липсва, резултатът е Nothing.</p><div class="summary-box"><h3>Обобщение</h3><p>Applicative комбинира независими стъпки. pure вкарва стойност, &lt;*&gt; прилага функция в контекст, а liftA2 комбинира два контекста с обикновена функция.</p></div><h2>Упражнения</h2><div class="exercise"><h4>Упражнение H12.1</h4><p>Какво е pure 7 :: Maybe Int?</p><details><summary>Покажете отговора</summary><p>Just 7.</p></details></div><div class="exercise"><h4>Упражнение H12.2</h4><p>Какво е liftA2 (*) (Just 6) (Just 7)?</p><details><summary>Покажете отговора</summary><p>Just 42.</p></details></div><div class="exercise"><h4>Упражнение H12.3</h4><p>Кога Applicative не стига?</p><details><summary>Покажете отговора</summary><p>Когато следващата стъпка зависи от резултата на предишната.</p></details></div>
-<div class="exercise"><h4>Упражнение H12.4</h4><p>Каква е разликата между fmap (+ 1) (Just 41) и Just (+ 1) &lt;*&gt; Just 41?</p><details><summary>Покажете отговора</summary><p>Резултатът и в двата случая е Just 42. Разликата е къде е функцията: при fmap тя е обикновена, а при &lt;*&gt; тя също е в контекст.</p></details></div><nav class="pager" aria-label="Навигация между страници"><a href="h11.html"><small>Предишна</small>H11. Ефекти като типове</a><a class="next" href="h13.html"><small>Следваща</small>H13. Monad и do: зависими стъпки</a></nav>
+<div class="exercise"><h4>Упражнение H12.4</h4><p>Каква е разликата между fmap (+ 1) (Just 41) и Just (+ 1) &lt;*&gt; Just 41?</p><details><summary>Покажете отговора</summary><p>Резултатът и в двата случая е Just 42. Разликата е къде е функцията: при fmap тя е обикновена, а при &lt;*&gt; тя също е в контекст.</p></details></div><nav class="pager" aria-label="Навигация между страници"><a href="h11.html"><small>Предишна</small>H11. Ефекти като типове</a><a class="next" href="h13.html"><small>Следваща</small>H13. Монада (Monad) и do: зависими стъпки</a></nav>
 </article></main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="app.js"></script>

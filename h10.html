@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>H10. Functor на практика: fmap | На групи и монади</title>
+<title>H10. Функтор (Functor) на практика: fmap | На групи и монади</title>
 <meta name="description" content="На групи и монади - Haskell и теория на категориите за начинаещи.">
 <link rel="stylesheet" href="styles.css?v=caveat2">
 </head>
@@ -13,7 +13,7 @@
 <nav class="topnav"></nav>
 </div></header>
 <main class="wrap"><article class="reading">
-<p class="chapter-kicker">Haskell урок H10</p><h1>Functor на практика: fmap</h1>
+<p class="chapter-kicker">Haskell урок H10</p><h1>Функтор (Functor) на практика: fmap</h1>
 <div class="goal-box"><strong>Цел:</strong> Да прилагате обикновена функция вътре в Maybe, списък и Either, без да променяте обвивката.</div><div class="lesson-link"><span>Връзка с основната книга:</span>Глава 4. Функтори (в Intus)</div><p>Функторът пази формата и променя съдържанието. При списък формата е дължината и редът. При Maybe формата е дали има стойност. При Either формата е коя от двете страни е налична — Left или Right.</p><figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ fmap (* 2) [1,2,3]
 λ fmap (* 2) (Just 21)
 λ fmap (* 2) Nothing</code></pre></figure><p>Същата функция (* 2) работи в различни обвивки. При Nothing няма какво да се удвои, затова резултатът пак е Nothing. Това не е недостатък на fmap, а точно търсеното поведение.</p><p>Формата се пази, но типът на съдържанието може да се промени. При списък fmap запазва дължината и реда на елементите, а функцията може да ги превърне в друг тип:</p><figure class="codeblock"><figcaption><span class="code-label try">Пробвайте в GHCi</span><span class="code-lang">Haskell</span></figcaption><pre><code class="language-haskell">λ fmap show [1, 2, 3]
