@@ -890,9 +890,9 @@
     scrollbar-width:thin; scrollbar-color:#6f7d6a #101713;
   }
   #pane > * { max-width:72ch; margin-left:auto; margin-right:auto; }
-  #pane h2 { font-size:clamp(19px,1.8vw,22px); line-height:1.4; margin-top:0; margin-bottom:14px; }
-  #pane .field { font-size:.82em; line-height:1.45; margin-bottom:2px; }
-  #pane .body { margin-top:18px; }
+  #pane h2 { font-size:clamp(16.5px,1.35vw,18px); line-height:1.28; margin-top:0; margin-bottom:8px; }
+  #pane .field { font-size:.76em; line-height:1.35; margin-bottom:1px; }
+  #pane .body { margin-top:12px; }
   .relwords { margin-top:22px; padding-top:10px; font-size:.82em; line-height:1.5; }
   .relwords button { min-height:30px; padding:4px 5px; }
   .content > hr { margin:5px 0 3px; }
@@ -906,9 +906,7 @@
   .start-button,.task-button,.dialup-button,.tray { height:26px; min-height:26px; }
 
   /* Once a record is open, everything else steps back. */
-  main.record-open .content > p.white,
-  main.record-open .content > p:nth-of-type(2),
-  main.record-open .content > p:nth-of-type(3),
+  main.record-open .science-intro,
   main.record-open .words,
   main.record-open .content > hr,
   main.record-open .content > hr ~ p { display:none; }
@@ -924,7 +922,6 @@
     .desktop-icons { display:none; }
     main { height:calc(100% - 46px); margin:6px 6px 40px; }
     .content { padding:6px 8px 7px; }
-    .content > p:nth-of-type(3) { display:none; }
     .toolbar { gap:3px 10px; }
     .toolbar > span:nth-child(4) { display:none; }
     #results { display:flex; overflow-x:auto; padding-bottom:2px; scrollbar-width:thin; }
@@ -1110,6 +1107,446 @@
   .boot-lines .boot-example { color:#234f35; }
   .boot-progress { background:#e7dcc2; border-color:#8a7d63; }
 
+
+  /* Layout probe 2026-12-22: beige CRT like the supplied reference,
+     smaller search, collapsible case intro, ASCII cicada at connect.
+     Local probe only. No animation/transition/flicker. */
+  .room { width:min(1040px,96vw,calc((100dvh - 18px) * 1.42)); }
+  .monitor {
+    padding:clamp(22px,3.2vw,38px) clamp(20px,3vw,36px) clamp(34px,4.2vw,52px);
+    border:1px solid #7d7462;
+    border-radius:26px 26px 46px 46px / 22px 22px 58px 58px;
+    background:
+      radial-gradient(ellipse at 18% 8%,rgba(255,252,238,.55),transparent 42%),
+      linear-gradient(100deg,rgba(255,255,255,.34),transparent 22%,rgba(92,76,50,.16) 78%,rgba(52,42,28,.28)),
+      linear-gradient(#e3dcc8,#cfc5aa 52%,#b3a888 82%,#978c70);
+    box-shadow:
+      inset 0 2px 3px rgba(255,255,255,.72),
+      inset 3px 0 6px rgba(255,255,255,.28),
+      inset -8px 0 16px rgba(74,60,38,.28),
+      inset 0 -16px 24px rgba(74,60,38,.34),
+      0 36px 72px rgba(0,0,0,.80),
+      0 10px 24px rgba(0,0,0,.66);
+  }
+  .monitor::before {
+    content:""; position:absolute; right:4.5%; top:12px; width:58px; height:20px;
+    opacity:.34; pointer-events:none;
+    border-top:2px solid #6f7a68; border-radius:50% 50% 0 0;
+    transform:rotate(-4deg);
+  }
+  .screen {
+    height:min(76dvh,700px); min-height:470px;
+    border:7px solid #242622;
+    border-radius:30px / 38px;
+    box-shadow:
+      inset 0 0 0 2px #11130f,
+      inset 0 0 58px rgba(0,0,0,.76),
+      inset 28px 0 42px rgba(0,0,0,.34),
+      inset -28px 0 42px rgba(0,0,0,.34),
+      inset 0 24px 38px rgba(0,0,0,.30),
+      inset 0 -26px 42px rgba(0,0,0,.36),
+      0 2px 4px rgba(255,255,255,.30),
+      0 -2px 8px rgba(64,52,34,.42);
+  }
+  .controls {
+    position:relative; height:34px; padding:0; margin-top:2px;
+    display:block; color:#6d6350;
+  }
+  .brand {
+    position:absolute; left:50%; top:3px; transform:translateX(-50%);
+    font-size:10px; letter-spacing:.22em; color:rgba(93,82,62,.58);
+    text-shadow:0 1px 0 rgba(255,255,255,.45);
+  }
+  .knobs {
+    position:absolute; left:50%; bottom:-2px; transform:translateX(-50%);
+    display:flex; align-items:center; gap:13px;
+  }
+  .crt-button {
+    width:17px; height:17px; border-radius:50%; display:block;
+    background:radial-gradient(circle at 35% 28%,#efe8d4,#c9bfa4 58%,#9a8f73);
+    border:1px solid rgba(93,82,62,.55);
+    box-shadow:inset 0 1px 2px rgba(255,255,255,.75),inset 0 -2px 3px rgba(74,60,38,.35),0 1px 2px rgba(0,0,0,.28);
+  }
+  .crt-button.small { width:13px; height:13px; }
+  .controls .led {
+    width:5px; height:5px; margin-left:22px;
+    background:#69d66f; box-shadow:0 0 7px rgba(105,214,111,.95);
+  }
+  .power-button {
+    width:30px; height:30px; margin-left:8px; border-radius:50%; display:grid; place-items:center;
+    color:rgba(93,82,62,.72); font-size:15px; line-height:1;
+    background:radial-gradient(circle at 35% 28%,#f0e9d6,#c9bfa4 60%,#978c70);
+    border:1px solid rgba(93,82,62,.58);
+    box-shadow:inset 0 1px 3px rgba(255,255,255,.78),inset 0 -3px 5px rgba(74,60,38,.34),0 2px 4px rgba(0,0,0,.30);
+  }
+  .stand {
+    width:min(430px,66%); height:48px; margin:-8px auto 0;
+    background:
+      radial-gradient(ellipse at 50% 0,rgba(255,255,255,.38),transparent 58%),
+      linear-gradient(#cfc5aa,#a99d80 58%,#7f755e);
+    clip-path:polygon(24% 0,76% 0,88% 58%,100% 100%,0 100%,12% 58%);
+    box-shadow:0 26px 36px rgba(0,0,0,.68);
+  }
+  .desk-shadow { margin-top:-4px; }
+
+  /* Compact science line: full instructions live in boot; both intros step away. */
+  .science-intro {
+    margin:0 0 4px; font-size:12px; line-height:1.3; white-space:nowrap;
+    overflow:hidden; text-overflow:ellipsis;
+  }
+  .science-intro b { letter-spacing:.04em; }
+  main.intro-collapsed .science-intro { display:none; }
+
+  /* Case intro: present at start, then it steps away. */
+  .case-intro {
+    margin:0 0 4px; padding:6px 8px;
+    background:rgba(246,239,220,.58);
+    border:1px solid rgba(122,106,82,.55);
+    box-shadow:inset 0 1px 0 rgba(255,250,240,.65);
+  }
+  .case-intro p { margin:0; font-size:12.5px; line-height:1.38; color:#3b3328; }
+  main.intro-collapsed .case-intro { display:none; }
+  /* Дело can bring back only the case intro; science line stays away. */
+  main.intro-collapsed.case-reopened .case-intro { display:block; }
+  main.record-open .case-intro,
+  main.record-open.case-reopened .case-intro { display:none; }
+  .case-button {
+    min-height:21px; padding:1px 8px; font:inherit; font-size:11px; font-weight:bold;
+    background:#c0c0c0; color:#111; cursor:pointer; white-space:nowrap;
+    border:2px solid; border-color:#fff #404040 #404040 #fff;
+  }
+  .case-button:active { border-color:#404040 #fff #fff #404040; }
+
+  /* Noticeably smaller search, still comfortable to type in. */
+  .searchrow { margin:4px 0 2px; padding:3px; gap:4px; }
+  .prompt { font-size:14px; padding:0 1px; }
+  #q { min-height:27px; padding:3px 7px; font-size:14px; }
+  #clear { min-height:27px; min-width:28px; padding:2px 7px; font-size:13px; }
+  .words { margin:1px 0 0; }
+  .words button { min-height:20px; padding:1px 3px; font-size:11.5px; }
+  #count { margin:2px 0 4px; font-size:12px; }
+
+  /* ASCII cicada boot screen: green text on black, inside CRT. */
+  .boot-overlay { background:#000; padding:0; }
+  .boot-window { width:100%; height:100%; display:flex; flex-direction:column; }
+  .boot-pane {
+    flex:1; min-height:0; margin:0; padding:10px 12px 8px;
+    display:flex; flex-direction:column; overflow:hidden;
+    background:#000; color:#20e83c; border:0;
+    font-family:ui-monospace,"Courier New",Courier,monospace;
+    text-shadow:0 0 6px rgba(32,232,60,.55);
+  }
+  .boot-cicada {
+    margin:0; white-space:pre; overflow:hidden;
+    color:#20e83c; font:inherit; font-weight:bold;
+    font-size:clamp(5px,1.25vw,13px); line-height:1.12; letter-spacing:0;
+  }
+  .boot-welcome { margin:8px 0 2px; color:#20e83c; font-size:clamp(14px,1.7vw,19px); }
+  .boot-cursor { display:block; width:11px; height:3px; background:#d8d8d8; margin:5px 0 8px; }
+  .boot-kicker { color:#20e83c; font-size:11px; }
+  .boot-heading { color:#20e83c; font-size:16px; margin:4px 0 6px; text-shadow:0 0 6px rgba(32,232,60,.55); }
+  .boot-lines { min-height:0; flex:1; overflow:hidden; font-size:13px; line-height:1.35; }
+  .boot-lines p { margin:0 0 4px; }
+  .boot-lines .boot-dim { color:#19b832; }
+  .boot-lines .boot-example { color:#b9ffb9; }
+  .boot-progress { background:#061206; border-color:#14551f; height:10px; margin-top:6px; }
+  .boot-progress i { background:repeating-linear-gradient(90deg,#20e83c 0 10px,#0d6b1d 10px 13px); }
+  .boot-actions { padding:6px 8px; }
+  .boot-credit { padding:0 8px 5px; }
+
+  @media (max-width:760px) {
+    .room { width:min(97vw,calc((100dvh - 12px) * 1.16)); }
+    .monitor { padding:16px 12px 38px; border-radius:20px 20px 36px 36px / 18px 18px 46px 46px; }
+    .monitor::before { display:none; }
+    .screen { height:min(76dvh,660px); min-height:440px; border-width:5px; border-radius:24px / 32px; }
+    .controls { height:30px; }
+    .brand { display:none; }
+    .knobs { gap:9px; }
+    .crt-button { width:14px; height:14px; }
+    .power-button { width:25px; height:25px; }
+    .stand { width:min(330px,72%); height:38px; }
+    .case-intro p { font-size:11.5px; }
+    .boot-cicada { font-size:clamp(3.5px,1.28vw,6px); }
+    .boot-lines { font-size:12px; }
+  }
+  @media (max-height:680px) {
+    .monitor { padding-top:16px; padding-bottom:38px; }
+    .screen { min-height:430px; }
+    .boot-cicada { font-size:clamp(4.5px,.9vw,8.5px); line-height:1.05; }
+    .boot-welcome { margin-top:4px; font-size:15px; }
+    .boot-lines { font-size:12px; }
+  }
+
+  /* Result cards probe: compact teal retro-PC file cards.
+     Colour comes from the desktop behind the window (#008080 family);
+     bevelled like old Windows, cream text, navy when selected. */
+  #results { gap:4px; }
+  #results button {
+    min-height:34px; padding:3px 7px 4px 9px;
+    font-family:Tahoma,"MS Sans Serif","Segoe UI",Verdana,sans-serif;
+    font-size:11.5px; line-height:1.18; letter-spacing:0;
+    color:#fffef2; text-shadow:1px 1px 0 rgba(0,45,48,.55);
+    background:linear-gradient(90deg,#005f63 0 5px,#008080 5px,#007276);
+    border:2px solid; border-color:#b8e6e2 #003f42 #003f42 #b8e6e2;
+    border-radius:0;
+    box-shadow:inset 1px 1px 0 rgba(255,255,255,.28),
+               inset -1px -1px 0 rgba(0,0,0,.28),
+               1px 1px 0 rgba(0,0,0,.25);
+  }
+  #results button:hover {
+    color:#ffffff;
+    background:linear-gradient(90deg,#007276 0 5px,#009090 5px,#008080);
+    border-color:#d2f2ee #003f42 #003f42 #d2f2ee;
+  }
+  #results button:active {
+    border-color:#003f42 #b8e6e2 #b8e6e2 #003f42;
+    box-shadow:inset 1px 1px 2px rgba(0,0,0,.35);
+  }
+  #results button[aria-current="true"],
+  #results button.myth[aria-current="true"] {
+    color:#ffffff;
+    background:linear-gradient(90deg,#000080 0 5px,#0000a8 5px,#000080);
+    border-color:#cfd2ff #00002e #00002e #cfd2ff;
+    outline:1px dotted #ffffff; outline-offset:-4px;
+  }
+  #results .rid {
+    font-family:"Lucida Console","Courier New",Courier,monospace;
+    font-size:10.5px; font-weight:bold; letter-spacing:.03em;
+    color:#d8fff7; text-shadow:1px 1px 0 rgba(0,45,48,.6);
+  }
+  #results button[aria-current="true"] .rid { color:#ffffff; }
+  #results .rtitle { font-weight:bold; }
+  #results .rmeta {
+    font-family:Tahoma,"MS Sans Serif",Verdana,sans-serif;
+    font-size:9.5px; line-height:1.15; color:#c9f0ea;
+  }
+  #results button[aria-current="true"] .rmeta { color:#d8dcff; }
+  #results .seen { color:#b6ffd8; text-shadow:1px 1px 0 rgba(0,45,48,.6); }
+  /* Myth/mystery keep a trace of difference, but stay in the teal family. */
+  #results button.myth {
+    background:linear-gradient(90deg,#00585e 0 5px,#007a7d 5px,#006a70);
+    border-color:#a8ddd8 #00383c #00383c #a8ddd8;
+    color:#fffef2;
+  }
+  #results button.myth:hover {
+    background:linear-gradient(90deg,#006a70 0 5px,#008a8d 5px,#007a7d);
+    color:#ffffff;
+  }
+  #results .myth .rid { color:#e6ffd8; }
+  #results .myth .rmeta { color:#c4ece4; }
+  #results button.mystery {
+    background:linear-gradient(90deg,#003f63 0 5px,#005f7d 5px,#004f6e);
+    border-color:#a8d8e6 #00263f #00263f #a8d8e6;
+  }
+  #results button.mystery .rid { color:#ffe9a8; }
+  main.record-open #results button { min-height:24px; padding:2px 7px 2px 9px; }
+  @media (max-width:760px) {
+    #results li { flex-basis:min(150px,54vw); }
+    #results button { min-height:32px; font-size:11px; }
+  }
+
+  /* Her Story-style tube finish, local probe: static horizontal
+     fringes and glass only. No rolling bar, flicker or motion.
+     The phosphor layer sits above desktop/window/taskbar/boot
+     (z-index 5) and below the glass (z-index 7); neither layer
+     receives clicks. A radial mask weakens the fringes over the
+     central reading area while keeping them visible at the tube
+     edges, on the teal desktop and on the black boot screen. */
+  .screen { isolation:isolate; }
+  .screen::before {
+    z-index:5;
+    pointer-events:none;
+    background:
+      repeating-linear-gradient(to bottom,
+        rgba(255,255,255,.055) 0 1px,
+        transparent 1px 2px,
+        rgba(0,0,0,.20) 2px 3px),
+      repeating-linear-gradient(to right,
+        rgba(255,45,45,.055) 0 1px,
+        rgba(45,255,140,.040) 1px 2px,
+        rgba(55,110,255,.060) 2px 3px,
+        transparent 3px 4px);
+    mix-blend-mode:normal;
+    opacity:1;
+    -webkit-mask-image:radial-gradient(ellipse 74% 70% at 50% 48%,
+      rgba(0,0,0,.34) 0 50%, rgba(0,0,0,.72) 72%, #000 88%);
+            mask-image:radial-gradient(ellipse 74% 70% at 50% 48%,
+      rgba(0,0,0,.34) 0 50%, rgba(0,0,0,.72) 72%, #000 88%);
+  }
+  .screen::after {
+    z-index:6;
+    pointer-events:none;
+    background:
+      radial-gradient(ellipse 80% 74% at 50% 45%,
+        transparent 52%, rgba(0,0,0,.34) 80%, rgba(0,0,0,.62) 100%),
+      linear-gradient(90deg,
+        rgba(255,55,55,.075), transparent 3.5%,
+        transparent 96.5%, rgba(65,130,255,.085));
+    box-shadow:
+      inset 0 0 104px rgba(0,0,0,.62),
+      inset 44px 0 58px rgba(0,0,0,.28),
+      inset -44px 0 58px rgba(0,0,0,.28),
+      inset 0 38px 52px rgba(0,0,0,.26),
+      inset 0 -44px 60px rgba(0,0,0,.34),
+      inset 2px 0 0 rgba(255,70,70,.13),
+      inset -2px 0 0 rgba(75,140,255,.15),
+      inset 0 2px 0 rgba(255,255,255,.10);
+  }
+  /* Curved specular glass: a soft arc high on the left, a brighter
+     elongated reflection toward the upper right, and one restrained
+     diagonal sheen. Closing the shutter still removes this layer's
+     glare through the more specific body.shutter-closed rules. */
+  .glass {
+    z-index:7;
+    pointer-events:none;
+    background:
+      radial-gradient(ellipse 42% 15% at 24% 7%,
+        rgba(255,255,255,.30), rgba(255,255,255,.10) 46%, transparent 74%),
+      radial-gradient(ellipse 48% 18% at 78% 9%,
+        rgba(255,255,255,.42), rgba(255,255,255,.14) 42%, transparent 72%),
+      linear-gradient(112deg,
+        rgba(255,249,219,.14) 0%,
+        rgba(255,244,198,.065) 18%,
+        rgba(255,255,246,.025) 34%,
+        transparent 54%),
+      linear-gradient(118deg,
+        transparent 50%,
+        rgba(255,255,255,.07) 62%,
+        rgba(255,255,255,.20) 70%,
+        rgba(255,255,255,.08) 76%,
+        transparent 86%),
+      radial-gradient(ellipse 84% 78% at center,
+        transparent 58%, rgba(0,0,0,.20) 100%);
+  }
+  .glass::before { opacity:.12; }
+  .glass::after { opacity:.26; }
+
+  /* Bloom/chromatic fringe only on bright chrome and boot text.
+     The cream record body deliberately gets none. */
+  .windowbar, .boot-titlebar {
+    text-shadow:
+      1px 0 rgba(255,70,70,.20),
+      -1px 0 rgba(80,170,255,.24),
+      0 0 7px rgba(190,225,255,.38);
+  }
+  .desktop-icon {
+    text-shadow:
+      1px 0 rgba(255,70,70,.16),
+      -1px 0 rgba(80,200,255,.20),
+      1px 1px 0 #00383d,
+      0 0 7px rgba(160,255,238,.30);
+  }
+  .boot-cicada, .boot-welcome, .boot-heading {
+    text-shadow:
+      1px 0 rgba(255,70,70,.14),
+      -1px 0 rgba(80,170,255,.16),
+      0 0 7px rgba(32,232,60,.48);
+  }
+  #pane, #pane h2, #pane p, #pane .field, #pane .dim,
+  .relwords, .relwords button { text-shadow:none; }
+
+  /* Font-weight audit: ordinary reading/UI text stays normal.
+     Bold is reserved for titles, headings, labels, IDs, keyword
+     emphasis and buttons. Sizes, colours and CRT layers unchanged. */
+  body, main, .content, p, input, textarea, select,
+  .science-intro, .case-intro, .case-intro p,
+  .words, #q, #count, #viewed, .statusbar, .tray,
+  .boot-lines, .boot-status, .boot-credit,
+  .boot-titlebar span:last-child,
+  #pane, #pane .field, #pane .body, #pane .dim,
+  .relwords, #results .rmeta, #noresults {
+    font-weight:400;
+  }
+  h1, h2, h3, h4, h5, h6,
+  .windowbar, .window-title,
+  .boot-titlebar, .boot-heading, .boot-welcome, .boot-kicker,
+  .science-intro b, .toolbar > span, .brand, .prompt,
+  .content > p.white,
+  #pane h2, #pane .field b, #pane a,
+  #results .rid, #results .rtitle, #results .seen,
+  strong, b, button, #clear, #soundToggle, .dialup-button {
+    font-weight:700;
+  }
+  /* The ASCII cicada is artwork, not body text; keep its phosphor density. */
+  .boot-cicada { font-weight:700; }
+
+
+  /* Database Check: Her Story-like progress volume. It floats over
+     the desktop only while open, can be minimized from its titlebar
+     or toggled from toolbar/taskbar, and stays below the CRT
+     phosphor/glass layers (z-index 5/7). */
+  .database-window {
+    position:absolute; z-index:3; top:8px; right:8px; bottom:42px;
+    width:178px; display:flex; flex-direction:column;
+    background:#c0c0c0; color:#111;
+    border:2px solid; border-color:#fff #404040 #404040 #fff;
+    box-shadow:5px 6px 0 rgba(0,0,0,.30);
+    font-family:Tahoma,"MS Sans Serif",Verdana,sans-serif;
+  }
+  .database-window[hidden] { display:none; }
+  .database-titlebar {
+    display:flex; align-items:center; justify-content:space-between; gap:6px;
+    padding:3px 4px 3px 7px; color:#fff;
+    background:linear-gradient(90deg,#000080,#1084d0);
+    font-size:11.5px; line-height:1.2; white-space:nowrap;
+  }
+  .database-titlebar b { font-weight:700; overflow:hidden; text-overflow:ellipsis; }
+  .database-titlebar button {
+    flex:0 0 auto; width:20px; height:17px; padding:0;
+    background:#c0c0c0; color:#111; font:inherit; font-weight:400;
+    border:2px solid; border-color:#fff #404040 #404040 #fff; cursor:pointer;
+  }
+  .database-body {
+    flex:1; min-height:0; display:flex; flex-direction:column; gap:7px;
+    padding:7px; background:#050505;
+  }
+  .database-grid {
+    flex:0 1 auto; height:min(58%,430px); min-height:260px; display:grid;
+    grid-template-columns:repeat(8,1fr); grid-auto-rows:1fr; gap:2px;
+    padding:5px; overflow:hidden;
+    background:
+      repeating-linear-gradient(to bottom, rgba(255,70,70,.05) 0 1px, transparent 1px 4px),
+      radial-gradient(ellipse at 50% 38%, #4a0d0d 0%, #2b0505 58%, #120202 100%);
+    border:2px solid; border-color:#404040 #fff #fff #404040;
+  }
+  .database-square {
+    display:block; min-width:0; min-height:5px;
+    background:#571313;
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,120,120,.10);
+  }
+  .database-square:nth-child(3n) { background:#4a1010; }
+  .database-square:nth-child(7n) { background:#642018; }
+  .database-square.opened.fact { background:#39e75f; box-shadow:0 0 5px rgba(57,231,95,.75), inset 0 0 0 1px rgba(0,60,20,.55); }
+  .database-square.opened.diary { background:#ffe74c; box-shadow:0 0 5px rgba(255,231,76,.70), inset 0 0 0 1px rgba(90,70,0,.50); }
+  .database-square.opened.case { background:#7df9ff; box-shadow:0 0 5px rgba(125,249,255,.75), inset 0 0 0 1px rgba(0,70,90,.50); }
+  .database-meta { color:#f2f2f2; font-size:11px; line-height:1.35; font-weight:400; }
+  .database-count { color:#d8d8d8; }
+  .database-legend { display:flex; gap:7px; flex-wrap:wrap; color:#bdbdbd; font-size:9.5px; }
+  .database-legend i { display:inline-block; width:7px; height:7px; margin-right:3px; vertical-align:-1px; }
+  .database-legend .fact i { background:#39e75f; }
+  .database-legend .diary i { background:#ffe74c; }
+  .database-legend .case i { background:#7df9ff; }
+  .database-volume { margin-top:auto; color:#fff; font-size:12px; line-height:1.35; font-weight:400; }
+  .database-volume span { display:block; color:#e8e8e8; }
+  .database-button {
+    min-height:21px; padding:1px 8px;
+    background:#c0c0c0; color:#111; font:inherit; font-size:11px; font-weight:700;
+    border:2px solid; border-color:#fff #404040 #404040 #fff; cursor:pointer; white-space:nowrap;
+  }
+  .database-button[aria-pressed="true"] {
+    border-color:#404040 #fff #fff #404040;
+    background:repeating-conic-gradient(#c8c8c8 0 25%,#bcbcbc 0 50%) 0 0/4px 4px;
+  }
+  .taskbar .database-button { height:26px; min-height:26px; }
+  @media (max-width:760px) {
+    .database-window {
+      top:6px; right:6px; bottom:40px; width:min(178px,58vw);
+      box-shadow:3px 4px 0 rgba(0,0,0,.38);
+    }
+    .taskbar .database-button { padding-left:5px; padding-right:5px; }
+    .toolbar .database-button { display:none; }
+  }
+
 </style>
 </head>
 <body>
@@ -1125,19 +1562,16 @@
       </div>
       <main>
         <div class="windowbar"><span class="window-title" id="windowTitle">Liber Primus — Research Database</span><span class="winbtns"><button type="button" data-os-status="Прозорецът остава отворен." aria-label="Minimize">_</button><button type="button" data-os-status="Прозорецът вече е голям." aria-label="Maximize">□</button><button type="button" data-os-status="Не затваряй архива още." aria-label="Close">×</button></span></div>
-        <div class="toolbar"><span aria-hidden="true">FILE</span><span aria-hidden="true">SEARCH</span><span aria-hidden="true">RECORDS</span><span aria-hidden="true">STATUS</span><button id="soundToggle" type="button" aria-pressed="true">SOUND ON</button></div>
+        <div class="toolbar"><span aria-hidden="true">FILE</span><span aria-hidden="true">SEARCH</span><span aria-hidden="true">RECORDS</span><span aria-hidden="true">STATUS</span><button class="case-button" id="caseToggle" type="button" title="Покажи или скрий въведението към делото">Дело</button><button class="database-button" id="databaseToggle" type="button" aria-pressed="false" title="Покажи или скрий Database Check">Database</button><button id="soundToggle" type="button" aria-pressed="true">SOUND ON</button></div>
         <div class="content">
-  <p class="white">LIBER PRIMUS — ЗАПИСИ НА ОПИТИТЕ</p>
-  <p>Наука без сляпа вяра. Отрицателният резултат също е резултат.</p>
-  <p class="dim">Нищо тук не твърди, че решение съществува. Пишеш една дума.
-  Терминалът връща най-много пет записа. От думите в записа търсиш нататък.</p>
-  <p class="dim">В същата база има и дело: паралелен архив около Cicada и
-  hasbeen. Факт, хипотеза и мит са разделени; митът не е доказателство.</p>
-  <p class="dim">Дръпни стола. Лампата стига само върху листовете. Остави кафето
+  <p class="science-intro"><b>LIBER PRIMUS — ЗАПИСИ НА ОПИТИТЕ</b> · Наука без сляпа вяра. Една дума. Най-много пет записа.</p>
+  <section class="case-intro" id="caseIntro" aria-label="Въведение към делото">
+  <p>Дръпни стола. Лампата стига само върху листовете. Остави кафето
   да изстине — и без това ще го забравиш. Пред теб е дневник, който се
   преструва на база данни. Трима са в стаята: hasbeen, haskelljunkie и
   онзи, който чете в момента. Не вярвай на подписите. Сравнявай часовете,
   нощите и почерка.</p>
+  </section>
 
   <div class="searchrow">
     <span class="prompt" aria-hidden="true">&gt;</span>
@@ -1185,9 +1619,21 @@
         </div>
         <div class="statusbar" aria-live="polite"><span class="status-main" id="osStatus">Ready — 155 записа в архива.</span><span class="status-side" id="statusSide">LP / Cicada / HJ / Myth / M.S.</span><span class="status-side">BG</span></div>
       </main>
+      <section class="database-window" id="databaseWindow" aria-label="Database Check" hidden>
+        <div class="database-titlebar"><b>Database Check</b><button id="databaseMinimize" type="button" aria-label="Минимизирай Database Check">_</button></div>
+        <div class="database-body">
+          <div class="database-grid" id="databaseGrid" aria-label="Отворени записи"></div>
+          <div class="database-meta">
+            <div class="database-count" id="databaseCount">отворени 0 / 155</div>
+            <div class="database-legend" aria-hidden="true"><span class="fact"><i></i>факти</span><span class="diary"><i></i>дневник</span><span class="case"><i></i>дело</span></div>
+          </div>
+          <div class="database-volume">[3301-A]<span id="databaseVolume">(1) Volume missing</span></div>
+        </div>
+      </section>
       <div class="taskbar">
         <button class="start-button" id="startButton" type="button"><span class="start-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Start</button>
         <button class="task-button" id="taskButton" type="button">Liber Primus — Research Database</button>
+        <button class="database-button" id="databaseTaskToggle" type="button" aria-pressed="false" title="Покажи или скрий Database Check">Database</button>
         <button class="dialup-button" id="dialupReplay" type="button" title="Пусни модемното зареждане отново">☎ Dial-up</button>
         <button class="shutter-button" id="shutterToggle" type="button" aria-pressed="false" title="Затвори щората и махни слънчевия лъч от кинескопа">ЩОРА: ОТВОРЕНА</button>
         <span class="task-spacer"></span>
@@ -1197,6 +1643,27 @@
         <div class="boot-window">
           <div class="boot-titlebar"><span>Dial-Up Networking — Liber Primus Archive</span><span>COM1 · 33600</span></div>
           <div class="boot-pane">
+            <pre class="boot-cicada" aria-label="ASCII цикада">     .. ,?;;?  ,?;;??,,,;;??;?,. .            .??.,??;??;;?,           .??;??;;??;;7;;??;;??;??;;??;??.
+ ,?;?7;;?? .,?;??;;7?;?7;;7?;?7;;??,,..     .;;??;?7?,,7;;?,     .?;?7;;??;?7;;??;?7;;??,.,?;?..,??;?7;;7.
+;??;;?;;;?;;?;;;?;;?;..?;;?;;;?;;??;;,.   ,;?;;??,;?;;??;;?;,;?;;?;;;?;;??;;.. .?..?;,.?.....?,,;?;;??. .
+ ,, ,?;,,?;;?;;;?,;?;,.?;;?;;;?,;??,;?;, ,.;?;,,;;;?;,;?;;?;;;?;,,,.;?,;??.,.. ,,.;,;,;, . ;;;?,;?;;;,. .
+ .;,;,. .;,;?;;;?;;?;;;?,;;;,;?;,;;,,,. ,;;;?;;;,;;?. ,?, ,;;;?,,,;;;?;,?;.. , ,;,.?;;;;,;,;;;,, ,?...  .
+ ,, ,.. ,;,,;;.;;,,?;,;;,,,;,;?;.;;.,,. ,;,,?,,;; ,;;.,?,.;,.;?;.;;,;?;,?;.,., .;.,?;,;;,,?;.;,..,,
+       .;,.;?;,;;,;?;;;?,,,;,;?,;;;,;,. ,;,;?;;;? ,?;,;?,;?,.;?,;;;,;?,;?;,;,;,,;,;?;,;;;;?;,;,,;.
+         , ,,?;??;;??;??;;??,??;;,,      , ,?;;??,?7?;?7;;,, ,,;;?, , .,?, ,,;;??;?7;;??;;7,
+            .. .,,?7 .??;;??;?7;;,       . .?;;??;?7?;?7;;?      .      .   ,;,,?..   ..  ,
+     ?;;;?,;,       ;;;?;;?;;;.,;;          ?;;;?;;?.     ..            ,;;;?;;;    ;,
+    . . .   .      ;;;;?;;?;;;?,;?.          ;;;?,;?;;;;.  .           .?;,.?;;?;,;?
+                   ., ,,;,?;;;?;,?;,, ,.     ,;;...,,.;?.. ;;,     .,;,;??,;?;,,?;;?.
+                    . ., ,;;,;,,.;; ,;;.,   .;,;; .;. ,;..,,.;,.   ,;,,,,,.,;, ,;.,,
+            ,, ,        ..,;,;,..,, ,?;,,    ,,;;.,?. ,, .,,.;;,,, .;,,,., ,,. ,   ,.
+                          ,, ,   .   ,.      .,??;?7?,,...,  .,..   ,,.  , , . ,, .,. ,.
+                                     .         ,?,,,  .              .   . ,,;;?;.,;;,;?..
+                                                 ,;;;,                      .;;??;;?;;?    .
+                                                .   ,                      . . ..  ..  .  ..
+                                                ,   . .                      . ,, ,,    ....</pre>
+            <p class="boot-welcome">Welcome.</p>
+            <span class="boot-cursor" aria-hidden="true"></span>
             <div class="boot-kicker">LP Research Terminal · first connection</div>
             <h1 class="boot-heading" id="bootHeading">PRESS ANY KEY / CONNECT</h1>
             <div class="boot-lines" id="bootLines" aria-live="polite">
@@ -1219,7 +1686,7 @@
     </div>
     <div class="controls" aria-hidden="true">
       <span class="brand">LP Research Terminal</span>
-      <span class="knobs"><span class="led"></span><span class="knob"></span><span class="knob"></span></span>
+      <span class="knobs"><span class="crt-button small"></span><span class="crt-button"></span><span class="crt-button"></span><span class="crt-button"></span><span class="crt-button small"></span><span class="led"></span><span class="power-button">⏻</span></span>
     </div>
   </div>
   <div class="stand" aria-hidden="true"></div>
@@ -2759,6 +3226,7 @@ function updateViewed() {
 }
 function render() {
   var q = input.value.trim();
+  if (q && typeof collapseCaseIntro === "function") collapseCaseIntro();
   if (!q) {
     shown = [];
     countEl.textContent = "";
@@ -2809,11 +3277,13 @@ function openRecord(id) {
   }
   openId = id;
   viewed[id] = true;
+  if (typeof databaseRegisterOpen === "function") databaseRegisterOpen(id);
   document.querySelector("main").classList.add("record-open");
+  if (typeof collapseCaseIntro === "function") collapseCaseIntro();
   paneEl.innerHTML =
     "<h2>" + r.id + " — " + esc(r.title) + "</h2>" +
-    '<p class="field">статус: <b>' + esc(STATUS_BG[r.status]) + "</b></p>" +
-    '<p class="field">източник: <b>' + esc(r.sec) + (r.status === "myth" ? " · паралелна история, не факт" : " от работния дневник") + "</b></p>" +
+    '<p class="field"><b>статус:</b> ' + esc(STATUS_BG[r.status]) + "</p>" +
+    '<p class="field"><b>източник:</b> ' + esc(r.sec) + (r.status === "myth" ? " · паралелна история, не факт" : " от работния дневник") + "</p>" +
     '<p class="body">' + esc(displayBody(r)) + "</p>" +
     '<p class="relwords dim">думи от записа: ' +
       r.kw.map(function (w) {
@@ -2828,6 +3298,113 @@ function setWord(w) {
   render();
   input.focus();
 }
+
+
+
+/* Database Check progress: one square per archive record.
+   Opened IDs persist locally; unopened squares carry no ID/title,
+   so the grid shows progress without spoiling what is inside. */
+var databaseWindowEl = document.getElementById("databaseWindow");
+var databaseGridEl = document.getElementById("databaseGrid");
+var databaseCountEl = document.getElementById("databaseCount");
+var databaseVolumeEl = document.getElementById("databaseVolume");
+var databaseSquares = [];
+var databaseOpened = {};
+try {
+  var databaseSaved = JSON.parse(window.localStorage.getItem("lp-database-opened-v1") || "[]");
+  if (Array.isArray(databaseSaved)) {
+    databaseSaved.forEach(function (id) { if (typeof id === "string") databaseOpened[id] = true; });
+  }
+} catch (e) {}
+function databaseKind(r) {
+  if (r.id.indexOf("CASE-") === 0) return "case";
+  if (/^(MYTH|DIARY|HJ|MS)-/.test(r.id) || r.status === "myth") return "diary";
+  return "fact";
+}
+function databaseSave() {
+  try { window.localStorage.setItem("lp-database-opened-v1", JSON.stringify(Object.keys(databaseOpened))); } catch (e) {}
+}
+function databaseRender() {
+  var openedCount = 0;
+  RECORDS.forEach(function (r, i) {
+    var square = databaseSquares[i];
+    var isOpen = !!databaseOpened[r.id];
+    if (isOpen) openedCount += 1;
+    if (!square) return;
+    square.className = "database-square " + databaseKind(r) + (isOpen ? " opened" : "");
+    if (isOpen) {
+      square.title = r.id;
+      square.setAttribute("aria-label", r.id);
+    } else {
+      square.removeAttribute("title");
+      square.setAttribute("aria-label", "неотворен запис");
+    }
+  });
+  if (databaseCountEl) databaseCountEl.textContent = "отворени " + openedCount + " / " + RECORDS.length;
+  if (databaseVolumeEl) {
+    databaseVolumeEl.textContent = databaseOpened["001"] ? "(1) Volume closed?" :
+      (databaseOpened["000"] ? "(1) Volume found" : "(1) Volume missing");
+  }
+}
+function databaseRegisterOpen(id) {
+  if (!databaseOpened[id]) {
+    databaseOpened[id] = true;
+    databaseSave();
+  }
+  databaseRender();
+}
+function databaseSetVisible(visible) {
+  if (databaseWindowEl) databaseWindowEl.hidden = !visible;
+  ["databaseToggle", "databaseTaskToggle"].forEach(function (buttonId) {
+    var button = document.getElementById(buttonId);
+    if (button) button.setAttribute("aria-pressed", visible ? "true" : "false");
+  });
+}
+function databaseToggleVisible() {
+  databaseSetVisible(!!(databaseWindowEl && databaseWindowEl.hidden));
+}
+if (databaseGridEl) {
+  RECORDS.forEach(function () {
+    var square = document.createElement("span");
+    square.className = "database-square";
+    square.setAttribute("role", "img");
+    square.setAttribute("aria-label", "неотворен запис");
+    databaseGridEl.appendChild(square);
+    databaseSquares.push(square);
+  });
+}
+RECORDS.forEach(function (r) { if (databaseOpened[r.id]) viewed[r.id] = true; });
+databaseRender();
+updateViewed();
+databaseSetVisible(false);
+["databaseToggle", "databaseTaskToggle"].forEach(function (buttonId) {
+  var button = document.getElementById(buttonId);
+  if (button) button.addEventListener("click", function () { databaseToggleVisible(); input.focus(); });
+});
+var databaseMinimize = document.getElementById("databaseMinimize");
+if (databaseMinimize) databaseMinimize.addEventListener("click", function () { databaseSetVisible(false); input.focus(); });
+
+/* Case intro steps away once searching/reading begins; Дело brings it back. */
+var caseToggle = document.getElementById("caseToggle");
+function collapseCaseIntro() {
+  var main = document.querySelector("main");
+  main.classList.add("intro-collapsed");
+  main.classList.remove("case-reopened");
+}
+function toggleCaseIntro() {
+  var main = document.querySelector("main");
+  var caseVisible = !main.classList.contains("intro-collapsed") || main.classList.contains("case-reopened");
+  if (caseVisible && !main.classList.contains("record-open")) {
+    collapseCaseIntro();
+  } else {
+    main.classList.add("intro-collapsed");
+    main.classList.add("case-reopened");
+    main.classList.remove("record-open");
+    if (typeof setOsStatus === "function") setOsStatus("Делото е отворено. Сравнявай часовете, нощите и почерка.");
+  }
+  input.focus();
+}
+if (caseToggle) caseToggle.addEventListener("click", toggleCaseIntro);
 
 input.addEventListener("input", function () {
   document.querySelector("main").classList.remove("record-open");
