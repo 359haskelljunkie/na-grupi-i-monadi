@@ -35,12 +35,13 @@ h1{position:relative;z-index:2;font-size:17px;letter-spacing:.18em;font-weight:4
 <script>
 const b=document.getElementById('blake');let angle=0,drag=null,moved=false;
 function set(a){angle=((a%360)+360)%360;b.style.transform='rotate('+angle+'deg)';}
-b.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,a:angle};moved=false;b.setPointerCapture(e.pointerId);});
+function flip(){const from=angle,to=angle+180,t0=performance.now();
+(function step(t){const k=Math.min(1,(t-t0)/900),e=1-Math.pow(1-k,3);set(from+(to-from)*e);if(k<1)requestAnimationFrame(step);})(t0);}
+b.addEventListener('click',()=>{if(!moved)flip();});
+b.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,a:angle};moved=false;});
 b.addEventListener('pointermove',e=>{if(!drag)return;const r=b.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
 const a0=Math.atan2(drag.y-cy,drag.x-cx),a1=Math.atan2(e.clientY-cy,e.clientX-cx);
-if(Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y)>4)moved=true;
-set(drag.a+(a1-a0)*180/Math.PI);});
-b.addEventListener('pointerup',()=>{if(drag&&!moved){const from=angle,to=angle+180,t0=performance.now();
-(function step(t){const k=Math.min(1,(t-t0)/900),e=1-Math.pow(1-k,3);set(from+(to-from)*e);if(k<1)requestAnimationFrame(step);})(t0);}drag=null;});
+if(Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y)>6){moved=true;set(drag.a+(a1-a0)*180/Math.PI);}});
+b.addEventListener('pointerup',()=>{drag=null;setTimeout(()=>moved=false,50);});
 set(0);
 </script></body></html>
