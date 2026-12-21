@@ -36,14 +36,14 @@ h1{position:relative;z-index:2;font-size:17px;letter-spacing:.18em;font-weight:4
 var angle=0,drag=null,moved=false;
 var b=document.getElementById('blake');
 function setA(a){angle=((a%360)+360)%360;b.style.transform='rotate('+angle+'deg)';}
-function flipCompass(){if(moved)return;var from=angle,to=angle+180,t0=Date.now();
+function flipCompass(){var from=angle,to=angle+180,t0=Date.now();
 var iv=setInterval(function(){var k=Math.min(1,(Date.now()-t0)/900);var e=1-Math.pow(1-k,3);
 setA(from+(to-from)*e);if(k>=1)clearInterval(iv);},16);}
 b.addEventListener('pointerdown',function(e){drag={x:e.clientX,y:e.clientY,a:angle};moved=false;});
 b.addEventListener('pointermove',function(e){if(!drag)return;var r=b.getBoundingClientRect();
 var cx=r.left+r.width/2,cy=r.top+r.height/2;
 var a0=Math.atan2(drag.y-cy,drag.x-cx),a1=Math.atan2(e.clientY-cy,e.clientX-cx);
-if(Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y)>6){moved=true;setA(drag.a+(a1-a0)*180/Math.PI);}});
+if(Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y)>30){moved=true;setA(drag.a+(a1-a0)*180/Math.PI);}});
 b.addEventListener('pointerup',function(){drag=null;setTimeout(function(){moved=false;},80);});
 setA(0);
 </script></body></html>
