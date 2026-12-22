@@ -131,14 +131,17 @@ footer.useful-links{background:transparent!important}
 <a class="brand" href="index.html"><span class="hs-logo" aria-hidden="true">λ=</span> На групи и монади</a>
 </div></header>
 <main>
-<!-- HASH-PAGE-PROBE B --><style>
-.ascii-cicada{position:relative;z-index:6;width:min(620px,56vw);margin:5vh auto 0;margin-left:calc(50% - 230px);color:#20201e;pointer-events:none;transform:rotate(-.35deg)}
-.ascii-cicada pre{margin:0;font-family:'Courier New',Courier,monospace;font-weight:700;font-size:clamp(4px,.54vw,8.5px);line-height:.98;white-space:pre;color:#20201e;opacity:.86}
-.hash-page-small{position:relative;z-index:6;width:min(300px,44vw);margin:26px auto 0;pointer-events:none;transform:rotate(-.35deg)}
-.hash-page-small img{display:block;width:100%;height:auto;opacity:.94;filter:contrast(1.05)}
-.hash-page-small .welcome,.hash-page-small .number-3301{margin:14px 0 0 6px;font-family:'Courier New',Courier,monospace;font-size:clamp(18px,1.7vw,26px);font-weight:700;color:#20201e;opacity:.9;background:transparent}.hash-page-small .number-3301{margin-top:8px}
-.hash-page-small .cursor{display:block;width:22px;height:5px;background:#20201e;opacity:.85;margin:10px 0 0 6px}
-@media(max-width:1100px){.ascii-cicada{width:94vw;margin:10vh auto 0}.ascii-cicada pre{font-size:clamp(3px,1vw,6.5px)}.hash-page-small{width:min(280px,76vw)}}
+<!-- HASH-PAGE-PROBE B ONE-SCREEN --><style>
+html,body{height:100dvh;overflow:hidden}
+main{height:100dvh;box-sizing:border-box;padding-top:2.2dvh;overflow:hidden}
+.ascii-cicada{position:relative;z-index:6;width:min(620px,56vw);margin:0 auto;margin-left:calc(50% - 230px);color:#20201e;pointer-events:none;transform:rotate(-.35deg)}
+.ascii-cicada pre{margin:0;font-family:'Courier New',Courier,monospace;font-weight:700;font-size:min(.54vw,1.02dvh);line-height:.98;white-space:pre;color:#20201e;opacity:.86}
+.hash-page-small{position:relative;z-index:6;width:fit-content;max-width:44vw;margin:1.2dvh auto 0;pointer-events:none;transform:rotate(-.35deg)}
+.hash-page-small img{display:block;width:auto;height:min(57dvh,500px);max-width:44vw;object-fit:contain;opacity:.94;filter:contrast(1.05)}
+.hash-page-small .welcome,.hash-page-small .number-3301{margin:1dvh 0 0 6px;font-family:'Courier New',Courier,monospace;font-size:clamp(17px,2.6dvh,24px);line-height:1.05;font-weight:700;color:#20201e;opacity:.9;background:transparent}
+.hash-page-small .number-3301{margin-top:.6dvh}
+.hash-page-small .cursor{display:block;width:22px;height:5px;background:#20201e;opacity:.85;margin:.8dvh 0 0 6px}
+@media(max-width:1100px){main{padding-top:5dvh}.ascii-cicada{width:94vw;margin:0 auto}.ascii-cicada pre{font-size:min(1vw,1.02dvh)}.hash-page-small{max-width:76vw}.hash-page-small img{height:min(57dvh,540px);max-width:76vw}}
 </style><section class="ascii-cicada" aria-label="ASCII cicada"><pre aria-hidden="true">     .. ,?;;?  ,?;;??,,,;;??;?,. .            .??.,??;??;;?,           .??;??;;??;;7;;??;;??;??;;??;??.
  ,?;?7;;?? .,?;??;;7?;?7;;7?;?7;;??,,..     .;;??;?7?,,7;;?,     .?;?7;;??;?7;;??;?7;;??,.,?;?..,??;?7;;7.
 ;??;;?;;;?;;?;;;?;;?;..?;;?;;;?;;??;;,.   ,;?;;??,;?;;??;;?;,;?;;?;;;?;;??;;.. .?..?;,.?.....?,,;?;;??. .
